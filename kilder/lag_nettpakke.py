@@ -12,7 +12,7 @@ mål = rot / ".lake" / ("grunnleanen-" + revisjon[:12] + ".zip")
 mål.parent.mkdir(exist_ok=True)
 utvalg = [
     "nettside", "Grunnloven", "Grunnloven.lean", "tester/*.lean", "tester/nettside.cjs",
-    "kilder/LESMEG.md", "kilder/grunnloven_inventar.json",
+    "kilder/LESMEG.md", "kilder/grunnloven_inventar.json", "kilder/historiske_snitt.json",
     "README.md", "FUNN.md", "GJENNOMGANG.md", "TOLKNINGER.md",
     "LICENSE", "CC-BY-4.0.txt",
 ]

@@ -7,8 +7,9 @@ lokalt i en nettleser. [Paragrafoversikten](nettside/oversikt.html), [lovgangen]
 [stemmesimulatoren](nettside/votering.html), [statsrådet](nettside/statsrad.html),
 [arvefølgen](nettside/arv.html), [stortingsvalget](nettside/valg.html),
 [rettighetssiden](nettside/rettigheter.html), [selvendring](nettside/selvendring.html),
-[tilstandsmaskinen](nettside/tilstand.html) og
-[tolkningsprofilene](nettside/profiler.html)
+[tilstandsmaskinen](nettside/tilstand.html),
+[tolkningsprofilene](nettside/profiler.html) og
+[lovlaget og historikken](nettside/lovlag.html)
 virker uten nettforbindelse.
 
 [Katalogen over funn](FUNN.md) viser hvordan 76, 57 og 43 ja kan være nok
@@ -96,7 +97,10 @@ Se også [Stortinget](Grunnloven/Storting.lean), [domstolene](Grunnloven/Domstol
 samt det [normative rammeverket og konsistenskartet](Grunnloven/Normer.lean)
 ([tolkningsprofiler](Grunnloven/Tolkningsprofiler.lean),
 [konsistenskart](Grunnloven/Konsistenskart.lean) og
-[profilutforskeren](nettside/profiler.html)).
+[profilutforskeren](nettside/profiler.html)), og
+[lovlaget under Grunnloven](Grunnloven/Lovlag.lean) med
+[historiske grunnlovssnitt for 1814–2026](Grunnloven/Historikk.lean)
+([lovlag og historikk på nettsiden](nettside/lovlag.html)).
 
 ## Hvem mister arveretten?
 
@@ -353,7 +357,10 @@ For selvendring prøves 4 224 kombinasjoner av regel, tolkning, stemmetall,
 tidspunkter og eksterne premisser. For tilstandsmaskinen prøves 903 overganger
 og klassifiseringer over de åtte scenariene og grensetilfellene mot Lean.
 For tolkningsprofilene prøves alle 4 096 profiler over alle 14 situasjoner
-(57 344 vurderinger) mot Lean. Testen kontrollerer også inventaret hvis
+(57 344 vurderinger) mot Lean. For lovlaget og de seks historiske snittene
+(1814–2026) prøves 480 forslagstester, 264 grensesnittester, 300 historiske
+temaceller og alle 4 096 profiler over samtlige 6 snitt (24 576 vurderinger)
+mot Lean. Testen kontrollerer også inventaret hvis
 den lokale HTML-kopien finnes. Du trenger Node.js og Python 3.9 eller nyere.
 Prosjektet har ingen avhengigheter utenfor Lean. En ren klone uten
 Lovdata-kopien bygger og består kontrollen. Da hoppes bare kildekontrollen over.
@@ -386,7 +393,7 @@ node tester/nettside.cjs
 Remove-Item -Recurse -Force $mappe
 ~~~
 
-Testen åpner alle tolv sider uten nett ved 360 og 1280 pikslers bredde.
+Testen åpner alle tretten sider uten nett ved 360 og 1280 pikslers bredde.
 Den ser etter skriptfeil, mislykkede ressurskall og horisontal rulling.
 Den prøver også søk, filtrering, oppmøte i statsrådet, mistillit, fratreden,
 kontrasignatur med og uten statsministeren,

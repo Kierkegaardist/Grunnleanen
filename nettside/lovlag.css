@@ -1,0 +1,102 @@
+/* Lovlaget under Grunnloven og historiske snitt (milepæl 5). Bygger på stil.css. */
+:root {
+  --ut-m: var(--nei);
+  --ut-m-bg: var(--feil-bg);
+  --ut-h: #8a5600;
+  --ut-h-bg: #fbf4e4;
+  --ut-t: #1a508b;
+  --ut-t-bg: #edf3fa;
+  --ut-k: var(--ja);
+  --ut-k-bg: var(--ok-bg);
+  --ut-ir: var(--dempet);
+  --ut-ir-bg: var(--papir);
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --ut-h: #f1cb81;
+    --ut-h-bg: #3b2d14;
+    --ut-t: #8dbcf2;
+    --ut-t-bg: #18304d;
+  }
+}
+
+.lovlag-side { display:grid; gap:24px }
+
+.fane-rad { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 14px }
+.fane-rad button[aria-pressed="true"] { background:var(--rod); color:#fff; border-color:var(--rod) }
+
+.lov-rutenett { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr)); gap:16px; margin-top:14px; align-items:start }
+.lov-boks { padding:16px 18px; border:1px solid var(--linje); border-radius:7px; background:var(--papir); min-width:0; overflow-wrap:anywhere }
+.lov-boks h3 { margin:0 0 8px; font:600 20px/1.25 var(--serif) }
+.lov-boks .par-merke { font:700 12px var(--sans); color:var(--dempet); letter-spacing:.04em; margin:0 0 4px }
+
+.felt-liste { display:grid; gap:10px; margin-top:12px }
+.felt-rad { display:flex; justify-content:space-between; align-items:center; gap:10px; font:14px/1.35 var(--sans) }
+.felt-rad input[type="number"] { width:84px; padding:5px 8px; border:1px solid var(--linje); border-radius:5px; background:var(--ark); color:var(--blekk); font:600 14px var(--sans) }
+.felt-rad input[type="checkbox"] { width:18px; height:18px; accent-color:var(--rod) }
+
+.krav-liste { list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px }
+.krav-liste li { display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border-radius:5px; font:13.5px/1.4 var(--sans); border:1px solid var(--linje); background:var(--ark) }
+.krav-liste li.ok { border-left:4px solid var(--ut-k) }
+.krav-liste li.feil { border-left:4px solid var(--ut-m); background:var(--ut-m-bg) }
+.krav-par { font:700 11px var(--sans); color:var(--dempet); white-space:nowrap; margin-top:2px }
+
+.dom-kort { padding:12px 14px; border-radius:6px; border:1px solid var(--linje); border-left-width:4px; margin-top:10px }
+.dom-kort.ok { border-left-color:var(--ut-k); background:var(--ut-k-bg) }
+.dom-kort.feil { border-left-color:var(--ut-m); background:var(--ut-m-bg) }
+.dom-kort b { display:block; font:600 18px/1.25 var(--serif) }
+.dom-kort p { margin:4px 0 0; font:13.5px/1.45 var(--sans); color:var(--blekk) }
+
+.lesning-rad { display:flex; flex-wrap:wrap; gap:14px 20px; margin:12px 0; padding:10px 14px; border:1px solid var(--linje); border-radius:6px; background:var(--papir); font:13.5px/1.4 var(--sans) }
+.lesning-rad fieldset { border:0; margin:0; padding:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px }
+.lesning-rad legend { font-weight:700; color:var(--blekk); float:left; margin-right:6px }
+.lesning-rad label { display:inline-flex; align-items:center; gap:5px; cursor:pointer }
+
+.effekt-telling { display:grid; grid-template-columns:repeat(4,1fr); margin:16px 0 12px; border:1px solid var(--linje); border-radius:7px; background:var(--papir) }
+.effekt-telling div { display:flex; flex-direction:column-reverse; text-align:center; padding:12px 6px; border-left:1px solid var(--linje) }
+.effekt-telling div:first-child { border-left:0 }
+.effekt-telling dt { font:600 13px var(--sans); color:var(--dempet) }
+.effekt-telling dd { margin:0; font:600 32px/1.1 var(--serif); font-variant-numeric:lining-nums tabular-nums }
+.effekt-telling .bu dd { color:var(--ut-m) }
+.effekt-telling .bg dd { color:var(--ut-t) }
+.effekt-telling .ug dd { color:var(--ut-k) }
+.effekt-telling .fu dd { color:var(--ut-h) }
+@media(max-width:560px) {
+  .effekt-telling { grid-template-columns:repeat(2,1fr) }
+  .effekt-telling div:nth-child(3) { border-left:0 }
+  .effekt-telling div:nth-child(n+3) { border-top:1px solid var(--linje) }
+}
+
+.instans-liste { list-style:none; margin:12px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); gap:10px }
+.instans-kort { padding:11px 13px; border:1px solid var(--linje); border-left-width:4px; border-radius:6px; background:var(--papir); min-width:0; overflow-wrap:anywhere }
+.instans-kort.ug { border-left-color:var(--ut-k) }
+.instans-kort.bu { border-left-color:var(--ut-m); background:var(--ut-m-bg) }
+.instans-kort.bg { border-left-color:var(--ut-t); background:var(--ut-t-bg) }
+.instans-kort.fu { border-left-color:var(--ut-h) }
+.instans-hode { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 8px }
+.instans-lag { font:700 11px var(--sans); color:var(--dempet); text-transform:uppercase; letter-spacing:.05em }
+.instans-kort h4 { margin:4px 0 0; font:600 15px/1.3 var(--sans); color:var(--blekk) }
+
+.merke { display:inline-block; font:700 10px/1.2 var(--sans); letter-spacing:.07em; text-transform:uppercase; padding:2px 7px; border-radius:4px; white-space:nowrap }
+.merke.ug,.merke.konsistent { background:var(--ut-k-bg); color:var(--ut-k) }
+.merke.bu,.merke.motstrid { background:var(--ut-m); color:#fff }
+.merke.bg,.merke.tomRegel { background:var(--ut-t-bg); color:var(--ut-t); border:1px solid currentColor }
+.merke.fu,.merke.hull { background:var(--ut-h-bg); color:var(--ut-h); border:1px solid currentColor }
+.merke.ir { background:var(--ut-ir-bg); color:var(--ut-ir); border:1px dashed var(--linje) }
+
+.tidslinje-detalj { margin:14px 0 18px; padding:16px 18px; border:1px solid var(--linje); border-left:4px solid var(--rod); border-radius:7px; background:var(--papir) }
+.tidslinje-detalj h3 { margin:4px 0 8px; font:600 22px/1.2 var(--serif) }
+.fakta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); gap:8px; margin:10px 0 12px }
+.fakta-celle { padding:8px 10px; border:1px solid var(--linje); border-radius:5px; background:var(--ark); font:13px/1.35 var(--sans) }
+.fakta-celle span { display:block; font-size:11px; color:var(--dempet); text-transform:uppercase; letter-spacing:.05em }
+.fakta-celle b { color:var(--blekk) }
+.endrings-liste { margin:8px 0 0; padding-left:18px; font:14px/1.45 var(--sans); color:var(--blekk) }
+.endrings-liste li { margin-bottom:4px }
+
+.tabell-ramme { overflow-x:auto; max-width:100%; margin-top:12px }
+.historikk-tabell { width:100%; border-collapse:collapse; font:13.5px/1.4 var(--sans); min-width:640px }
+.historikk-tabell th,.historikk-tabell td { padding:8px 9px; border-bottom:1px solid var(--linje); text-align:left }
+.historikk-tabell thead th { font-weight:700; background:var(--papir); white-space:nowrap }
+.historikk-tabell td.celle { text-align:center }
+.historikk-tabell tfoot td { font-weight:700; background:var(--papir) }
+.tema-sub { display:block; font-size:12px; color:var(--dempet) }

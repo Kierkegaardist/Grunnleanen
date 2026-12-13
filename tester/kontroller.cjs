@@ -31,6 +31,7 @@ execFileSync("lake", ["env", "lean", "tester/Livlighet.lean"], { stdio: "inherit
 execFileSync("lake", ["env", "lean", "tester/Vranglaas.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Kjerne.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Konsistenskart.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Lovlag.lean"], { stdio: "inherit" });
 const data = {};
 require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
 const deklarasjoner = new Map();
@@ -438,3 +439,122 @@ for (let maske = 0; maske < 4096; maske++) {
   profilSjekk += ProfilRegler.SITUASJONER.length;
 }
 console.log(`Tolkningsprofiler: alle ${profilFasit.length} profiler (${profilSjekk} situasjonsvurderinger) stemmer med Lean.`);
+
+// Milepæl 5: historiske snitt (JSON-inventar), lovlag og diakron kryssjekk mot Lean
+const histInv = JSON.parse(readFileSync("kilder/historiske_snitt.json", "utf8"));
+strictEqual(histInv.skjemaversjon, 1, "historiske_snitt.json må ha skjemaversjon 1");
+strictEqual(histInv.referanse_2026_sha256, inventar.kilde.sha256, "2026-snittet må matche grunnloven_inventar.json sha256");
+strictEqual(histInv.lovlag.length, 5, "Forventet 5 lovlag i historiske_snitt.json");
+strictEqual(histInv.snitt.length, 6, "Forventet 6 historiske snitt i historiske_snitt.json");
+deepStrictEqual(histInv.snitt.map(s => s.aar), [1814, 1884, 1905, 1990, 2014, 2026]);
+
+const LovlagRegler = require("../nettside/lovlagregler.js");
+const lovlagFasit = kjør("env", "lean", "--run", "tester/Lovlag.lean")
+  .trim()
+  .split(/\r?\n/)
+  .filter(linje => /^[LVDFRMHT]\|/.test(linje));
+let llIdx = 0;
+
+// 1. Alle 480 kombinasjoner av lesning × grunnlovsforslag × lovinstans
+let antL = 0;
+for (const t90 of ["faste", "alle"]) {
+  for (const s of ["lov", "streng"]) {
+    for (const f of LovlagRegler.GRUNNLOVSFORSLAG) {
+      for (const inst of LovlagRegler.LOV_INSTANSER) {
+        const ok = LovlagRegler.prøvInstansUnder(t90, s, f.id, inst.id) ? "1" : "0";
+        const eff = LovlagRegler.vurderForslagEffekt(t90, s, f.id, inst.id);
+        strictEqual(lovlagFasit[llIdx++], `L|${t90}|${s}|${f.id}|${inst.id}|${ok}|${eff}`);
+        antL++;
+      }
+    }
+  }
+}
+strictEqual(antL, 480);
+
+// 2. 264 parametriske grensetester over de fem lovgrensesnittene
+let antP = 0;
+for (const alder of [16, 18, 20])
+  for (const sperre of [0, 4, 5])
+    for (const alleD of [false, true])
+      for (const res of [false, true])
+        for (const mandater of [165, 169]) {
+          const ok = LovlagRegler.prøvValglov({
+            stemmerettsalder: alder, manntallVedLov: true, fremgangsmåteVedLov: true,
+            harUtenlandsregler: true, totaltAntallMandater: mandater, antallValgdistrikter: 19,
+            utjevningsmandater: 19, sperregrenseProsent: sperre, kreverAlleDistrikter: alleD,
+            reserveregelUtjevningUtenSperre: res
+          }) ? "1" : "0";
+          strictEqual(lovlagFasit[llIdx++], `V|${alder},${sperre},${alleD ? 1 : 0},${res ? 1 : 0},${mandater}|${ok}`);
+          antP++;
+        }
+for (const t90 of ["faste", "alle"])
+  for (const maksHR of [20, 22, 23])
+    for (const konst of [false, true])
+      for (const alder of [null, 69, 70])
+        for (const forflytt of [false, true]) {
+          const ok = LovlagRegler.prøvDomstollov(t90, {
+            høyesterettSisteInstans: true, maksHøyesterettsdommere: maksHR,
+            prøvingsrettBevart: true, innstillingFaste: true, innstillingKonstituerte: konst,
+            aldersgrense: alder, forflytningMotVilje: forflytt
+          }) ? "1" : "0";
+          const aStr = alder === null ? "-" : String(alder);
+          strictEqual(lovlagFasit[llIdx++], `D|${t90},${maksHR},${konst ? 1 : 0},${aStr},${forflytt ? 1 : 0}|${ok}`);
+          antP++;
+        }
+for (const vOpp of [84, 85, 170])
+  for (const gOpp of [112, 113, 170])
+    for (const dager of [2, 3])
+      for (const toG of [false, true])
+        for (const åpne of [false, true]) {
+          const ok = LovlagRegler.prøvForretningsorden({
+            minsteOppmøteVanlig: vOpp, minsteOppmøteGrunnlov: gOpp, statsrådMøterett: true,
+            toGangersLovbehandling: toG, dagerMellomBehandlinger: dager, åpneMøterHovedregel: åpne
+          }) ? "1" : "0";
+          strictEqual(lovlagFasit[llIdx++], `F|${vOpp},${gOpp},${dager},${toG ? 1 : 0},${åpne ? 1 : 0}|${ok}`);
+          antP++;
+        }
+for (const s of ["lov", "streng"])
+  for (const frist of [10, 14, 15, 20])
+    for (const anke of [false, true])
+      for (const stedf of [false, true]) {
+        const ok = LovlagRegler.prøvRiksrettslov(s, {
+          valgteMedlemmer: 6, høyesterettsMedlemmer: 5, foreldelsesfristÅr: frist,
+          kanAnkes: anke, harStedfortrederHøyesterett: stedf
+        }) ? "1" : "0";
+        strictEqual(lovlagFasit[llIdx++], `R|${s},${frist},${anke ? 1 : 0},${stedf ? 1 : 0}|${ok}`);
+        antP++;
+      }
+for (const emk of [false, true])
+  for (const forr of [false, true])
+    for (const resp of [false, true])
+      for (const sikr of [false, true]) {
+        const ok = LovlagRegler.prøvMenneskerettslov({
+          inkorporertEMK: emk, inkorporertSP: emk, forrangForanVanligLov: forr,
+          respektererRettigheter: resp, sikrerRettigheter: sikr, svekkerGrunnlovsvern: false
+        }) ? "1" : "0";
+        strictEqual(lovlagFasit[llIdx++], `M|${emk ? 1 : 0},${forr ? 1 : 0},${resp ? 1 : 0},${sikr ? 1 : 0}|${ok}`);
+        antP++;
+      }
+strictEqual(antP, 264);
+
+// 3. Alle 30 kombinasjoner av hovedprofil × 6 historiske snitt (300 temaceller)
+let antH = 0;
+for (const hp of ProfilRegler.PROFILER) {
+  for (const sn of LovlagRegler.SNITT) {
+    const res = LovlagRegler.evaluerSnitt(sn.id, hp.profil);
+    strictEqual(lovlagFasit[llIdx++], `H|${hp.id}|${sn.id}|${res.koder}|${res.motstrid}`);
+    antH += LovlagRegler.HISTORISKE_TEMAER.length;
+  }
+}
+strictEqual(antH, 300);
+
+// 4. Alle 4 096 profiler over alle 6 historiske snitt (24 576 snitt-profil-vurderinger)
+let antT = 0;
+for (let maske = 0; maske < 4096; maske++) {
+  const p = ProfilRegler.fraMaske(maske);
+  const tellinger = LovlagRegler.SNITT.map(sn => String(LovlagRegler.evaluerSnitt(sn.id, p).motstrid)).join(",");
+  strictEqual(lovlagFasit[llIdx++], `T|${maske}|${tellinger}`);
+  antT += LovlagRegler.SNITT.length;
+}
+strictEqual(llIdx, lovlagFasit.length);
+console.log(`Lovlag og historikk: ${antL} forslagstester, ${antP} grensesnittester, ${antH} historiske celler og ${antT} snitt-profil-vurderinger stemmer med Lean.`);
