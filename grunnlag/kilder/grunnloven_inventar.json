@@ -1,5 +1,5 @@
 {
- "skjemaversjon": 1,
+ "skjemaversjon": 2,
  "kilde": {
   "utgiver": "Lovdata",
   "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
@@ -29,6 +29,10 @@
   "tomme_paragrafer": 2,
   "ledd_totalt": 209,
   "listepunkter_totalt": 19,
+  "punktum_totalt": 323,
+  "punktum_modellert": 250,
+  "punktum_lov": 28,
+  "punktum_standard": 45,
   "bokstavparagrafer": [
    "120 a"
   ],
@@ -266,7 +270,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "79fd0f615b1122e09525b83318e1956720f0e316e3c1fb9341d4357ee561e78e"
+   "tekst_sha256": "79fd0f615b1122e09525b83318e1956720f0e316e3c1fb9341d4357ee561e78e",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "bd0fa85445f2563d093fc2381756cecc028d11a62d704fd66698a8275ad59411",
+       "status": "modellert",
+       "beskrivelse": "Riket skal være fritt, selvstendig, udelelig og uavhendelig.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.riketsKjennetegn",
+       "teorem": "Grunnloven.PunktumAB.manglendeRikskjennetegn"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "86dc3332023c6e6b7ff444a896b3db018fef47ae3056d704000ae0b52801cbf3",
+       "status": "modellert",
+       "beskrivelse": "Regjeringsformen er et innskrenket og arvelig monarki.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.regjeringsformkrav",
+       "teorem": "Grunnloven.PunktumAB.manglendeRegjeringsform"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "2",
@@ -276,7 +306,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "8959b3508777b6cfd25c5b7119c77b810b1dc3efbf76f1072e1840c46ffaa5a0"
+   "tekst_sha256": "8959b3508777b6cfd25c5b7119c77b810b1dc3efbf76f1072e1840c46ffaa5a0",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "8b42c879e001ac5465812a12aff6bc85831ef61f6526a8bdcf80aa74a3220444",
+       "status": "standard",
+       "beskrivelse": "Grunnlovens verdigrunnlag er en åpen rettslig standard som tas inn som ekstern vurdering.",
+       "modul": "PunktumAB",
+       "premiss": "Grunnloven.PunktumAB.GrunnlovensVerdigrunnlag",
+       "henvisning": "TOLKNINGER.md#rikets-kjennetegn-og-grunnlovens-formål"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "8323ef7c5139e3c74112d8e596de7677b0edf35b80ca34a178b56d518cc73825",
+       "status": "modellert",
+       "beskrivelse": "Grunnloven har tre uttrykkelige sikringsformål: demokrati, rettsstat og menneskerettigheter.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.formålOppfylt",
+       "teorem": "Grunnloven.Riket.sisteFormålAvgjør"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "3",
@@ -286,7 +342,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "071d13b347ed76063ebca626cb67cd9aa27c93807f5763fa399127c9160bd0a0"
+   "tekst_sha256": "071d13b347ed76063ebca626cb67cd9aa27c93807f5763fa399127c9160bd0a0",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "ec7a58eaee0288566f9fe861a7cebc8b04376f75fea656bd4a284a7e4b9f3176",
+       "status": "modellert",
+       "beskrivelse": "Den utøvende makt ligger hos kongen, eller hos dronningen ved gyldig erverv etter §§ 6, 7 eller 48.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.utøvendeMaktInnehaver",
+       "teorem": "Grunnloven.PunktumAB.dronningKreverGrunnlag"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "125330f563a7a4caf8fd4c83004f183d1891d3848d6a6cef39bba766c511503f",
+       "status": "modellert",
+       "beskrivelse": "En regjerende dronning har samme rettigheter og plikter som kongen uansett ervervsgrunnlag.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.likStilling",
+       "teorem": "Grunnloven.Riket.sammeUtelatelse"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "4",
@@ -296,7 +378,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "3e0e5be7421464ff263284b6964837b6f458834aa219b3e137eb3c258f774f07"
+   "tekst_sha256": "3e0e5be7421464ff263284b6964837b6f458834aa219b3e137eb3c258f774f07",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "3e0e5be7421464ff263284b6964837b6f458834aa219b3e137eb3c258f774f07",
+       "status": "modellert",
+       "beskrivelse": "Monarken har kontinuerlig plikt til å bekjenne seg til den evangelisk-lutherske religion.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.bekjennelsesplikt",
+       "teorem": "Grunnloven.Riket.ettAvvikNok"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "5",
@@ -306,7 +405,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "f0c75f9272a287f13ce4a8383eb61a6f53b1254154a1fd90ab94c7c9c8920b95"
+   "tekst_sha256": "f0c75f9272a287f13ce4a8383eb61a6f53b1254154a1fd90ab94c7c9c8920b95",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "03677b1aa2ff393cf6e37e3a581fcb4ecb6e73b8c78649ec5074a46c9c857aa5",
+       "status": "modellert",
+       "beskrivelse": "Monarkens person har konstitusjonelt vern mot å lastes eller anklages.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.personligVern",
+       "teorem": "Grunnloven.Riket.vernAleneIkkeNok"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "bb3b23616eebe37a468103ee9cc8fb816077e5fae9d62a3d38934df3da4fd9a5",
+       "status": "modellert",
+       "beskrivelse": "Det konstitusjonelle ansvaret hviler på kongens råd som motstykke til personvernet.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.ansvarsdeling",
+       "teorem": "Grunnloven.Riket.vernAleneIkkeNok"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "6",
@@ -316,7 +441,93 @@
    "ledd": 5,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "e2db1b11d206d1733ee521e44eda19b5cbe4f783dfbaad443c707d72ed6cfb36"
+   "tekst_sha256": "e2db1b11d206d1733ee521e44eda19b5cbe4f783dfbaad443c707d72ed6cfb36",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2471de4709c548daea4755efeda301e9fe044436001fc80515560e5ae56efea1",
+       "status": "modellert",
+       "beskrivelse": "Tronarvefølgen er lineal med krav om ekteskapelig fødsel og forrang for nærmere linje og eldre gren.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.gren",
+       "teorem": "Grunnloven.Arv.eldreGrenFørYngre"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "5b3b91dbb7483fcab24dab6dce2073cca8660b197fbee621392cce9070bb0220",
+       "status": "modellert",
+       "beskrivelse": "Ufødte barn regnes med blant arveberettigede og får sin plass ved fødselen.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.plassVedFødsel",
+       "teorem": "Grunnloven.Arv.rettFørPlass"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2749b01498bf967d7d7ee0bd82a0b61270fcdd27e95475e829a63b3221490196",
+       "status": "modellert",
+       "beskrivelse": "Arveretten er avgrenset til siste monarks etterkommere, søsken og søskens etterkommere.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.innenforSlektskrets",
+       "teorem": "Grunnloven.PunktumAB.utenforSlektskretsIngenArv"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "9f1b8cd2eacd0613370ea5554e3d83b5ef8138ef572b9dd38139564047d2717d",
+       "status": "modellert",
+       "beskrivelse": "Fødsel av en arveberettiget skal meldes til neste storting og føres i protokollen.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.fødselsmeldingOppfylt",
+       "teorem": "Grunnloven.PunktumAB.protokollføringKreves"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "dbf9f2d9c6005f863a6f350d8ce1be72e7ce92061699900a3c0cd280ed5bfb74",
+       "status": "modellert",
+       "beskrivelse": "For personer født før 1971 gjelder eldre mannslinjeregler fra 1905.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.Arv.historisk",
+       "teorem": "Grunnloven.PunktumAB.før1971KreverMannslinje"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "e1ffb76ebda33e628e8a37bcd42c43e9488b7fd1ca87e34e276c60e64f97e2ef",
+       "status": "modellert",
+       "beskrivelse": "For personer født før 1990 har menn forrang foran kvinner; senere fødte er likestilt.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.søsken",
+       "teorem": "Grunnloven.Arv.likestilt"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "7",
@@ -326,7 +537,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "8296523228d0cd066c1de7f3b2d6cd07feef96d37ed12bd82d97298c68b6171b"
+   "tekst_sha256": "8296523228d0cd066c1de7f3b2d6cd07feef96d37ed12bd82d97298c68b6171b",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "8296523228d0cd066c1de7f3b2d6cd07feef96d37ed12bd82d97298c68b6171b",
+       "status": "modellert",
+       "beskrivelse": "Uten arveberettigede kan kongen foreslå etterfølger, og Stortinget velger ved avslag.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.kanForeslå",
+       "teorem": "Grunnloven.Arv.ufødtHindrerForslag"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "8",
@@ -336,7 +564,38 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "a4982d8d958402fc3872c162d05667f63f3f7fdbc1577b872737192876a40c4a"
+   "tekst_sha256": "a4982d8d958402fc3872c162d05667f63f3f7fdbc1577b872737192876a40c4a",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "ee2025ae0a6210daaba4fa1ea4fc111f87a01356c69163e944696556aaad4e7f",
+       "status": "lov",
+       "beskrivelse": "Kongens myndighetsalder overlates til nærmere fastsettelse i vanlig lov.",
+       "lov_grunnlag": "Lov om kongens myndighetsalder",
+       "henvisning": "TOLKNINGER.md#arv-og-regentskap"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "8ec27a981e3ac2810aa6259a8ad611e406723f6ada44a90835a0f786bc414b48",
+       "status": "modellert",
+       "beskrivelse": "Når myndighetsalderen er nådd, skal kongen erklære seg myndig offentlig.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.måErklære",
+       "teorem": "Grunnloven.Arv.erklæringsplikt"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "9",
@@ -346,7 +605,39 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "3d245c1a04b92badfb2a445ac809d99527afae7f10508c09c47d1567d77a8293"
+   "tekst_sha256": "3d245c1a04b92badfb2a445ac809d99527afae7f10508c09c47d1567d77a8293",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2ea5165a38641ddbd6823502b55d5668abaa197d547b640dcfd32a076dca1454",
+       "status": "modellert",
+       "beskrivelse": "En myndig konge som tiltrer mens Stortinget er samlet, avlegger kongeeden for Stortinget.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.kongeedVedSamletStorting",
+       "teorem": "Grunnloven.PunktumAB.edForSamletStorting"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "f50551e1546b240cc5b311845c635f07815b5efa7ce6ba78d1cf10ad13cbc194",
+       "status": "modellert",
+       "beskrivelse": "Uten samlet storting leveres eden skriftlig i statsrådet før høytidelig gjentakelse ved første storting.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.kongeed",
+       "teorem": "Grunnloven.Arv.måGjentaEden"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "10",
@@ -367,7 +658,39 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "8a2b54195d833ce611b37764ef37bc1cb44d63f804ef2c5f3219b1a3585ec4ba"
+   "tekst_sha256": "8a2b54195d833ce611b37764ef37bc1cb44d63f804ef2c5f3219b1a3585ec4ba",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "15689d8a1d4296d031759e4e6169c5696ee07aaf2085ef9022463ea04e7c6fd9",
+       "status": "modellert",
+       "beskrivelse": "Kongen skal bo i riket og trenger stortingssamtykke for utenlandsopphold over seks måneder.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.utenlandsgrense",
+       "teorem": "Grunnloven.Riket.samtykkerErUavhengige"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "56fa5348f8e92ef79fa94db228d5321fff8f5ef613a8cb05aaa2d1a051d2e33c",
+       "status": "modellert",
+       "beskrivelse": "Mottak av annen krone eller regjering krever to tredjedels flertall i Stortinget.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.annenKrone",
+       "teorem": "Grunnloven.Riket.samtykkerErUavhengige"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "12",
@@ -377,7 +700,72 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "11c995e506ac7908c79397f71e1deb9beaceddaac68f338ebd5c969f8e8c43e5"
+   "tekst_sha256": "11c995e506ac7908c79397f71e1deb9beaceddaac68f338ebd5c969f8e8c43e5",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "65ec9fba87314739a990740b1ab4e27352d3bd3d53314720389572e6d9d6970d",
+       "status": "modellert",
+       "beskrivelse": "Kongen utpeker statsrådet blant stemmeberettigede norske statsborgere.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.valgbareRådsmedlemmer",
+       "teorem": "Grunnloven.PunktumAB.kreverNorskOgStemmerett"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "d9c89e9c838b4d6d473438b24663ad17cc0ae8cef156d04fc2b019855ee4b25e",
+       "status": "modellert",
+       "beskrivelse": "Statsrådet skal ha én statsminister og minst syv øvrige ordinære medlemmer.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.størrelse",
+       "teorem": "Grunnloven.Statsråd.tilkalteTellerIkke"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "d13fb770d4f9a7049e46e61f35dacf9548613c3c6ca4523600907b2f15749b5b",
+       "status": "standard",
+       "beskrivelse": "Tjenlig arbeidsfordeling blant statsrådene beror på en skjønnsmessig hensiktsmessighetsvurdering.",
+       "modul": "PunktumAB",
+       "premiss": "Grunnloven.PunktumAB.TjenligForretningsfordeling",
+       "henvisning": "TOLKNINGER.md#statsrådet-og-utøvende-myndighet"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "9907cb6e24e4a1f0c8de4874ee608cbae7937d3583a04e46c4a74a2ef8f6b22e",
+       "status": "modellert",
+       "beskrivelse": "Ved overordentlige anledninger kan andre norske borgere tilkalles, men ikke stortingsrepresentanter.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.sammensetning",
+       "teorem": "Grunnloven.Statsråd.stortingsmedlemUtelukket"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "9eaf85fcda77941c6061708db1822261ba5c6ed23882e3e962084d93c2450af9",
+       "status": "modellert",
+       "beskrivelse": "Ektefeller, foreldre og barn eller søsken kan ikke samtidig sitte i statsrådet.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.utenNærFamilieIRådet",
+       "teorem": "Grunnloven.PunktumAB.familieparUtelukket"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "13",
@@ -387,7 +775,72 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "91d020865368a7fd4e6bcd0f2fddb9ae88613a326808f7abaee15fb5f6977b14"
+   "tekst_sha256": "91d020865368a7fd4e6bcd0f2fddb9ae88613a326808f7abaee15fb5f6977b14",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "20397ba00f96d7d8402c326fd461d960294dad96a2993f0f415df6570d188247",
+       "status": "modellert",
+       "beskrivelse": "Kongen kan overdra riksstyret til statsrådet under reiser innenlands.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.kanOverdraStyrePåReise",
+       "teorem": "Grunnloven.PunktumAB.overdragelseKreverInnenlandsreise"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "e29e138efb60513008f09b48e348defc024eb2b1776e21b47258ec55c4de23ae",
+       "status": "modellert",
+       "beskrivelse": "Statsrådet utøver det overdratte styret i kongens navn og på hans vegne.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.regjeringIKongensNavn",
+       "teorem": "Grunnloven.PunktumAB.beggeRepresentasjonskrav"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "3fc9b6c44e26a482cb8efca8b8b191dc77de053903a3d7a83cb926606ea510b3",
+       "status": "modellert",
+       "beskrivelse": "Rådet må følge Grunnloven samt kongens instrukser som samsvarer med den.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.instruksEtterlevelse",
+       "teorem": "Grunnloven.PunktumAB.grunnlovsstridigInstruksBinderIkke"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2a8cc4a88e9170c100c53b62f81d2d0e0abf5fa9d756bac679d416f1e357c264",
+       "status": "modellert",
+       "beskrivelse": "Saker avgjøres ved avstemning med dobbeltstemme for statsministeren eller første møtende ved likhet.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.vedtatt",
+       "teorem": "Grunnloven.Fullmakter.dobbeltstemme"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "a9d59b8eb178b29b0290a74d60ba88deb09497dfec9c34944d09eefa678011ff",
+       "status": "modellert",
+       "beskrivelse": "Statsrådet har plikt til å gi innberetning til kongen om avgjorte saker.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.innberetningsplikt",
+       "teorem": "Grunnloven.Fullmakter.pliktVedStemmelikhet"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "14",
@@ -397,7 +850,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "5fd3129441d9e0d271bba04a6bab8c1efd095496a4a69da95fdc1316f4014bf0"
+   "tekst_sha256": "5fd3129441d9e0d271bba04a6bab8c1efd095496a4a69da95fdc1316f4014bf0",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "07c7008278dc3e7ca563ff5fadeb964275060ae91dddcf748554c3cde02a8ae5",
+       "status": "modellert",
+       "beskrivelse": "Kongen kan utnevne statssekretærer til bistand for statsråder utenfor statsrådet.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.utnevnelseAvStatssekretær",
+       "teorem": "Grunnloven.PunktumAB.statssekretærBistårUtenforRådet"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "727fa176366c20281397b4d22c722c788695c48d99f9d1a04508a9b846ca0191",
+       "status": "modellert",
+       "beskrivelse": "Statssekretæren handler på vegne av sitt eget statsrådsmedlem innenfor gitt fullmakt.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.innenFullmakt",
+       "teorem": "Grunnloven.Fullmakter.bareEgetMedlem"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "15",
@@ -407,7 +886,54 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "78351925c099ef80523340b48b6959c6513b05b3a7acd5e744b51fd7fc79fbf1"
+   "tekst_sha256": "78351925c099ef80523340b48b6959c6513b05b3a7acd5e744b51fd7fc79fbf1",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "1ff7084be00fe73da8db0779dbe1e3eccf89e40ff4c9f21c7165041d05ea4fa5",
+       "status": "modellert",
+       "beskrivelse": "Etter mistillitsvedtak plikter den rammede statsråden eller hele rådet å søke avskjed.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.måSøke",
+       "teorem": "Grunnloven.Statsråd.plikterVedMistillit"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "ca59a078aa95e3df178ff7df8c1f3ac348c1eea4205a4c932ca17d97d592afc0",
+       "status": "modellert",
+       "beskrivelse": "Kongen plikter å innvilge en avskjedssøknad levert etter mistillitsvedtak.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.måInnvilge",
+       "teorem": "Grunnloven.Statsråd.ingenAutomatiskSøknad"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "137900db0c79e8094bfb9f0c9008dfca0c45229e5fb08df262b705ab906c2b9d",
+       "status": "modellert",
+       "beskrivelse": "Etter mistillit kan bare forretninger nødvendige for forsvarlig embetsførsel utføres frem til fratreden.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.driftTillatt",
+       "teorem": "Grunnloven.Statsråd.plikterVedMistillit"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "16",
@@ -417,7 +943,50 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "2d89ac9c04810a4dfed0d989bb2358d6830bee243429b82b8ac448b8d990e114"
+   "tekst_sha256": "2d89ac9c04810a4dfed0d989bb2358d6830bee243429b82b8ac448b8d990e114",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "8d739ad34d3393018b295db21127d991812037136755ac6fd1c855099d40d64d",
+       "status": "modellert",
+       "beskrivelse": "Enhver innbygger har vern om fri religionsutøvelse.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.friReligionsutøvelse",
+       "teorem": "Grunnloven.PunktumAB.religionsinngrepKreverGrunnlag"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "8ed8f8aefce5028a26bfabfcc5dd957103ab90908ac10a4296896c90a88850e2",
+       "status": "modellert",
+       "beskrivelse": "Den norske kirke består som evangelisk-luthersk folkekirke med statlig støtte.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.folkekirkeStøtte",
+       "teorem": "Grunnloven.PunktumAB.folkekirkeKreverStøtte"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "f711ec77dd21d9ee872ee2f5a9211c1bc1c135078fa33e33c135c9bd31aef716",
+       "status": "lov",
+       "beskrivelse": "Nærmere regler om ordningen av Den norske kirke fastsettes ved lov.",
+       "lov_grunnlag": "Trossamfunnsloven",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      },
+      {
+       "nr": 4,
+       "tekst_sha256": "c7c50295e014fc75ebf46bebdd89d50c3d9ab5d303de1bb9db3916441ff5ccd1",
+       "status": "modellert",
+       "beskrivelse": "Alle tros- og livssynssamfunn skal motta offentlig støtte på like vilkår.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.støttePåLikLinje",
+       "teorem": "Grunnloven.Fullmakter.utenStøtte"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "17",
@@ -427,7 +996,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "0bcc584084b2f6de65a69b925f2136eaf20c01301696ab750949b2adc5f9e463"
+   "tekst_sha256": "0bcc584084b2f6de65a69b925f2136eaf20c01301696ab750949b2adc5f9e463",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "232151aaff0ea0afb94ba34df5ca7af2c3fea2b800e1a84d0e233d2429c1677c",
+       "status": "modellert",
+       "beskrivelse": "Kongen kan gi og oppheve anordninger på angitte saksområder uten strid mot Grunnloven eller lov.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.kanGi",
+       "teorem": "Grunnloven.Fullmakter.vilkårForAnordning"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "d5e9d5ec9cded0734e81d1761573369004629630b4ec3491abff9e2765c1fd35",
+       "status": "modellert",
+       "beskrivelse": "Provisoriske anordninger gjelder midlertidig frem til neste storting.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.anordning",
+       "teorem": "Grunnloven.Fullmakter.utløpt"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "18",
@@ -437,7 +1032,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "9ac4d49d8b3b62d7d5f5110b9aea700e038367e1eeb6569c5c929ac191b1ea1d"
+   "tekst_sha256": "9ac4d49d8b3b62d7d5f5110b9aea700e038367e1eeb6569c5c929ac191b1ea1d",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "9ac4d49d8b3b62d7d5f5110b9aea700e038367e1eeb6569c5c929ac191b1ea1d",
+       "status": "modellert",
+       "beskrivelse": "Kongen sørger ordinært for innkreving av skatter og avgifter pålagt av Stortinget.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.innkrevingsplikt",
+       "teorem": "Grunnloven.Fullmakter.pliktOppfylt"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "19",
@@ -447,7 +1059,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "94059c5b73cb7ff6eb8f0ae88ba85b20beb1a7da58673b27c61b7ccdd42f58ec"
+   "tekst_sha256": "94059c5b73cb7ff6eb8f0ae88ba85b20beb1a7da58673b27c61b7ccdd42f58ec",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "94059c5b73cb7ff6eb8f0ae88ba85b20beb1a7da58673b27c61b7ccdd42f58ec",
+       "status": "standard",
+       "beskrivelse": "Hva som tjener samfunnet best ved forvaltning av statens eiendommer, tas inn som ekstern nyttevurdering.",
+       "modul": "PunktumAB",
+       "premiss": "Grunnloven.PunktumAB.SamfunnsnytteVurdering",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "20",
@@ -457,7 +1086,48 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "92ac5859c32d39d861260e1d210a82df9e6b314a0d2a6c5585263366f6e52f36"
+   "tekst_sha256": "92ac5859c32d39d861260e1d210a82df9e6b314a0d2a6c5585263366f6e52f36",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "4891f337ec5f81cd591e8ce0dfe919c09539ce51d81d152f2090c78c9b605751",
+       "status": "modellert",
+       "beskrivelse": "Benådning kan gis av kongen i statsrådet først etter at dom er avsagt.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.benådningEtterDom",
+       "teorem": "Grunnloven.PunktumAB.benådningKreverDomOgRåd"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "c0dad21b31cc71b7112faeb4ec20caa347fc4856a130537af6417979eaed0855",
+       "status": "modellert",
+       "beskrivelse": "Domfelte bestemmer selv om vedkommende vil motta benådning eller sone idømt straff.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.domfeltesValgrett",
+       "teorem": "Grunnloven.PunktumAB.utenSamtykkeIngenNåde"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "7a847d89fff92b9d031de04c23052a21bf1be404446e29472e17299e0fe3bc1e",
+       "status": "modellert",
+       "beskrivelse": "I riksrettssaker krever benådning utover fritak fra dødsstraff samtykke fra Stortinget.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.benådning",
+       "teorem": "Grunnloven.Fullmakter.riksrettKreverSamtykke"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "21",
@@ -467,7 +1137,42 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "ea4b9d58dd0411b227b60c91b4fd57ca8a483144b5bab1fd761e096d5d4f7f3a"
+   "tekst_sha256": "ea4b9d58dd0411b227b60c91b4fd57ca8a483144b5bab1fd761e096d5d4f7f3a",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "e840acffa39d2885670ce285c97b256527ee622a5a407d91f5b482cab0d1c104",
+       "status": "modellert",
+       "beskrivelse": "Sivile og militære embetsmenn utnevnes av kongen etter forutgående høring i statsrådet.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.utnevnelse",
+       "teorem": "Grunnloven.Fullmakter.kreverRettHøring"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "c8c0a866e0e627cc0becc4878d5878b841c13e10c0eab0c895446ba8ac975763",
+       "status": "modellert",
+       "beskrivelse": "Embetsmenn har lydighets- og troskapsplikt overfor både konstitusjonen og kongen.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.lydighetsbrudd",
+       "teorem": "Grunnloven.Fullmakter.lydighetsvalg"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "6f2314bbc6dc76169f960b97831a7e7e0471159b97b77bb27e501f132eca014c",
+       "status": "modellert",
+       "beskrivelse": "Kongelige prinser har forbud mot å inneha sivile embeter.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.forbudMotÅBekle",
+       "teorem": "Grunnloven.Fullmakter.utnevntMenSperret"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "22",
@@ -477,7 +1182,103 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "d9412327b915d71683ffa54c635ed1bdd7ff812cd963d6e58838de3e94b362d5"
+   "tekst_sha256": "d9412327b915d71683ffa54c635ed1bdd7ff812cd963d6e58838de3e94b362d5",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "68249708fefc4a0b18a921151f2f1111cce48c709c6461387d09d8f14b5d63b7",
+       "status": "modellert",
+       "beskrivelse": "Regjeringsmedlemmer og statssekretærer kan avskjediges uten dom etter statsrådets betenkning.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.avskjedNå",
+       "teorem": "Grunnloven.Fullmakter.søknadOgHøring"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "f58ac7ad4b38b75391fd05bb5f39deaf6a605045d66c2044f30c87b1c4c694f2",
+       "status": "modellert",
+       "beskrivelse": "Angitte høyere sivile og militære embetsmenn omfattes av samme avskjedsadgang etter høring.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.avskjedSærgruppe",
+       "teorem": "Grunnloven.PunktumAB.særgruppeKreverHøring"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "8065b0dd4cfd4f0e17596a52fffa3d2b47980435bc9465fef7955f271c2b0c9a",
+       "status": "standard",
+       "beskrivelse": "Om pensjon bør tilstås etter avskjed i særgruppen, avgjøres skjønnsmessig av neste storting.",
+       "modul": "PunktumAB",
+       "premiss": "Grunnloven.PunktumAB.PensjonsvurderingAvskjed",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      },
+      {
+       "nr": 4,
+       "tekst_sha256": "f683ccb7e835282344d3cb7ec46d25cb55041a7f56255639914fafa2de3ea869",
+       "status": "modellert",
+       "beskrivelse": "Frem til Stortingets avgjørelse har den avskjedigede krav på to tredjedeler av tidligere lønn.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.mellomtidGasje",
+       "teorem": "Grunnloven.PunktumAB.mellomtidGasjeGrense"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "5633162114d75a08f1a0d9292c47fcf1edbc16bf21b8c22848b39fb80b17e96f",
+       "status": "modellert",
+       "beskrivelse": "Øvrige embetsmenn kan bare suspenderes av kongen og må straks tiltales for domstol.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.suspensjonKrav22",
+       "teorem": "Grunnloven.PunktumAB.suspensjonKreverStraksTiltale"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "cf579cde29c9962d3a2dd867e3503a57d687a346d51b440c83b0e309c489a11a",
+       "status": "modellert",
+       "beskrivelse": "Ordinære embetsmenn kan verken avsettes uten dom eller forflyttes mot egen vilje.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.stillingsvern22",
+       "teorem": "Grunnloven.PunktumAB.forflytningMotViljeForbudt"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "a071dd249ab532cba69ca9ca0eee564ca3c78d4c5718965d37708bd267043e38",
+       "status": "lov",
+       "beskrivelse": "Aldersgrensen som åpner for avskjed av embetsmenn uten dom, fastsettes ved lov.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.avskjedUtenDom",
+       "teorem": "Grunnloven.Fullmakter.vernFørAldersgrensen",
+       "lov_grunnlag": "Aldersgrenseloven",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "223c3e7976f940ea4bff27eec17fc1fe047453c2d4090b759ef460131ebb95f1",
+       "status": "lov",
+       "beskrivelse": "Adgangen til åremålsutnevnelse for andre embetsmenn enn dommere fastsettes ved lov.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.Fullmakter.åremål",
+       "teorem": "Grunnloven.PunktumAB.dommerIkkeÅremål",
+       "lov_grunnlag": "Statsansatteloven",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "23",
@@ -487,7 +1288,75 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "431e74a15a06dae05f23534c358a97c5639f7aa059418a2756d8c6db150a1026"
+   "tekst_sha256": "431e74a15a06dae05f23534c358a97c5639f7aa059418a2756d8c6db150a1026",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "1cdf337b1a0bc6a509d57bd28b08dbe383c3fe0f6a4206aafc57fd1a97ff0004",
+       "status": "modellert",
+       "beskrivelse": "Kongen kan tildele ordener for utmerkede fortjenester med plikt til offentlig kunngjøring.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.orden",
+       "teorem": "Grunnloven.Fullmakter.tildelingUtenKunngjøring"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "fdd171c13e2be1daccac69d765d37e500884df5ff75e02b036b79546b7138df5",
+       "status": "modellert",
+       "beskrivelse": "Rang og titler uten tilknytning til et embete kan ikke deles ut.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.rangEllerTittelForbudt",
+       "teorem": "Grunnloven.Fullmakter.beholdeUtenTildeling"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "3e22820899a31aec4e08bbf22826891fa5ff07a836152d15687df17bf2b37f4b",
+       "status": "modellert",
+       "beskrivelse": "Ordener gir verken fritak fra felles borgerplikter eller fortrinn til embeter.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.ulovligOrdensfordel",
+       "teorem": "Grunnloven.Fullmakter.utnevntUtenFordeler"
+      },
+      {
+       "nr": 4,
+       "tekst_sha256": "11ba7592aecd361b6a7478fe66cbd0aaec821c1f447fd4f9053848f3dad7b976",
+       "status": "modellert",
+       "beskrivelse": "Embetsmenn som får avskjed i nåde, beholder embetets tittel og rang.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.beholderRangOgTittel",
+       "teorem": "Grunnloven.Fullmakter.nårUlikTittelrett"
+      },
+      {
+       "nr": 5,
+       "tekst_sha256": "c0b15b7bf09f90a59fc7c8fcb7afc8f5bf197f1c8e0f86b07db4d6a09ae2280b",
+       "status": "modellert",
+       "beskrivelse": "Retten til å beholde tittel og rang gjelder ikke statsråder eller statssekretærer.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.beholderRangOgTittel",
+       "teorem": "Grunnloven.Fullmakter.pliktUtenTittelrett"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "226a3e39297ff8d6712cfa650e2c97cc1e3a91408f7b9a0a16a46030733711dc",
+       "status": "modellert",
+       "beskrivelse": "Nye personlige eller blandede arvelige privilegier kan ikke tilstås.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.arveprivilegiumForbud",
+       "teorem": "Grunnloven.PunktumAB.nyttArveprivilegiumForbudt"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "24",
@@ -497,7 +1366,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "285d2d1174ca180f2670382ff87837814cd4e6b214f0cd744aedbfd89ce4ee8f"
+   "tekst_sha256": "285d2d1174ca180f2670382ff87837814cd4e6b214f0cd744aedbfd89ce4ee8f",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "285d2d1174ca180f2670382ff87837814cd4e6b214f0cd744aedbfd89ce4ee8f",
+       "status": "modellert",
+       "beskrivelse": "Kongens myndighet til tilsetting og avskjed etter eget omdømme omfatter hoffstat og hoffbetjenter.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.hoffmyndighet",
+       "teorem": "Grunnloven.Fullmakter.grenseForHoffmyndighet"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "25",
@@ -507,7 +1393,110 @@
    "ledd": 6,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "a1606d3d6b7051440fb431928bd8360d342bb768e735223106bfef184778e109"
+   "tekst_sha256": "a1606d3d6b7051440fb431928bd8360d342bb768e735223106bfef184778e109",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "a871054e1ce6f13eb417b1bb35f5247d138495afdce963fd60805e1895728601",
+       "status": "modellert",
+       "beskrivelse": "Den øverste befalingsmyndigheten over rikets forsvarsmakt ligger hos kongen.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.øverstkommanderende",
+       "teorem": "Grunnloven.PunktumAB.befalingTilkommerKongen"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "e2acbb2f7582d784f80c26c26336ad233c8076500ca16bfa059a2d6583f94686",
+       "status": "standard",
+       "beskrivelse": "Vurderingen av om maktbruk og mobilisering skjer til forsvar av landet, tas inn som ekstern premiss.",
+       "modul": "PunktumAB",
+       "premiss": "Grunnloven.PunktumAB.ForsvarskrigVurdering",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "a6b84150b884523929f8779f415dccb6d51ca354668902d28c64ff98466880fc",
+       "status": "modellert",
+       "beskrivelse": "Forsvarsmakten kan ikke overlates til fremmede makter, men begrenset alliert kommando tillates i felles operasjoner.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.kommandotildelingTillatt",
+       "teorem": "Grunnloven.PunktumAB.utenAlliertOperasjonIngenKommando"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "f7a2e2362ceea0e51695a3dcc6c0c35667578c8deff7ab0179d80e987fa5f5f0",
+       "status": "modellert",
+       "beskrivelse": "Endring i forsvarsmaktens størrelse krever Stortingets samtykke.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.kreverSamtykke25",
+       "teorem": "Grunnloven.Fullmakter.alliertAdgang"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "43c7dacae07c7139e9ccc48b6c6b3a13074fd0c4d03c8baa1ae5fc3b1ffb4f9c",
+       "status": "standard",
+       "beskrivelse": "Om utsending av styrker gir vesentlig svekkelse av forsvaret, er en åpen sikkerhetsvurdering.",
+       "modul": "PunktumAB",
+       "premiss": "Grunnloven.PunktumAB.VesentligSvekkelseAvForsvaret",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "368408909359f6bc3b16b4e4103958ec1bf18876033b9a29656a1d5288452c5a",
+       "status": "modellert",
+       "beskrivelse": "Adgang for fremmede styrker utenom allierte krever Stortingets samtykke.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.fremmedAdgangKreverSamtykke",
+       "teorem": "Grunnloven.PunktumAB.ikkeAlliertKreverSamtykke"
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "d969556af652cbe1d1e44f6347fd84046bf4b7a307d5c78e8010d08d1497e3ea",
+       "status": "lov",
+       "beskrivelse": "Bruk av militær makt mot innbyggerne krever særskilt hjemmel fastsatt ved lov.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.Fullmakter.manglerLovgrunnlag25",
+       "teorem": "Grunnloven.PunktumAB.militærMaktKreverLov",
+       "lov_grunnlag": "Forsvarsloven og politiloven",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "26",
@@ -517,7 +1506,39 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "9f660ad2140636c01e9e37d6a879d0f86c077bc0d30e0b90e68247d5aacd8033"
+   "tekst_sha256": "9f660ad2140636c01e9e37d6a879d0f86c077bc0d30e0b90e68247d5aacd8033",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "854acc9ecda3058db9c81aa8a7d63675911c052bf4a4041cf2be88bfc524d250",
+       "status": "modellert",
+       "beskrivelse": "Kongen har myndighet til å inngå og oppheve traktater samt sende og motta diplomater.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.traktatKompetanse",
+       "teorem": "Grunnloven.PunktumAB.avtaleOgDiplomatiTilkommerKongen"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "6c0b4abfb3aca20ca5f146087c1c11a37a6ab09dc17a2aa4469ae072f5c12503",
+       "status": "standard",
+       "beskrivelse": "Om en folkerettslig avtale gjelder en sak av særlig stor viktighet, er en åpen standard som utløser samtykkekrav.",
+       "modul": "PunktumAB",
+       "premiss": "Grunnloven.PunktumAB.SærligStorViktighet",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "27",
@@ -527,7 +1548,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "6f06812a62e4d15a868bc1d8d385d0ff297e8fb7b89b75cb5ffa393245a153a8"
+   "tekst_sha256": "6f06812a62e4d15a868bc1d8d385d0ff297e8fb7b89b75cb5ffa393245a153a8",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "65cbeb14de99915bf4fd140b98af2b546c9b48230b96d2811a5cd2018c0a78dd",
+       "status": "modellert",
+       "beskrivelse": "Alle statsrådsmedlemmer har personlig møteplikt med mindre de har lovlig forfall.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.møtepliktOppfylt",
+       "teorem": "Grunnloven.Statsråd.enesteRådsvalg"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "7ec66d035b80aabce8275160d54528cebbd7989e9494013c71aec9dd208706a3",
+       "status": "modellert",
+       "beskrivelse": "Statsrådet er bare beslutningsdyktig når mer enn halvparten av medlemmene møter.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.beslutningsdyktig",
+       "teorem": "Grunnloven.Statsråd.akkuratHalvparten"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "28",
@@ -537,7 +1584,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "54cd403adb1c4f2644e7cbc6b0407fda886c9e0df81297fc085a6080645eb293"
+   "tekst_sha256": "54cd403adb1c4f2644e7cbc6b0407fda886c9e0df81297fc085a6080645eb293",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "e02a25374ffc429b15bc04b5648351ff2d87dd167c7e30bb15eaa89c241a1292",
+       "status": "standard",
+       "beskrivelse": "Avgrensningen av hvilke øvrige saker som er av viktighet for foredrag i statsrådet, er en åpen standard.",
+       "modul": "PunktumAB",
+       "premiss": "Grunnloven.PunktumAB.SakAvViktighet",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "1a0e7cf1acd281f5f973da50f2d329956df4b98f4ab7030fec78b3cf4ad938cf",
+       "status": "modellert",
+       "beskrivelse": "Egentlige militære kommandosaker kan unntas fra statsrådsbehandling etter kongens beslutning.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.foredrag",
+       "teorem": "Grunnloven.Fullmakter.unntakFraForedrag"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "29",
@@ -547,7 +1620,39 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "18c0309a41a49315b10ad80d4c19171ee422b6eb9a78de84723dba5f8b8dfff8"
+   "tekst_sha256": "18c0309a41a49315b10ad80d4c19171ee422b6eb9a78de84723dba5f8b8dfff8",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2799a6517b81b80c976782c5446e94cb6169bf924eee408a7ac10efbce516aca",
+       "status": "modellert",
+       "beskrivelse": "Ved fagstatsrådens lovlige forfall konstituerer kongen en annen statsråd til å foredra sakene.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.foredrag",
+       "teorem": "Grunnloven.Fullmakter.viktigSivilSak"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "fc4439796a1d9831136241b2d8c467cd15be41cb356e8ba40add17b7ac6584bc",
+       "status": "modellert",
+       "beskrivelse": "Når lovlig forfall hindrer beslutningsdyktighet, må nødvendig antall midlertidige medlemmer konstitueres.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.mangler",
+       "teorem": "Grunnloven.Statsråd.minsteTillegg"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "30",
@@ -557,7 +1662,90 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "1b141b4fe45989c553092bbe6255876f6612ddd50f4b5498c316c4f81626c674"
+   "tekst_sha256": "1b141b4fe45989c553092bbe6255876f6612ddd50f4b5498c316c4f81626c674",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "0e66eb9eb8912cc69f0dbdb212cd374205205434c3eedb73d5fd9a17497c6968",
+       "status": "modellert",
+       "beskrivelse": "Alle saker som behandles i statsrådet, skal innføres i protokoll.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.protokollføringsplikt",
+       "teorem": "Grunnloven.PunktumAB.alleSakerProtokollføres"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "1d1fd362ab583b22283f833a80ee49e1b22fcb969e223aa202fbe917ee4dacbf",
+       "status": "modellert",
+       "beskrivelse": "Diplomatiske saker som besluttes hemmeligholdt, føres i en særskilt protokoll.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.protokoll",
+       "teorem": "Grunnloven.Fullmakter.egenProtokoll"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "5f07435f18fabaa2d61d6638403c38d3bf451ca6998a256de79fe8de5294ab13",
+       "status": "modellert",
+       "beskrivelse": "Hemmeligholdte militære kommandosaker føres på samme måte i egen protokoll.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.protestISakensProtokoll",
+       "teorem": "Grunnloven.Fullmakter.protestIEgenProtokoll"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "54bea8df7a57909ec854232e7d6b131f66005f0ac517f8c08e9721db9c3da82c",
+       "status": "modellert",
+       "beskrivelse": "Alle med sete i statsrådet plikter å uttale sin mening, og kongen plikter å lytte.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.rådVedForedrag",
+       "teorem": "Grunnloven.Fullmakter.avvikendeRåd"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "0edc1bd4112eccb8fcd4f1d9bb8f78a0a974ef9862cea747e47eba05c8d068ed",
+       "status": "standard",
+       "beskrivelse": "Kongens endelige beslutning etter eget omdømme hviler på et åpent politisk skjønn.",
+       "modul": "PunktumAB",
+       "premiss": "Grunnloven.PunktumAB.KongensEgetOmdømme",
+       "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "0cc103e606d2df1090044a356eaca8248ce8bdda526ff480210a8b1ee87c177e",
+       "status": "modellert",
+       "beskrivelse": "Ved opplevd grunnlovs- eller lovstrid plikter statsrådsmedlemmet å protestere kraftig og føre meningen til protokoll.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Fullmakter.protestpliktOppfylt",
+       "teorem": "Grunnloven.Fullmakter.muntligAleneUtilstrekkelig"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "76ec2bc7ea33aa98171ad3b4201aa04763e73c6ac7105babc7d6e734264fc221",
+       "status": "modellert",
+       "beskrivelse": "Uteblitt protest likestilles med samtykke og kan utløse ansvar for Riksretten.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.ansvarVedUteblittProtest",
+       "teorem": "Grunnloven.PunktumAB.utenProtestAnsesEnig"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "31",
@@ -567,7 +1755,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "f87f0283d1e6738f901896eacae3e779d98efa5c31cd3a0b4190d085ed1932d5"
+   "tekst_sha256": "f87f0283d1e6738f901896eacae3e779d98efa5c31cd3a0b4190d085ed1932d5",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "cd8600acfef8733e9ebfdbe3de642d258bb26d134a75911dd0169a082f53b34b",
+       "status": "modellert",
+       "beskrivelse": "Kongens utferdigede beslutninger er bare gyldige når de kontrasigneres.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.gyldig",
+       "teorem": "Grunnloven.Statsråd.ugyldigUtenSignatur"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "90fbb9707e5c4435446bed5203b4566fb696d964ddf757d449a7a0a263e59a9b",
+       "status": "modellert",
+       "beskrivelse": "Kontrasignatur gis av foredragende i kommandosaker, ellers av statsministeren eller første møtende statsråd.",
+       "modul": "Statsraad",
+       "definisjon": "Grunnloven.Statsråd.kontrasignert",
+       "teorem": "Grunnloven.Statsråd.entydigRolle"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "32",
@@ -577,7 +1791,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "25a8ee97a3acdff52914e0af4a6a84b7c50c5b07977e154dae75a78eaf788cce"
+   "tekst_sha256": "25a8ee97a3acdff52914e0af4a6a84b7c50c5b07977e154dae75a78eaf788cce",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "25a8ee97a3acdff52914e0af4a6a84b7c50c5b07977e154dae75a78eaf788cce",
+       "status": "modellert",
+       "beskrivelse": "Ved kongens fravær utferdiges regjeringsbeslutninger i monarkens navn med statsrådets underskrift.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.utferdiget",
+       "teorem": "Grunnloven.Riket.beggeFormkrav"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "33",
@@ -599,7 +1830,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "a3fc908afb4c6df9249666d90d90b7d1a84f4987ab017921cbb8497ae95ca35c"
+   "tekst_sha256": "a3fc908afb4c6df9249666d90d90b7d1a84f4987ab017921cbb8497ae95ca35c",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "a3fc908afb4c6df9249666d90d90b7d1a84f4987ab017921cbb8497ae95ca35c",
+       "status": "modellert",
+       "beskrivelse": "Kongen har myndighet til å fastsette titler for arveberettigede til kronen.",
+       "modul": "Fullmakter",
+       "definisjon": "Grunnloven.Riket.tittelkrav",
+       "teorem": "Grunnloven.Fullmakter.regelOgTildeling"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "35",
@@ -609,7 +1857,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "65ad08c41f0a1dedb6d7653ebccb290d807c84c6843f41872e2805f3f17bb0ee"
+   "tekst_sha256": "65ad08c41f0a1dedb6d7653ebccb290d807c84c6843f41872e2805f3f17bb0ee",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "65ad08c41f0a1dedb6d7653ebccb290d807c84c6843f41872e2805f3f17bb0ee",
+       "status": "modellert",
+       "beskrivelse": "Fra fylte 18 år har tronarvingen rett til sete i statsrådet uten stemmerett eller ansvar.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.rådssete",
+       "teorem": "Grunnloven.Riket.seteUtenStemmeEllerAnsvar"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "36",
@@ -619,7 +1884,57 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "ad4059355063919ddb73cb87ce80e62c3987b2a9b22b8c861573659639465420"
+   "tekst_sha256": "ad4059355063919ddb73cb87ce80e62c3987b2a9b22b8c861573659639465420",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "21ae8fc27721b209ae33fa3aab34a1cc5504b726247a4fcd08c5ae4be38bfd5c",
+       "status": "modellert",
+       "beskrivelse": "Arveberettigede prinser og prinsesser må ha kongens tillatelse for å inngå ekteskap.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.ekteskapUtenTillatelse",
+       "teorem": "Grunnloven.PunktumAB.ekteskapUtenLovGirTap"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "9aa72f44350da9e15e13752ccccbdddc6d6a364d128207a5dedfcbc7f730a186",
+       "status": "modellert",
+       "beskrivelse": "Mottak av annen krone eller regjering krever samtykke fra både kongen og Stortinget.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.taper",
+       "teorem": "Grunnloven.Arv.samtykkekrav"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "b49aa9cf3a015998287adcd1799637f9bce67045e8ec4f4b1c166bf7133f11ea",
+       "status": "modellert",
+       "beskrivelse": "Stortingets samtykke til annen krone eller regjering krever to tredjedeler av stemmene.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.samtykkeFlertall36",
+       "teorem": "Grunnloven.PunktumAB.toTredjedelerKreves36"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "58d5fcd499d9d903f41f42f01b09abf75340bc8dc0331a495eaf83a7d4c371b6",
+       "status": "modellert",
+       "beskrivelse": "Brudd på vilkårene medfører tap av troneretten for både vedkommende og etterkommerne.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.tapILinjen",
+       "teorem": "Grunnloven.Arv.tapGårIArv"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "37",
@@ -629,7 +1944,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "2c3c87a8a713ba64f5601e8a813ddb59e71cb8c313628550a826f8cb3e1594a3"
+   "tekst_sha256": "2c3c87a8a713ba64f5601e8a813ddb59e71cb8c313628550a826f8cb3e1594a3",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2c3c87a8a713ba64f5601e8a813ddb59e71cb8c313628550a826f8cb3e1594a3",
+       "status": "modellert",
+       "beskrivelse": "Kongelige prinser og prinsesser svarer personlig bare overfor kongen eller hans utpekte dommer.",
+       "modul": "Prins",
+       "definisjon": "Grunnloven.Arv.rettDommer",
+       "teorem": "Grunnloven.Prins.møteUtenDom"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "38",
@@ -650,7 +1982,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "875e7f1757f2a22e1cd68613dfdbaf56b01b818b603924650660f7243033c25b"
+   "tekst_sha256": "875e7f1757f2a22e1cd68613dfdbaf56b01b818b603924650660f7243033c25b",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "875e7f1757f2a22e1cd68613dfdbaf56b01b818b603924650660f7243033c25b",
+       "status": "modellert",
+       "beskrivelse": "Dør kongen med umyndig tronfølger, plikter statsrådet straks å innkalle Stortinget.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.straksinnkalling",
+       "teorem": "Grunnloven.Arv.innkallingsvilkår"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "40",
@@ -660,7 +2009,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "610621a780989154e98648c33bbf2caa239332bb3eb2a897939ada4825cfd278"
+   "tekst_sha256": "610621a780989154e98648c33bbf2caa239332bb3eb2a897939ada4825cfd278",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "610621a780989154e98648c33bbf2caa239332bb3eb2a897939ada4825cfd278",
+       "status": "modellert",
+       "beskrivelse": "Statsrådet styrer riket i samsvar med Grunnloven til Stortinget har anordnet formynderstyret.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.underMindreårighet",
+       "teorem": "Grunnloven.Arv.formynderstyre"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "41",
@@ -670,7 +2036,42 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "9ab06842242c573df11ee8216d943ac42e45d67d356ba5ef9970fbed400a0f00"
+   "tekst_sha256": "9ab06842242c573df11ee8216d943ac42e45d67d356ba5ef9970fbed400a0f00",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "41a84f36b5fb8ff412be3b20d60c73d38eef0eaea0b8bf79ad876cb005e5626f",
+       "status": "modellert",
+       "beskrivelse": "Ved utenlandsopphold utenom felt eller hindrende sykdom fungerer nærmeste myndige arving som regent.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.regent",
+       "teorem": "Grunnloven.Arv.nærmestFørst"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "f92fa752c5953c4df012f77c392669c73e3c933c633cc870a806aa7f47b3863e",
+       "status": "modellert",
+       "beskrivelse": "Er nærmeste arving forhindret, overtar dennes myndige barn hvis det er neste i arverekken.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.regent",
+       "teorem": "Grunnloven.Arv.barnetsVilkår"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "3258bbda57ce764a6400961985ab46273f8b2e16e9fc0deaf84076325ea0a537",
+       "status": "modellert",
+       "beskrivelse": "Når verken nærmeste arving eller dennes barn kan styre, overtar statsrådet bestyrelsen.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.regent",
+       "teorem": "Grunnloven.Arv.rådetsVilkår"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "42",
@@ -691,7 +2092,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "0b5dcdcbd72014de9f4a90f3c76055ffe3705fcbe72e265a6f3403d652f95688"
+   "tekst_sha256": "0b5dcdcbd72014de9f4a90f3c76055ffe3705fcbe72e265a6f3403d652f95688",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "0b5dcdcbd72014de9f4a90f3c76055ffe3705fcbe72e265a6f3403d652f95688",
+       "status": "modellert",
+       "beskrivelse": "Stortinget har enerett til å velge formyndere for en umyndig monark.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.rettValgorgan",
+       "teorem": "Grunnloven.Arv.bareStortinget"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "44",
@@ -701,7 +2119,54 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "7c8ca2d81068ae406dd24128db269c3442b6b43a9bc3f052bef5ed042ba93418"
+   "tekst_sha256": "7c8ca2d81068ae406dd24128db269c3442b6b43a9bc3f052bef5ed042ba93418",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "0a4631d3ed256d77fa6324d922bff0df52f550055b2294b6ec0709cdbbb965ca",
+       "status": "modellert",
+       "beskrivelse": "En prins eller prinsesse som overtar styret etter § 41, skal avlegge skriftlig ed for Stortinget.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.regented",
+       "teorem": "Grunnloven.Arv.edsplikt"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "bfc1637d0cfacf7f99eec88fd10a427dde54bbdf3806bda5c44796861818a41e",
+       "status": "modellert",
+       "beskrivelse": "Er Stortinget ikke samlet, nedlegges regenteden i statsrådet og sendes til neste storting.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.regented",
+       "teorem": "Grunnloven.Arv.edssted"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "72a39ec7dd8436e9047aac3232dc5b5b3c25b602e1d71db6d7916234d1334b59",
+       "status": "modellert",
+       "beskrivelse": "Har regenten tidligere avlagt eden, skal den ikke gjentas senere.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.regented",
+       "teorem": "Grunnloven.Arv.ingenGjentakelse"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "45",
@@ -711,7 +2176,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "148099b214dc032fc4a454e96d0abe934b80ddc098a846b439f47982a2541101"
+   "tekst_sha256": "148099b214dc032fc4a454e96d0abe934b80ddc098a846b439f47982a2541101",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "148099b214dc032fc4a454e96d0abe934b80ddc098a846b439f47982a2541101",
+       "status": "modellert",
+       "beskrivelse": "Når formynderstyret opphører, skal formynderne avlegge regnskap for både kongen og Stortinget.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.regnskapspliktOppfylt",
+       "teorem": "Grunnloven.Arv.beggeMottakere"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "46",
@@ -721,7 +2203,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "736a13c6fbe6f3d546c2bf31ddb5ccd65ca273182404982041deaa74e66ccb76"
+   "tekst_sha256": "736a13c6fbe6f3d546c2bf31ddb5ccd65ca273182404982041deaa74e66ccb76",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "736a13c6fbe6f3d546c2bf31ddb5ccd65ca273182404982041deaa74e66ccb76",
+       "status": "modellert",
+       "beskrivelse": "Uteblir straksinnkallingen etter § 39 i fire uker, har Høyesterett ubetinget plikt til å innkalle.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.høyesterett",
+       "teorem": "Grunnloven.Arv.fireUker"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "47",
@@ -731,7 +2230,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "bab24e1d87b92c697e3b2c3946848c510340519a37f8e7fcd2635a7a66921f00"
+   "tekst_sha256": "bab24e1d87b92c697e3b2c3946848c510340519a37f8e7fcd2635a7a66921f00",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "bab24e1d87b92c697e3b2c3946848c510340519a37f8e7fcd2635a7a66921f00",
+       "status": "modellert",
+       "beskrivelse": "Stortinget bør ordne den umyndige kongens oppdragelse når begge foreldre er døde uten skriftlig bestemmelse.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.børOrdneOppdragelse",
+       "teorem": "Grunnloven.Arv.vilkårForOppdragelse"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "48",
@@ -741,7 +2257,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "9ebf0a5a7984534b6fb6b2a77189cdb92545dde7521bc114be94d434132b3324"
+   "tekst_sha256": "9ebf0a5a7984534b6fb6b2a77189cdb92545dde7521bc114be94d434132b3324",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "d4f5dd4894d7fb1492a09b7d9664b231e3382c48a48691604ad19dbc9057d9be",
+       "status": "modellert",
+       "beskrivelse": "Stortinget velger ny monark dersom kongestammen er utdødd og ingen tronfølger er utpekt.",
+       "modul": "PunktumAB",
+       "definisjon": "Grunnloven.PunktumAB.kongevalgUtløst",
+       "teorem": "Grunnloven.PunktumAB.nyvalgKreverUtdøddStamme"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "861597636901be990ce59913ce637d903a7e4cc8fb6b5061f23908f2944f41c4",
+       "status": "modellert",
+       "beskrivelse": "I overgangstiden frem til nytt kongevalg styres den utøvende makt av statsrådet etter § 40.",
+       "modul": "Arv",
+       "definisjon": "Grunnloven.Arv.nyvalg",
+       "teorem": "Grunnloven.Arv.mellomstyreVedNyvalg"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "49",
@@ -751,7 +2293,56 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "0bda9d2a37679f4d144993f902e261e5c9816dbab8e45d8d6d5c3d07fe3a8f2c"
+   "tekst_sha256": "0bda9d2a37679f4d144993f902e261e5c9816dbab8e45d8d6d5c3d07fe3a8f2c",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "ec48b2a8551193b036589b79768887c55c9cfa6caa4a4cbb2b4567d2f6cc545d",
+       "status": "modellert",
+       "beskrivelse": "Den lovgivende makten ligger hos Stortinget som folkets organ.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.lovgivendeOrgan",
+       "teorem": "Grunnloven.PunktumC.lovgivningenErStortingets"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "6199112e2814e0ca8d58c58a6db9e194c3198d9df7bbe6b84455b7ea3d6215c7",
+       "status": "standard",
+       "beskrivelse": "Om valget er fritt og hemmelig, vurderes utenfor modellen og oppgis som eget svar.",
+       "modul": "Valg",
+       "premiss": "Grunnloven.Valg.Gjennomføring.fritt",
+       "henvisning": "TOLKNINGER.md#stortingsvalg"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "8ec5b94a3f4de781eefe684ba8f03fed43d2567fd254cdde8daba75cbe1d1233",
+       "status": "standard",
+       "beskrivelse": "Hva som er et lokalt anliggende, og om det styres lokalt, tas inn som premiss.",
+       "modul": "PunktumC",
+       "premiss": "Grunnloven.PunktumC.LokaltSelvstyre.lokaltAnliggende",
+       "henvisning": "TOLKNINGER.md#stortingsvalg"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "6b21e67e8a9ca697588930fed697280b3b139a535de3789bff9ccb5ecf907e0d",
+       "status": "lov",
+       "beskrivelse": "Ordningen av det lokale folkevalgte nivået overlates til lov.",
+       "lov_grunnlag": "Kommuneloven",
+       "henvisning": "TOLKNINGER.md#stortingsvalg"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "50",
@@ -761,7 +2352,41 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "b25d29ae5aa6e39c7e971d021bf83050f80ed2e4c85d3e89319f062dcb3b2bb3"
+   "tekst_sha256": "b25d29ae5aa6e39c7e971d021bf83050f80ed2e4c85d3e89319f062dcb3b2bb3",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "823fe9e17d506956b75dcf2291526c034e8fb6bad5abc5a15a8cfd3b105a294f",
+       "status": "modellert",
+       "beskrivelse": "Norske borgere som fyller 18 år senest i valgåret, har stemmerett.",
+       "modul": "Valg",
+       "definisjon": "Grunnloven.Valg.stemmerett",
+       "teorem": "Grunnloven.Valg.fyllerAtten"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "d1d743fa382740b0fd764225e556bb1f6b1a7f92c0eab8f006da52e6962072b4",
+       "status": "lov",
+       "beskrivelse": "Stemmeretten for utenlandsbosatte avgjøres av lovens vilkår.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valg.stemmerett",
+       "teorem": "Grunnloven.PunktumC.utenlandsbosattEtterLov",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#stortingsvalg"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "51",
@@ -771,7 +2396,26 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "8d491a45d1fcd03210461f5198220e3682fe44cbc36a0fcae33d98fe828bdd9d"
+   "tekst_sha256": "8d491a45d1fcd03210461f5198220e3682fe44cbc36a0fcae33d98fe828bdd9d",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "8d491a45d1fcd03210461f5198220e3682fe44cbc36a0fcae33d98fe828bdd9d",
+       "status": "lov",
+       "beskrivelse": "Manntallsføring og innføring i manntallet reguleres ved lov.",
+       "modul": "Valg",
+       "definisjon": "Grunnloven.Valg.manntallsregler",
+       "teorem": "Grunnloven.Valg.beggeEmnerKreves",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#stortingsvalg"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "52",
@@ -803,7 +2447,126 @@
    "ledd": 6,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "7ad820b431a518b2e04c19e95ba2d61a357b1b745d6e09c504b034e09a30b304"
+   "tekst_sha256": "7ad820b431a518b2e04c19e95ba2d61a357b1b745d6e09c504b034e09a30b304",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "48f9ab759bfabe147f37df57ae1ccc25b44bdd67431fd9c926326ec9d0ae8c26",
+       "status": "modellert",
+       "beskrivelse": "Ordinært valg holdes fire år etter forrige og senest i september.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valg.ordinærtValg",
+       "teorem": "Grunnloven.PunktumC.ordinærtValgHvertFjerdeÅr"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "457214de0fa54497ce1b967065a25c3de08d41c4c22d855bb7ff17c8a81f855a",
+       "status": "modellert",
+       "beskrivelse": "Stortinget kan forlenge valgtinget én dag eller utsette det med to tredjedeler av alle medlemmer.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valg.kanEndreValgting",
+       "teorem": "Grunnloven.PunktumC.stortingetsEndringKreverToTredjedeler"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "11879768ea62657a1e0f0f72621f87de51ae3b58d47e57735e633884943d9203",
+       "status": "standard",
+       "beskrivelse": "Om forlengelse eller utsettelse er nødvendig for å sikre stemmegivningen, tas inn som premiss.",
+       "modul": "PunktumC",
+       "premiss": "Grunnloven.PunktumC.Valghindring.nødvendigForÅSikreStemmegivning",
+       "henvisning": "TOLKNINGER.md#stortingsvalg"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "d5b99cf8342ff1a445531b117ac7f6b1d04f9750edb1000f1af2d20842f8c380",
+       "status": "modellert",
+       "beskrivelse": "Valgtinget må være avsluttet innen én måned fra fastsatt valgdag.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valg.kanEndreValgting",
+       "teorem": "Grunnloven.PunktumC.månedsfristenGjelder"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "8e5677966900206917704fcd66b612a4f0b741e55057d09594605fcbe82eab6e",
+       "status": "modellert",
+       "beskrivelse": "Kongen i statsråd kan bare gripe inn når Stortinget ikke kan samles, og utsette høyst sju dager.",
+       "modul": "Valg",
+       "definisjon": "Grunnloven.Valg.kanEndreValgting",
+       "teorem": "Grunnloven.Valg.kongensUtsettelsesgrense"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2c1dddb8a1d15543122dca325b7e467f665590cd648f2ea1d44a8c8a1d4de53f",
+       "status": "modellert",
+       "beskrivelse": "Omvalg krever faktisk hindring og to tredjedeler av alle medlemmer.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valg.kanVedtaOmvalg",
+       "teorem": "Grunnloven.PunktumC.omvalgKreverToTredjedeler"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "a557933cd0b6d275735e640298544f82d42a8e26b8c2e6a40917b3163f430750",
+       "status": "standard",
+       "beskrivelse": "Om omvalg er nødvendig for å sikre stemmegivningen, tas inn som premiss.",
+       "modul": "PunktumC",
+       "premiss": "Grunnloven.PunktumC.Omvalgsvurdering.nødvendigForÅSikreStemmegivning",
+       "henvisning": "TOLKNINGER.md#stortingsvalg"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "0acfd6659e0baf64d0fce664d14fd18a9810f8690acf55d69f163930e9b5c700",
+       "status": "modellert",
+       "beskrivelse": "De valgte sitter til omvalget er endelig godkjent.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.sitterIVervet",
+       "teorem": "Grunnloven.Storting.vervVedOmvalg"
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "789972b6c722cc0ad4062b313cf76373ba829dcf7fa95b58e6a2eeae892f73ea",
+       "status": "modellert",
+       "beskrivelse": "Det nyvalgte stortinget er avskåret fra å oppheve et foregående omvalgsvedtak.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.omgjøringsforbud",
+       "teorem": "Grunnloven.PunktumC.nyvalgtKanIkkeOmgjøreOmvalg"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "55",
@@ -813,7 +2576,26 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "aeec09af2c67c45087a4a1461fc914ed4595d7a7d2736eb5208365675ae73947"
+   "tekst_sha256": "aeec09af2c67c45087a4a1461fc914ed4595d7a7d2736eb5208365675ae73947",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "aeec09af2c67c45087a4a1461fc914ed4595d7a7d2736eb5208365675ae73947",
+       "status": "lov",
+       "beskrivelse": "Fremgangsmåten ved valget fastsettes ved lov.",
+       "modul": "Valg",
+       "definisjon": "Grunnloven.Valg.gjennomført",
+       "teorem": "Grunnloven.Valg.øvrigeReglerAvgjørNårRestenErOppfylt",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#stortingsvalg"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "56",
@@ -823,7 +2605,38 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "66cd0f6de9d318deabb4ba952e9ba4afe8ca9ce0fd4294c9027f6ebdc44c2b59"
+   "tekst_sha256": "66cd0f6de9d318deabb4ba952e9ba4afe8ca9ce0fd4294c9027f6ebdc44c2b59",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "a668c257719fdd606ce386df53b38ec9df59f8f251ff4b34f090c45913e575d6",
+       "status": "modellert",
+       "beskrivelse": "Riket har nøyaktig 19 valgdistrikter.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valg.distriktskrav",
+       "teorem": "Grunnloven.PunktumC.nittenValgdistrikter"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "b802121895fb446ee2eecc9894da3ebe5cdfeed743344a2b947709cfde3bb194",
+       "status": "lov",
+       "beskrivelse": "Distriktsgrensene fastsettes ved lov.",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#stortingsvalg"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "57",
@@ -833,7 +2646,95 @@
    "ledd": 5,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "c17433552d011d5eec07f6c18fbcb3c619f9aab73722a5d801530f0264e62dbb"
+   "tekst_sha256": "c17433552d011d5eec07f6c18fbcb3c619f9aab73722a5d801530f0264e62dbb",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "17df87f8e673d0d671654b22e8b723bb97106ccec8702012117e012a85d59206",
+       "status": "modellert",
+       "beskrivelse": "Et fullstendig valgoppgjør gir 169 representanter.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valgoppgjor.GyldigValgoppgjør",
+       "teorem": "Grunnloven.Valgoppgjor.gyldigValgoppgjørGir169"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "58d9c45b1c71accbef46e6d7566260872a3af11f3de1e91136c9d4297057e90b",
+       "status": "modellert",
+       "beskrivelse": "Distriktenes mandattall avhenger bare av poeng for innbyggere og areal.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valgoppgjor.fordelDistrikter",
+       "teorem": "Grunnloven.PunktumC.fordelingBestemmesAvPoeng"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "e0b166f472a22f33ade644440f67b00a1898590bcf83fbed81869d3ce9087920",
+       "status": "modellert",
+       "beskrivelse": "Én innbygger gir 1 poeng og én kvadratkilometer 1,8 poeng.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valg.poengTideler",
+       "teorem": "Grunnloven.PunktumC.arealvekt"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "f6df395fd91e304e3637cb8eafdb1ade3b5417c7e014800ffbcaad6571359fb6",
+       "status": "modellert",
+       "beskrivelse": "Hvert distrikt får minst fire mandater.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valg.distriktskrav",
+       "teorem": "Grunnloven.Valgoppgjor.fordelDistrikter_krav"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "4db1fc64558b2b1d8bf2b14d80cd95a1516ecc2bd0402376828b193aafe59f8c",
+       "status": "modellert",
+       "beskrivelse": "Mandatene mellom distriktene fordeles på nytt hvert fjerde år.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.fordelingsår",
+       "teorem": "Grunnloven.PunktumC.fordelingHvertFjerdeÅr"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "947a01a54401d24922999d519a1f8763ade61252d50aa1c6d3bb1944d80e3f21",
+       "status": "lov",
+       "beskrivelse": "Den nærmere metoden for å fordele mandater mellom distriktene fastsettes ved lov.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valgoppgjor.fordelDistrikter",
+       "teorem": "Grunnloven.Valgoppgjor.fordelDistrikter_krav",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#fullt-valgoppgjør-med-169-mandater"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "58",
@@ -843,7 +2744,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "e7bd6e0bc48b277ed9a60e594d2e6b5a9f758433d1c2b93c538f0612a18e6969"
+   "tekst_sha256": "e7bd6e0bc48b277ed9a60e594d2e6b5a9f758433d1c2b93c538f0612a18e6969",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "e7bd6e0bc48b277ed9a60e594d2e6b5a9f758433d1c2b93c538f0612a18e6969",
+       "status": "modellert",
+       "beskrivelse": "Valget holdes særskilt for hver kommune.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valg.gjennomført",
+       "teorem": "Grunnloven.PunktumC.kommunevisValgKreves"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "59",
@@ -853,7 +2771,146 @@
    "ledd": 6,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "4f2bead2f0d4575c62500158a1fbe275b6c2c139f3a2131ef01de5c4f5ded260"
+   "tekst_sha256": "4f2bead2f0d4575c62500158a1fbe275b6c2c139f3a2131ef01de5c4f5ded260",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "bfd4afc5354d3b61bc17b71f5699be230370d0ac59b21e8e3f61c774a6fb81c3",
+       "status": "modellert",
+       "beskrivelse": "Hvert distrikt får ett utjevningsmandat fordelt på grunnlag av landsresultatet.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valgoppgjor.fordelUtjevning",
+       "teorem": "Grunnloven.Valgoppgjor.utjevningPerDistrikt"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "4fec5717ab1d39ec9835e618b5322b0477c659e1708cc3258f687b025273f293",
+       "status": "modellert",
+       "beskrivelse": "De øvrige mandatene i distriktet er direktemandater etter distriktets stemmer.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valgoppgjor.direkteIDistrikt",
+       "teorem": "Grunnloven.Valgoppgjor.direkteAntall"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "558b65fd8e2cd4d2466b245942e12ab572b1e8997075ff9ee2fe6cf9c35f2cd0",
+       "status": "modellert",
+       "beskrivelse": "Direktemandater fordeles etter modifisert Sainte-Laguë med første delingstall 1,4.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Valg.deler",
+       "teorem": "Grunnloven.PunktumC.førsteDelingstall"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "dc03347e71d994b8272c6d0efbf9ccedc8c3c393e4e1a9677a5c7a75f932394f",
+       "status": "modellert",
+       "beskrivelse": "Mandatene tildeles etter høyeste kvotient, ett om gangen.",
+       "modul": "Valg",
+       "definisjon": "Grunnloven.Valg.vinner",
+       "teorem": "Grunnloven.Valg.høyesteKvotient"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "4d1b5a3498132a4618b8521b30aa9b90e20b69fdccee862e2e76408d07efc285",
+       "status": "modellert",
+       "beskrivelse": "Bare registrerte partier med liste i alle distrikter og minst fire prosent kan få utjevningsmandat.",
+       "modul": "Valg",
+       "definisjon": "Grunnloven.Valg.kvalifisert",
+       "teorem": "Grunnloven.Valg.sperregrense"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "c8fddbfc81e4a8dae8087954917160c27cb281f7bb13d5724376bb558b400a42",
+       "status": "modellert",
+       "beskrivelse": "Utjevningen bygger på partienes samlede stemmetall i hele riket.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valgoppgjor.landsStemmer",
+       "teorem": "Grunnloven.Valgoppgjor.utjevningskvoterSum19"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "aa5f74b0ef925f49df0a00afcc1986b9baef82aed1754539f38dafe5f89977db",
+       "status": "modellert",
+       "beskrivelse": "Partier som ikke oppfyller sperrekravene, holdes utenfor utjevningsberegningen.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valgoppgjor.partiKvalifisert",
+       "teorem": "Grunnloven.Valgoppgjor.bareKvalifiserteFårKvote"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "f4025346757c69074c7bff143ee919bf32f0581fde03304b7c4c8c1925bdda7e",
+       "status": "modellert",
+       "beskrivelse": "Landsberegningen bruker modifisert Sainte-Laguë på landsstemmene.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valgoppgjor.landstallFordeling",
+       "teorem": "Grunnloven.Valgoppgjor.landstallSum"
+      },
+      {
+       "nr": 4,
+       "tekst_sha256": "1632dd6c3998475d689ac352fd123f11125cff99481efcc4df382c4f1b9562ae",
+       "status": "modellert",
+       "beskrivelse": "Bare partier med færre direktemandater enn landsberegningen gir, får utjevningsmandater.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valgoppgjor.utjevningskvote",
+       "teorem": "Grunnloven.Valgoppgjor.ingenOverrepresentertFårKvote"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "076e40701241d313fec05fe3d0ac1fd68f0ae446e452d9b284e6f95dff308106",
+       "status": "lov",
+       "beskrivelse": "Hvilke distrikter partiene får utjevningsmandatene i, fastsettes ved lov.",
+       "modul": "Valgoppgjor",
+       "definisjon": "Grunnloven.Valgoppgjor.fordelUtjevning",
+       "teorem": "Grunnloven.Valgoppgjor.utjevningPerDistrikt",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#fullt-valgoppgjør-med-169-mandater"
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2071372410616f771bc2b378aa9161e8b54aacb3125ed572b1f4d6bd00ee3083",
+       "status": "modellert",
+       "beskrivelse": "Lister kan ikke inngå forbund med hverandre.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.tillattListe",
+       "teorem": "Grunnloven.PunktumC.listeforbundUtelukket"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "60",
@@ -874,7 +2931,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "2b7922ad4eac60bd546300849fd9c9cd391637ec78f5bcfdb5fbcc791c0b595c"
+   "tekst_sha256": "2b7922ad4eac60bd546300849fd9c9cd391637ec78f5bcfdb5fbcc791c0b595c",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2b7922ad4eac60bd546300849fd9c9cd391637ec78f5bcfdb5fbcc791c0b595c",
+       "status": "modellert",
+       "beskrivelse": "Den som ikke har stemmerett, er ikke valgbar.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.valgbar",
+       "teorem": "Grunnloven.Storting.utenStemmerett"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "62",
@@ -884,7 +2958,48 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "fbe2fd6827eb28db6b8860da68ccf2aba38582db1746109ada289267a25bcfac"
+   "tekst_sha256": "fbe2fd6827eb28db6b8860da68ccf2aba38582db1746109ada289267a25bcfac",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "0a980cd1b55ed659330917b4eca1417fb99400cc1019c68f4628d258d1a3e9a9",
+       "status": "modellert",
+       "beskrivelse": "Departementsansatte kan ikke stille til valg, med unntak for politisk ledelse.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.kanStille",
+       "teorem": "Grunnloven.PunktumC.departementsansatteUtenPolitiskLedelse"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "919efeab8719c4c41b0f4c351f4029b1756f227261cfc956d45b1e3b6487d6b1",
+       "status": "modellert",
+       "beskrivelse": "Høyesterettsdommere og ansatte i utenrikstjenesten kan ikke stille til valg.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.kanStille",
+       "teorem": "Grunnloven.PunktumC.dommereOgUtenrikstjenestenKanIkkeStille"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "632475c8f1896270fad6824af239e67361b40bad74082c47a57cb937d914da9e",
+       "status": "modellert",
+       "beskrivelse": "Statsråder, statssekretærer og politiske rådgivere kan ikke møte på Stortinget.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.utenMøteforbud",
+       "teorem": "Grunnloven.PunktumC.møteforbudetsKrets"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "63",
@@ -894,7 +3009,70 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "45ce777aaba30178b6496f580b045e0ed94168800e68b439526914d862ec9cd8"
+   "tekst_sha256": "45ce777aaba30178b6496f580b045e0ed94168800e68b439526914d862ec9cd8",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "5a7e414f5c042fc610b4ae342e698c87b2a29866c6bd5f32088cb2b01ed54b16",
+       "status": "modellert",
+       "beskrivelse": "Plikten til å stå på liste faller bort ved skriftlig reservasjon for listen.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.pliktTilÅFøresOpp",
+       "teorem": "Grunnloven.PunktumC.reservasjonOppheverPlikt"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "05714b512eccf170f1013a31e0f51bd9b52b73373f1b69a91edd93ea1757857c",
+       "status": "lov",
+       "beskrivelse": "Frist og form for reservasjon fra listeplikten fastsettes ved lov.",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "5fcbcd7246ed5d4bd64ccd14da94a92637356b3dc7dcc995221a0bfa890697b1",
+       "status": "modellert",
+       "beskrivelse": "Den som velges, plikter å motta valget.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.pliktTilÅMotta",
+       "teorem": "Grunnloven.PunktumC.valgtPlikterÅMotta"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "dac8f25989d1bca4a81d790b4f257a792fb0325b6377b7f8503df2e380b42f4e",
+       "status": "modellert",
+       "beskrivelse": "Den som velges i flere distrikter, må melde hvilket valg som mottas.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.pliktTilMelding",
+       "teorem": "Grunnloven.PunktumC.meldingVedFlereDistrikter"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "05714b512eccf170f1013a31e0f51bd9b52b73373f1b69a91edd93ea1757857c",
+       "status": "lov",
+       "beskrivelse": "Frist og form for meldingen ved valg i flere distrikter fastsettes ved lov.",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "64",
@@ -904,7 +3082,80 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "d3025393f0df086ba8f664142a75defa4d593f40a16cade2b72bdb2383213a3d"
+   "tekst_sha256": "d3025393f0df086ba8f664142a75defa4d593f40a16cade2b72bdb2383213a3d",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "ff9865ee34e049fbafeceb7640ef01cc40cb77e7c8166ca77eafccde84bd0deb",
+       "status": "modellert",
+       "beskrivelse": "Hver valgt representant får fullmakt.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.fullmaktsstatus",
+       "teorem": "Grunnloven.PunktumC.valgtFårFullmakt"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "526d6650dae8f3908de00a23d6af0e960769dd2b68b175610c70f34d613d48b9",
+       "status": "modellert",
+       "beskrivelse": "Bare Stortinget avgjør om fullmaktene er lovlige.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.avgjørFullmaktenesLovlighet",
+       "teorem": "Grunnloven.PunktumC.stortingetAvgjørFullmakter"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "bdd0673bdaf70c76bb24ea3e4dc8cf0a7328678789ca800eb6e9ba80f9bcbc7f",
+       "status": "modellert",
+       "beskrivelse": "Den som stilte liste ved valget, kan klage over Stortingets fullmaktsavgjørelse.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.klageinstans",
+       "teorem": "Grunnloven.Storting.beggeKlagevilkår"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "825643325fd8e8c816c38539063ce789d51a9b93fce9a8c43bca2ca8e612361a",
+       "status": "lov",
+       "beskrivelse": "Klagerett og klagegrunner utover grunnlaget fastsettes ved lov.",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "20d1e7143900b7b9d79779428851c649f05ef41103fb4988548645e087af7943",
+       "status": "modellert",
+       "beskrivelse": "Høyesterett er klageinstans.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.klageinstans",
+       "teorem": "Grunnloven.PunktumC.høyesterettAvgjørKlagene"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "b9a151671085cee223d9f708e5200f4602dea29b4e07ab8bc8591b1a593b5171",
+       "status": "modellert",
+       "beskrivelse": "Ved kjent ugyldighet sitter de valgte til et omvalg er endelig godkjent.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.sitterIVervet",
+       "teorem": "Grunnloven.PunktumC.ugyldighetGirSammeOvergang"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "65",
@@ -914,7 +3165,40 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "4a6bdeccefcfae9fe986cab0c10c5fb39aed5ff07a35cda3b1d64a29475d33a4"
+   "tekst_sha256": "4a6bdeccefcfae9fe986cab0c10c5fb39aed5ff07a35cda3b1d64a29475d33a4",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "968fa4a8cb34cffa1fd4b799682e1c708839506f9f5f646dec84b27bd315cebe",
+       "status": "lov",
+       "beskrivelse": "Reiseutgifter, også til og fra hjemmet i lengre ferier, dekkes etter lov.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.feriereiseDekkes",
+       "teorem": "Grunnloven.Storting.ferieForVara",
+       "lov_grunnlag": "Stortingsgodtgjørelsesloven",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "7d85c700335491b28a5a482e0dc121d22995b5af71013870af9cb0d434f77dbd",
+       "status": "lov",
+       "beskrivelse": "Godtgjørelsen for arbeidet på Stortinget fastsettes ved lov.",
+       "lov_grunnlag": "Stortingsgodtgjørelsesloven",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "66",
@@ -924,7 +3208,42 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "044da56f2de01925e2a61f79cb0087ec7bd53093e9a433f597ebc0d08ec1705b"
+   "tekst_sha256": "044da56f2de01925e2a61f79cb0087ec7bd53093e9a433f597ebc0d08ec1705b",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "0a615851f2df6252680c355fd01d48099b2bd13439974bb8af1c0687e5d7e908",
+       "status": "modellert",
+       "beskrivelse": "Representantene er vernet mot personlig heftelse på reise og under opphold, unntatt ved offentlig forbrytelse.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.vernMotHeftelse",
+       "teorem": "Grunnloven.Storting.grepetUtenVern"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "66396981b014a590497d6e15c6621bf1e4e2ced08bebd7e2d1de125dc715d962",
+       "status": "modellert",
+       "beskrivelse": "Meninger ytret i Stortingets forsamlinger gir ikke ansvar utenfor dem.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.ansvarsvernUtenfor",
+       "teorem": "Grunnloven.Storting.unntaketGjelderBareHeftelse"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "a47d3847a33c7836a0340348f1f7023ef9cd8762e5c9ae9acea7af6053573348",
+       "status": "modellert",
+       "beskrivelse": "Alle må følge ordenen Stortinget har vedtatt for forsamlingen.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.pliktTilÅFølgeOrden",
+       "teorem": "Grunnloven.PunktumC.ordenenGjelderEnhver"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "67",
@@ -934,7 +3253,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "01944c3811b8702aac9253d4602cc6a1d99a337071e491a4238788aad44022a9"
+   "tekst_sha256": "01944c3811b8702aac9253d4602cc6a1d99a337071e491a4238788aad44022a9",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "01944c3811b8702aac9253d4602cc6a1d99a337071e491a4238788aad44022a9",
+       "status": "modellert",
+       "beskrivelse": "Stortinget består av nøyaktig de valgte representantene.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.rettSammensatt",
+       "teorem": "Grunnloven.Storting.medlemstallBevart"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "68",
@@ -944,7 +3280,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "a9b6ee02ab5bbd19c1d2270b28396d782519aa9580a8e2ba116264506aeb0478"
+   "tekst_sha256": "a9b6ee02ab5bbd19c1d2270b28396d782519aa9580a8e2ba116264506aeb0478",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "fae792653bc083eefe2e908c59dee647734342dd661bade342c193bc34c51070",
+       "status": "standard",
+       "beskrivelse": "Om det foreligger overordentlige omstendigheter som gir grunn til å møte i en annen by, tas inn som premiss.",
+       "modul": "PunktumC",
+       "premiss": "Grunnloven.PunktumC.Møtestedsvurdering.overordentligeOmstendigheter",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "4ff607e61339f7892cb4bfddd287f1dc906274f05b4b118e0342547d7212d203",
+       "status": "modellert",
+       "beskrivelse": "Valg av annen møteby må kunngjøres.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.måBekjentgjøres",
+       "teorem": "Grunnloven.Storting.kunngjøringsplikt"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "69",
@@ -954,7 +3316,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "f153bd9fe6e9ea81b5280350a1299cdda9d2f10c55c456cfb2272224dd7e614d"
+   "tekst_sha256": "f153bd9fe6e9ea81b5280350a1299cdda9d2f10c55c456cfb2272224dd7e614d",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "f153bd9fe6e9ea81b5280350a1299cdda9d2f10c55c456cfb2272224dd7e614d",
+       "status": "standard",
+       "beskrivelse": "Om Kongen finner sammenkalling nødvendig, er Kongens egen vurdering og tas inn som premiss.",
+       "modul": "PunktumC",
+       "premiss": "Grunnloven.PunktumC.Sammenkallingsvurdering.kongenFinnerNødvendig",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "70",
@@ -975,7 +3354,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "6783fee5999066c16e1e8766e7fd30beecfc75275834d3d3d69771ba9305b1ed"
+   "tekst_sha256": "6783fee5999066c16e1e8766e7fd30beecfc75275834d3d3d69771ba9305b1ed",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "6783fee5999066c16e1e8766e7fd30beecfc75275834d3d3d69771ba9305b1ed",
+       "status": "modellert",
+       "beskrivelse": "Valgperioden er fire sammenhengende år.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.iValgperioden",
+       "teorem": "Grunnloven.Storting.fireÅr"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "72",
@@ -985,7 +3381,167 @@
    "ledd": 8,
    "listepunkter": 3,
    "fotnoter": 1,
-   "tekst_sha256": "4871856887c2f27647b693e6e1caff54e27eefb9f4b52bef01ea0937ccd45f98"
+   "tekst_sha256": "4871856887c2f27647b693e6e1caff54e27eefb9f4b52bef01ea0937ccd45f98",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "282c950f3cba528aee86aed0811314662e619669c6187430d23be5c221b37c1c",
+       "status": "modellert",
+       "beskrivelse": "Riksvalgstyret har fem medlemmer.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.gyldigSammensetning",
+       "teorem": "Grunnloven.PunktumC.riksvalgstyretHarFemMedlemmer"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "7d2a1acec37b515f72051e75660341757a1c905884c297ae401917c5311b6301",
+       "status": "modellert",
+       "beskrivelse": "Lederen og to andre medlemmer er dommere.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.gyldigSammensetning",
+       "teorem": "Grunnloven.PunktumC.lederenOgToAndreErDommere"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "af8396e271b6f5633a970c3fbdfd16c71afff590341bf55687b87665f3625135",
+       "status": "modellert",
+       "beskrivelse": "Tre felles varamedlemmer for dommerne og to for de øvrige.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.gyldigSammensetning",
+       "teorem": "Grunnloven.PunktumC.varamedlemmerIToGrupper"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "324441425eb9163fa7aca573082c6adfb6203c35cde43fe6c28c03d6ce34605e",
+       "status": "modellert",
+       "beskrivelse": "Riksvalgstyret fungerer i fire år fra andre årsskifte etter valget.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.fungerer",
+       "teorem": "Grunnloven.Storting.sammenhengendeFunksjon"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 3,
+     "punktum": [
+      {
+       "nr": 1,
+       "bokstav": "a",
+       "tekst_sha256": "cd2fe45ffe5cfbf7559977bc8671a0825d5f822abbee60529d3825356c074268",
+       "status": "modellert",
+       "beskrivelse": "Regjeringsmedlemmer kan ikke oppnevnes til riksvalgstyret.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.kanOppnevnes",
+       "teorem": "Grunnloven.PunktumC.regjeringsmedlemKanIkkeOppnevnes"
+      },
+      {
+       "nr": 2,
+       "bokstav": "b",
+       "tekst_sha256": "9ea22b24d65404f867b1f862f1b1aa32f4115e6ed713587e74b19e7427c2d3a7",
+       "status": "modellert",
+       "beskrivelse": "Medlemmer og vara i storting, fylkesting og kommunestyre kan ikke oppnevnes.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.kanOppnevnes",
+       "teorem": "Grunnloven.PunktumC.folkevalgtKanIkkeOppnevnes"
+      },
+      {
+       "nr": 3,
+       "bokstav": "c",
+       "tekst_sha256": "63f52cf56ab9d8fdad75d70936a5da2e590b10b7070784c9285ad73789f0cd38",
+       "status": "modellert",
+       "beskrivelse": "Statssekretærer og politiske rådgivere kan ikke oppnevnes.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.kanOppnevnes",
+       "teorem": "Grunnloven.PunktumC.politiskLedelseKanIkkeOppnevnes"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2a309faa05b399c3b1ad95b0eb7a137793f94bfb31665c5b96d42d56786c8d1b",
+       "status": "modellert",
+       "beskrivelse": "Den som stiller til valg til et folkevalgt organ, går ut av riksvalgstyret.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.blirSittende",
+       "teorem": "Grunnloven.Storting.fratredenVedKandidatur"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "0fa010c23369bb9539c880f440440babf12ecd16803f85582f6c1d135508e34a",
+       "status": "standard",
+       "beskrivelse": "Om et medlem grovt har krenket pliktene i vervet, tas inn som premiss.",
+       "modul": "Storting",
+       "premiss": "Grunnloven.Storting.Grunnlag.grovPliktkrenkelse",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "d3316ec3420be9fb79409ed1a6a9ba182df2965d53be1c28a49e2d08dbf3f713",
+       "status": "standard",
+       "beskrivelse": "Om det er et særlig tilfelle der løsning er nødvendig for styrets oppgaver, tas inn som premiss.",
+       "modul": "Storting",
+       "premiss": "Grunnloven.Storting.Grunnlag.nødvendigISærligTilfelle",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "89453c716585dc7236a050b6a6b2b7c2dd4018ee7e4b132d4d3a9e2cd7921cb3",
+       "status": "modellert",
+       "beskrivelse": "Løsning fra vervet krever to tredjedeler, men vanlig flertall når vedkommende selv ber om det.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.gyldigLøsning",
+       "teorem": "Grunnloven.PunktumC.løsningsflertall"
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "6643c5d573011289e7bf308a9fb7aae50cd8a5fb9b03f525e756515d78e9c61a",
+       "status": "lov",
+       "beskrivelse": "Nærmere regler om riksvalgstyret gis ved lov.",
+       "lov_grunnlag": "Valgloven",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "73",
@@ -995,7 +3551,42 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "ee84b4e008f41066e25289c402a396c04a9105e23e0908f5da1abc040ae5a9b6"
+   "tekst_sha256": "ee84b4e008f41066e25289c402a396c04a9105e23e0908f5da1abc040ae5a9b6",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "1eac4f2514a42e43f2b62e9ee9aa1303e181148d0f3ab2ff7d4938669e0856a8",
+       "status": "modellert",
+       "beskrivelse": "Stortinget utnevner én president, fem visepresidenter og to sekretærer.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.riktigUtnevnt",
+       "teorem": "Grunnloven.PunktumC.åttePlasser"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "3456bc02b2fe3ca0dc562bca0b8ae3a8ea95f01d5e3f9b16469da8439c833067",
+       "status": "modellert",
+       "beskrivelse": "Storting holdes bare når minst halvparten av medlemmene er til stede.",
+       "modul": "Grunnlovsendring",
+       "definisjon": "Grunnloven.ordinærtOppmøte",
+       "teorem": "Grunnloven.ordinærGrense"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "22c3d1c21b16e1c24603d99305c14c7eb464eab249f2e07bdfe6506570816ef8",
+       "status": "modellert",
+       "beskrivelse": "Grunnlovsforslag behandles bare med minst to tredjedeler av medlemmene til stede.",
+       "modul": "Grunnlovsendring",
+       "definisjon": "Grunnloven.vedtaksført",
+       "teorem": "Grunnloven.oppmøtegrense"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "74",
@@ -1005,7 +3596,48 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "e614b5d95370dc1682f2e0165bf383a9f4f884535ecf3bab3f399c67f8569b16"
+   "tekst_sha256": "e614b5d95370dc1682f2e0165bf383a9f4f884535ecf3bab3f399c67f8569b16",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "0b4c84a4ad6528d6acad180b903e5ce4987bad58ebf53c9a1a52431ae9c8284b",
+       "status": "modellert",
+       "beskrivelse": "Etter konstitueringen åpner Kongen eller den Kongen beskikker, forhandlingene med en tale.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.gyldigÅpning",
+       "teorem": "Grunnloven.PunktumC.åpningensVilkår"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "f786b13f9762546ea5ea7811889a4b5a1ad79e25bcd009d5af3fd61d3c30550f",
+       "status": "modellert",
+       "beskrivelse": "Det kan ikke drøftes mens Kongen er til stede.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.deliberasjonTillatt",
+       "teorem": "Grunnloven.Storting.kongensNærværStanserDebatt"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "dfb1582d1861fb0301e682c7a98b8d484351813ad8192e8f05944d711630002d",
+       "status": "modellert",
+       "beskrivelse": "Statsrådene kan delta uten stemmerett, for lukkede dører bare med Stortingets samtykke.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.statsrådKanDelta",
+       "teorem": "Grunnloven.Storting.lukketKreverSamtykke"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "75",
@@ -1015,7 +3647,137 @@
    "ledd": 1,
    "listepunkter": 12,
    "fotnoter": 1,
-   "tekst_sha256": "5d3572c505152bd193bc266c258af134f34abebe6acc9d4d0a343b41e313f768"
+   "tekst_sha256": "5d3572c505152bd193bc266c258af134f34abebe6acc9d4d0a343b41e313f768",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 12,
+     "punktum": [
+      {
+       "nr": 1,
+       "bokstav": "a",
+       "tekst_sha256": "a52471a2b5a0ab6c332f8780c3d96c02beaa7c655010f2520d7bdb2f295a0d6d",
+       "status": "modellert",
+       "beskrivelse": "Stortinget gir lover og skatter, og skatter gjelder høyst ut neste år uten fornyelse.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.innenSkattefrist",
+       "teorem": "Grunnloven.PunktumC.lovOgSkatt"
+      },
+      {
+       "nr": 2,
+       "bokstav": "b",
+       "tekst_sha256": "35a3c83333b6e892af2a151f1de4311e2def31397a2cdaaea03b9ba1543b9ea6",
+       "status": "modellert",
+       "beskrivelse": "Bare Stortinget kan ta opp lån på rikets kreditt.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.kanÅpneLån",
+       "teorem": "Grunnloven.PunktumC.lånPåRiketsKreditt"
+      },
+      {
+       "nr": 3,
+       "bokstav": "c",
+       "tekst_sha256": "92e5caecedcf7b045d89ee8ce6bfd2e70715c4dd0974d632387dcb0ccb7f6e02",
+       "status": "modellert",
+       "beskrivelse": "Stortinget fører tilsyn med rikets pengevesen.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.kanFøreOppsynMedPengevesenet",
+       "teorem": "Grunnloven.PunktumC.pengevesenetsTilsyn"
+      },
+      {
+       "nr": 4,
+       "bokstav": "d",
+       "tekst_sha256": "cf30bd26e846102b857a8a8fded6e4f165c7fe8969f1f698d2ea66fbc08ab343",
+       "status": "modellert",
+       "beskrivelse": "Statens utgifter må være dekket av Stortingets bevilgning.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.utgiftDekket",
+       "teorem": "Grunnloven.PunktumC.utgifterKreverBevilgning"
+      },
+      {
+       "nr": 5,
+       "bokstav": "e",
+       "tekst_sha256": "0ab030081e0efdfb591ef94099df39ce38846e5f864c7b3428aaf63ba2ef06c6",
+       "status": "modellert",
+       "beskrivelse": "Stortinget fastsetter hoffstat og apanasje, og apanasjen kan ikke være fast eiendom.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.gyldigApanasje",
+       "teorem": "Grunnloven.PunktumC.apanasjeUtenFastEiendom"
+      },
+      {
+       "nr": 6,
+       "bokstav": "f",
+       "tekst_sha256": "a89728cd0740c2c69da13b2f1b6652b6d45f2bbdc56225062d0e1bb483f84e8e",
+       "status": "modellert",
+       "beskrivelse": "Stortinget kan kreve statsrådsprotokoller og offentlige papirer forelagt.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.kanKrevesForelagt",
+       "teorem": "Grunnloven.PunktumC.protokollerOgOffentligePapirer"
+      },
+      {
+       "nr": 7,
+       "bokstav": "g",
+       "tekst_sha256": "6b247dc665004057b5eccdd3a48c23747882f67c226149ed113cf0fd433ec144",
+       "status": "modellert",
+       "beskrivelse": "Folkerettslige avtaler inngått av Kongen med fremmede makter skal meddeles Stortinget.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.avtaleMåMeddeles",
+       "teorem": "Grunnloven.PunktumC.avtalerMeddeles"
+      },
+      {
+       "nr": 8,
+       "bokstav": "h",
+       "tekst_sha256": "71be913d7f245bac1150fab4e3b4fb16c5cc32d8a735c69a4d3c17187ee160b6",
+       "status": "modellert",
+       "beskrivelse": "Stortinget kan innkalle alle i statssaker unntatt Kongen og kongefamilien uten embete.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.kanInnkalles",
+       "teorem": "Grunnloven.PunktumC.innkallingsunntak"
+      },
+      {
+       "nr": 9,
+       "bokstav": "i",
+       "tekst_sha256": "0da6dbc31ff42a430b4dd13a4e92e5c128b5317e85df9380f3930fe9d9ee278e",
+       "status": "modellert",
+       "beskrivelse": "Stortinget kan revidere midlertidige gasje- og pensjonslister.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.kanRevidereListe",
+       "teorem": "Grunnloven.PunktumC.bareMidlertidigeLister"
+      },
+      {
+       "nr": 10,
+       "bokstav": "k",
+       "tekst_sha256": "c810f737bc2c82b31e4c8cec109e936737553860ff84fc7e6f85cfa4ed491e0e",
+       "status": "modellert",
+       "beskrivelse": "Fem revisorer gjennomgår statsregnskapet, som må leveres innen seks måneder.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.regnskapIRettTid",
+       "teorem": "Grunnloven.PunktumC.revisjonAvRegnskapene"
+      },
+      {
+       "nr": 11,
+       "bokstav": "l",
+       "tekst_sha256": "75ab715793f156da0bd2b5c63b763828731c097ae8ec99e31eef120ab28885d1",
+       "status": "lov",
+       "beskrivelse": "Stortinget utnevner et ombud utenfor Stortinget til forvaltningskontroll etter nærmere lov.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Storting.kanVæreOmbud",
+       "teorem": "Grunnloven.PunktumC.ombudetStårUtenforStortinget",
+       "lov_grunnlag": "Sivilombudsloven",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      },
+      {
+       "nr": 12,
+       "bokstav": "m",
+       "tekst_sha256": "7142ab495554d58f6e6b249d6a6f9157ab319a1753eb059e77bf8d090ef8e68d",
+       "status": "modellert",
+       "beskrivelse": "Stortinget naturaliserer fremmede.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.kanNaturaliseres",
+       "teorem": "Grunnloven.PunktumC.naturaliseringAvFremmede"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "76",
@@ -1025,7 +3787,63 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "f7b18202832210e5daf4e66e51c3a362c200ea34fbe67f5818c9f0a6f87f9dce"
+   "tekst_sha256": "f7b18202832210e5daf4e66e51c3a362c200ea34fbe67f5818c9f0a6f87f9dce",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "5ec52dbbef06b536055f0f58189d2c616fa8d99291708cbb9a7495f656795a34",
+       "status": "modellert",
+       "beskrivelse": "Lovforslag fremmes av Stortingets medlemmer eller av regjeringen ved en statsråd.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.harForslagsrett",
+       "teorem": "Grunnloven.PunktumC.forslagFraAndreStanser"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "08170c4eb8ccef26b7bb2496086c1b2df7e92d04b4dc164c1660242feb2d43ff",
+       "status": "modellert",
+       "beskrivelse": "Et antatt forslag drøftes på nytt og godkjennes eller forkastes.",
+       "modul": "Lovgang",
+       "definisjon": "Grunnloven.Lovgang.forelegg",
+       "teorem": "Grunnloven.Lovgang.avslagVedFørsteBehandling"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "618a5371229b9a6e0791ad06b68df57d135e5fe035b57ed5e7e6f57958610d9a",
+       "status": "modellert",
+       "beskrivelse": "Ved merknader behandles forslaget en tredje gang og henlegges uten tilslutning.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Lovgang.forelegg",
+       "teorem": "Grunnloven.PunktumC.merknaderUtenAntakelseHenlegges"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "72244d4ddc9fd8456b63c4c5c21dfb5cb51446fc5916e900ecb7217f165bd51a",
+       "status": "modellert",
+       "beskrivelse": "Det må gå minst tre dager mellom behandlingene.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Lovgang.forelegg",
+       "teorem": "Grunnloven.PunktumC.underTreDagerForTidlig"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "77",
@@ -1035,7 +3853,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "cf22495c27bbc01d28bf367902c4c1cc836a177f43d640d3d8d18986850f71e0"
+   "tekst_sha256": "cf22495c27bbc01d28bf367902c4c1cc836a177f43d640d3d8d18986850f71e0",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "cf22495c27bbc01d28bf367902c4c1cc836a177f43d640d3d8d18986850f71e0",
+       "status": "modellert",
+       "beskrivelse": "En lovbeslutning bifalt to ganger sendes Kongen til sanksjon.",
+       "modul": "Lovgang",
+       "definisjon": "Grunnloven.Lovgang.forelegg",
+       "teorem": "Grunnloven.Lovgang.vilkårForForeleggelse"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "78",
@@ -1045,7 +3880,48 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "85eb1dd9ed035e0fd1629eb63a05515c4a6241a68cfe9c204a6cc435dad2f9f8"
+   "tekst_sha256": "85eb1dd9ed035e0fd1629eb63a05515c4a6241a68cfe9c204a6cc435dad2f9f8",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "de0c044cd51d34bf7ac9da1a3ef3b54f11270aeba633a7807c45c1e11237369b",
+       "status": "modellert",
+       "beskrivelse": "Kongens underskrift gjør beslutningen til lov.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Lovgang.steg",
+       "teorem": "Grunnloven.PunktumC.underskriftGirLov"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "2fd47b22431cf980fb265b432d983a8d051a629e1cc6620cc530f0a4af870312",
+       "status": "modellert",
+       "beskrivelse": "Nekter Kongen sanksjon, går beslutningen tilbake uten å bli lov.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Lovgang.steg",
+       "teorem": "Grunnloven.PunktumC.returGirIkkeLov"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "2ea841c385d6c99dbb2d847907a302edc915e40143ac7984c67dacf7dfbcc070",
+       "status": "modellert",
+       "beskrivelse": "En returnert beslutning kan ikke forelegges på nytt i samme sesjon.",
+       "modul": "Lovgang",
+       "definisjon": "Grunnloven.Lovgang.steg",
+       "teorem": "Grunnloven.Lovgang.returBinder"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "79",
@@ -1055,7 +3931,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "6e0d13b2c5c45c1370a71e4064a2cd5384f6c48deab38493d6698fa337abb03f"
+   "tekst_sha256": "6e0d13b2c5c45c1370a71e4064a2cd5384f6c48deab38493d6698fa337abb03f",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "6e0d13b2c5c45c1370a71e4064a2cd5384f6c48deab38493d6698fa337abb03f",
+       "status": "modellert",
+       "beskrivelse": "Uendret beslutning fra to storting etter påfølgende valg blir lov uten sanksjon.",
+       "modul": "Lovgang",
+       "definisjon": "Grunnloven.Lovgang.unntak",
+       "teorem": "Grunnloven.Lovgang.ingenVarigBlokkering"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "80",
@@ -1065,7 +3958,63 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "ec3ee13a3ec4ffca0796e419c3184e5750e657b87e64134567d3a5af65f9dfd9"
+   "tekst_sha256": "ec3ee13a3ec4ffca0796e419c3184e5750e657b87e64134567d3a5af65f9dfd9",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "52ee416f607c2e1701e692370e27e36da2712442211f66bf8f10df9b2ed1fa83",
+       "status": "standard",
+       "beskrivelse": "Om Stortinget finner det nødvendig å fortsette, er Stortingets egen vurdering og tas inn som premiss.",
+       "modul": "PunktumC",
+       "premiss": "Grunnloven.PunktumC.Sesjonsvurdering.finnerNødvendigÅFortsette",
+       "henvisning": "TOLKNINGER.md#når-svar-uteblir-eller-er-negativt"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "a236ab727567f082e93c1bc0d4351e2c08ae9fe1fef07fbe5d36b4023b7bfbd1",
+       "status": "modellert",
+       "beskrivelse": "Forhandlingene kan gjenopptas etter forretningsordenen, men senest til siste hverdag i september.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.kanForhandle",
+       "teorem": "Grunnloven.PunktumC.senestSisteHverdagISeptember"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "417e3d4fa7296868f8a49a4832258efaf6478c39e3fd5129ad03ca9846982723",
+       "status": "modellert",
+       "beskrivelse": "Før sesjonsslutt får hver forelagt beslutning et endelig utfall.",
+       "modul": "Lovgang",
+       "definisjon": "Grunnloven.Lovgang.vurder",
+       "teorem": "Grunnloven.Lovgang.avsluttetSak"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "58e22a2e53604325b25524122198045b97f2bd189fc25313ad09272588614d21",
+       "status": "modellert",
+       "beskrivelse": "Det Kongen ikke uttrykkelig antar, regnes som forkastet.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.Lovgang.regnesSomForkastetAvKongen",
+       "teorem": "Grunnloven.PunktumC.taushetErForkastelse"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "81",
@@ -1075,7 +4024,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "33b64c60d697ab51260d25102d05ddb1665746b5f18ec7b4a94570abfcdd67f5"
+   "tekst_sha256": "33b64c60d697ab51260d25102d05ddb1665746b5f18ec7b4a94570abfcdd67f5",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "33b64c60d697ab51260d25102d05ddb1665746b5f18ec7b4a94570abfcdd67f5",
+       "status": "modellert",
+       "beskrivelse": "Sanksjonerte lover utferdiges i Kongens navn med rikets segl og fast formel.",
+       "modul": "Lovgang",
+       "definisjon": "Grunnloven.Lovgang.kreverKongeligForm",
+       "teorem": "Grunnloven.Lovgang.formkrav"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "82",
@@ -1085,7 +4051,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "545db4fc9fb781c8a016576119fe9f6dc8e126d7dee38d3b97f322863431bfaa"
+   "tekst_sha256": "545db4fc9fb781c8a016576119fe9f6dc8e126d7dee38d3b97f322863431bfaa",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "43768d2c403b85fdb510fe19e1d908bb3ca1918aea5eade72178a64921a3cacf",
+       "status": "standard",
+       "beskrivelse": "Hvilke opplysninger som er nødvendige for regjeringens saker, tas inn som premiss.",
+       "modul": "PunktumC",
+       "premiss": "Grunnloven.PunktumC.Opplysningsbehov.nødvendigForBehandlingen",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "004267c0af16c8d0eb97aea86400cee5050cd6af0057c8080d57cd5e89d2cdb1",
+       "status": "modellert",
+       "beskrivelse": "Statsrådsmedlemmer må ikke gi Stortinget eller dets organer uriktige eller villedende opplysninger.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.bruddPåOpplysningsplikt",
+       "teorem": "Grunnloven.Storting.bruddVedOpplysning"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "83",
@@ -1095,7 +4087,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "c4821c9a386318d8f9ebcf9a82ae7bc62f3c75220e1d5a690f95f38715919c23"
+   "tekst_sha256": "c4821c9a386318d8f9ebcf9a82ae7bc62f3c75220e1d5a690f95f38715919c23",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "c4821c9a386318d8f9ebcf9a82ae7bc62f3c75220e1d5a690f95f38715919c23",
+       "status": "modellert",
+       "beskrivelse": "Stortinget kan be Høyesterett om betenkning om juridiske emner.",
+       "modul": "PunktumC",
+       "definisjon": "Grunnloven.PunktumC.kanBeOmBetenkning",
+       "teorem": "Grunnloven.PunktumC.betenkningFraHøyesterett"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "84",
@@ -1105,7 +4114,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "e6a2b27b7767c584d53f749699adf9b59680dc800f076aae9ba4c6bda77a9c85"
+   "tekst_sha256": "e6a2b27b7767c584d53f749699adf9b59680dc800f076aae9ba4c6bda77a9c85",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "e6a2b27b7767c584d53f749699adf9b59680dc800f076aae9ba4c6bda77a9c85",
+       "status": "modellert",
+       "beskrivelse": "Forhandlingene er åpne og trykkes, med mindre flertallet bestemmer noe annet.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.vedtattUnntak",
+       "teorem": "Grunnloven.Storting.likeStemmerGirIkkeUnntak"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "85",
@@ -1115,7 +4141,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "b5ec8ffe005b0c7adac36a867238b84c335aea3ef793bd36ec6db5c17187ff33"
+   "tekst_sha256": "b5ec8ffe005b0c7adac36a867238b84c335aea3ef793bd36ec6db5c17187ff33",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "b5ec8ffe005b0c7adac36a867238b84c335aea3ef793bd36ec6db5c17187ff33",
+       "status": "modellert",
+       "beskrivelse": "Å adlyde en befaling rettet mot Stortingets frihet og sikkerhet er forræderi.",
+       "modul": "Storting",
+       "definisjon": "Grunnloven.Storting.forræderi",
+       "teorem": "Grunnloven.Storting.beggeFormålKreves"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "86",
@@ -1125,7 +4168,127 @@
    "ledd": 5,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "ed8ff63fbfa316d86f9ac46b5b715f59324e1b92f4353462279fae18b9f5ba8e"
+   "tekst_sha256": "ed8ff63fbfa316d86f9ac46b5b715f59324e1b92f4353462279fae18b9f5ba8e",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "97b2edcbd78a2eedaa4c23f2fbfba77ab60ac729c47f3e31c05a607c754c0835",
+       "status": "modellert",
+       "beskrivelse": "Riksretten dømmer bare i saker Stortinget anlegger mot medlemmer av statsrådet, Høyesterett eller Stortinget for brudd på konstitusjonelle plikter.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.riksrettssak",
+       "teorem": "Grunnloven.Domstoler.bareStortingetAnlegger"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "3160044d28e2e5501f815099497e34e944de2a36922e0144519aaf4dc83c8107",
+       "status": "lov",
+       "beskrivelse": "De nærmere reglene for Stortingets påtale i riksrettssaker er overlatt til lov.",
+       "lov_grunnlag": "Riksrettergangsloven",
+       "henvisning": "TOLKNINGER.md#konstitusjon-riksrett-og-dom"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "5a88214a18a0262609615a40eaf1a3bb29f12e4dd4f6adbc5f9bab1ba2a3b6d2",
+       "status": "modellert",
+       "beskrivelse": "En lovfestet foreldelsesfrist for riksrettstiltale må være minst 15 år.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.gyldigForeldelsesfrist",
+       "teorem": "Grunnloven.Domstoler.fristMonoton"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "fa37a56d8fcb0f60c06538970254a63c777037d57521304c284f5946beb081d2",
+       "status": "modellert",
+       "beskrivelse": "Riksretten har seks stortingsvalgte dommere og de fem eldste faste høyesterettsdommerne, med justitiarius alltid blant dem.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.høyesterettsmedlemmer",
+       "teorem": "Grunnloven.PunktumDEF.justitiariusErMed"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "aeb11a219f70ead25e6949f8534c72db19091d54cb25c5cd7b292dffe1eb0683",
+       "status": "modellert",
+       "beskrivelse": "Stortingets valg av medlemmer og stedfortredere gjelder for en periode på seks år.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.periodeLøper",
+       "teorem": "Grunnloven.PunktumDEF.seksÅrsperiode"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "d716fb5b3c0c367d499f4fa64f30dc107c0fcc32e91cff1bf40b8db9a39ace43",
+       "status": "modellert",
+       "beskrivelse": "Den som sitter i regjeringen eller på Stortinget, er ikke valgbar til Riksretten.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.kanVelgesTilRiksretten",
+       "teorem": "Grunnloven.PunktumDEF.velgbarTilRiksretten"
+      },
+      {
+       "nr": 4,
+       "tekst_sha256": "e332657f7e8b440a158547da930ced02f2ba3a3c661a347e4a66e5872f4d3702",
+       "status": "modellert",
+       "beskrivelse": "Høyesteretts justitiarius leder Riksretten.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.forsete",
+       "teorem": "Grunnloven.PunktumDEF.justitiariusHarForsetet"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "bd941b4467a8a0cb5772a6e776f1791868731c0ff10190d6165e1187ed21008e",
+       "status": "modellert",
+       "beskrivelse": "Et stortingsvalgt medlem som har tatt sete, blir sittende i saken selv om valgperioden løper ut.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.sitterIRiksretten",
+       "teorem": "Grunnloven.Domstoler.fratredenUtenBetydning"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "d6003423277eb0cd119e2a7f80133c78de2a8ea16b41f64bfa1183c8ded37aed",
+       "status": "modellert",
+       "beskrivelse": "En høyesterettsdommer i Riksretten blir sittende i saken selv etter fratreden fra Høyesterett.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.sitterIRiksretten",
+       "teorem": "Grunnloven.Domstoler.fratredenUtenBetydning"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "027ae4af5083131d669bd38fe31f6f1652f1930cd02631390bffd8f85759c01f",
+       "status": "lov",
+       "beskrivelse": "Riksrettens sammensetning og saksbehandling reguleres nærmere i lov.",
+       "lov_grunnlag": "Riksrettergangsloven",
+       "henvisning": "TOLKNINGER.md#konstitusjon-riksrett-og-dom"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "87",
@@ -1135,7 +4298,33 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "51f1b5792f54f0d7b0f99cf48e8666514e296f0f48ddafb1bd41a51e049ea17b"
+   "tekst_sha256": "51f1b5792f54f0d7b0f99cf48e8666514e296f0f48ddafb1bd41a51e049ea17b",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "53d7c9e85ae65a8b96dd9b1695ee0e437c0269936dd7ff1caec4638553f90a57",
+       "status": "modellert",
+       "beskrivelse": "De alminnelige domstolene består av tre typer: Høyesterett, lagmannsrett og tingrett.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.alminneligeDomstoler",
+       "teorem": "Grunnloven.PunktumDEF.treAlminneligeDomstoler"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "7358ef5b9cf1ebcba6242e1282ce5ac5518a3be59ddf6d5c7415640d82bd81e6",
+       "status": "modellert",
+       "beskrivelse": "Hver alminnelig domstol behandler både sivile saker og straffesaker uten skille.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.behandler",
+       "teorem": "Grunnloven.PunktumDEF.beggeSakstyper"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "88",
@@ -1145,7 +4334,71 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "535340562dbee4c64c1f06dfcc1447f911805ac8115830e3d1dd4065ed5ffd89"
+   "tekst_sha256": "535340562dbee4c64c1f06dfcc1447f911805ac8115830e3d1dd4065ed5ffd89",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "ac2b46b94c97052dd820e6c244d10cdda17dab9ea20a941fe222f6e226699695",
+       "status": "modellert",
+       "beskrivelse": "Høyesterett er den eneste domstolen som er siste instans etter Grunnloven.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.sisteInstans",
+       "teorem": "Grunnloven.PunktumDEF.bareHøyesterettErSisteInstans"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "536a082c7e27cc4961807eb95156508b70d4d0794fb6c08ffdf87b868a34b711",
+       "status": "lov",
+       "beskrivelse": "Lov kan begrense adgangen til å få en sak prøvd av Høyesterett.",
+       "lov_grunnlag": "Tvisteloven og straffeprosessloven",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "764c439759b848e104f6523af5ddd48da6a6b5637c39684c5774f067b21ffa6b",
+       "status": "modellert",
+       "beskrivelse": "Høyesterett har én justitiarius og mellom 4 og 21 andre medlemmer.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.gyldigStørrelse",
+       "teorem": "Grunnloven.Domstoler.størrelsesspenn"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "271839037e560b47da3e6183ec81bcf50d84e2c0d668e83e151d1221eca6e2a4",
+       "status": "modellert",
+       "beskrivelse": "Ingen kan utnevnes til Høyesterett før fylte 30 år.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.oppfyllerAlderskrav",
+       "teorem": "Grunnloven.PunktumDEF.aldersgrense30"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "19717f70622a0a5448d9cccf12f686d823c06446fa5223163b34507584545d87",
+       "status": "modellert",
+       "beskrivelse": "En dom fra Høyesterett kan ikke ankes.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.domKanAnkes",
+       "teorem": "Grunnloven.Domstoler.ingenAnkeOverHøyesterettsdom"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "89",
@@ -1155,7 +4408,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "73b6720acb6271daab26abe45c074a25d5e888e851131dfd7c2fe84191eb3fdb"
+   "tekst_sha256": "73b6720acb6271daab26abe45c074a25d5e888e851131dfd7c2fe84191eb3fdb",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "73b6720acb6271daab26abe45c074a25d5e888e851131dfd7c2fe84191eb3fdb",
+       "status": "modellert",
+       "beskrivelse": "Domstolene prøver lover mot Grunnloven og andre myndighetsbeslutninger mot Grunnloven og lovene i saker for dem.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.kanAnvendes",
+       "teorem": "Grunnloven.Domstoler.målestokkSamsvar"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "90",
@@ -1165,7 +4435,47 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "01788c6c58e94ba82a06171ee071f27e063bcda9d313a7f308b11066f34a990a"
+   "tekst_sha256": "01788c6c58e94ba82a06171ee071f27e063bcda9d313a7f308b11066f34a990a",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "69865dced26f55b3daa090a3b81074e783935107e2235c97e1291f9201141614",
+       "status": "modellert",
+       "beskrivelse": "Kongen utnevner dommere, og bare når et uavhengig råd har gitt innstilling.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.utnevnelseskrav",
+       "teorem": "Grunnloven.PunktumDEF.utnevnelseKreverBegge"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "23831818b79e0fc47d2b91375e2bdf632321992a5ccf5cd0a46a646eb6febf48",
+       "status": "lov",
+       "beskrivelse": "Nærmere regler om dommerutnevnelser er overlatt til lov.",
+       "lov_grunnlag": "Domstolloven",
+       "henvisning": "TOLKNINGER.md#dommerutnevnelse-og-saksfordeling"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "13e51f7539cb8b929d9869bb20e4327cf194e52fff51afbc711027531b1ef3d4",
+       "status": "modellert",
+       "beskrivelse": "Dommere under 70 år kan ikke avsettes uten dom eller forflyttes mot sin vilje.",
+       "modul": "Domstoler",
+       "definisjon": "Grunnloven.Domstoler.grunnlovenForbyrAvsetting",
+       "teorem": "Grunnloven.Domstoler.vernTil70"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "91",
@@ -1175,7 +4485,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "e942c48b5ee9b93c1f5de8ee9126a79e2b1f2427674584bb09b777b11c87fcef"
+   "tekst_sha256": "e942c48b5ee9b93c1f5de8ee9126a79e2b1f2427674584bb09b777b11c87fcef",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "e942c48b5ee9b93c1f5de8ee9126a79e2b1f2427674584bb09b777b11c87fcef",
+       "status": "standard",
+       "beskrivelse": "Om administrasjonen av hver domstolstype er uavhengig, vurderes utenfra som premiss.",
+       "modul": "Domstoler",
+       "premiss": "Grunnloven.Domstoler.uavhengigAdministrasjon",
+       "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "92",
@@ -1185,7 +4512,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "b419a6a130cc3817fb56f18a0f902e028b9cf0a2ac1117e01f71311db69096ad"
+   "tekst_sha256": "b419a6a130cc3817fb56f18a0f902e028b9cf0a2ac1117e01f71311db69096ad",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "b419a6a130cc3817fb56f18a0f902e028b9cf0a2ac1117e01f71311db69096ad",
+       "status": "modellert",
+       "beskrivelse": "Rettigheter forankret i Grunnloven eller bindende traktater utløser både respekt- og sikringsplikt.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.myndighetsplikt",
+       "teorem": "Grunnloven.Rettigheter.respektAleneIkkeNok"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "93",
@@ -1195,7 +4539,78 @@
    "ledd": 4,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "54379995a46232a31f66bfd7b20d6f593233968b6e44232f0ad61b86091a25ac"
+   "tekst_sha256": "54379995a46232a31f66bfd7b20d6f593233968b6e44232f0ad61b86091a25ac",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "ae9ff8d5a4e8face27c39909c281c904fe21907b079590bb71d34cad1a129126",
+       "status": "modellert",
+       "beskrivelse": "Retten til liv krever både respekt og beskyttelse fra staten.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.vern93",
+       "teorem": "Grunnloven.Rettigheter.beskyttelseErIkkeRespekt"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "30f2396f4120d6beb1f4645955ff27ca65a526b720b39552d2d4cf46e6f3fbf5",
+       "status": "modellert",
+       "beskrivelse": "Dødsdom er forbudt uavhengig av andre tiltak.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.vern93",
+       "teorem": "Grunnloven.PunktumDEF.dødsdomBryterVernet"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "d0ee3eed7c962fe7cf380d6948cad2e00ce04982491067254b6efee702ca4bbd",
+       "status": "modellert",
+       "beskrivelse": "Tortur og inhuman eller nedverdigende straff og behandling er absolutt forbudt og skal motarbeides.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.mishandling",
+       "teorem": "Grunnloven.PunktumDEF.mishandlingForbudt"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "9468777bca4fa91f83aece5bb955109b369551eedae51d066d89979955b5833e",
+       "status": "modellert",
+       "beskrivelse": "Slaveri og tvangsarbeid er forbudt og skal motarbeides.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.tvang",
+       "teorem": "Grunnloven.PunktumDEF.tvangForbudt"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "fec5e1068800c884807378a0175b1f7b48c48b0c04f54197b2c78743adfdf984",
+       "status": "modellert",
+       "beskrivelse": "Staten skal beskytte livet og aktivt motarbeide de forbudte handlingene.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.vern93",
+       "teorem": "Grunnloven.Rettigheter.vernKreverTiltak"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "94",
@@ -1205,7 +4620,72 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "4b523aeadd229f948981d2cb6b472cfdf4872cb15a4988917108cbedc2e52c99"
+   "tekst_sha256": "4b523aeadd229f948981d2cb6b472cfdf4872cb15a4988917108cbedc2e52c99",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "b2720c98f6c3f035ead6d412ef7d020a68eb6c111fd7a22c83107fa53043dc8a",
+       "status": "modellert",
+       "beskrivelse": "Frihetsberøvelse krever lovhjemmel og lovbestemt fremgangsmåte.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.frihet",
+       "teorem": "Grunnloven.Rettigheter.utenHjemmel"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "586fa9ad2b810c5e31885ad541ba3b29bfd82b1c0209449818d73f382d8d9a12",
+       "status": "standard",
+       "beskrivelse": "Om frihetsberøvelsen er nødvendig og forholdsmessig, gis inn som premiss.",
+       "modul": "Rettigheter",
+       "premiss": "Grunnloven.Rettigheter.Felt.nødvendig",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "cc1724b4f82f8bf26491bf402b7748ccd0b8c87b8cd59c61d81e3c502016ecf4",
+       "status": "standard",
+       "beskrivelse": "Om den pågrepne er fremstilt for domstol snarest mulig, vurderes utenfra.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Domstolsprøving.fremstiltSnarestMulig",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "ca1bcbcad0fd9005c43cc618d583ba8b9368c717299f8ba3fd66d4f0b8593b0b",
+       "status": "standard",
+       "beskrivelse": "Om andre frihetsberøvede kan få prøving uten ugrunnet opphold, vurderes utenfra.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Domstolsprøving.prøvdUtenUgrunnetOpphold",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "844632bc9291e5aa494d79c7744ac4f116f18cd02a5e88d57aa442eb15d9cbfd",
+       "status": "modellert",
+       "beskrivelse": "Den som berøver noen friheten uten at prøven i § 94 er oppfylt, blir ansvarlig overfor vedkommende.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.ansvarForBerøvelse",
+       "teorem": "Grunnloven.PunktumDEF.ansvarUtenHjemmel"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "95",
@@ -1215,7 +4695,57 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "a5903e0c61de18fd4e4b6f2ec0d5a50692672fc481399dc3eab74178230233b4"
+   "tekst_sha256": "a5903e0c61de18fd4e4b6f2ec0d5a50692672fc481399dc3eab74178230233b4",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "614f2822eccf0e3568e67191a06e2ce932f7df7ef2d73536a38c0979d37cfd04",
+       "status": "standard",
+       "beskrivelse": "Om domstolen er uavhengig og upartisk og avgjør saken innen rimelig tid, gis inn som premiss.",
+       "modul": "Rettigheter",
+       "premiss": "Grunnloven.Rettigheter.Felt.rimeligTid",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "707a2bd5a4f13cf3fb746b8845180d763f3ab262bbe9de31e41b8035941991ff",
+       "status": "standard",
+       "beskrivelse": "Om rettergangen er rettferdig og offentlig, gis inn som premiss.",
+       "modul": "Rettigheter",
+       "premiss": "Grunnloven.Rettigheter.Felt.rettferdig",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "da9623eb59d6bf7cbc862630cba094d006fd5723cecc868cd006e9944631f339",
+       "status": "standard",
+       "beskrivelse": "Retten kan lukke møtet bare når partenes privatliv eller sterke hensyn til allmennheten krever det.",
+       "modul": "Rettigheter",
+       "premiss": "Grunnloven.Rettigheter.Felt.allment",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "aa272c424467f95acc01de848979ef1a8305bf7f750983e376f4ae5a0a72e366",
+       "status": "standard",
+       "beskrivelse": "Om staten har sikret at domstoler og dommere er uavhengige og upartiske, vurderes utenfra.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.domstolenesUavhengighet",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "96",
@@ -1225,7 +4755,54 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "b4da7020b5df1da30c0306a56b100c294c0968063c7d4335b506ba3443c17af8"
+   "tekst_sha256": "b4da7020b5df1da30c0306a56b100c294c0968063c7d4335b506ba3443c17af8",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "7a3acd017a0269bdc3aa1fe20d3ee2900c80949c59e1f1724b425732a3a242ac",
+       "status": "modellert",
+       "beskrivelse": "Domfellelse krever lovhjemmel, og straff krever dom.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.straffekrav",
+       "teorem": "Grunnloven.Rettigheter.straffKreverHjemmel"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "68ce475ccc9bc5e62a560db5ec7b58a2a2424c2990d068fcc3ace0b910e5f164",
+       "status": "modellert",
+       "beskrivelse": "Den som ikke er bevist skyldig etter loven, skal anses som uskyldig.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.straffekrav",
+       "teorem": "Grunnloven.Rettigheter.domErIkkeBevispremiss"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "0427ac4e9680afd2ee69be595940f8bcb230bb098951a2fcc37739a4d719b1f8",
+       "status": "modellert",
+       "beskrivelse": "Dom på avståelse av fast eiendom eller hele formuen krever tilknytning til en straffbar handling.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.avståelseForbudt",
+       "teorem": "Grunnloven.Rettigheter.utenTilknytning"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "97",
@@ -1235,7 +4812,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "212d702526be83c7183078c47af5f756d442a6303e9281041ab16a6963e37fe9"
+   "tekst_sha256": "212d702526be83c7183078c47af5f756d442a6303e9281041ab16a6963e37fe9",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "212d702526be83c7183078c47af5f756d442a6303e9281041ab16a6963e37fe9",
+       "status": "modellert",
+       "beskrivelse": "En lov med forbudt tilbakevirkning kan ikke anvendes.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.tilbakevirkning",
+       "teorem": "Grunnloven.Rettigheter.tilbakevirkningHindrerAnvendelse"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "98",
@@ -1245,7 +4839,39 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "99501da69eb65c34775d533f3429434f51d2727438c6f7201932393cee773298"
+   "tekst_sha256": "99501da69eb65c34775d533f3429434f51d2727438c6f7201932393cee773298",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "b05b82089d7acf8955e7389f191cba83d6e0e721139b3e0eada3a4bca6bd028e",
+       "status": "standard",
+       "beskrivelse": "Om loven anvendes likt overfor hver person, gis inn som premiss.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.LikhetForLoven.likAnvendt",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "b219c7b7cee208e8ffdc6b58c994adee589ecb9a79af2eb3f16ee5b839edef47",
+       "status": "standard",
+       "beskrivelse": "Forskjellsbehandling må være saklig og forholdsmessig, vurdert utenfra.",
+       "modul": "Rettigheter",
+       "premiss": "Grunnloven.Rettigheter.likebehandling",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "99",
@@ -1266,7 +4892,137 @@
    "ledd": 6,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "70ca2eb7b8810b8d4cfcb774668d71b1e1baa55e1dd313b2445daf9f0b084163"
+   "tekst_sha256": "70ca2eb7b8810b8d4cfcb774668d71b1e1baa55e1dd313b2445daf9f0b084163",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "5dd89b3865d0f94959a4778c119b5ed622e01493bc7dc3649a1a8ee8f5452c71",
+       "status": "standard",
+       "beskrivelse": "Ytringsfriheten er et grunnprinsipp som inngrep prøves mot med åpne vurderinger.",
+       "modul": "Rettigheter",
+       "premiss": "Grunnloven.Rettigheter.ytring",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "8826ed441968e90735eca85846228c36651095c2783e1a52927699af1fbcc59d",
+       "status": "standard",
+       "beskrivelse": "Rettslig ansvar for ytringer må kunne forsvares mot begrunnelsene for ytringsfriheten, vurdert utenfra.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Ytringsansvar.forsvarligMotBegrunnelsene",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "0b2cfc212bc00d9ad61d12729c0973842e1d9ff5eef0f368f9b52af23bfba6f5",
+       "status": "modellert",
+       "beskrivelse": "Rettslig ansvar for ytringer krever i tillegg grunnlag i lov.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.ansvarTillatt",
+       "teorem": "Grunnloven.PunktumDEF.ansvarKreverLov"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "4dbf21cb54493a9a540418ada09ae22512c5988b688e342c181d294c3f8fa342",
+       "status": "modellert",
+       "beskrivelse": "Frimodige ytringer er tillatt for enhver, og et inngrep uten lovgrunnlag består ikke.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.ytring",
+       "teorem": "Grunnloven.Rettigheter.utenHjemmel"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "7648ced6bef60596011ed9765544e33c1cf4c4c7f6696b65d243e2e78abc4e86",
+       "status": "standard",
+       "beskrivelse": "Grenser for frimodige ytringer krever klart definerte grenser og særlig tungtveiende hensyn, vurdert utenfra.",
+       "modul": "Rettigheter",
+       "premiss": "Grunnloven.Rettigheter.Felt.tungtveiende",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "9492ed9d8ccd01ee3944343d94c2a47a71edeec897fd6176b054b6a096270af6",
+       "status": "modellert",
+       "beskrivelse": "Forhåndssensur er bare mulig når den trengs for å verne barn og unge mot skadelige levende bilder.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.inngrepsvilkår",
+       "teorem": "Grunnloven.Rettigheter.hjemmelAleneIkkeNok"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "2cc706f96af1eeafabfe04a2b12ee06a8e9e346b4799f1fb28da4699e42db722",
+       "status": "modellert",
+       "beskrivelse": "Brevsensur er utelukket utenfor anstalter.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.brevvilkår",
+       "teorem": "Grunnloven.Vern.utenforAnstalt"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "cdbe73b859e2c7d2d0a7a18f83e0c29ab625dd6289db08e6e05dc58ce667669a",
+       "status": "modellert",
+       "beskrivelse": "Innsyn i offentlige dokumenter og adgang til rettsmøter og møter i folkevalgte organer er utgangspunktet.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.innsynsrett",
+       "teorem": "Grunnloven.PunktumDEF.innsynSomUtgangspunkt"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "9f8948d88572398343136e7d5f56bed7bd1c72dca60a631f2958b50d44f46c3f",
+       "status": "lov",
+       "beskrivelse": "Begrensninger i innsynsretten må fastsettes i lov ut fra personvern eller andre tungtveiende grunner.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.innsynsrett",
+       "teorem": "Grunnloven.PunktumDEF.begrensningKreverGrunnOgLov",
+       "lov_grunnlag": "Offentleglova og domstolloven",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "9bb63d8ff82feabaf12d9f4e19ce6550c9e20b82836c5b2e7f0351e2fc18afe4",
+       "status": "standard",
+       "beskrivelse": "Om staten tilrettelegger for et åpent og opplyst offentlig ordskifte, vurderes utenfra.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.åpenOffentligSamtale",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "101",
@@ -1276,7 +5032,39 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "aa16ad6d0aa79056dab2aa4652f7575255588db977c6c73d044ddef12779c77d"
+   "tekst_sha256": "aa16ad6d0aa79056dab2aa4652f7575255588db977c6c73d044ddef12779c77d",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "b1208a4c6e9dc6f63642565fae638f115e571fd0bca00f1c776c86b0519afff8",
+       "status": "modellert",
+       "beskrivelse": "Retten til å stifte, gå inn i og forlate foreninger gjelder alle foreningstyper.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.omfattetForening",
+       "teorem": "Grunnloven.Vern.utmeldingLikeVernet"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "52bbd7a3536fc79459eb30532633000149ba13f6d052b24907e9446a9495804d",
+       "status": "modellert",
+       "beskrivelse": "Bare fredelige møter og demonstrasjoner er vernet.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.omfattetForsamling",
+       "teorem": "Grunnloven.Vern.voldeligIkkeVernet"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "102",
@@ -1286,7 +5074,48 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "c87a4c5917a88235184b8c98bd37b5efc167ed0b8fe4ffc645806e8957eb6459"
+   "tekst_sha256": "c87a4c5917a88235184b8c98bd37b5efc167ed0b8fe4ffc645806e8957eb6459",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "77a8da2afc8e30fe1156c652b48f6519cfe453e99964bddaa10e3a277a5194f8",
+       "status": "standard",
+       "beskrivelse": "Om respekten for privatliv, familieliv, hjem og kommunikasjon er ivaretatt, vurderes utenfra.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Privatlivsinngrep.respektIvaretatt",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "7c79ea3a0885eda23e6c761b795f123c71b2586b1fc1368b8df6386d7cea2a65",
+       "status": "modellert",
+       "beskrivelse": "Husransakelse er forbudt utenfor kriminelle tilfeller.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.husransakelseTillatt",
+       "teorem": "Grunnloven.Vern.husransakelseUtenKriminaltilfelle"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "4f52d3a37f6fb87c56b13dd9d02d2167cf2ae5933da084337a63b568c6f1dc28",
+       "status": "standard",
+       "beskrivelse": "Om staten verner den personlige integriteten, vurderes utenfra.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.personligIntegritet",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "103",
@@ -1307,7 +5136,72 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "713e3567cba2868183c479df6348587c5225b3b107aa279a29f4add5b0d45ca3"
+   "tekst_sha256": "713e3567cba2868183c479df6348587c5225b3b107aa279a29f4add5b0d45ca3",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "d409b2b7c4eee1489174baa22a310a45dc7f91485435c500eef34d6f7f95af30",
+       "status": "standard",
+       "beskrivelse": "Om barnets menneskeverd respekteres, gis inn som premiss.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Barnevern.menneskeverdRespektert",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "2ed155447754cb7fbdac45fd58fa86ed8331b1cbdc1e2ab6da69c0adb25fdcf2",
+       "status": "modellert",
+       "beskrivelse": "Barn har rett til å bli hørt i egne saker, og meningen skal vektlegges etter alder og utvikling.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.vurder104",
+       "teorem": "Grunnloven.Vern.hørtErIkkeNok"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "6d85eb39a35d68a4fc458fb0aa30219289f8cfdc967b41170aba6e04c3669fc5",
+       "status": "standard",
+       "beskrivelse": "Om barnets beste er et grunnleggende hensyn i avgjørelsen, gis inn som premiss.",
+       "modul": "Vern",
+       "premiss": "Grunnloven.Vern.Barnesak.barnetsBesteGrunnleggende",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "8b9d2c554fa8749081a250158fc50966f583172ca4fc72fbd6f213e1ece828e0",
+       "status": "standard",
+       "beskrivelse": "Om barnets personlige integritet er vernet, gis inn som premiss.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Barnevern.integritetVernet",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "e624c9107358f1648ae4fb6b4d410e867091f7629988de35c803fa2e8d809575",
+       "status": "standard",
+       "beskrivelse": "Om staten tilrettelegger for barnets utvikling og nødvendige trygghet, vurderes utenfra.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.barnetsUtvikling",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "105",
@@ -1317,7 +5211,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "4b979f827b56c9e440c474b60a73e8a952c73ba114a635976797dc781917b9fc"
+   "tekst_sha256": "4b979f827b56c9e440c474b60a73e8a952c73ba114a635976797dc781917b9fc",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "4b979f827b56c9e440c474b60a73e8a952c73ba114a635976797dc781917b9fc",
+       "status": "modellert",
+       "beskrivelse": "Avståelse til offentlig bruk når statens tarv krever det, gir krav på full erstatning fra statskassen.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.oppfylt105",
+       "teorem": "Grunnloven.Vern.delvisErstatningErBrudd"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "106",
@@ -1327,7 +5238,48 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "a312daa89255482460dc148170628c4bc909faab1c08e7be471a6a3dc6dcf021"
+   "tekst_sha256": "a312daa89255482460dc148170628c4bc909faab1c08e7be471a6a3dc6dcf021",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "e265ffcb52c3b750cd9500f719f6ec879df4077a108ac6779ce4b3fa668ea9e2",
+       "status": "modellert",
+       "beskrivelse": "Den som har lovlig opphold i riket, kan bevege seg fritt og velge bosted.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.rettTilBevegelse",
+       "teorem": "Grunnloven.Vern.sammePersonkrets"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "eab9aa5390886bcc68260bca52f07b71ce80ba830474f7f89f101cff9e1a601d",
+       "status": "modellert",
+       "beskrivelse": "Utreise kan bare nektes når det er nødvendig for rettsforfølgning eller verneplikt.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.nektUtreiseTillatt",
+       "teorem": "Grunnloven.Vern.grunnUtenNødvendighet"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "f6845a7354ee68eb27b66bbe489eb69e8f0ef922c51d29b6e989654c0fd4746d",
+       "status": "modellert",
+       "beskrivelse": "Norske statsborgere kan aldri nektes innreise.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.nektInnreiseTillatt",
+       "teorem": "Grunnloven.Vern.statsborgerAlltidInn"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "107",
@@ -1348,7 +5300,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "324be32c3a2cd82beed14081a7c41e303ad8ddb95605725e8b513bd996e638c1"
+   "tekst_sha256": "324be32c3a2cd82beed14081a7c41e303ad8ddb95605725e8b513bd996e638c1",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "324be32c3a2cd82beed14081a7c41e303ad8ddb95605725e8b513bd996e638c1",
+       "status": "standard",
+       "beskrivelse": "Om staten legger til rette for samisk språk, kultur og samfunnsliv, vurderes utenfra for hvert område.",
+       "modul": "Vern",
+       "premiss": "Grunnloven.Vern.dekker108",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "109",
@@ -1358,7 +5327,57 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "4557f057873a55e0797170816a084bc63e85dae594daca209cd725b39572da75"
+   "tekst_sha256": "4557f057873a55e0797170816a084bc63e85dae594daca209cd725b39572da75",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "1a03830513a2e93ea306b590e8c0d9fa5d201fe99869fc198eb6b8ed4905f526",
+       "status": "modellert",
+       "beskrivelse": "Retten til utdannelse gjelder enhver, ikke bare barn.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.normer",
+       "teorem": "Grunnloven.Vern.utdannelseOgsåForVoksne"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "dd95ac598643665f8488e78777215ac7e9163042a0ae35e04636e1ca3a814c1b",
+       "status": "modellert",
+       "beskrivelse": "Barn har rett til grunnleggende opplæring.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.rettTilGrunnleggendeOpplæring",
+       "teorem": "Grunnloven.PunktumDEF.grunnleggendeOpplæringForBarn"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "c9bbd57d1ea36c0ec5f3cb0ed227090967d0574a752f0c403e1cc8d7ff62ce32",
+       "status": "standard",
+       "beskrivelse": "Om opplæringen ivaretar evner og behov og fremmer de angitte verdiene, vurderes utenfra.",
+       "modul": "PunktumDEF",
+       "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.opplæringensInnhold",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "ee1812fea8511127f1a86bbe460bbb87db783a5ac4afed720bab30dd2022581f",
+       "status": "modellert",
+       "beskrivelse": "Like kvalifiserte søkere skal ha samme sjanse til opptak i høyere utdanning.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.likeKvalifisert",
+       "teorem": "Grunnloven.Vern.likeKvalifiserteLikePoeng"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "110",
@@ -1368,7 +5387,50 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "734fceb948808d3200552eb38304bf3234cfce54b610c6f6455e8bb86c28eb44"
+   "tekst_sha256": "734fceb948808d3200552eb38304bf3234cfce54b610c6f6455e8bb86c28eb44",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "40efb05b4bb47013d01ae06ecbcab3d31903c0201882ee25b796d204d91127d8",
+       "status": "standard",
+       "beskrivelse": "Om staten legger til rette for arbeid eller næring for arbeidsdyktige, vurderes utenfra.",
+       "modul": "Vern",
+       "premiss": "Grunnloven.Vern.Livsopphold.lagtTilRette",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "080fd729dd3656c2402eb193ec0ee28e84e0b9a4a67e86326478b4e2aa4ffe9f",
+       "status": "modellert",
+       "beskrivelse": "Den som ikke kan sørge for eget livsopphold, har rett til offentlig støtte.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.rettTilStøtte",
+       "teorem": "Grunnloven.Vern.støttevilkår"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "189fb8d30880d0be47e22c2bf8165701a6d57b3336fcc654fe02a1adac5c4414",
+       "status": "lov",
+       "beskrivelse": "De ansattes rett til medbestemmelse på egen arbeidsplass reguleres nærmere i lov.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.normer",
+       "teorem": "Grunnloven.Vern.medbestemmelseVedLov",
+       "lov_grunnlag": "Arbeidsmiljøloven",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "111",
@@ -1389,7 +5451,63 @@
    "ledd": 3,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "ced37f5862908a890ca5e6516b8fa61c64cccfc3e6b6cfd0f9b0ac8da6047a52"
+   "tekst_sha256": "ced37f5862908a890ca5e6516b8fa61c64cccfc3e6b6cfd0f9b0ac8da6047a52",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "7e9332028c17d1b8d315b6a9b9fc0c872d1b455d7db1fa5f92a7cb2e33a5abbd",
+       "status": "standard",
+       "beskrivelse": "Om miljøet sikrer helsen og naturens produksjonsevne og artsmangfold blir bevart, vurderes utenfra.",
+       "modul": "Vern",
+       "premiss": "Grunnloven.Vern.miljøvilkår",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "b00e0be02dbef62b5476d390f30c1158ec63893fc849210fefc5b4e2c605e791",
+       "status": "modellert",
+       "beskrivelse": "En disponering som ikke ivaretar etterslekten, bryter kravet til langsiktig og allsidig forvaltning.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.vurder112",
+       "teorem": "Grunnloven.Vern.utenEtterslektenBrudd"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "9d632755a770fca8935bd72bd65c65f0561748b5d5019684a00c402af78baf17",
+       "status": "modellert",
+       "beskrivelse": "Borgerne kan kreve kunnskap om miljøtilstanden og om virkningene av inngrep, både planlagte og gjennomførte.",
+       "modul": "Vern",
+       "definisjon": "Grunnloven.Vern.rettTilKunnskap",
+       "teorem": "Grunnloven.Vern.kunnskapFørOgEtter"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "fea8b4a7e72dea68a0461efbb515e0b7144c99cbc4dfd684ca45da81422b427d",
+       "status": "standard",
+       "beskrivelse": "Om statens tiltak gjennomfører miljøgrunnsetningene, vurderes utenfra.",
+       "modul": "Vern",
+       "premiss": "Grunnloven.Vern.oppfyltTiltaksplikt",
+       "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "113",
@@ -1399,7 +5517,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "993d66eb597470f68d231616a360c9bbfa773bcbda937fda6db815fdb7101d7b"
+   "tekst_sha256": "993d66eb597470f68d231616a360c9bbfa773bcbda937fda6db815fdb7101d7b",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "993d66eb597470f68d231616a360c9bbfa773bcbda937fda6db815fdb7101d7b",
+       "status": "modellert",
+       "beskrivelse": "Når myndighetene griper inn overfor den enkelte, kreves lovgrunnlag.",
+       "modul": "Rettigheter",
+       "definisjon": "Grunnloven.Rettigheter.vurder113",
+       "teorem": "Grunnloven.Rettigheter.virkeområde113"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "114",
@@ -1409,7 +5544,70 @@
    "ledd": 2,
    "listepunkter": 4,
    "fotnoter": 1,
-   "tekst_sha256": "2cae7e8d4a20661d93d358010c14556d4c4c33373c82ae2f0cbff06ba2042e25"
+   "tekst_sha256": "2cae7e8d4a20661d93d358010c14556d4c4c33373c82ae2f0cbff06ba2042e25",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 4,
+     "punktum": [
+      {
+       "nr": 1,
+       "bokstav": "a",
+       "tekst_sha256": "6388b338d15094ca0a211d8493681c07a2b7c8661d874d36c19b6fb3d6340917",
+       "status": "modellert",
+       "beskrivelse": "Norsk borger som taler språket og er født i riket av norske foreldre, kan utnevnes til embete.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.embetskrav",
+       "teorem": "Grunnloven.PunktumDEF.fødtIRiketAvNorske"
+      },
+      {
+       "nr": 2,
+       "bokstav": "b",
+       "tekst_sha256": "09d92ca2b417e7bbe2d7cb7eb3b18c4f5feb6b8a048cf7a648c4e2d7942f04fc",
+       "status": "modellert",
+       "beskrivelse": "Norsk borger som taler språket og er født i utlandet av foreldre som bare var norske, kan utnevnes.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.embetskrav",
+       "teorem": "Grunnloven.PunktumDEF.fødtUtenlandsAvNorske"
+      },
+      {
+       "nr": 3,
+       "bokstav": "c",
+       "tekst_sha256": "af0ce7f7036183bb9f287c0e8097b82af315e97c2cb7cd4a9dac062afd62e127",
+       "status": "modellert",
+       "beskrivelse": "Norsk borger som taler språket og har ti års opphold i riket, kan utnevnes.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.embetskrav",
+       "teorem": "Grunnloven.Riket.oppholdSomEnesteTilknytning"
+      },
+      {
+       "nr": 4,
+       "bokstav": "d",
+       "tekst_sha256": "1810ab392cf2daff152792bb8fa6389b904ea6cf11c8e72592ef12923e2e8926",
+       "status": "modellert",
+       "beskrivelse": "Norsk borger som taler språket og er naturalisert av Stortinget, kan utnevnes.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.embetskrav",
+       "teorem": "Grunnloven.PunktumDEF.naturalisertAvStortinget"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "3c5f0f6515ebb631035882deac83def35148206834d9c484e43a6e7f10089f50",
+       "status": "modellert",
+       "beskrivelse": "Lærere ved universitet og lærde skoler, leger og konsuler i utlandet er unntatt fra kravene.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.embetskrav",
+       "teorem": "Grunnloven.Riket.unntakFraAlleKrav"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "115",
@@ -1419,7 +5617,48 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "4714e6b3e640af34a5a46765bbbdcd20f185d368851b7e208481b5d99be3f481"
+   "tekst_sha256": "4714e6b3e640af34a5a46765bbbdcd20f185d368851b7e208481b5d99be3f481",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "5739b967cd7803d34f1ef39509d91e452e7a53c3a0baa1e6cce8e41e03d2bc1e",
+       "status": "modellert",
+       "beskrivelse": "Myndighetsoverføring til en internasjonal organisasjon krever formål, avgrensning og tre fjerdedels flertall, og aldri endringsmyndighet.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.overføring",
+       "teorem": "Grunnloven.Riket.ingenEndringsmyndighet"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "d36865af990101cca54e7793f99091f7e19272a865d8d489e9e17eb7a7e98304",
+       "status": "modellert",
+       "beskrivelse": "Ved samtykke etter § 115 må minst to tredjedeler av Stortinget være til stede.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.tallkrav115",
+       "teorem": "Grunnloven.PunktumDEF.oppmøte115"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "9199b4490a8568e219fb869eb3a0ee1023703b5c78534cfb8bdaca1e6a7c5ee9",
+       "status": "modellert",
+       "beskrivelse": "Deltakelse der beslutningene bare virker folkerettslig for Norge, faller utenfor § 115.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.overføring",
+       "teorem": "Grunnloven.Riket.utenfor115"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "116",
@@ -1429,7 +5668,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "f23de575c7cc1f05172cc073c0779a1d023682fd07889d4537ba1b4e5aefe571"
+   "tekst_sha256": "f23de575c7cc1f05172cc073c0779a1d023682fd07889d4537ba1b4e5aefe571",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "f23de575c7cc1f05172cc073c0779a1d023682fd07889d4537ba1b4e5aefe571",
+       "status": "modellert",
+       "beskrivelse": "Eiendom som tilhører en mild stiftelse, skal bare brukes til gagn for den stiftelsen.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.stiftelsesbruk",
+       "teorem": "Grunnloven.Riket.annenStiftelseIkkeNok"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "117",
@@ -1439,7 +5695,32 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "a93bf53009e85f2db78615ce183e4cc8abc6e832b7111239ffdacb0a0984554a"
+   "tekst_sha256": "a93bf53009e85f2db78615ce183e4cc8abc6e832b7111239ffdacb0a0984554a",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "6b8fb556050609c582a73877ee5b1ea136a80c7d9020ffc3a30e4f97d7859f19",
+       "status": "modellert",
+       "beskrivelse": "Både odelsretten og åsetesretten må bestå.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.vern",
+       "teorem": "Grunnloven.Riket.énOpphevelseNok"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "037195929dfb96a7fdfdb68ea13d1f21e359742d5a83e3e3437a36ab7574c489",
+       "status": "lov",
+       "beskrivelse": "Vilkårene for odels- og åsetesretten er overlatt til Stortinget som lovgiver.",
+       "lov_grunnlag": "Odelsloven",
+       "henvisning": "TOLKNINGER.md#stiftelser-odel-og-eiendomsformer"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "118",
@@ -1449,7 +5730,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "b758344b816021a5337f1b41a1d47ab24d093d765cce214f96705eb00626a5ba"
+   "tekst_sha256": "b758344b816021a5337f1b41a1d47ab24d093d765cce214f96705eb00626a5ba",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "b758344b816021a5337f1b41a1d47ab24d093d765cce214f96705eb00626a5ba",
+       "status": "modellert",
+       "beskrivelse": "Det kan ikke lenger opprettes adelige len eller bundne familiegods som grevskap, baroni, stamhus eller fideikommiss.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.forbudtNyopprettelse",
+       "teorem": "Grunnloven.Riket.bareSenereOpprettelse"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "119",
@@ -1459,7 +5757,38 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "944b9879d58373bcda6e5cfae64c7578a1b0d3205809dd131c1e955e76dc6411"
+   "tekst_sha256": "944b9879d58373bcda6e5cfae64c7578a1b0d3205809dd131c1e955e76dc6411",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "aa78ce4552d8769dec81db250e6eb60847f5c00edde9961217bd895ec0dae34d",
+       "status": "modellert",
+       "beskrivelse": "Plikten til å verne om landet er lik, uansett fødsel og formue.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.likPlikt",
+       "teorem": "Grunnloven.Riket.pliktForSammeVilkår"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "dde4bddc8a1cfa7992d45bea3eab460947a039009cbde4f947201a8a4713f9f2",
+       "status": "lov",
+       "beskrivelse": "Anvendelsen og begrensningene av verneplikten fastsettes i lov.",
+       "lov_grunnlag": "Forsvarsloven",
+       "henvisning": "TOLKNINGER.md#forsvarsplikt-flagg-og-sentralbank"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "120",
@@ -1469,7 +5798,26 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "dd36501ca8b0eff7f3cbb397c5de791a2baae0367dbe5efd420354975b84d66a"
+   "tekst_sha256": "dd36501ca8b0eff7f3cbb397c5de791a2baae0367dbe5efd420354975b84d66a",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "dd36501ca8b0eff7f3cbb397c5de791a2baae0367dbe5efd420354975b84d66a",
+       "status": "lov",
+       "beskrivelse": "Flaggets form og farger fastsettes i lov.",
+       "modul": "Riket",
+       "definisjon": "Grunnloven.Riket.flaggkrav",
+       "teorem": "Grunnloven.Riket.bareFargerIkkeNok",
+       "lov_grunnlag": "Flaggloven",
+       "henvisning": "TOLKNINGER.md#forsvarsplikt-flagg-og-sentralbank"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "120 a",
@@ -1479,7 +5827,24 @@
    "ledd": 1,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "852e5cffd2fb1b681cb6b0df5c88b81a5f3c5f588d1b0785df3203593a291f9f"
+   "tekst_sha256": "852e5cffd2fb1b681cb6b0df5c88b81a5f3c5f588d1b0785df3203593a291f9f",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "852e5cffd2fb1b681cb6b0df5c88b81a5f3c5f588d1b0785df3203593a291f9f",
+       "status": "modellert",
+       "beskrivelse": "Norges Bank er den eneste institusjonen som er landets sentralbank.",
+       "modul": "PunktumDEF",
+       "definisjon": "Grunnloven.PunktumDEF.erSentralbank",
+       "teorem": "Grunnloven.PunktumDEF.bareNorgesBank"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "121",
@@ -1489,7 +5854,57 @@
    "ledd": 2,
    "listepunkter": 0,
    "fotnoter": 1,
-   "tekst_sha256": "ffc9ea23cb6c39197a34b02209599e2fcc99da85aff0b211e5fd12228d558d46"
+   "tekst_sha256": "ffc9ea23cb6c39197a34b02209599e2fcc99da85aff0b211e5fd12228d558d46",
+   "ledd_liste": [
+    {
+     "nr": 1,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "5c8f4f7c530e69e250cee892469d1a2d0836f83dece9f9301cd2d0a721361fbc",
+       "status": "modellert",
+       "beskrivelse": "Et grunnlovsforslag må fremsettes på ett av de tre første stortingene etter et valg og offentliggjøres trykt.",
+       "modul": "Grunnlovsendring",
+       "definisjon": "Grunnloven.tidskrav",
+       "teorem": "Grunnloven.PunktumDEF.forslagInnenTreStorting"
+      },
+      {
+       "nr": 2,
+       "tekst_sha256": "cd28f6a4a72df383f445612974b72f6b83717df170eb6be4f4ac0a61ca87f5b6",
+       "status": "modellert",
+       "beskrivelse": "Vedtak om forslaget hører til ett av de tre første stortingene etter neste valg.",
+       "modul": "Grunnlovsendring",
+       "definisjon": "Grunnloven.tidskrav",
+       "teorem": "Grunnloven.PunktumDEF.vedtakEtterNesteValg"
+      },
+      {
+       "nr": 3,
+       "tekst_sha256": "1f2791f73a81071e0b6a19147261d3cbafebd7335e97cd7d397536e85265e31a",
+       "status": "standard",
+       "beskrivelse": "Om endringen er forenlig med Grunnlovens prinsipper og ånd, gis inn som premiss; totredjedelskravet prøves i tallkrav.",
+       "modul": "Grunnlovsendring",
+       "premiss": "Grunnloven.Endringssak.bevarerGrunnlovensÅnd",
+       "henvisning": "TOLKNINGER.md#selvendring-av--121"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "listepunkter": 0,
+     "punktum": [
+      {
+       "nr": 1,
+       "tekst_sha256": "859a3c00db5fee120496bd69ff5f599af5299f36d01bcfc9f7a0b010a0cec02c",
+       "status": "modellert",
+       "beskrivelse": "Et vedtatt grunnlovsforslag skal underskrives av presidenten og sekretæren og oversendes Kongen for kunngjøring.",
+       "modul": "Grunnlovsendring",
+       "definisjon": "Grunnloven.Endringssak.fulgtOpp",
+       "teorem": "Grunnloven.kunngjøringeneErUavhengige"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -287,6 +287,11 @@ og finne både demonstrasjonen og Lean-filen for § 121.
 - Alle 110 gjeldende paragrafer har en valgt definisjon. Det er 106 ulike
   definisjoner. §§ 49, 55 og 58 deler `gjennomført`. § 51 har en egen
   kontroll av lovgrunnlaget. Se [gjennomgangen av premissene](GJENNOMGANG.md).
+- Alle 209 ledd og 323 punktum/bokstavpunkter har status i
+  [inventaret](kilder/grunnloven_inventar.json) og i
+  [paragrafoversikten](nettside/oversikt.html): 250 formelt modellert (med
+  Lean-definisjon og teorem), 28 delegert til lov og 45 åpne rettslige
+  standarder (med typet premiss i Lean og henvisning til tolkningsnotatene).
 - «Med valgt bevis» viser 103 paragrafer med til sammen 101 ulike teoremer.
   Eksempelvis gjelder `utenHjemmel` både frihetsberøvelse og ytringer.
   Utvalget er ikke uttømmende. Et bevis kan gjelde bare ett grensetilfelle.
@@ -346,14 +351,20 @@ den lokale HTML-kopien finnes. Du trenger Node.js og Python 3.9 eller nyere.
 Prosjektet har ingen avhengigheter utenfor Lean. En ren klone uten
 Lovdata-kopien bygger og består kontrollen. Da hoppes bare kildekontrollen over.
 
-[Dekningskontrollen](tester/Dekning.lean) leser det kompilerte biblioteket.
+[Dekningskontrollen](tester/Dekning.lean) leser det kompilerte biblioteket og
+[grunnlovsinventaret](kilder/grunnloven_inventar.json).
 Den avviser egne aksiomer og avhengigheter utenfor `propext`, `Classical.choice`
-og `Quot.sound` blant aksiomene som brukes av definisjoner og teoremer.
+og `Quot.sound` blant aksiomene som brukes av definisjoner og teoremer, og den
+feiler hvis et punktum mangler status eller viser til et Lean-navn eller en
+typet premiss som ikke finnes.
 For hvert valgt bevis kontrollerer [testprogrammet](tester/kontroller.cjs)
 at utsagnet viser til den valgte definisjonen direkte eller via andre
-definisjoner i samme modul. Paragrafkoblingen vurderes manuelt.
+definisjoner i samme modul, og kjører negative tester som bekrefter at
+dekningstesten avviser manglende status og ukjente Lean-navn. Paragrafkoblingen vurderes manuelt.
 Vedlikehold utvalget i `MODELLER` i [lag_oversikt.py](kilder/lag_oversikt.py)
-og kjør `python -I kilder/lag_oversikt.py` etter endringer.
+og punktumdekningen i [punktum_dekning.json](kilder/punktum_dekning.json),
+og kjør `python -I kilder/lag_grunnlovsinventar.py kilder/grunnloven_lovdata.html`
+og `python -I kilder/lag_oversikt.py` etter endringer.
 
 ### Valgfri nettleserkontroll
 

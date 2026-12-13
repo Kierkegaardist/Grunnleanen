@@ -24,3 +24,6 @@ import Grunnloven.Dommerbytte
 import Grunnloven.Dommervalg
 import Grunnloven.Dommerkrav
 import Grunnloven.Riksrettsvern
+import Grunnloven.PunktumAB
+import Grunnloven.PunktumC
+import Grunnloven.PunktumDEF

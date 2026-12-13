@@ -4,6 +4,10 @@
 
   var D = GRUNNLOV_DATA;
   var STATUS = { g: "Gjeldende", o: "Opphevet", t: "Tom" };
+  // Dekningsstatus per punktum (milepæl 3).
+  var PKT = { m: "Formelt modellert", l: "Delegert til lov", s: "Åpen rettslig standard" };
+  var PKT_KORT = { m: "modellert", l: "lov", s: "standard" };
+  var PUNKTUM = D.punktum || {};
   var SIDENAVN = { "selvendring.html": "forsøket med selvendring", "valg.html": "valgsiden", "votering.html": "grunnlovsvoteringen", "lovgang.html": "lovgangen", "statsrad.html": "statsrådet", "arv.html": "arvefølgesiden" };
   function sidenavn(side) {
     if (side.startsWith("rettigheter.html#")) return "rettighetssiden";
@@ -27,6 +31,18 @@
   function ankerId(suffiks) { return "p-" + suffiks; }
   function lovdata(suffiks) { return D.kilde.url + "/%C2%A7" + suffiks; }
   function normaliser(s) { return s.toLowerCase().replace(/§/g, "").replace(/\s+/g, " ").trim(); }
+  // Kort Lean-navn: «Grunnloven.Riket.statsformkrav» blir «statsformkrav».
+  function kortNavn(navn) { var d = navn.split("."); return d.length > 2 ? d.slice(2).join(".") : navn; }
+  function filnavn(sti) { return sti.split("/").pop().split("#")[0]; }
+
+  // Ett punktum fra data.js: [nr, bokstav, kode, beskrivelse, ...felt etter kode].
+  function lesPunktum(r) {
+    var p = { nr: r[0], bokstav: r[1], kode: r[2], tekst: r[3] };
+    if (p.kode === "m") { p.fil = r[4]; p.def = r[5]; p.thm = r[6]; }
+    else if (p.kode === "l") { p.lov = r[4]; p.henv = r[5]; p.fil = r[6] || ""; p.def = r[7] || ""; p.thm = r[8] || ""; }
+    else { p.premiss = r[4]; p.fil = r[5]; p.henv = r[6]; }
+    return p;
+  }
 
   var kapittelNavn = {};
   D.kapitler.forEach(function (k) { kapittelNavn[k[0]] = k[1]; });
@@ -35,18 +51,29 @@
   var paragrafer = D.paragrafer.map(function (r) {
     var p = { id: r[0], kap: r[1], status: r[2], ledd: r[3], liste: r[4], suffiks: r[5],
               merknad: r[6] || "", flyttet: r[7] || "", modell: D.modeller[r[0]] || null };
+    p.punktum = (PUNKTUM[p.id] || []).map(function (ledd) { return ledd.map(lesPunktum); });
+    p.antall = { m: 0, l: 0, s: 0 };
+    var pktSok = [];
+    p.punktum.forEach(function (ledd) {
+      ledd.forEach(function (q) {
+        p.antall[q.kode]++;
+        pktSok.push(PKT[q.kode], q.tekst, q.lov || "", q.premiss || "", q.def || "", q.thm || "",
+          q.def ? kortNavn(q.def) : "", q.thm ? kortNavn(q.thm) : "", q.premiss ? kortNavn(q.premiss) : "");
+      });
+    });
+    p.pktTotalt = p.antall.m + p.antall.l + p.antall.s;
     p.sok = normaliser([p.id, p.id.replace(" ", ""), STATUS[p.status], kapittelNavn[p.kap], "kapittel " + p.kap,
-      p.merknad, p.flyttet, p.modell ? "modellert lean " + p.modell.join(" ") : ""].join(" | "));
+      p.merknad, p.flyttet, p.modell ? "modellert lean " + p.modell.join(" ") : "", pktSok.join(" ")].join(" | "));
     return p;
   });
 
   /* ---------- Tall ---------- */
   var s = D.sammendrag;
-  [["Kapitler", s.kapitler], ["Paragrafer", s.paragrafer], ["Gjeldende", s.gjeldende_paragrafer],
-   ["Opphevet", s.opphevede_paragrafer], ["Tomme", s.tomme_paragrafer], ["Ledd", s.ledd_totalt],
-   ["Delmodeller", Object.keys(D.modeller).length],
+  [["Paragrafer", s.paragrafer], ["Gjeldende", s.gjeldende_paragrafer], ["Ledd", s.ledd_totalt],
+   ["Punktum", s.punktum_totalt], ["Modellert", s.punktum_modellert, "m"], ["Til lov", s.punktum_lov, "l"],
+   ["Åpen standard", s.punktum_standard, "s"],
    ["Med simulator", paragrafer.filter(p => p.modell && p.modell[1]).length]].forEach(function (t) {
-    var d = lag("div");
+    var d = lag("div", t[2] ? "pkt-tall " + t[2] : null);
     d.appendChild(lag("dt", null, t[0]));
     d.appendChild(lag("dd", null, String(t[1])));
     $("telling").appendChild(d);
@@ -95,7 +122,9 @@
     li.appendChild(hode);
     if (p.status === "g") {
       li.appendChild(lag("p", "par-tall", flertall(p.ledd, "ledd", "ledd") +
+        (p.pktTotalt ? " · " + flertall(p.pktTotalt, "punktum", "punktum") : "") +
         (p.liste ? " · " + flertall(p.liste, "listepunkt", "listepunkter") : "")));
+      if (p.pktTotalt) li.appendChild(lagDekning(p));
     }
     if (p.merknad) li.appendChild(lag("p", "par-merknad", p.merknad));
     if (p.flyttet) {
@@ -121,12 +150,86 @@
       if (bevis) kilde.appendChild(lag("span", null, "Bevis · " + bevis));
       li.appendChild(kilde);
     }
+    if (p.pktTotalt) li.appendChild(lagPunktumliste(p));
     var l = lag("p", "par-lenker");
     var lov = lenke(lovdata(p.suffiks), "Les på Lovdata", true);
     lov.setAttribute("aria-label", "Les § " + p.id + " på Lovdata");
     l.appendChild(lov);
     li.appendChild(l);
     kortFor[p.id] = li;
+    return li;
+  }
+
+  /* ---------- Ledd og punktum ---------- */
+  // Fargestolpe med én bit per punktum og en kort telling ved siden av.
+  function lagDekning(p) {
+    var boks = lag("div", "pkt-dekning");
+    var deler = ["m", "l", "s"].filter(function (k) { return p.antall[k]; });
+    var beskrivelse = deler.map(function (k) { return p.antall[k] + " " + PKT[k].toLowerCase(); }).join(", ");
+    var stolpe = lag("div", "pkt-stolpe");
+    stolpe.setAttribute("role", "img");
+    stolpe.setAttribute("aria-label", "Punktumdekning: " + beskrivelse);
+    p.punktum.forEach(function (ledd) {
+      ledd.forEach(function (q) { stolpe.appendChild(lag("span", q.kode)); });
+    });
+    boks.appendChild(stolpe);
+    var sum = lag("p", "pkt-sum");
+    sum.setAttribute("aria-hidden", "true");
+    deler.forEach(function (k, i) {
+      if (i) sum.appendChild(document.createTextNode(" · "));
+      sum.appendChild(lag("span", k, p.antall[k] + " " + PKT_KORT[k]));
+    });
+    boks.appendChild(sum);
+    return boks;
+  }
+
+  function punktumEtikett(q) { return q.bokstav ? "bokstav " + q.bokstav : q.nr + ". pkt."; }
+
+  function lagPunktumliste(p) {
+    var det = lag("details", "par-punktum");
+    det.appendChild(lag("summary", null, "Ledd og punktum (" + p.pktTotalt + ")"));
+    p.punktum.forEach(function (ledd, i) {
+      var blokk = lag("div", "pkt-ledd");
+      blokk.appendChild(lag("h4", null, (i + 1) + ". ledd"));
+      var ol = lag("ol", "pkt-liste");
+      ledd.forEach(function (q) { ol.appendChild(lagPunktum(p, i + 1, q)); });
+      blokk.appendChild(ol);
+      det.appendChild(blokk);
+    });
+    return det;
+  }
+
+  function navn(klasse, etikett, fullt) {
+    var e = lag("span", "pkt-navn " + klasse);
+    e.appendChild(lag("span", "pkt-etikett", etikett + " · "));
+    var c = lag("code", null, kortNavn(fullt));
+    c.title = fullt;
+    e.appendChild(c);
+    return e;
+  }
+
+  function lagPunktum(p, leddNr, q) {
+    var li = lag("li", "pkt " + q.kode);
+    li.id = ankerId(p.suffiks) + "-" + leddNr + "-" + q.nr;
+    var hode = lag("div", "pkt-hode");
+    hode.appendChild(lag("span", "pkt-nr", punktumEtikett(q)));
+    hode.appendChild(lag("span", "pkt-merke " + q.kode, PKT[q.kode]));
+    li.appendChild(hode);
+    li.appendChild(lag("p", "pkt-tekst", q.tekst));
+    var ref = lag("p", "pkt-ref");
+    if (q.kode === "l") ref.appendChild(navn("lov", "Lovgrunnlag", q.lov)).lastChild.textContent = q.lov;
+    if (q.kode === "s") ref.appendChild(navn("premiss", "Premiss", q.premiss));
+    if (q.def) ref.appendChild(navn("def", "Definisjon", q.def));
+    if (q.thm) ref.appendChild(navn("thm", "Teorem", q.thm));
+    var lenker = lag("span", "pkt-lenker");
+    if (q.fil) lenker.appendChild(lenke(q.fil, filnavn(q.fil)));
+    if (q.henv) {
+      var a = lenke(q.henv, "Les forutsetninger");
+      a.setAttribute("aria-label", "Les forutsetninger for § " + p.id + " " + leddNr + ". ledd " + punktumEtikett(q));
+      lenker.appendChild(a);
+    }
+    if (lenker.childNodes.length) ref.appendChild(lenker);
+    li.appendChild(ref);
     return li;
   }
 
@@ -140,7 +243,10 @@
     paragrafer.forEach(function (p) {
       var valgt = st === "alle" || p.status === st ||
         (st === "interaktiv" && p.modell && p.modell[1]) ||
-        (st === "bevis" && p.modell && p.modell[4]);
+        (st === "bevis" && p.modell && p.modell[4]) ||
+        (st === "pkt-m" && p.pktTotalt > 0 && p.antall.m === p.pktTotalt) ||
+        (st === "pkt-l" && p.antall.l > 0) ||
+        (st === "pkt-s" && p.antall.s > 0);
       var passer = valgt &&
         (!q || (eksakt ? normaliser(p.id).replace(" ", "") === q.replace(" ", "") : p.sok.indexOf(q) >= 0));
       kortFor[p.id].hidden = !passer;

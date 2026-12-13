@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grunnleanen – oversikt over Grunnloven</title>
-<meta name="description" content="Oversikt over alle 122 paragrafer i Grunnloven: kapitler, status, ledd og lenker til Lovdata. Viser hvilke paragrafer som er delvis modellert.">
+<meta name="description" content="Oversikt over alle 122 paragrafer i Grunnloven: kapitler, status, ledd, punktum og lenker til Lovdata. Viser for hvert punktum om det er formelt modellert, delegert til lov eller en åpen rettslig standard.">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="oversikt.css">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
       <h2 id="filter-tittel" class="sr">Søk og filter</h2>
       <div class="sok">
         <label for="sok">Søk</label>
-        <input id="sok" type="search" placeholder="Søk etter paragraf, tema eller bevis" autocomplete="off" aria-describedby="treff">
+        <input id="sok" type="search" placeholder="Søk etter paragraf, tema, punktum, lov eller bevis" autocomplete="off" aria-describedby="treff">
       </div>
       <fieldset class="valg">
         <legend>Vis</legend>
@@ -39,6 +39,10 @@
         <label><input type="radio" name="status" value="t"> Tomme</label>
         <label><input type="radio" name="status" value="interaktiv"> Med simulator</label>
         <label><input type="radio" name="status" value="bevis"> Med valgt bevis</label>
+        <span class="valg-skille" aria-hidden="true"></span>
+        <label title="Gjeldende paragrafer der alle punktum er formelt modellert"><input type="radio" name="status" value="pkt-m"> Bare modellert</label>
+        <label title="Paragrafer med minst ett punktum som er delegert til lov"><input type="radio" name="status" value="pkt-l"> Med lovdelegasjon</label>
+        <label title="Paragrafer med minst ett punktum med åpen rettslig standard"><input type="radio" name="status" value="pkt-s"> Med åpen standard</label>
       </fieldset>
       <p id="treff" class="treff" aria-live="polite"></p>
     </section>
@@ -53,6 +57,14 @@
       <h2 id="om-tittel">Om oversikten</h2>
       <p>Alle gjeldende paragrafer har en <b>delmodell</b>. Noen angir et rettslig vilkår, mens andre også har bevis for konkrete følger. Antallet viser hvilke paragrafer som er berørt, ikke hvor mye av hver paragraf som er bevist. Søk på navnet til en definisjon eller et bevis for å finne tilhørende paragrafer. «Med valgt bevis» viser et utvalg, og flere paragrafer kan dele ett bevis. Åpne Lean-filen og søk etter navnet for å lese forutsetningene.</p>
       <p><b>Tom</b> betyr at paragrafen står uten tekst fordi innholdet er flyttet. <b>Ledd</b> og <b>listepunkter</b> er talt slik Lovdata deler opp teksten.</p>
+      <h3 class="pkt-om-tittel">Ledd og punktum</h3>
+      <p>Hvert ledd i en gjeldende paragraf er delt i punktum etter setningene. Et ledd med bokstavpunkter (a, b, c …) regnes som ett punktum per bokstav. Hvert punktum har nøyaktig én av tre statuser, og testen <code>tester/Dekning.lean</code> feiler hvis et punktum mangler status eller viser til et Lean-navn som ikke finnes:</p>
+      <ul class="pkt-om">
+        <li><span class="pkt-merke m">Formelt modellert</span> En Lean-definisjon og et teorem finnes, og teoremets utsagn viser til definisjonen.</li>
+        <li><span class="pkt-merke l">Delegert til lov</span> Grunnloven overlater innholdet til vanlig lov. Lovområdet er navngitt, og forutsetningene står i tolkningsnotatene.</li>
+        <li><span class="pkt-merke s">Åpen rettslig standard</span> Vurderingen kan ikke avgjøres mekanisk. Den tas inn som en navngitt, typet premiss i Lean, med henvisning til tolkningsnotatene.</li>
+      </ul>
+      <p>Beskrivelsene er korte sammendrag skrevet for Grunnleanen, ikke lovtekst. Søk på et lovområde, en premiss eller et Lean-navn for å finne punktumene som bruker det.</p>
       <p class="forbehold"><b>Forbehold:</b> Siden viser bare struktur og metadata, ikke lovteksten. Bruk Lovdata for gjeldende tekst.</p>
       <p class="kilder" id="kilde"></p>
     </section>
