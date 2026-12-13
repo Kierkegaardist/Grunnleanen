@@ -132,6 +132,7 @@
         : "Fødselsrekkefølgen avgjør.";
     boks.appendChild(kort("info", "§ 6 siste ledd", "Hvorfor denne rekkefølgen?",
       grunn, "I modellen har menn fortrinn bare når begge er født før 1990. Vi forutsetter at øvrige vilkår for arverett er oppfylt."));
+    if (window.Bevisspor) window.Bevisspor.oppdater(boks, "arv.sosken");
   }
 
   panel({ skjema: "skjema-sosken", eksempler: "eks-sosken", liste: SØSKEN,
@@ -197,6 +198,7 @@
       tapt ? "Taper også retten" : "Rammes ikke av disse handlingene",
       tapt ? "Tapet rammer både prinsen eller prinsessen og alle etterkommerne."
            : "En etterkommer kan likevel tape retten ved eget brudd eller ved brudd i et mellomledd."));
+    if (window.Bevisspor) window.Bevisspor.oppdater(boks, "arv.tap");
   }
 
   panel({ skjema: "skjema-taper", eksempler: "eks-taper", liste: TAP,
@@ -279,6 +281,7 @@
       ed.appendChild(el("blockquote", "ed", "«Jeg lover og sverger å ville forestå regjeringen i overensstemmelse med konstitusjonen og lovene, så sant hjelpe meg Gud den allmektige og allvitende!»"));
       boks.appendChild(ed);
     }
+    if (window.Bevisspor) window.Bevisspor.oppdater(boks, "arv.regent");
   }
 
   panel({ skjema: "skjema-regent", eksempler: "eks-regent", liste: REGENT,

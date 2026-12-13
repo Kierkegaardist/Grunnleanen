@@ -47,8 +47,11 @@ async function kontroller() {
     strictEqual(await side.locator("details:visible").count(), 158);
     await åpne("votering.html");
     strictEqual(await side.locator("#seter circle").count(), 169);
+    await side.locator("details.bevisspor > summary").click();
+    strictEqual((await side.locator("details.bevisspor").textContent()).includes("Grunnloven.minsteAntallJa"), true);
     await side.getByRole("button", { name: "Én stemme for lite" }).click();
     strictEqual(await side.locator("#dom-flertall").textContent(), "Ikke oppnådd");
+    strictEqual((await side.locator("details.bevisspor").textContent()).includes("Grunnloven.stemmegrense"), true);
     await side.locator("#tilstede-tall").fill("0");
     strictEqual(await side.locator("#ja").isDisabled(), true);
     await side.getByRole("button", { name: "Fullt hus" }).click();
@@ -122,11 +125,19 @@ async function kontroller() {
       }
     }
 
-    // Hele valget: 169 mandater i 19 valgdistrikter
+    // Hele valget: 169 mandater i 19 valgdistrikter (inkl. offisielle 2025 og 2021)
     await side.locator('#eks-landsvalg button').nth(0).waitFor();
-    strictEqual(await side.locator('#eks-landsvalg button').count(), 5);
+    strictEqual(await side.locator('#eks-landsvalg button').count(), 7);
     strictEqual((await side.locator('#lands-status').textContent()).includes("169 mandater fordelt"), true);
+    strictEqual((await side.locator('#lands-status').textContent()).includes("offisielle 2025-oppgjør"), true);
     strictEqual(await side.locator('#lands-distrikter tbody tr').count(), 19);
+    await side.locator('#lands-status details.bevisspor > summary').click();
+    strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("stortingsvalg2025_oppgjørMulig"), true);
+
+    await side.getByRole("button", { name: "Stortingsvalget 2021 (offisielt)" }).click();
+    strictEqual((await side.locator('#lands-status').textContent()).includes("offisielle 2021-oppgjør"), true);
+    strictEqual((await side.locator('#lands-mandater').textContent()).includes("Pasientfokus"), true);
+    strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("stortingsvalg2021_oppgjørMulig"), true);
 
     await side.getByRole("button", { name: "Omregning etter § 11-7 (overrepresentert parti)" }).click();
     strictEqual((await side.locator('#lands-status').textContent()).includes("169 mandater fordelt"), true);
@@ -134,7 +145,8 @@ async function kontroller() {
 
     await side.getByRole("button", { name: "Funn 145: 26 like store partier" }).click();
     strictEqual(await side.locator('#lands-status .kort.ikke').isVisible(), true);
-    strictEqual(await side.locator('#lands-status a[href="funn.html#145"]').isVisible(), true);
+    strictEqual(await side.locator('#lands-status a[href="funn.html#145"]').first().isVisible(), true);
+    strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("ingenKvalifisererHeleValget"), true);
 
     await side.getByRole("button", { name: "Funn 145: Stort parti mangler ett distrikt" }).click();
     strictEqual(await side.locator('#lands-status .kort.ikke').isVisible(), true);
@@ -145,7 +157,7 @@ async function kontroller() {
     await side.getByRole("button", { name: "Ett parti på nøyaktig 4 %" }).click();
     strictEqual(await side.locator('#lands-status .kort.ok').isVisible(), true);
     strictEqual((await side.locator('#lands-mandater').textContent()).includes("Tindelaget"), true);
-    await side.getByRole("button", { name: "Vanlig stortingsvalg (9 partier)" }).click();
+    await side.getByRole("button", { name: "Konstruert valg (9 partier)" }).click();
 
     await åpne("arv.html");
     const svar = () => side.locator("#ut-sosken .dom").allTextContents();
@@ -309,10 +321,12 @@ async function kontroller() {
     strictEqual((await side.locator("#tilstand-status").textContent()).includes("Løsbar sperre"), true);
     await side.getByRole("button", { name: "Funn 145: Vranglås i valgoppgjøret (§§ 57, 59)" }).click();
     strictEqual((await side.locator("#tilstand-status").textContent()).includes("Vranglås"), true);
-    strictEqual(await side.locator('#tilstand-status a[href="funn.html#145"]').isVisible(), true);
+    strictEqual(await side.locator('#tilstand-status a[href="funn.html#145"]').first().isVisible(), true);
     await side.getByRole("button", { name: "Funn 137: Vranglås i domstolene (§§ 90, 95)" }).click();
     strictEqual((await side.locator("#tilstand-status").textContent()).includes("Vranglås"), true);
-    strictEqual(await side.locator('#tilstand-status a[href="funn.html#137"]').isVisible(), true);
+    strictEqual(await side.locator('#tilstand-status a[href="funn.html#137"]').first().isVisible(), true);
+    await side.locator("#tilstand-status details.bevisspor > summary").click();
+    strictEqual((await side.locator("#tilstand-status details.bevisspor").textContent()).includes("vranglåsDommer137"), true);
     await side.getByRole("button", { name: "Innstilling i tide løser sak (§§ 90, 95)" }).click();
     await side.getByRole("button", { name: /Gå til neste dag/ }).click();
     await side.getByRole("button", { name: /Utnevn dommer etter innstilling/ }).click();
@@ -356,6 +370,7 @@ async function kontroller() {
     deepStrictEqual(await side.locator("#historikk-tabell tfoot td.celle").allTextContents(), ["1", "1", "1", "3", "4", "5"]);
     await side.locator('#hist-profil-knapper button[data-hprofil="nærliggende"]').click();
     deepStrictEqual(await side.locator("#historikk-tabell tfoot td.celle").allTextContents(), ["0", "0", "0", "1", "1", "1"]);
+    strictEqual(await side.locator("details.bevisspor").count(), 3);
     deepStrictEqual(feil, []);
     console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter og selvendring er prøvd.");
   } finally {

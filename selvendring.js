@@ -18,6 +18,11 @@ function vis() {
       !andre.senere ? "Neste forslag kommer på samme storting som senkingen." :
       !andre.frist ? "Fjerde storting er etter fristen." :
       andre.tillatt ? "Den nye regelen gir nok stemmer i sak 2." : "Sak 2 trenger minst 57 ja.";
+    if (window.Bevisspor) {
+      window.Bevisspor.oppdater(kort, streng ? "selvendring.streng" : "selvendring.aapen", {
+        detalj: `Valgte stemmer: ${a} ja i sak 1 og ${b} ja i sak 2.`
+      });
+    }
   }
   hent("referanse").textContent = `Med opprinnelig flertallskrav er ${b} ja i sak 2 ${b >= 76 ? "nok" : "for lite"}.`;
 }

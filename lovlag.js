@@ -180,6 +180,10 @@
         el("span", null, `${k.ok ? "Oppfylt:" : "Brutt:"} ${k.krav}`)
       )
     ));
+
+    if (window.Bevisspor) {
+      window.Bevisspor.oppdater($("lag-krav").parentElement, "lovlag." + tilstand.lag);
+    }
   }
 
   // --- Panel 2: Grunnlovsforslag mot alle 15 lovinstanser ---
@@ -220,6 +224,11 @@
     );
 
     $("instans-liste").replaceChildren(...kort);
+    if (window.Bevisspor) {
+      window.Bevisspor.oppdater($("instans-liste").parentElement, "lovlag.forslag", {
+        detalj: `Valgt forslag: ${valgt.par} (${valgt.navn}) – ${telle.BU} rokket, ${telle.BG} åpnet.`
+      });
+    }
   }
 
   // --- Panel 3: Historiske grunnlovssnitt (1814–2026) ---
@@ -249,6 +258,11 @@
       ),
       el("ul", { className: "endrings-liste" }, ...s.endringer.map(e => el("li", null, e)))
     );
+    if (window.Bevisspor) {
+      window.Bevisspor.oppdater(detalj, "lovlag.historikk", {
+        detalj: `Valgt tidssnitt: ${s.år} (${s.tittel}).`
+      });
+    }
 
     const hovedProfiler = P.PROFILER;
     $("hist-profil-knapper").replaceChildren(...hovedProfiler.map(p =>

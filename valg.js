@@ -206,6 +206,7 @@
     tb.appendChild(kropp);
     rull.appendChild(tb);
     tabell.appendChild(rull);
+    if (window.Bevisspor) window.Bevisspor.oppdater(ut, "valg.direkte");
   }
 
   /* ---------- 2. § 59 tredje ledd: sperregrensen ---------- */
@@ -263,6 +264,7 @@
       : "Partiet er holdt utenfor fordelingen av utjevningsmandater. Direktemandater det har vunnet i distriktene, beholder det.");
     ut.appendChild(kort(ja ? "ok" : "ikke", "§ 59 tredje ledd", "Utjevningsmandater",
       ja ? "Med i fordelingen" : "Holdes utenfor", linjer));
+    if (window.Bevisspor) window.Bevisspor.oppdater(ut, "valg.sperre");
   }
 
   /* ---------- 3. § 50: stemmerett ---------- */
@@ -311,6 +313,7 @@
     if (ute) linjer.push((lov ? "✓" : "✗") + " Bor utenfor riket. Grunnloven overlater til loven å avgjøre om utenlandsboende stemmer; her er lovens vilkår " + (lov ? "oppfylt." : "ikke oppfylt."));
     ut.appendChild(kort(ja ? "ok" : "ikke", "§ 50", "Stemmerett ved stortingsvalg",
       ja ? "Har stemmerett" : "Har ikke stemmerett", linjer));
+    if (window.Bevisspor) window.Bevisspor.oppdater(ut, "valg.stemmerett");
   }
 
   /* ---------- Oppstart ---------- */

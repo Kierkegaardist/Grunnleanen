@@ -114,6 +114,13 @@
         ? "Mangler etter § 79: " + mangler.join(", ") + "."
         : "Alle vilkårene i § 79 er oppfylt. Uten sanksjon blir dette lov ved sesjonsslutt.";
     }
+    if (window.Bevisspor) {
+      var sporId = kode === "sanksjonert" ? "lovgang.sanksjonert" :
+        kode === "lov79" ? "lovgang.lov79" :
+        ["stanset", "ikkeAntatt", "forTidlig", "henlagt"].includes(kode) ? "lovgang.stanset" :
+        "lovgang.veto";
+      window.Bevisspor.oppdater(kort, sporId, { detalj: "Gjeldende utfall: " + u.dom + "." });
+    }
   }
 
   function merkScenario(knapp) {

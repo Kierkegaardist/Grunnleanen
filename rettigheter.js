@@ -341,6 +341,9 @@
 
     boks.appendChild(el("p", "omfang",
       "Gjelder bare vilkårene i skjemaet, slik de er forenklet her. Andre regler og unntak er ikke vurdert, og dette er ingen juridisk avgjørelse."));
+    if (window.Bevisspor) {
+      window.Bevisspor.oppdater(boks, "rettigheter." + aktiv.id);
+    }
   }
 
   /* ---------- Oppstart ---------- */

@@ -2,6 +2,7 @@ import Grunnloven
 
 open Grunnloven.Valg
 open Grunnloven.Valgoppgjor
+open Grunnloven.Valgdata
 
 -- § 57 og valgloven § 11-3: 2025-mandatene fra befolknings- og arealtall.
 private def distrikter2025 : List ValgdistriktGrunnlag := [
@@ -91,6 +92,22 @@ example : ¬∃ f, GyldigValgoppgjør regionaltValg f := by
   have : i < 17 := by simpa [regionaltValg, standardLandsvalg] using hi
   revert i
   decide
+
+-- Offisielle valgdata for stortingsvalget 2021 (Valgdirektoratet, 26 lister, 3 omregningsrunder).
+#guard direkteTabell stortingsvalg2021 == offisielleDirekte2021
+#guard beregnUtjevningskvoter stortingsvalg2021 == some offisielleUtjevningKvoter2021
+#guard fordelUtjevning stortingsvalg2021 == offisielleUtjevningDistrikt2021
+#guard (utjevningsRunder stortingsvalg2021).length == 3
+
+example : ∃ f, GyldigValgoppgjør stortingsvalg2021 f := stortingsvalg2021_oppgjørMulig
+
+-- Offisielle valgdata for stortingsvalget 2025 (Valgdirektoratet, 22 lister, 2 omregningsrunder).
+#guard direkteTabell stortingsvalg2025 == offisielleDirekte2025
+#guard beregnUtjevningskvoter stortingsvalg2025 == some offisielleUtjevningKvoter2025
+#guard fordelUtjevning stortingsvalg2025 == offisielleUtjevningDistrikt2025
+#guard (utjevningsRunder stortingsvalg2025).length == 2
+
+example : ∃ f, GyldigValgoppgjør stortingsvalg2025 f := stortingsvalg2025_oppgjørMulig
 
 -- Kjører for eksakt sammenligning med landsvalgregler.js i tester/kontroller.cjs.
 private def rens (s : String) : String :=

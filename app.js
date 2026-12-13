@@ -120,6 +120,14 @@
       !res["vedtaksført"] && !res.flertall ? "Ingen av tallkravene er oppfylt." :
       !res["vedtaksført"] ? "Flertallet holder, men for få er til stede." :
       "Nok er til stede, men flertallet er for lite.";
+
+    if (window.Bevisspor) {
+      var sporId = res["vedtaksført"] && res.flertall ? "votering.begge" :
+        !res["vedtaksført"] ? "votering.manglerOppmote" : "votering.manglerFlertall";
+      window.Bevisspor.oppdater(el.samlet.parentElement, sporId, {
+        detalj: "Valgte tall: " + t + " til stede og " + ja + " ja-stemmer."
+      });
+    }
   }
 
   function visKort(kort, dom, ok, jaTekst, neiTekst) {

@@ -136,6 +136,12 @@
       r.kontrasignert ? "Riktig kontrasignert" : "Ikke gyldig kontrasignert",
       "Riktig: " + rett + (s.kommando ? " (militær kommandosak)." : s.statsminister ? "." : ", fordi statsministeren ikke var til stede.") +
       (r.kontrasignert ? "" : s.signert === "ingen" ? " Beslutningen er ikke kontrasignert." : " Den valgte rollen oppfyller ikke kravet.")));
+
+    if (window.Bevisspor) {
+      window.Bevisspor.oppdater(boks.parentElement, "statsrad.samlet", {
+        detalj: s.møtt + " av " + s.medlemmer + " møtt · rett kontrasignatur: " + rett + "."
+      });
+    }
   }
 
   function merkScenario(knapp) {
