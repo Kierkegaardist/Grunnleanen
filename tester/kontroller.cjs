@@ -17,7 +17,7 @@ if (existsSync(kilde)) {
   execFileSync(python, ["-I", "kilder/lag_grunnlovsinventar.py", kilde, "--sjekk"], { stdio: "inherit" });
 } else console.log("Lokal Lovdata-kopi mangler. Hopper over kildekontrollen.");
 
-const kjør = (...args) => execFileSync("lake", args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
+const kjør = (...args) => execFileSync("lake", args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 execFileSync("lake", ["build"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/StortingOgRiksrett.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Oppmote.lean"], { stdio: "inherit" });
@@ -26,6 +26,9 @@ execFileSync("lake", ["env", "lean", "tester/Regelvern.lean"], { stdio: "inherit
 execFileSync("lake", ["env", "lean", "tester/Samspill.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/TreRegler.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Valgoppgjor.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Livlighet.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Vranglaas.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Kjerne.lean"], { stdio: "inherit" });
 const data = {};
 require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
 const deklarasjoner = new Map();
@@ -279,3 +282,101 @@ for (const t of landsvalgTilfeller) {
 }
 strictEqual(lf, landsFasit.length);
 console.log(`Landsvalg: alle ${lf} distrikts- og valgoppgjør (169 mandater) stemmer med Lean.`);
+
+const Kjerne = require("../nettside/kjerneregler.js");
+const kjerneHandlinger = [
+  Kjerne.handling("avholdValg", 0),
+  Kjerne.handling("avholdValg", 9),
+  Kjerne.handling("gjennomførValgoppgjør"),
+  Kjerne.handling("konstituerStortinget"),
+  Kjerne.handling("konstituerStatsråder", 0),
+  Kjerne.handling("konstituerStatsråder", 1),
+  Kjerne.handling("konstituerStatsråder", 6),
+  Kjerne.handling("vedtaMistillit", false),
+  Kjerne.handling("vedtaMistillit", true),
+  Kjerne.handling("søkAvskjed"),
+  Kjerne.handling("innvilgAvskjed"),
+  Kjerne.handling("utnevnNyttStatsråd", 7),
+  Kjerne.handling("utnevnNyttStatsråd", 8),
+  Kjerne.handling("fremLovforslag", false),
+  Kjerne.handling("fremLovforslag", true),
+  Kjerne.handling("vedtaLovFørsteGang", 2),
+  Kjerne.handling("vedtaLovFørsteGang", 3),
+  Kjerne.handling("foreleggLov", false),
+  Kjerne.handling("foreleggLov", true),
+  Kjerne.handling("sanksjonerLov", false, false),
+  Kjerne.handling("sanksjonerLov", true, false),
+  Kjerne.handling("sanksjonerLov", true, true),
+  Kjerne.handling("returnerLov"),
+  Kjerne.handling("avsluttSesjon"),
+  Kjerne.handling("reisRettssak", 5),
+  Kjerne.handling("reisRettssak", 35),
+  Kjerne.handling("utnevnDommer"),
+  Kjerne.handling("avgjørSak"),
+  Kjerne.handling("anleggRiksrett", false, true),
+  Kjerne.handling("anleggRiksrett", true, false),
+  Kjerne.handling("anleggRiksrett", true, true),
+  Kjerne.handling("avsluttRiksrett"),
+  Kjerne.handling("avleggEd"),
+  Kjerne.handling("innkallStortingetVedDød", false),
+  Kjerne.handling("innkallStortingetVedDød", true),
+  Kjerne.handling("fremGrunnlovsforslag"),
+  Kjerne.handling("vedtaGrunnlovsendring", 112, 76, true),
+  Kjerne.handling("vedtaGrunnlovsendring", 113, 75, true),
+  Kjerne.handling("vedtaGrunnlovsendring", 113, 76, false),
+  Kjerne.handling("vedtaGrunnlovsendring", 113, 76, true),
+  Kjerne.handling("gåTilNesteDag"),
+  Kjerne.handling("gåTilNesteStorting"),
+];
+
+const kjerneTilstander = [
+  ...Kjerne.SCENARIOER.map(s => s.tilstand),
+  // Ekstra grensetilstander (frist brutt, riksrett anlagt, streng riksrett, grunnlovsforslag i neste periode, 27 vs 28 dager)
+  (() => { const s = Kjerne.standardTilstand(); s.tid.dag = 11; s.domstol.aktivSak = Kjerne.Sak.pågående(10); return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.domstol.riksrettTiltaltBlantFem = true; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.domstol.riksrettAnlagt = true; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.tid.valgperiode = { periode: 2, storting: 1 }; s.storting.grunnlovsforslagPeriode = 1; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.konge.myndig = false; s.konge.innkaltStorting = false; s.konge.dagerSidenDød = 27; s.storting.samlet = false; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.konge.myndig = false; s.konge.innkaltStorting = false; s.konge.dagerSidenDød = 28; s.storting.samlet = false; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.konge.edAvlagt = false; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.lov = Kjerne.Lov.returnert(true); return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.storting.sesjonAvsluttet = true; s.lov = Kjerne.Lov.lovMedSanksjon(); return s; })(),
+];
+
+// Legg også til mellomtilstander langs fler-stegs stier
+const mistillitStart = Kjerne.SCENARIOER.find(s => s.id === "mistillit").tilstand;
+for (const sti of [
+  [Kjerne.handling("søkAvskjed")],
+  [Kjerne.handling("søkAvskjed"), Kjerne.handling("innvilgAvskjed")],
+  [Kjerne.handling("søkAvskjed"), Kjerne.handling("innvilgAvskjed"), Kjerne.handling("utnevnNyttStatsråd", 8)],
+  [Kjerne.handling("søkAvskjed"), Kjerne.handling("innvilgAvskjed"), Kjerne.handling("utnevnNyttStatsråd", 8), Kjerne.handling("sanksjonerLov", true, false)],
+]) {
+  const neste = Kjerne.utførSti(mistillitStart, sti);
+  if (neste) kjerneTilstander.push(neste);
+}
+
+const kjerneSpørringer = [];
+const kjerneForventet = [];
+for (const s of kjerneTilstander) {
+  const sKode = Kjerne.kodeTilstand(s);
+  kjerneSpørringer.push(`${sKode}|CLASSIFY`);
+  kjerneForventet.push(`C|${Kjerne.klassifiserTilstand(s)}`);
+  for (const h of kjerneHandlinger) {
+    kjerneSpørringer.push(`${sKode}|${Kjerne.kodeHandling(h)}`);
+    const neste = Kjerne.utførSteg(s, h);
+    kjerneForventet.push(neste === null ? "NONE" : `OK|${Kjerne.kodeTilstand(neste)}`);
+  }
+}
+
+const kjerneFasit = execFileSync("lake", ["env", "lean", "--run", "tester/Kjerne.lean"], {
+  input: kjerneSpørringer.join("\n") + "\n",
+  stdio: ["pipe", "pipe", "inherit"],
+  encoding: "utf8",
+  maxBuffer: 16 * 1024 * 1024,
+}).trim().split(/\r?\n/);
+
+strictEqual(kjerneFasit.length, kjerneForventet.length);
+for (let idx = 0; idx < kjerneForventet.length; idx++) {
+  strictEqual(kjerneFasit[idx], kjerneForventet[idx], kjerneSpørringer[idx]);
+}
+console.log(`Tilstandsmaskin: alle ${kjerneForventet.length} overganger og klassifiseringer stemmer med Lean.`);

@@ -1612,3 +1612,51 @@ opplysninger om en bestemt sak må kontrolleres særskilt.
 
 At en beslutning blir lov sier her ingenting om tidspunkt for ikrafttredelse,
 kontrasignatur, domstolskontroll eller hvordan kongemakten utøves i praksis.
+
+
+## Felles grunnlovskjerne og tilstandsmaskin
+
+[Kjerne.lean](Grunnloven/Kjerne.lean) samler grunntypene `Person`, `Verv`,
+`Embete`, `Organ`, `Dato`, `Valgperiode`, `Frist`, `Tid` og `Akt` i én global
+tilstandsmaskin (`Tilstand`, `Handling`, `utførSteg`, `lovligSteg`, `Sti`,
+`Nåbar`). Formålet er å undersøke samspill, livlighet og vranglåser på tvers
+av paragrafene uten å endre definisjonene i de eksisterende enkeltmodulene.
+
+- **Én sak av gangen.** Tilstanden følger ett valg/storting, én regjering, én
+  lovsak, én aktiv rettssak, én riksrettssak og ett grunnlovsforslag om gangen.
+  Parallelle lovsaker og parallelle grunnlovsforslag er holdt utenfor.
+- **Kryssparagraf-sanksjon (§§ 12, 15, 27, 29, 31, 78).** Sanksjon av en
+  forelagt lov krever gyldig statsrådsstørrelse, beslutningsdyktig oppmøte,
+  riktig kontrasignatur, og enten at statsrådet ikke er rammet av mistillit
+  eller at sanksjonen oppgis som en nødvendig forretning. Ved mistillit eller
+  underbemanning med lovlig forfall viser [Vranglaas.lean](Grunnloven/Vranglaas.lean)
+  og [Livlighet.lean](Grunnloven/Livlighet.lean) at sperren er en `LøsbarSperre`:
+  avskjedssøknad, innvilgelse og nytt statsråd, eller konstituering etter § 29,
+  åpner veien til sanksjon.
+- **Klokke og frist (§ 95 og § 46).** `gåTilNesteDag` er bare lovlig så lenge
+  en aktiv rettssak ikke passerer fristen (`dag < frist`). Dermed stanser en
+  pågående rettssak uten dommer og uten innstilling innen fristen både
+  avgjørelse, utnevnelse og videre tidsgang på fristdagen (funn 137). Samme
+  mekanisme viser at en aktiv sak med frist under 28 dager stanser tidsfremgang
+  til Høyesteretts fireukersfrist etter § 46 (modellert som 28 dager) inntil
+  saken er avgjort.
+- **Vranglås vs. oppnåelige mål.** `VranglåsFor Mål s` betyr at ingen lovlig
+  handlingsrekke fra `s` kan nå `Mål`. `vranglåsValg145` og `vranglåsDommer137`
+  viser at funn 145 og funn 137 er globale tilstandsinvarianter over alle 25
+  handlinger. `totalVranglås_eksempel` viser en konkret tilstand der ingen av de
+  25 handlingene har noen lovlig etterfølger (`TotalVranglås`). Streng
+  riksrettssammensetning når tiltalte sitter blant de fem (§§ 86, 95) sperrer
+  tiltale, men gir ikke vranglås fordi Stortinget ikke har plikt til å anlegge
+  sak (`riksrettStrengSperreIkkeVranglås`).
+- **Bevarte korollarer.** [KjerneBro.lean](Grunnloven/KjerneBro.lean) knytter
+  kjernen til `Grunnlovsendring`, `Statsraad`, `Lovgang`, `Domstoler`,
+  `Dommervalg`, `Arv` og `Valgoppgjor` og viser at eksisterende hovedteoremer
+  (blant annet `minsteAntallJa`, `minsteTillegg`, `ingenVarigBlokkering`,
+  `rimeligTidMulig`, `komplettValgoppgjørMulig` og `ingenKvalifisererHeleValget`)
+  består som korollarer av den felles tilstandsmaskinen.
+- **Klassifisering og nettside.** `klassifiserTilstand` i
+  [Vranglaas.lean](Grunnloven/Vranglaas.lean) og
+  [kjerneregler.js](nettside/kjerneregler.js) bruker samme femdelte prioritering:
+  `vranglåsValg145`, `vranglåsFristBrutt`, `vranglåsDommer137`, `løsbarSperre`
+  og `livlig`. [tester/kontroller.cjs](tester/kontroller.cjs) sammenligner 903
+  overganger og klassifiseringer direkte mot [tester/Kjerne.lean](tester/Kjerne.lean).
