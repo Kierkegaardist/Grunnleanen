@@ -1,0 +1,101 @@
+/* Stortingsvalg: bygger på stil.css */
+:root { --l0: #1f5f8b; --l1: #b0472e; --l2: #2f7d4f; --l3: #7a4f9a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --l0: #6fa8d6; --l1: #e08a6e; --l2: #74c393; --l3: #b896d6; }
+}
+:root[data-theme="dark"] { --l0: #6fa8d6; --l1: #e08a6e; --l2: #74c393; --l3: #b896d6; }
+
+.lenker { margin-top: 10px; font: 14px var(--sans); }
+
+main.valg { display: block; }
+main.valg > * + * { margin-top: 26px; }
+
+.panel { border-top: 1px solid var(--blekk); padding-top: 10px; }
+.panel-hode h2 { margin: 2px 0 4px; font: 600 22px/1.2 var(--serif); }
+.panel-kropp {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; margin-top: 12px;
+}
+@media (max-width: 720px) { .panel-kropp { grid-template-columns: 1fr; } }
+
+.hjelp { margin: 0 0 6px; font: 13px/1.4 var(--sans); color: var(--dempet); }
+.panel .snarveier { margin-top: 8px; }
+.snarveier button[aria-pressed="true"] { background: var(--blekk); color: var(--ark); }
+
+.skjema fieldset { margin: 0 0 12px; padding: 8px 12px 10px; border: 1px solid var(--linje); min-width: 0; }
+.skjema legend { padding: 0 6px; font: 600 15px var(--serif); }
+.radio { display: flex; flex-direction: column; }
+.feltnavn { margin: 8px 0 0; font: 600 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+
+label.valg {
+  display: flex; gap: 8px; align-items: flex-start; padding: 5px 0;
+  font: 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+label.valg.innrykk { padding-left: 26px; }
+label.valg input { margin: 3px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--rod); }
+.valg.av { opacity: .55; }
+.tallfelt { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; }
+.tallfelt label { font-size: 12px; display: flex; align-items: center; gap: 8px; }
+.tallfelt input { width: 6em; }
+.tallfelt input.stemmer, .tallfelt input.bred { width: 7.2em; font-size: 20px; }
+input[aria-invalid="true"] { border-bottom-color: var(--nei); background: var(--feil-bg); }
+.merke { width: 12px; height: 12px; flex: none; background: var(--farge); border-radius: 2px; }
+
+.utfall { display: grid; gap: 10px; }
+.utfall .kort { padding: 8px 12px 10px; }
+.utfall .dom { font-size: 22px; margin: 2px 0; }
+.kort.info { background: var(--papir); border-left-color: var(--dempet); }
+.kort.info .dom::before { content: "• "; color: var(--dempet); }
+.forklaring { margin: 4px 0 0; font: 14px/1.45 var(--sans); }
+
+/* Søyler: stemmeandel og mandater per liste */
+.soyler { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.soyle { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; font: 14px var(--sans); }
+.soyle .navn { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.soyle .tall { color: var(--dempet); font-variant-numeric: tabular-nums; text-align: right; }
+.soyle .tall b { color: var(--blekk); font-size: 17px; }
+.spor { grid-column: 1 / -1; height: 10px; background: var(--papir); border: 1px solid var(--linje); }
+.fyll { height: 100%; background: var(--farge); transition: width .25s ease; }
+.seter { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 3px; min-height: 14px; }
+.sete { width: 14px; height: 14px; border-radius: 50%; background: var(--farge); }
+.ingen { font: italic 13px var(--sans); color: var(--dempet); }
+
+/* Rekkefølgen som stripe */
+.stripe { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; }
+.stripe li {
+  width: 28px; height: 28px; display: grid; place-items: center; border-radius: 3px;
+  background: var(--farge); color: #fff; font: 700 12px var(--sans); font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stripe li { color: #16130f; } }
+:root[data-theme="dark"] .stripe li { color: #16130f; }
+
+/* Rundetabell */
+.runder-boks { margin-top: 16px; }
+.runder-boks h3 { margin: 0 0 4px; font: 700 13px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.tabell-rull { overflow-x: auto; border: 1px solid var(--linje); max-height: 420px; overflow-y: auto; }
+table.runder { width: 100%; border-collapse: collapse; font: 14px var(--sans); font-variant-numeric: tabular-nums; }
+.runder caption { text-align: left; padding: 6px 10px; color: var(--dempet); font-size: 13px; }
+.runder th, .runder td { padding: 6px 10px; border-top: 1px solid var(--linje); text-align: left; white-space: nowrap; }
+.runder thead th { position: sticky; top: 0; background: var(--ark); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dempet); border-top: 0; }
+.runder td.tall, .runder th.tall { text-align: right; }
+.runder td .merke { display: inline-block; margin-right: 6px; vertical-align: -1px; }
+.grunn { display: inline-block; padding: 1px 8px; border: 1px solid var(--linje); border-radius: 999px; font-size: 12px; }
+.grunn.stemmetall { border-color: var(--rod); color: var(--rod); }
+.grunn.lodd { background: var(--rod); border-color: var(--rod); color: var(--ark); }
+tr.likhet td { background: var(--papir); }
+
+/* Andelsmåler for sperregrensen */
+.andel { margin: 8px 0 6px; }
+.andel-spor { position: relative; height: 12px; background: var(--papir); border: 1px solid var(--linje); }
+.andel-fyll { height: 100%; width: 0; background: var(--dempet); transition: width .25s ease; }
+.andel-fyll.over { background: var(--ja); }
+.andel-grense { position: absolute; top: -4px; bottom: -4px; left: 40%; width: 2px; background: var(--rod); }
+.andel-skala { position: relative; display: flex; justify-content: space-between; font: 11px var(--sans); color: var(--dempet); }
+.andel-skala .fire { position: absolute; left: 40%; transform: translateX(-50%); color: var(--rod); font-weight: 700; }
+
+code { font-size: .9em; }
+
+@media (prefers-reduced-motion: reduce) { .fyll, .andel-fyll { transition: none; } }
+@media print {
+  .snarveier { display: none; }
+  .tabell-rull { max-height: none; overflow: visible; }
+}

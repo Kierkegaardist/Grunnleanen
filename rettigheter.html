@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – rettigheter og vilkår</title>
+<meta name="description" content="Øvingsside for utvalgte vilkår i Grunnloven §§ 94, 95, 97, 100 og 113: frihetsberøvelse, lukkede rettsmøter, begrensning av frimodige ytringer og tilbakevirkning.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="rettigheter.css">
+<link rel="icon" href="flagg.svg">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="rettigheter">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Menneskerettigheter · Vilkår</p>
+    <h1>Rettigheter</h1>
+    <p class="ingress">Gå gjennom utvalgte vilkår i Grunnloven <a href="#hjemmel">§§ 94, 95, 97, 100 og 113</a>. Svar ja, nei eller ukjent, og se hvilke vilkår som mangler eller står åpne.</p>
+  </header>
+
+  <main class="rett">
+    <p id="mangler-fil" class="forbehold" hidden><b>Mangler regelfil:</b> <code>rettsregler.js</code> er ikke lastet, så vurderingen kan ikke vises. Legg den i samme mappe som denne siden.</p>
+
+    <section aria-labelledby="tema-tittel">
+      <h2 id="tema-tittel" class="seksjon">Velg tema</h2>
+      <div class="temaer" id="temaer" role="tablist" aria-label="Tema"></div>
+    </section>
+
+    <section class="panel" id="panel" role="tabpanel" aria-labelledby="panel-tittel">
+      <header class="panel-hode">
+        <p class="paragraf" id="panel-paragraf"></p>
+        <h2 id="panel-tittel"></h2>
+        <blockquote class="sitat" id="panel-sitat"></blockquote>
+        <p class="hjelp" id="panel-hjelp"></p>
+      </header>
+
+      <div class="eks-hode">
+        <h3 class="seksjon">Eksempler</h3>
+        <p class="hjelp">Oppdiktede tilfeller. Velg ett for å fylle ut svarene; du kan endre dem etterpå.</p>
+      </div>
+      <div class="snarveier" id="eksempler" role="group" aria-label="Eksempler"></div>
+      <p class="eks-tekst" id="eks-tekst" aria-live="polite"></p>
+
+      <div class="panel-kropp">
+        <form id="skjema" class="skjema" novalidate></form>
+        <div class="utfall" id="utfall" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
+      <h2 id="hjemmel-tittel">Slik leses vilkårene</h2>
+      <ol>
+        <li><b>§§ 94 og 113, frihetsberøvelse:</b> Ingen må berøves friheten uten i lovbestemte tilfeller og på den måten lovene foreskriver. Frihetsberøvelsen må være nødvendig og ikke uforholdsmessig. Den pågrepne skal snarest mulig for en domstol, og andre kan få frihetsberøvelsen prøvd uten ugrunnet opphold. § 113 krever at myndighetenes inngrep har grunnlag i lov.</li>
+        <li><b>§ 95, lukkede rettsmøter:</b> Saken skal avgjøres av en uavhengig og upartisk domstol innen rimelig tid, og rettergangen skal være rettferdig og offentlig. Retten kan likevel lukke rettsmøtet når hensynet til partenes privatliv <em>eller</em> tungtveiende allmenne interesser gjør det nødvendig. Det holder at ett av de to alternativene er oppfylt.</li>
+        <li><b>§ 100 tredje ledd og § 113, frimodige ytringer:</b> Frimodige ytringer om statsstyret og andre emner er tillatt for enhver. Det kan bare settes klart definerte grenser der særlig tungtveiende hensyn gjør det forsvarlig holdt opp mot ytringsfrihetens begrunnelser. Siden ser på en offentlig begrensning, som etter § 113 også må ha grunnlag i lov.</li>
+        <li><b>§ 97, tilbakevirkning:</b> Ingen lov må gis tilbakevirkende kraft. Om en lov har forbudt tilbakevirkning, er en rettslig vurdering, ikke et spørsmål om datoer. Siden spør derfor bare om denne vurderingen. Svarer du ja, er forbudet brutt; svarer du ukjent, står spørsmålet åpent.</li>
+      </ol>
+      <p class="forbehold"><b>Forbehold:</b> Siden ser bare på de vilkårene som står i skjemaet, slik de er valgt ut og forenklet her. Andre regler, unntak og menneskerettskonvensjoner kan også gjelde. Resultatet er aldri en juridisk avgjørelse eller et råd i en virkelig sak. Svarene vurderes av <code>rettsregler.js</code>; denne siden viser bare resultatet.</p>
+      <p class="kilder"><a href="grunnlag/Grunnloven/Rettigheter.lean">Regler og bevis i Lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Grunnloven på Lovdata</a></p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Forenklet modell, ikke juridisk rådgivning.</footer>
+</div>
+<script src="rettsregler.js"></script>
+<script src="rettigheter.js"></script>
+</body>
+</html>

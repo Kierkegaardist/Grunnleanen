@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – oversikt over Grunnloven</title>
+<meta name="description" content="Oversikt over alle 122 paragrafer i Grunnloven: kapitler, status, ledd og lenker til Lovdata. Viser hvilke paragrafer som er delvis modellert.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="oversikt.css">
+<link rel="icon" href="flagg.svg">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="oversikt">
+<a class="hopp" href="#liste">Hopp til paragraflisten</a>
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Kongeriket Norge · 17. mai 1814</p>
+    <h1>Grunnloven</h1>
+    <p class="ingress">Utforsk alle 122 paragrafer, se hvilke regler du kan prøve selv, og finn lovteksten på Lovdata.</p>
+  </header>
+
+  <main class="oversikt">
+    <section class="tall" aria-labelledby="tall-tittel">
+      <h2 id="tall-tittel" class="sr">Tall</h2>
+      <dl id="telling" class="telling"></dl>
+    </section>
+
+    <section class="filter" aria-labelledby="filter-tittel">
+      <h2 id="filter-tittel" class="sr">Søk og filter</h2>
+      <div class="sok">
+        <label for="sok">Søk</label>
+        <input id="sok" type="search" placeholder="Søk etter paragraf, tema eller bevis" autocomplete="off" aria-describedby="treff">
+      </div>
+      <fieldset class="valg">
+        <legend>Vis</legend>
+        <label><input type="radio" name="status" value="alle" checked> Alle</label>
+        <label><input type="radio" name="status" value="g"> Gjeldende</label>
+        <label><input type="radio" name="status" value="o"> Opphevet</label>
+        <label><input type="radio" name="status" value="t"> Tomme</label>
+        <label><input type="radio" name="status" value="interaktiv"> Med simulator</label>
+        <label><input type="radio" name="status" value="bevis"> Med valgt bevis</label>
+      </fieldset>
+      <p id="treff" class="treff" aria-live="polite"></p>
+    </section>
+
+    <nav class="kapittelnav" aria-label="Kapitler">
+      <ol id="kapittelnav"></ol>
+    </nav>
+
+    <section id="liste" class="liste" aria-label="Paragrafer" tabindex="-1"></section>
+
+    <section class="hjemmel" aria-labelledby="om-tittel">
+      <h2 id="om-tittel">Om oversikten</h2>
+      <p>Alle gjeldende paragrafer har en <b>delmodell</b>. Noen angir et rettslig vilkår, mens andre også har bevis for konkrete følger. Antallet viser hvilke paragrafer som er berørt, ikke hvor mye av hver paragraf som er bevist. Søk på navnet til en definisjon eller et bevis for å finne tilhørende paragrafer. «Med valgt bevis» viser et utvalg, og flere paragrafer kan dele ett bevis. Åpne Lean-filen og søk etter navnet for å lese forutsetningene.</p>
+      <p><b>Tom</b> betyr at paragrafen står uten tekst fordi innholdet er flyttet. <b>Ledd</b> og <b>listepunkter</b> er talt slik Lovdata deler opp teksten.</p>
+      <p class="forbehold"><b>Forbehold:</b> Siden viser bare struktur og metadata, ikke lovteksten. Bruk Lovdata for gjeldende tekst.</p>
+      <p class="kilder" id="kilde"></p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Ikke juridisk rådgivning.</footer>
+</div>
+<script src="data.js"></script>
+<script src="oversikt.js"></script>
+</body>
+</html>

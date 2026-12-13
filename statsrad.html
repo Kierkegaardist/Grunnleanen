@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – statsrådet</title>
+<meta name="description" content="Simulator for statsrådet i Grunnloven §§ 12, 15, 27, 29 og 31: størrelse, beslutningsdyktighet, konstituering, mistillit og kontrasignatur.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="statsrad.css">
+<link rel="icon" href="flagg.svg">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="statsrad">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Kongen i statsråd</p>
+    <h1>Statsrådet</h1>
+    <p class="ingress">Prøv reglene i Grunnloven <a href="#hjemmel">§§ 12, 15, 27, 29 og 31</a> for ett ordinært statsråd. Hver regel vurderes for seg.</p>
+  </header>
+
+  <main class="statsrad">
+    <section class="scenarioer" aria-labelledby="scen-tittel">
+      <h2 id="scen-tittel" class="seksjon">Eksempler</h2>
+      <p class="hjelp">Velg et eksempel for å fylle ut skjemaet. Du kan endre feltene etterpå.</p>
+      <div class="snarveier" id="scenarioer" role="group" aria-labelledby="scen-tittel"></div>
+    </section>
+
+    <form id="skjema" class="skjema" novalidate>
+      <fieldset>
+        <legend><span class="paragraf">§§ 12, 27, 29</span> Medlemmer og møte</legend>
+        <div class="tallfelt">
+          <label for="medlemmer">Medlemmer i alt, statsministeren medregnet</label>
+          <input type="number" id="medlemmer" min="1" max="999" step="1" value="9" inputmode="numeric">
+        </div>
+        <div class="tallfelt">
+          <label for="møtt">Til stede, før noen er konstituert</label>
+          <input type="number" id="møtt" min="0" step="1" value="9" inputmode="numeric">
+        </div>
+        <label class="valg"><input type="checkbox" id="lovlig" checked> Alle som er borte, har lovlig forfall</label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="paragraf">§ 15</span> Mistillit</legend>
+        <p class="hjelp">Gjelder én bestemt statsråd, som vi kaller «statsråden» her.</p>
+        <div class="radio" role="radiogroup" aria-labelledby="mist-tittel">
+          <p id="mist-tittel" class="feltnavn">Stortingets vedtak</p>
+          <label class="valg"><input type="radio" name="mistillit" value="ingen" checked> Ingen mistillit</label>
+          <label class="valg"><input type="radio" name="mistillit" value="egen"> Mistillit mot statsråden alene</label>
+          <label class="valg"><input type="radio" name="mistillit" value="annen"> Mistillit mot en annen statsråd</label>
+          <label class="valg"><input type="radio" name="mistillit" value="samlet"> Mistillit mot det samlede statsråd</label>
+        </div>
+        <label class="valg"><input type="checkbox" id="søkt"> Statsråden har søkt avskjed etter vedtaket</label>
+        <p class="hjelp">Pliktene vurderes ved vedtak og søknad. For saken nedenfor velger du om statsråden fortsatt sitter i embetet.</p>
+        <label class="valg"><input type="checkbox" id="fratrådt"> Statsråden har fratrådt når saken skal behandles</label>
+        <label class="valg"><input type="checkbox" id="nødvendig" checked> Saken er nødvendig for en forsvarlig embetsførsel</label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="paragraf">§ 31</span> Kontrasignatur</legend>
+        <p class="hjelp">Her utferdiger Kongen beslutningen. Vi prøver rollen uavhengig av oppmøtet ovenfor. Når regjeringen beslutter i Kongens fravær, gjelder § 32 om utferdigelse i Kongens navn med statsrådets underskrift.</p>
+        <label class="valg"><input type="checkbox" id="statsminister" checked> Statsministeren var til stede</label>
+        <label class="valg"><input type="checkbox" id="kommando"> Militær kommandosak</label>
+        <div class="radio" role="radiogroup" aria-labelledby="sign-tittel">
+          <p id="sign-tittel" class="feltnavn">Kontrasignert av</p>
+          <label class="valg"><input type="radio" name="signert" value="ingen"> Ingen</label>
+          <label class="valg"><input type="radio" name="signert" value="statsminister" checked> Statsministeren</label>
+          <label class="valg"><input type="radio" name="signert" value="første"> Det første tilstedeværende medlemmet</label>
+          <label class="valg"><input type="radio" name="signert" value="foredragende"> Den som foredro saken</label>
+          <label class="valg"><input type="radio" name="signert" value="annen"> En annen statsråd</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <section class="utfall" aria-labelledby="utfall-tittel">
+      <h2 id="utfall-tittel" class="seksjon">Vurdering</h2>
+      <p class="hjelp">Hver regel for seg. Siden slår dem ikke sammen til ett svar.</p>
+      <div id="kort" aria-live="polite"></div>
+    </section>
+
+    <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
+      <h2 id="hjemmel-tittel">Slik leses reglene</h2>
+      <ol>
+        <li><b>§ 12:</b> Statsrådet består av en statsminister og minst sju andre medlemmer, altså minst åtte i alt.</li>
+        <li><b>§ 15:</b> Vedtar Stortinget mistillit til statsråden alene eller til hele statsrådet, må statsråden søke avskjed, og kongen må innvilge søknaden. I modellen kan de berørte medlemmene bare utføre nødvendige forretninger fra vedtaket til faktisk fratreden, også før søknaden og etter en eventuell innvilgelse.</li>
+        <li><b>§ 27:</b> Alle medlemmene skal møte når de ikke har lovlig forfall. Ingen beslutning kan tas uten at over halvparten av medlemmene er til stede.</li>
+        <li><b>§ 29:</b> Er så mange borte med lovlig forfall at ikke mer enn halvparten er til stede, skal andre konstitueres i nødvendig antall. Siden viser hvor mange som trengs for å komme over halvparten.</li>
+        <li><b>§ 31:</b> Kongens beslutninger må kontrasigneres for å være gyldige. I militære kommandosaker gjør den som foredro saken det. Ellers gjør statsministeren det, eller det første tilstedeværende medlemmet når statsministeren ikke var til stede.</li>
+      </ol>
+      <p class="forbehold"><b>Forbehold:</b> Simulatoren er en forenklet modell av ordlyden, ikke en juridisk vurdering. Den antar ett ordinært statsråd, at ingen er konstituert ennå og at hver signatur oppgis med én rolle. § 31 vurderes for seg, som om beslutningen var utferdiget. Vurderingen gjøres av <code>statsregler.js</code>; denne siden viser bare resultatet.</p>
+      <p class="kilder"><a href="grunnlag/Grunnloven/Statsraad.lean">Regler og bevis i Lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Grunnloven på Lovdata</a></p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Forenklet modell, ikke juridisk rådgivning.</footer>
+</div>
+<script src="statsregler.js"></script>
+<script src="statsrad.js"></script>
+</body>
+</html>

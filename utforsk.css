@@ -1,0 +1,45 @@
+[data-side="index"] .hode { min-height:390px }
+[data-side="index"] h1 { font-size:clamp(54px,7vw,100px) }
+.veier,.rad { display:flex; align-items:center; flex-wrap:wrap; gap:15px 24px }
+.veier { margin-top:26px }
+.veier a { color:white; font-weight:600; font-size:17px }
+.veier a:first-child { background:#f6dfa9; color:#102945; text-decoration:none; padding:12px 21px; border-radius:4px }
+.veier a:first-child:hover { background:white }
+.rad { justify-content:space-between; margin-bottom:18px }
+.forside { gap:40px; margin-top:38px }
+.forside h2 { font-size:clamp(31px,3vw,42px); margin:0; line-height:1.15 }
+.utvalg,.forsok { display:grid; grid-template-columns:repeat(3,1fr); gap:20px }
+.utvalg a,.forsok a { text-decoration:none; color:var(--blekk); font:600 27px/1.16 var(--serif) }
+.utvalg a { background:var(--ark); border:1px solid var(--linje); border-top:3px solid #b69861; padding:24px; box-shadow:var(--skygge) }
+.utvalg a::after { content:"→"; display:block; margin-top:14px; color:var(--rod) }
+.utvalg span { display:block; font:700 13px var(--sans); text-transform:uppercase; letter-spacing:.09em; color:var(--rod); margin-bottom:12px }
+.utvalg a:hover,.forsok a:hover,summary:hover { color:var(--rod) }
+.forsok { margin-top:20px }
+.forsok a { padding:14px 0; border-top:1px solid var(--linje) }
+.forsok span { display:block; margin-top:5px; font:16px var(--sans); color:var(--dempet) }
+.katalog { max-width:900px; gap:14px }
+.katalog form { display:grid; grid-template-columns:1fr auto; gap:8px }
+.katalog label { grid-column:1/-1; font-size:17px }
+.katalog input { width:100%; min-width:0; font:17px var(--sans); padding:12px }
+.katalog button { font-size:16px }
+#treff { margin:0; color:var(--dempet) }
+details { border-top:1px solid var(--linje); scroll-margin-top:16px; overflow-wrap:anywhere }
+summary { font:600 24px/1.25 var(--serif); padding:17px 0; cursor:pointer }
+summary::marker { color:var(--rod); font-size:.65em }
+details[open] { background:var(--ark); padding:0 clamp(14px,3vw,32px) 12px; border-top:3px solid #b69861 }
+details > div { overflow-x:auto; font-size:17px }
+details p:first-child { margin-top:0 }
+table { border-collapse:collapse; font-size:16px; min-width:min(100%,520px) }
+th,td { text-align:left; border:1px solid var(--linje); padding:8px 12px; min-width:7em }
+th { background:var(--papir) }
+code { font-size:.88em }
+@media(max-width:850px) {
+  .utvalg,.forsok { grid-template-columns:1fr; gap:12px }
+  .veier { margin-bottom:12px; gap:14px }
+  .veier a { font-size:16px }
+  .veier a:first-child { padding:10px 12px }
+  .katalog form { grid-template-columns:minmax(0,1fr) auto }
+  .katalog input { font-size:16px; padding:8px }
+  .katalog button { padding:8px }
+  .forside { gap:24px }
+}

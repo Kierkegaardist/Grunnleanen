@@ -1,0 +1,1495 @@
+{
+ "skjemaversjon": 1,
+ "kilde": {
+  "utgiver": "Lovdata",
+  "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
+  "eli": "https://lovdata.no/eli/lov/1814/05/17/0",
+  "tittel": "Kongeriket Norges Grunnlov",
+  "korttittel": "Grunnloven (bokmål) – Grl.",
+  "maalform": "bokmål",
+  "dato": "LOV-1814-05-17",
+  "departement": "Justis- og beredskapsdepartementet",
+  "sist_endret": "FOR-2026-11-20-2435 fra 03.11.2026",
+  "rettet": "01.07.2021 (faglige noter fjernet, UU-tilpasset)",
+  "versjonsmerknad": [
+   "gitt i riksforsamlingen på Eidsvoll den 17. mai 1814,",
+   "slik den lyder etter senere endringer,",
+   "senest stortingsvedtak av 3. november 2026"
+  ],
+  "filnavn": "grunnloven_lovdata.html",
+  "bytes": 269887,
+  "sha256": "ab3bf21bbc0bf0f06c8558d3f7408d1c9edee2fd888d54f7c6dc219a92296ec8",
+  "hentet_utc": "2026-12-11T20:15:47Z"
+ },
+ "sammendrag": {
+  "kapitler": 6,
+  "paragrafer": 122,
+  "gjeldende_paragrafer": 110,
+  "opphevede_paragrafer": 10,
+  "tomme_paragrafer": 2,
+  "ledd_totalt": 209,
+  "listepunkter_totalt": 19,
+  "bokstavparagrafer": [
+   "120 a"
+  ],
+  "opphevede": [
+   "10",
+   "33",
+   "38",
+   "42",
+   "52",
+   "53",
+   "60",
+   "70",
+   "99",
+   "103"
+  ],
+  "tomme": [
+   "107",
+   "111"
+  ]
+ },
+ "kapitler": [
+  {
+   "id": "KAPITTEL_1",
+   "bokstav": "A",
+   "tittel": "Om statsformen",
+   "paragrafer": [
+    "1",
+    "2"
+   ],
+   "antall": 2,
+   "fra": "1",
+   "til": "2",
+   "indeks_fra_til": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "KAPITTEL_2",
+   "bokstav": "B",
+   "tittel": "Om den utøvende makt, kongen og den kongelige familie og om religionen",
+   "paragrafer": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48"
+   ],
+   "antall": 46,
+   "fra": "3",
+   "til": "48",
+   "indeks_fra_til": [
+    "3",
+    "48"
+   ]
+  },
+  {
+   "id": "KAPITTEL_3",
+   "bokstav": "C",
+   "tittel": "Om borgerrett og den lovgivende makt",
+   "paragrafer": [
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85"
+   ],
+   "antall": 37,
+   "fra": "49",
+   "til": "85",
+   "indeks_fra_til": [
+    "49",
+    "85"
+   ]
+  },
+  {
+   "id": "KAPITTEL_4",
+   "bokstav": "D",
+   "tittel": "Om den dømmende makt",
+   "paragrafer": [
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91"
+   ],
+   "antall": 6,
+   "fra": "86",
+   "til": "91",
+   "indeks_fra_til": [
+    "86",
+    "91"
+   ]
+  },
+  {
+   "id": "KAPITTEL_5",
+   "bokstav": "E",
+   "tittel": "Menneskerettigheter",
+   "paragrafer": [
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "111",
+    "112",
+    "113"
+   ],
+   "antall": 22,
+   "fra": "92",
+   "til": "113",
+   "indeks_fra_til": [
+    "92",
+    "113"
+   ]
+  },
+  {
+   "id": "KAPITTEL_6",
+   "bokstav": "F",
+   "tittel": "Alminnelige bestemmelser",
+   "paragrafer": [
+    "114",
+    "115",
+    "116",
+    "117",
+    "118",
+    "119",
+    "120",
+    "120 a",
+    "121"
+   ],
+   "antall": 9,
+   "fra": "114",
+   "til": "121",
+   "indeks_fra_til": [
+    "114",
+    "121"
+   ]
+  }
+ ],
+ "paragrafer": [
+  {
+   "id": "1",
+   "anker": "PARAGRAF_1",
+   "kapittel": "A",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "79fd0f615b1122e09525b83318e1956720f0e316e3c1fb9341d4357ee561e78e"
+  },
+  {
+   "id": "2",
+   "anker": "PARAGRAF_2",
+   "kapittel": "A",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "8959b3508777b6cfd25c5b7119c77b810b1dc3efbf76f1072e1840c46ffaa5a0"
+  },
+  {
+   "id": "3",
+   "anker": "PARAGRAF_3",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "071d13b347ed76063ebca626cb67cd9aa27c93807f5763fa399127c9160bd0a0"
+  },
+  {
+   "id": "4",
+   "anker": "PARAGRAF_4",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "3e0e5be7421464ff263284b6964837b6f458834aa219b3e137eb3c258f774f07"
+  },
+  {
+   "id": "5",
+   "anker": "PARAGRAF_5",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "f0c75f9272a287f13ce4a8383eb61a6f53b1254154a1fd90ab94c7c9c8920b95"
+  },
+  {
+   "id": "6",
+   "anker": "PARAGRAF_6",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 5,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "e2db1b11d206d1733ee521e44eda19b5cbe4f783dfbaad443c707d72ed6cfb36"
+  },
+  {
+   "id": "7",
+   "anker": "PARAGRAF_7",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "8296523228d0cd066c1de7f3b2d6cd07feef96d37ed12bd82d97298c68b6171b"
+  },
+  {
+   "id": "8",
+   "anker": "PARAGRAF_8",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "a4982d8d958402fc3872c162d05667f63f3f7fdbc1577b872737192876a40c4a"
+  },
+  {
+   "id": "9",
+   "anker": "PARAGRAF_9",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "3d245c1a04b92badfb2a445ac809d99527afae7f10508c09c47d1567d77a8293"
+  },
+  {
+   "id": "10",
+   "anker": "PARAGRAF_10",
+   "kapittel": "B",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 0,
+   "tekst_sha256": "fcfc53d97b796be4708ceb40a4ce938a59262ef310c34bca54df14caa7eff93d",
+   "opphevet_merknad": "(Opphevet ved grunnlovsvedtak 14 mars 1908.)"
+  },
+  {
+   "id": "11",
+   "anker": "PARAGRAF_11",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "8a2b54195d833ce611b37764ef37bc1cb44d63f804ef2c5f3219b1a3585ec4ba"
+  },
+  {
+   "id": "12",
+   "anker": "PARAGRAF_12",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "11c995e506ac7908c79397f71e1deb9beaceddaac68f338ebd5c969f8e8c43e5"
+  },
+  {
+   "id": "13",
+   "anker": "PARAGRAF_13",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "91d020865368a7fd4e6bcd0f2fddb9ae88613a326808f7abaee15fb5f6977b14"
+  },
+  {
+   "id": "14",
+   "anker": "PARAGRAF_14",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "5fd3129441d9e0d271bba04a6bab8c1efd095496a4a69da95fdc1316f4014bf0"
+  },
+  {
+   "id": "15",
+   "anker": "PARAGRAF_15",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "78351925c099ef80523340b48b6959c6513b05b3a7acd5e744b51fd7fc79fbf1"
+  },
+  {
+   "id": "16",
+   "anker": "PARAGRAF_16",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "2d89ac9c04810a4dfed0d989bb2358d6830bee243429b82b8ac448b8d990e114"
+  },
+  {
+   "id": "17",
+   "anker": "PARAGRAF_17",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "0bcc584084b2f6de65a69b925f2136eaf20c01301696ab750949b2adc5f9e463"
+  },
+  {
+   "id": "18",
+   "anker": "PARAGRAF_18",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "9ac4d49d8b3b62d7d5f5110b9aea700e038367e1eeb6569c5c929ac191b1ea1d"
+  },
+  {
+   "id": "19",
+   "anker": "PARAGRAF_19",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "94059c5b73cb7ff6eb8f0ae88ba85b20beb1a7da58673b27c61b7ccdd42f58ec"
+  },
+  {
+   "id": "20",
+   "anker": "PARAGRAF_20",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "92ac5859c32d39d861260e1d210a82df9e6b314a0d2a6c5585263366f6e52f36"
+  },
+  {
+   "id": "21",
+   "anker": "PARAGRAF_21",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "ea4b9d58dd0411b227b60c91b4fd57ca8a483144b5bab1fd761e096d5d4f7f3a"
+  },
+  {
+   "id": "22",
+   "anker": "PARAGRAF_22",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "d9412327b915d71683ffa54c635ed1bdd7ff812cd963d6e58838de3e94b362d5"
+  },
+  {
+   "id": "23",
+   "anker": "PARAGRAF_23",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "431e74a15a06dae05f23534c358a97c5639f7aa059418a2756d8c6db150a1026"
+  },
+  {
+   "id": "24",
+   "anker": "PARAGRAF_24",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "285d2d1174ca180f2670382ff87837814cd4e6b214f0cd744aedbfd89ce4ee8f"
+  },
+  {
+   "id": "25",
+   "anker": "PARAGRAF_25",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 6,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "a1606d3d6b7051440fb431928bd8360d342bb768e735223106bfef184778e109"
+  },
+  {
+   "id": "26",
+   "anker": "PARAGRAF_26",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "9f660ad2140636c01e9e37d6a879d0f86c077bc0d30e0b90e68247d5aacd8033"
+  },
+  {
+   "id": "27",
+   "anker": "PARAGRAF_27",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "6f06812a62e4d15a868bc1d8d385d0ff297e8fb7b89b75cb5ffa393245a153a8"
+  },
+  {
+   "id": "28",
+   "anker": "PARAGRAF_28",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "54cd403adb1c4f2644e7cbc6b0407fda886c9e0df81297fc085a6080645eb293"
+  },
+  {
+   "id": "29",
+   "anker": "PARAGRAF_29",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "18c0309a41a49315b10ad80d4c19171ee422b6eb9a78de84723dba5f8b8dfff8"
+  },
+  {
+   "id": "30",
+   "anker": "PARAGRAF_30",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "1b141b4fe45989c553092bbe6255876f6612ddd50f4b5498c316c4f81626c674"
+  },
+  {
+   "id": "31",
+   "anker": "PARAGRAF_31",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "f87f0283d1e6738f901896eacae3e779d98efa5c31cd3a0b4190d085ed1932d5"
+  },
+  {
+   "id": "32",
+   "anker": "PARAGRAF_32",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "25a8ee97a3acdff52914e0af4a6a84b7c50c5b07977e154dae75a78eaf788cce"
+  },
+  {
+   "id": "33",
+   "anker": "PARAGRAF_33",
+   "kapittel": "B",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "bfda0ea86009f75570ebc63805fa2b14d8a94c25c5f82901daa8a8a019f8fb2f",
+   "opphevet_merknad": "(Opphevet ved grunnlovsvedtak 14 mai 2020 kunngjort ved res. 29 mai 2020 nr. 1088, flyttet til § 120 a).",
+   "innhold_flyttet_til": "§ 120 a"
+  },
+  {
+   "id": "34",
+   "anker": "PARAGRAF_34",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "a3fc908afb4c6df9249666d90d90b7d1a84f4987ab017921cbb8497ae95ca35c"
+  },
+  {
+   "id": "35",
+   "anker": "PARAGRAF_35",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "65ad08c41f0a1dedb6d7653ebccb290d807c84c6843f41872e2805f3f17bb0ee"
+  },
+  {
+   "id": "36",
+   "anker": "PARAGRAF_36",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "ad4059355063919ddb73cb87ce80e62c3987b2a9b22b8c861573659639465420"
+  },
+  {
+   "id": "37",
+   "anker": "PARAGRAF_37",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "2c3c87a8a713ba64f5601e8a813ddb59e71cb8c313628550a826f8cb3e1594a3"
+  },
+  {
+   "id": "38",
+   "anker": "PARAGRAF_38",
+   "kapittel": "B",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 0,
+   "tekst_sha256": "b197432064e142aa807bf3267acc99c31491b60c1af7b2727228f8b42e5d4ec3",
+   "opphevet_merknad": "(Opphevet ved vedtak 18 nov 1905.)"
+  },
+  {
+   "id": "39",
+   "anker": "PARAGRAF_39",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "875e7f1757f2a22e1cd68613dfdbaf56b01b818b603924650660f7243033c25b"
+  },
+  {
+   "id": "40",
+   "anker": "PARAGRAF_40",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "610621a780989154e98648c33bbf2caa239332bb3eb2a897939ada4825cfd278"
+  },
+  {
+   "id": "41",
+   "anker": "PARAGRAF_41",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "9ab06842242c573df11ee8216d943ac42e45d67d356ba5ef9970fbed400a0f00"
+  },
+  {
+   "id": "42",
+   "anker": "PARAGRAF_42",
+   "kapittel": "B",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 0,
+   "tekst_sha256": "b197432064e142aa807bf3267acc99c31491b60c1af7b2727228f8b42e5d4ec3",
+   "opphevet_merknad": "(Opphevet ved vedtak 18 nov 1905.)"
+  },
+  {
+   "id": "43",
+   "anker": "PARAGRAF_43",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "0b5dcdcbd72014de9f4a90f3c76055ffe3705fcbe72e265a6f3403d652f95688"
+  },
+  {
+   "id": "44",
+   "anker": "PARAGRAF_44",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "7c8ca2d81068ae406dd24128db269c3442b6b43a9bc3f052bef5ed042ba93418"
+  },
+  {
+   "id": "45",
+   "anker": "PARAGRAF_45",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "148099b214dc032fc4a454e96d0abe934b80ddc098a846b439f47982a2541101"
+  },
+  {
+   "id": "46",
+   "anker": "PARAGRAF_46",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "736a13c6fbe6f3d546c2bf31ddb5ccd65ca273182404982041deaa74e66ccb76"
+  },
+  {
+   "id": "47",
+   "anker": "PARAGRAF_47",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "bab24e1d87b92c697e3b2c3946848c510340519a37f8e7fcd2635a7a66921f00"
+  },
+  {
+   "id": "48",
+   "anker": "PARAGRAF_48",
+   "kapittel": "B",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "9ebf0a5a7984534b6fb6b2a77189cdb92545dde7521bc114be94d434132b3324"
+  },
+  {
+   "id": "49",
+   "anker": "PARAGRAF_49",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "0bda9d2a37679f4d144993f902e261e5c9816dbab8e45d8d6d5c3d07fe3a8f2c"
+  },
+  {
+   "id": "50",
+   "anker": "PARAGRAF_50",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "b25d29ae5aa6e39c7e971d021bf83050f80ed2e4c85d3e89319f062dcb3b2bb3"
+  },
+  {
+   "id": "51",
+   "anker": "PARAGRAF_51",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "8d491a45d1fcd03210461f5198220e3682fe44cbc36a0fcae33d98fe828bdd9d"
+  },
+  {
+   "id": "52",
+   "anker": "PARAGRAF_52",
+   "kapittel": "C",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 0,
+   "tekst_sha256": "ab1790aa5b8fc63c4554d8d5557195ad8be965b6e79f54edfb5feafabfd2e51c",
+   "opphevet_merknad": "(Opphevet ved grunnlovsvedtak 26 okt 1954 kunngjort 12 nov 1954.)"
+  },
+  {
+   "id": "53",
+   "anker": "PARAGRAF_53",
+   "kapittel": "C",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "14a85f3a10a78107ed8281dfd76618b10f7299824e3c3899a1805c7bc4ac926b",
+   "opphevet_merknad": "(Opphevet ved grunnlovsvedtak 1 juni 2022 kunngjort ved res. 22 juni 2022 nr. 1133)"
+  },
+  {
+   "id": "54",
+   "anker": "PARAGRAF_54",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 6,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "7ad820b431a518b2e04c19e95ba2d61a357b1b745d6e09c504b034e09a30b304"
+  },
+  {
+   "id": "55",
+   "anker": "PARAGRAF_55",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "aeec09af2c67c45087a4a1461fc914ed4595d7a7d2736eb5208365675ae73947"
+  },
+  {
+   "id": "56",
+   "anker": "PARAGRAF_56",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "66cd0f6de9d318deabb4ba952e9ba4afe8ca9ce0fd4294c9027f6ebdc44c2b59"
+  },
+  {
+   "id": "57",
+   "anker": "PARAGRAF_57",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 5,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "c17433552d011d5eec07f6c18fbcb3c619f9aab73722a5d801530f0264e62dbb"
+  },
+  {
+   "id": "58",
+   "anker": "PARAGRAF_58",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "e7bd6e0bc48b277ed9a60e594d2e6b5a9f758433d1c2b93c538f0612a18e6969"
+  },
+  {
+   "id": "59",
+   "anker": "PARAGRAF_59",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 6,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "4f2bead2f0d4575c62500158a1fbe275b6c2c139f3a2131ef01de5c4f5ded260"
+  },
+  {
+   "id": "60",
+   "anker": "PARAGRAF_60",
+   "kapittel": "C",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "14a85f3a10a78107ed8281dfd76618b10f7299824e3c3899a1805c7bc4ac926b",
+   "opphevet_merknad": "(Opphevet ved grunnlovsvedtak 1 juni 2022 kunngjort ved res. 22 juni 2022 nr. 1133)"
+  },
+  {
+   "id": "61",
+   "anker": "PARAGRAF_61",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "2b7922ad4eac60bd546300849fd9c9cd391637ec78f5bcfdb5fbcc791c0b595c"
+  },
+  {
+   "id": "62",
+   "anker": "PARAGRAF_62",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "fbe2fd6827eb28db6b8860da68ccf2aba38582db1746109ada289267a25bcfac"
+  },
+  {
+   "id": "63",
+   "anker": "PARAGRAF_63",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "45ce777aaba30178b6496f580b045e0ed94168800e68b439526914d862ec9cd8"
+  },
+  {
+   "id": "64",
+   "anker": "PARAGRAF_64",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "d3025393f0df086ba8f664142a75defa4d593f40a16cade2b72bdb2383213a3d"
+  },
+  {
+   "id": "65",
+   "anker": "PARAGRAF_65",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "4a6bdeccefcfae9fe986cab0c10c5fb39aed5ff07a35cda3b1d64a29475d33a4"
+  },
+  {
+   "id": "66",
+   "anker": "PARAGRAF_66",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "044da56f2de01925e2a61f79cb0087ec7bd53093e9a433f597ebc0d08ec1705b"
+  },
+  {
+   "id": "67",
+   "anker": "PARAGRAF_67",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "01944c3811b8702aac9253d4602cc6a1d99a337071e491a4238788aad44022a9"
+  },
+  {
+   "id": "68",
+   "anker": "PARAGRAF_68",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "a9b6ee02ab5bbd19c1d2270b28396d782519aa9580a8e2ba116264506aeb0478"
+  },
+  {
+   "id": "69",
+   "anker": "PARAGRAF_69",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "f153bd9fe6e9ea81b5280350a1299cdda9d2f10c55c456cfb2272224dd7e614d"
+  },
+  {
+   "id": "70",
+   "anker": "PARAGRAF_70",
+   "kapittel": "C",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 0,
+   "tekst_sha256": "73385fd9d57f027a47698a0bda14e8d2f33142c0c0a71f7504837931ee5bab23",
+   "opphevet_merknad": "(Opphevet ved grunnlovsvedtak 29 mai 1990 kunngjort ved res. 13 juli 1990 nr. 550.)"
+  },
+  {
+   "id": "71",
+   "anker": "PARAGRAF_71",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "6783fee5999066c16e1e8766e7fd30beecfc75275834d3d3d69771ba9305b1ed"
+  },
+  {
+   "id": "72",
+   "anker": "PARAGRAF_72",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 8,
+   "listepunkter": 3,
+   "fotnoter": 1,
+   "tekst_sha256": "4871856887c2f27647b693e6e1caff54e27eefb9f4b52bef01ea0937ccd45f98"
+  },
+  {
+   "id": "73",
+   "anker": "PARAGRAF_73",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "ee84b4e008f41066e25289c402a396c04a9105e23e0908f5da1abc040ae5a9b6"
+  },
+  {
+   "id": "74",
+   "anker": "PARAGRAF_74",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "e614b5d95370dc1682f2e0165bf383a9f4f884535ecf3bab3f399c67f8569b16"
+  },
+  {
+   "id": "75",
+   "anker": "PARAGRAF_75",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 12,
+   "fotnoter": 1,
+   "tekst_sha256": "5d3572c505152bd193bc266c258af134f34abebe6acc9d4d0a343b41e313f768"
+  },
+  {
+   "id": "76",
+   "anker": "PARAGRAF_76",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "f7b18202832210e5daf4e66e51c3a362c200ea34fbe67f5818c9f0a6f87f9dce"
+  },
+  {
+   "id": "77",
+   "anker": "PARAGRAF_77",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "cf22495c27bbc01d28bf367902c4c1cc836a177f43d640d3d8d18986850f71e0"
+  },
+  {
+   "id": "78",
+   "anker": "PARAGRAF_78",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "85eb1dd9ed035e0fd1629eb63a05515c4a6241a68cfe9c204a6cc435dad2f9f8"
+  },
+  {
+   "id": "79",
+   "anker": "PARAGRAF_79",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "6e0d13b2c5c45c1370a71e4064a2cd5384f6c48deab38493d6698fa337abb03f"
+  },
+  {
+   "id": "80",
+   "anker": "PARAGRAF_80",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "ec3ee13a3ec4ffca0796e419c3184e5750e657b87e64134567d3a5af65f9dfd9"
+  },
+  {
+   "id": "81",
+   "anker": "PARAGRAF_81",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "33b64c60d697ab51260d25102d05ddb1665746b5f18ec7b4a94570abfcdd67f5"
+  },
+  {
+   "id": "82",
+   "anker": "PARAGRAF_82",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "545db4fc9fb781c8a016576119fe9f6dc8e126d7dee38d3b97f322863431bfaa"
+  },
+  {
+   "id": "83",
+   "anker": "PARAGRAF_83",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "c4821c9a386318d8f9ebcf9a82ae7bc62f3c75220e1d5a690f95f38715919c23"
+  },
+  {
+   "id": "84",
+   "anker": "PARAGRAF_84",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "e6a2b27b7767c584d53f749699adf9b59680dc800f076aae9ba4c6bda77a9c85"
+  },
+  {
+   "id": "85",
+   "anker": "PARAGRAF_85",
+   "kapittel": "C",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "b5ec8ffe005b0c7adac36a867238b84c335aea3ef793bd36ec6db5c17187ff33"
+  },
+  {
+   "id": "86",
+   "anker": "PARAGRAF_86",
+   "kapittel": "D",
+   "status": "gjeldende",
+   "ledd": 5,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "ed8ff63fbfa316d86f9ac46b5b715f59324e1b92f4353462279fae18b9f5ba8e"
+  },
+  {
+   "id": "87",
+   "anker": "PARAGRAF_87",
+   "kapittel": "D",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "51f1b5792f54f0d7b0f99cf48e8666514e296f0f48ddafb1bd41a51e049ea17b"
+  },
+  {
+   "id": "88",
+   "anker": "PARAGRAF_88",
+   "kapittel": "D",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "535340562dbee4c64c1f06dfcc1447f911805ac8115830e3d1dd4065ed5ffd89"
+  },
+  {
+   "id": "89",
+   "anker": "PARAGRAF_89",
+   "kapittel": "D",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "73b6720acb6271daab26abe45c074a25d5e888e851131dfd7c2fe84191eb3fdb"
+  },
+  {
+   "id": "90",
+   "anker": "PARAGRAF_90",
+   "kapittel": "D",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "01788c6c58e94ba82a06171ee071f27e063bcda9d313a7f308b11066f34a990a"
+  },
+  {
+   "id": "91",
+   "anker": "PARAGRAF_91",
+   "kapittel": "D",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "e942c48b5ee9b93c1f5de8ee9126a79e2b1f2427674584bb09b777b11c87fcef"
+  },
+  {
+   "id": "92",
+   "anker": "PARAGRAF_92",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "b419a6a130cc3817fb56f18a0f902e028b9cf0a2ac1117e01f71311db69096ad"
+  },
+  {
+   "id": "93",
+   "anker": "PARAGRAF_93",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 4,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "54379995a46232a31f66bfd7b20d6f593233968b6e44232f0ad61b86091a25ac"
+  },
+  {
+   "id": "94",
+   "anker": "PARAGRAF_94",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "4b523aeadd229f948981d2cb6b472cfdf4872cb15a4988917108cbedc2e52c99"
+  },
+  {
+   "id": "95",
+   "anker": "PARAGRAF_95",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "a5903e0c61de18fd4e4b6f2ec0d5a50692672fc481399dc3eab74178230233b4"
+  },
+  {
+   "id": "96",
+   "anker": "PARAGRAF_96",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "b4da7020b5df1da30c0306a56b100c294c0968063c7d4335b506ba3443c17af8"
+  },
+  {
+   "id": "97",
+   "anker": "PARAGRAF_97",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "212d702526be83c7183078c47af5f756d442a6303e9281041ab16a6963e37fe9"
+  },
+  {
+   "id": "98",
+   "anker": "PARAGRAF_98",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "99501da69eb65c34775d533f3429434f51d2727438c6f7201932393cee773298"
+  },
+  {
+   "id": "99",
+   "anker": "PARAGRAF_99",
+   "kapittel": "E",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "d718a03bb560ad1bc36572779ab7f25817f33f7488cb9c41ad372481c513b458",
+   "opphevet_merknad": "(Opphevet ved grunnlovsvedtak 13 mai 2014 kunngjort ved res. 14 mai 2014 nr. 628.)"
+  },
+  {
+   "id": "100",
+   "anker": "PARAGRAF_100",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 6,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "70ca2eb7b8810b8d4cfcb774668d71b1e1baa55e1dd313b2445daf9f0b084163"
+  },
+  {
+   "id": "101",
+   "anker": "PARAGRAF_101",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "aa16ad6d0aa79056dab2aa4652f7575255588db977c6c73d044ddef12779c77d"
+  },
+  {
+   "id": "102",
+   "anker": "PARAGRAF_102",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "c87a4c5917a88235184b8c98bd37b5efc167ed0b8fe4ffc645806e8957eb6459"
+  },
+  {
+   "id": "103",
+   "anker": "PARAGRAF_103",
+   "kapittel": "E",
+   "status": "opphevet",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "a0d10f62d847ec4b2e4acc25dbc2bba736bb434866d433aa8842a17c62e1f2e0",
+   "opphevet_merknad": "(Opphevet ved grunnlovsvedtak 13 mai 2014 kunngjort ved res. 14 mai 2014 nr. 628)."
+  },
+  {
+   "id": "104",
+   "anker": "PARAGRAF_104",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "713e3567cba2868183c479df6348587c5225b3b107aa279a29f4add5b0d45ca3"
+  },
+  {
+   "id": "105",
+   "anker": "PARAGRAF_105",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "4b979f827b56c9e440c474b60a73e8a952c73ba114a635976797dc781917b9fc"
+  },
+  {
+   "id": "106",
+   "anker": "PARAGRAF_106",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "a312daa89255482460dc148170628c4bc909faab1c08e7be471a6a3dc6dcf021"
+  },
+  {
+   "id": "107",
+   "anker": "PARAGRAF_107",
+   "kapittel": "E",
+   "status": "tom",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "innhold_flyttet_til": "§ 117"
+  },
+  {
+   "id": "108",
+   "anker": "PARAGRAF_108",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "324be32c3a2cd82beed14081a7c41e303ad8ddb95605725e8b513bd996e638c1"
+  },
+  {
+   "id": "109",
+   "anker": "PARAGRAF_109",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "4557f057873a55e0797170816a084bc63e85dae594daca209cd725b39572da75"
+  },
+  {
+   "id": "110",
+   "anker": "PARAGRAF_110",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "734fceb948808d3200552eb38304bf3234cfce54b610c6f6455e8bb86c28eb44"
+  },
+  {
+   "id": "111",
+   "anker": "PARAGRAF_111",
+   "kapittel": "E",
+   "status": "tom",
+   "ledd": 0,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "innhold_flyttet_til": "§ 120"
+  },
+  {
+   "id": "112",
+   "anker": "PARAGRAF_112",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 3,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "ced37f5862908a890ca5e6516b8fa61c64cccfc3e6b6cfd0f9b0ac8da6047a52"
+  },
+  {
+   "id": "113",
+   "anker": "PARAGRAF_113",
+   "kapittel": "E",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "993d66eb597470f68d231616a360c9bbfa773bcbda937fda6db815fdb7101d7b"
+  },
+  {
+   "id": "114",
+   "anker": "PARAGRAF_114",
+   "kapittel": "F",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 4,
+   "fotnoter": 1,
+   "tekst_sha256": "2cae7e8d4a20661d93d358010c14556d4c4c33373c82ae2f0cbff06ba2042e25"
+  },
+  {
+   "id": "115",
+   "anker": "PARAGRAF_115",
+   "kapittel": "F",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "4714e6b3e640af34a5a46765bbbdcd20f185d368851b7e208481b5d99be3f481"
+  },
+  {
+   "id": "116",
+   "anker": "PARAGRAF_116",
+   "kapittel": "F",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "f23de575c7cc1f05172cc073c0779a1d023682fd07889d4537ba1b4e5aefe571"
+  },
+  {
+   "id": "117",
+   "anker": "PARAGRAF_117",
+   "kapittel": "F",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "a93bf53009e85f2db78615ce183e4cc8abc6e832b7111239ffdacb0a0984554a"
+  },
+  {
+   "id": "118",
+   "anker": "PARAGRAF_118",
+   "kapittel": "F",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "b758344b816021a5337f1b41a1d47ab24d093d765cce214f96705eb00626a5ba"
+  },
+  {
+   "id": "119",
+   "anker": "PARAGRAF_119",
+   "kapittel": "F",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "944b9879d58373bcda6e5cfae64c7578a1b0d3205809dd131c1e955e76dc6411"
+  },
+  {
+   "id": "120",
+   "anker": "PARAGRAF_120",
+   "kapittel": "F",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "dd36501ca8b0eff7f3cbb397c5de791a2baae0367dbe5efd420354975b84d66a"
+  },
+  {
+   "id": "120 a",
+   "anker": "PARAGRAF_120a",
+   "kapittel": "F",
+   "status": "gjeldende",
+   "ledd": 1,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "852e5cffd2fb1b681cb6b0df5c88b81a5f3c5f588d1b0785df3203593a291f9f"
+  },
+  {
+   "id": "121",
+   "anker": "PARAGRAF_121",
+   "kapittel": "F",
+   "status": "gjeldende",
+   "ledd": 2,
+   "listepunkter": 0,
+   "fotnoter": 1,
+   "tekst_sha256": "ffc9ea23cb6c39197a34b02209599e2fcc99da85aff0b211e5fd12228d558d46"
+  }
+ ]
+}

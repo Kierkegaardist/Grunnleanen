@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – arvefølge og regentskap</title>
+<meta name="description" content="Simulator for tronfølgen i Grunnloven §§ 6, 36, 41 og 44: rekkefølgen mellom to søsken, tap av arverett og hvem som forestår regjeringen når kongen er borte eller syk.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="arv.css">
+<link rel="icon" href="flagg.svg">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="arv">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Kongehuset · Arvefølge</p>
+    <h1>Arv og regentskap</h1>
+    <p class="ingress">Prøv tre regler om tronen i Grunnloven <a href="#hjemmel">§§ 6, 36, 41 og 44</a>: hvem av to søsken som kommer først, når arveretten tapes, og hvem som styrer når kongen ikke kan.</p>
+  </header>
+
+  <main class="arv">
+    <p id="mangler" class="forbehold" hidden><b>Mangler regelfil:</b> <code>arvregler.js</code> er ikke lastet. Legg den i samme mappe som denne siden.</p>
+
+    <!-- 1. § 6 -->
+    <section class="panel" id="panel-sosken" aria-labelledby="sosken-tittel">
+      <header class="panel-hode">
+        <p class="paragraf">§ 6</p>
+        <h2 id="sosken-tittel">To søsken i arvelinjen</h2>
+        <p class="hjelp">To oppdiktede søsken, født i lovlig ekteskap i en arveberettiget familie. Hvem står først?</p>
+      </header>
+      <div class="snarveier" id="eks-sosken" role="group" aria-label="Eksempler for § 6"></div>
+      <div class="panel-kropp">
+        <form id="skjema-sosken" class="skjema" novalidate>
+          <fieldset>
+            <legend>Eldste søsken</legend>
+            <div class="tallfelt">
+              <label for="eldstÅr">Fødselsår</label>
+              <input type="number" id="eldstÅr" min="1814" max="2200" step="1" value="1985" inputmode="numeric">
+            </div>
+            <div class="radio" role="radiogroup" aria-label="Kjønn, eldste">
+              <label class="valg"><input type="radio" name="eldstKjønn" value="k" checked> Kvinne</label>
+              <label class="valg"><input type="radio" name="eldstKjønn" value="m"> Mann</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Yngste søsken</legend>
+            <div class="tallfelt">
+              <label for="yngstÅr">Fødselsår</label>
+              <input type="number" id="yngstÅr" min="1814" max="2200" step="1" value="1988" inputmode="numeric">
+            </div>
+            <div class="radio" role="radiogroup" aria-label="Kjønn, yngste">
+              <label class="valg"><input type="radio" name="yngstKjønn" value="k"> Kvinne</label>
+              <label class="valg"><input type="radio" name="yngstKjønn" value="m" checked> Mann</label>
+            </div>
+            <p class="hjelp">Det yngste søskenet kan ikke være født før det eldste.</p>
+          </fieldset>
+        </form>
+        <div class="utfall" id="ut-sosken" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 2. § 36 -->
+    <section class="panel" id="panel-taper" aria-labelledby="taper-tittel">
+      <header class="panel-hode">
+        <p class="paragraf">§ 36</p>
+        <h2 id="taper-tittel">Tap av arverett</h2>
+        <p class="hjelp">En arveberettiget prins eller prinsesse gifter seg eller tar imot en annen krone eller regjering. Hvem rammes av et brudd?</p>
+      </header>
+      <div class="snarveier" id="eks-taper" role="group" aria-label="Eksempler for § 36"></div>
+      <div class="panel-kropp">
+        <form id="skjema-taper" class="skjema" novalidate>
+          <fieldset>
+            <legend>Ekteskap</legend>
+            <label class="valg"><input type="checkbox" id="giftUtenLov"> Har giftet seg uten kongens tillatelse</label>
+          </fieldset>
+          <fieldset>
+            <legend>Annen krone eller regjering</legend>
+            <label class="valg"><input type="checkbox" id="annenKrone"> Har tatt imot en annen krone eller regjering</label>
+            <label class="valg"><input type="checkbox" id="kongensSamtykke" checked> Kongen har samtykket</label>
+            <div class="tallfelt">
+              <label for="ja">Stortinget: stemmer for samtykke</label>
+              <input type="number" id="ja" min="0" step="1" value="113" inputmode="numeric">
+            </div>
+            <div class="tallfelt">
+              <label for="stemmer">Avgitte stemmer i alt</label>
+              <input type="number" id="stemmer" min="1" max="169" step="1" value="169" inputmode="numeric">
+            </div>
+            <p class="hjelp" id="krav-taper" aria-live="polite"></p>
+          </fieldset>
+        </form>
+        <div class="utfall" id="ut-taper" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. § 41 -->
+    <section class="panel" id="panel-regent" aria-labelledby="regent-tittel">
+      <header class="panel-hode">
+        <p class="paragraf">§§ 41 og 44</p>
+        <h2 id="regent-tittel">Hvem forestår regjeringen?</h2>
+        <p class="hjelp">Vi tar utgangspunkt i en myndig konge. Bruk den som står først i arverekken, også når vedkommende er mindreårig eller forhindret. Vi prøver bare ett barn og går ikke videre til andre slektninger.</p>
+      </header>
+      <div class="snarveier" id="eks-regent" role="group" aria-label="Eksempler for § 41"></div>
+      <div class="panel-kropp">
+        <form id="skjema-regent" class="skjema" novalidate>
+          <fieldset>
+            <legend>Kongen</legend>
+            <label class="valg"><input type="checkbox" id="utenlands"> Er fraværende fra riket</label>
+            <label class="valg innrykk"><input type="checkbox" id="iFelt"> … og er i felt</label>
+            <label class="valg"><input type="checkbox" id="syk"> Er så syk at han ikke kan ivareta regjeringen</label>
+          </fieldset>
+          <fieldset>
+            <legend>Den nærmest arveberettigede</legend>
+            <label class="valg"><input type="checkbox" id="nærmestKan" checked> Kan forestå regjeringen</label>
+            <div class="tallfelt">
+              <label for="alder">Alder i fylte år</label>
+              <input type="number" id="alder" min="0" max="150" step="1" value="30" inputmode="numeric">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Dennes barn</legend>
+            <label class="valg"><input type="checkbox" id="barnErNeste" checked> Er neste arveberettigede til tronen</label>
+            <label class="valg"><input type="checkbox" id="barnKan" checked> Kan forestå regjeringen</label>
+            <div class="tallfelt">
+              <label for="barnAlder">Alder i fylte år</label>
+              <input type="number" id="barnAlder" min="0" max="150" step="1" value="5" inputmode="numeric">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Regentens ed (§ 44)</legend>
+            <label class="valg"><input type="checkbox" id="samlet" checked> Stortinget er samlet</label>
+            <label class="valg"><input type="checkbox" id="førsteEd"> Den nærmeste har avlagt eden før</label>
+            <label class="valg"><input type="checkbox" id="barnEd"> Barnet har avlagt eden før</label>
+          </fieldset>
+          <p class="hjelp">Myndighetsalderen er 18 år. Vurder hindringer uavhengig av alder.</p>
+        </form>
+        <div class="utfall" id="ut-regent" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
+      <h2 id="hjemmel-tittel">Slik leses reglene</h2>
+      <ol>
+        <li><b>§ 6:</b> Arvefølgen er lineal. Nærmere linje går foran fjernere, og den eldre i linjen foran den yngre. For dem som er født før 1971, gjelder § 6 slik den ble vedtatt i 1905, med arverett bare i mannslinjen. Siden antar at begge søsken ellers er i en slik linje, så bare sønner født før 1971 arver. Vi gir broren fortrinn bare hvis begge er født før 1990. Skjemaet viser to fødte søsken. Det prøver verken ufødtes rett eller rekkefølgen mellom hele grener.</li>
+        <li><b>§ 36:</b> En arveberettiget prins eller prinsesse må ikke gifte seg uten kongens tillatelse og ikke ta imot en annen krone eller regjering uten samtykke fra både kongen og Stortinget. Stortinget må samtykke med to tredjedeler av stemmene. Den som bryter dette, taper retten til tronen sammen med sine etterkommere.</li>
+        <li><b>§ 41:</b> Er kongen utenlands uten å være i felt, eller så syk at han ikke kan ivareta regjeringen, forestår den nærmest arveberettigede regjeringen hvis vedkommende har fylt 18 og kan utføre oppgaven. Kan heller ikke den nærmest arveberettigede det, går oppgaven til dennes barn, men bare hvis barnet er neste arveberettigede og har fylt 18 og kan utføre oppgaven. Ellers forestår statsrådet bestyrelsen av riket. Ordlyden er fra endringen 3. november 2026.</li>
+        <li><b>§ 44:</b> Prinsen eller prinsessen som forestår regjeringen etter § 41, avlegger skriftlig ed for Stortinget: «Jeg lover og sverger å ville forestå regjeringen i overensstemmelse med konstitusjonen og lovene, så sant hjelpe meg Gud den allmektige og allvitende!» Er Stortinget ikke samlet, avlegges eden i statsrådet og sendes til neste storting. Den som har avlagt eden én gang, gjentar den ikke.</li>
+        <li><b>Ved dødsfall</b> skal statsrådet straks innkalle Stortinget hvis tronfølgeren er umyndig (§ 39). Statsrådet styrer til Stortinget er samlet og har ordnet regjeringen (§ 40). Hvis innkallingen uteblir, må Høyesterett innkalle etter fire uker (§ 46). Er kongestammen utdødd og ingen tronfølger utpekt, velger Stortinget ny konge eller dronning (§ 48). Disse reglene finnes i Lean, men inngår ikke i simulatoren.</li>
+      </ol>
+      <p class="forbehold"><b>Forbehold:</b> Simulatoren er en forenklet modell av ordlyden, ikke en juridisk vurdering. Personene er oppdiktet. «Kan forestå» betyr at personen ikke er hindret av noe annet enn alderen. Vurderingene gjøres av <code>arvregler.js</code>; denne siden viser bare resultatet.</p>
+      <p class="kilder"><a href="grunnlag/Grunnloven/Arv.lean">Regler og bevis i Lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Grunnloven på Lovdata</a></p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Forenklet modell, ikke juridisk rådgivning.</footer>
+</div>
+<script src="arvregler.js"></script>
+<script src="arv.js"></script>
+</body>
+</html>

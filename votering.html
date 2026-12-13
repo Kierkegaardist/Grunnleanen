@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – grunnlovsvotering</title>
+<meta name="description" content="Simulator for tallkravene i Grunnloven §§ 73 og 121: oppmøte og to tredjedels flertall i Stortinget.">
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="flagg.svg">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="votering">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Stortinget · §§ 73 og 121</p>
+    <h1>Grunnlovsvotering</h1>
+    <p class="ingress">Hvor mange må møte og stemme ja for å endre Grunnloven? Prøv <a href="#hjemmel">tallkravene</a> i Stortinget.</p>
+  </header>
+
+  <main class="votering">
+    <section class="styring" aria-labelledby="styring-tittel">
+      <h2 id="styring-tittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7H6M10 7H21M3 17H14M18 17H21M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>Avstemning</h2>
+      <div class="felt">
+        <div class="felt-hode">
+          <label for="tilstede-tall">Representanter til stede</label>
+          <span class="tall-boks"><input id="tilstede-tall" type="number" inputmode="numeric" min="0" max="169" step="1" value="113"> <span class="av">av 169</span></span>
+        </div>
+        <input id="tilstede" type="range" min="0" max="169" step="1" value="113" aria-label="Til stede, glidebryter" aria-describedby="krav-tilstede">
+        <p class="krav" id="krav-tilstede">Krav: minst <b>113</b> (⅔ av 169 er 112⅔)</p>
+      </div>
+      <div class="felt">
+        <div class="felt-hode">
+          <label for="ja-tall">Ja-stemmer</label>
+          <span class="tall-boks"><input id="ja-tall" type="number" inputmode="numeric" min="0" max="113" step="1" value="76"> <span class="av">av <span id="ja-maks">113</span></span></span>
+        </div>
+        <input id="ja" type="range" min="0" max="113" step="1" value="76" aria-label="Stemmer ja, glidebryter" aria-describedby="krav-ja">
+        <p class="krav" id="krav-ja">Krav: minst <b>76</b> (⅔ av 113)</p>
+      </div>
+      <p class="eksempler">Prøv et eksempel</p>
+      <div class="snarveier" role="group" aria-label="Snarveier">
+        <button type="button" data-snarvei="terskel">Akkurat nok</button>
+        <button type="button" data-snarvei="alle">Fullt hus</button>
+        <button type="button" data-snarvei="en-for-lite">Én stemme for lite</button>
+      </div>
+    </section>
+
+    <section class="sal" aria-labelledby="sal-tittel">
+      <h2 id="sal-tittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9L12 3 22 9H2ZM5 12V18M10 12V18M14 12V18M19 12V18M2 21H22"/></svg>Stortingssalen</h2>
+      <svg id="sal" viewBox="0 0 400 210" role="img" aria-labelledby="sal-beskrivelse">
+        <title id="sal-beskrivelse">Stortingssalen</title>
+        <g id="seter"></g>
+        <text id="sal-tall" x="200" y="180" text-anchor="middle">76 – 37</text>
+        <text id="sal-under" x="200" y="198" text-anchor="middle">ja – nei</text>
+      </svg>
+      <ul class="tegnforklaring" aria-hidden="true">
+        <li><span class="prikk ja"></span>Ja <b id="tf-ja">76</b></li>
+        <li><span class="prikk nei"></span>Nei <b id="tf-nei">37</b></li>
+        <li><span class="prikk borte"></span>Fraværende <b id="tf-borte">56</b></li>
+      </ul>
+    </section>
+
+    <section class="resultat" aria-labelledby="resultat-tittel">
+      <h2 id="resultat-tittel" class="sr">Resultat</h2>
+      <div aria-live="polite" class="kort-rad">
+        <article class="kort" id="kort-vedtaksfort">
+          <p class="paragraf">§ 73</p>
+          <h3>Krav til oppmøte</h3>
+          <p class="dom" id="dom-vedtaksfort">Ja</p>
+          <p class="regnestykke" id="regn-vedtaksfort">3 × 113 = 339 ≥ 338</p>
+        </article>
+        <article class="kort" id="kort-flertall">
+          <p class="paragraf">§ 121</p>
+          <h3>To tredjedels flertall</h3>
+          <p class="dom" id="dom-flertall">Ja</p>
+          <p class="regnestykke" id="regn-flertall">3 × 76 = 228 ≥ 226</p>
+        </article>
+      </div>
+      <p class="samlet" id="samlet">Begge tallkravene er oppfylt.</p>
+    </section>
+
+    <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
+      <h2 id="hjemmel-tittel">Hva som regnes</h2>
+      <ol>
+        <li><b>Oppmøte (§ 73):</b> minst to tredjedeler av Stortingets 169 medlemmer må være til stede når grunnlovsendringer behandles. Det gir minst 113.</li>
+        <li><b>Flertall (§ 121):</b> minst to tredjedeler av de tilstedeværende må stemme ja.</li>
+      </ol>
+      <p>Simulatoren antar at alle som er til stede, stemmer enten ja eller nei. De to kravene vises hver for seg.</p>
+      <p class="forbehold"><b>Forbehold:</b> Dette viser bare om <em>tallkravene</em> er oppfylt. Det sier ikke om en grunnlovsendring er gyldig. Andre krav i § 121 vurderes ikke, for eksempel når forslaget ble fremsatt og kunngjort, at det behandles av neste Storting, og at endringen ikke strider mot Grunnlovens prinsipper.</p>
+      <p><a href="selvendring.html">Kan § 121 endre seg selv?</a> Prøv to tolkninger i en rekke av vedtak.</p>
+      <p class="kilder">Kilder:
+        <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Grunnloven på Lovdata</a> ·
+        <a href="https://www.stortinget.no/no/stortinget-og-demokratiet/arbeidet/voteringer/" rel="noopener">Voteringer på Stortinget</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Viser bare tallkravene, ikke juridisk gyldighet.</footer>
+</div>
+<script src="beregning.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

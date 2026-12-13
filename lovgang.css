@@ -1,0 +1,50 @@
+/* Lovgang: bygger på stil.css */
+.lenker { margin-top: 10px; font: 14px var(--sans); }
+
+main.lovgang {
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-areas: "scen scen" "skjema utfall" "hjemmel hjemmel";
+  align-items: start;
+}
+.scenarioer { grid-area: scen; }
+.skjema { grid-area: skjema; }
+.utfall { grid-area: utfall; position: sticky; top: 12px; }
+@media (max-width: 720px) {
+  main.lovgang { grid-template-columns: 1fr; grid-template-areas: "scen" "skjema" "utfall" "hjemmel"; }
+  .utfall { position: static; }
+}
+
+.seksjon { margin: 0 0 4px; font: 700 13px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.hjelp { margin: 0 0 6px; font: 13px/1.4 var(--sans); color: var(--dempet); }
+.scenarioer .snarveier { margin-top: 6px; }
+.scenarioer button[aria-pressed="true"] { background: var(--blekk); color: var(--ark); }
+
+.skjema fieldset {
+  margin: 0 0 12px; padding: 8px 12px 10px;
+  border: 1px solid var(--linje); min-width: 0;
+}
+.skjema fieldset[disabled] { opacity: .55; }
+.skjema legend { padding: 0 6px; font: 600 15px var(--serif); }
+.skjema legend .paragraf { display: inline; margin-right: 6px; }
+.feltnavn { margin: 8px 0 2px; font: 600 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+
+/* Avkrysning og radio: vanlig tekst, ikke versaler som label i stil.css */
+label.valg {
+  display: flex; gap: 8px; align-items: flex-start; padding: 5px 0;
+  font: 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+label.valg input { margin: 3px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--rod); }
+
+.tallfelt { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; }
+.tallfelt label { font-size: 12px; }
+
+.forklaring { margin: 8px 0 0; font: 15px/1.45 var(--sans); }
+.kort.venter { background: var(--papir); border-left-color: var(--dempet); }
+.kort.venter .dom::before { content: "… "; color: var(--dempet); }
+
+code { font-size: .9em; }
+
+@media print {
+  .scenarioer { display: none; }
+  .utfall { position: static; }
+}
