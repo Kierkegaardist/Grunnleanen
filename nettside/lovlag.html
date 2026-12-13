@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grunnleanen – lovlaget under Grunnloven og historiske snitt</title>
-<meta name="description" content="Prøv fem lovgrensesnitt under Grunnloven, test om grunnlovsforslag rokker ved gjeldende lover, og følg ti grunnlovstemaer fra 1814 til 2026 i Lean.">
+<title>Grunnleanen – lovlaget, Dokument 12-laboratoriet og historiske snitt</title>
+<meta name="description" content="Prøv fem lovgrensesnitt under Grunnloven, test om grunnlovsforslag rokker ved gjeldende lover, prøv ti reelle Dokument 12-forslag for 2025–2029 mot lovlaget og konsistenskartet, og følg ti grunnlovstemaer fra 1814 til 2026 i Lean.">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="lovlag.css">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -13,9 +13,9 @@
 <body data-side="lovlag">
 <div class="ark">
   <header class="hode">
-    <p class="overlinje">Lovlag og tidslinje · Milepæl 5</p>
+    <p class="overlinje">Lovlag, Dokument 12 og tidslinje · Milepæl 5 &amp; 7</p>
     <h1>Lovlaget og historikk</h1>
-    <p class="ingress">Prøv fem lovgrensesnitt under Grunnloven mot gjeldende og hypotetiske lover, test virkningen av grunnlovsforslag, og se når motstrider oppsto mellom 1814 og 2026.</p>
+    <p class="ingress">Prøv fem lovgrensesnitt under Grunnloven mot gjeldende og hypotetiske lover, test virkningen av grunnlovsforslag, prøv ti reelle Dokument 12-forslag i laboratoriet for 2025–2029, og se når motstrider oppsto mellom 1814 og 2026.</p>
   </header>
 
   <main class="lovlag-side">
@@ -73,6 +73,65 @@
       <ul id="instans-liste" class="instans-liste"></ul>
     </section>
 
+    <section class="panel" id="panel-dok12" aria-labelledby="dok12-tittel">
+      <div class="panel-hode">
+        <p class="overlinje">Dokument 12-laboratorium · 2025–2029</p>
+        <h2 id="dok12-tittel">Reelle grunnlovsforslag til behandling 2025–2029</h2>
+      </div>
+      <p class="hjelp">Ti reelle grunnlovsforslag (Dokument 12) fremsatt i sesjonen 2023–2024, med behandlingsstatus per desember 2026. Hvert forslag prøves mot de 15 lovinstansene i lovlaget og de 14 situasjonene i konsistenskartet. Modellen ligger i <a href="../Grunnloven/Dokument12.lean">Dokument12.lean</a>, kildedataene i <a href="../kilder/dokument12_2025_2029.json">dokument12_2025_2029.json</a>, og alle svar er kryssjekket mot oraklet i <a href="../tester/Dokument12.lean">tester/Dokument12.lean</a>.</p>
+
+      <div id="dok12-filter" class="snarveier fane-rad dok12-filter" role="group" aria-label="Filtrer forslag etter behandlingsstatus"></div>
+      <div id="dok12-knapper" class="snarveier fane-rad" role="group" aria-label="Velg Dokument 12-forslag"></div>
+
+      <article id="dok12-detalj" class="dok12-detalj"></article>
+
+      <div class="dok12-innstillinger">
+        <div class="dok12-innstilling">
+          <p class="dok12-etikett" id="dok12-profil-etikett">Tolkningsprofil</p>
+          <div id="dok12-profil-knapper" class="snarveier fane-rad" role="group" aria-labelledby="dok12-profil-etikett"></div>
+          <p id="dok12-lesning" class="dok12-forklaring"></p>
+        </div>
+        <div class="dok12-innstilling">
+          <label class="dok12-bryter" for="dok12-derogasjon">
+            <input type="checkbox" id="dok12-derogasjon">
+            <span>Simuler vedtatt nødderogasjon (Dokument 12:19, ny § 113 b)</span>
+          </label>
+          <p class="dok12-forklaring">Simulerer Alternativ 1: at Stortinget med to tredjedels flertall har vedtatt en derogasjon i inntil 30 dager om gangen ved krig eller grunnleggende nødtilstand. Da kan § 95 første ledd (rimelig tid) midlertidig fravikes, mens §§ 16 første punktum, 49 første ledd andre punktum, 93 med unntak av tvangsarbeid, 95 andre ledd, 96 og 97 i spørsmål om straff er ufravikelige (og strukturreglene i §§ 57 og 59 faller utenfor § 113 b). Påvirker bare forslag 12:19 i konsistenskartet.</p>
+        </div>
+      </div>
+
+      <div class="dok12-del">
+        <div class="panel-hode">
+          <p class="overlinje">Lovlaget · 5 grensesnitt, 15 lovinstanser</p>
+          <h3>Formell virkning på eksisterende lover</h3>
+        </div>
+        <dl id="dok12-lov-telling" class="effekt-telling"></dl>
+        <p id="dok12-lov-notat" class="dok12-notat"></p>
+        <ul id="dok12-lov-liste" class="instans-liste"></ul>
+      </div>
+
+      <div class="dok12-del">
+        <div class="panel-hode">
+          <p class="overlinje">Konsistenskartet · 14 situasjoner</p>
+          <h3>Formell virkning på motstrid, hull og tomme regler</h3>
+        </div>
+        <dl id="dok12-kart-telling" class="effekt-telling dok12-kart-telling"></dl>
+        <p id="dok12-kart-notat" class="dok12-notat" aria-live="polite"></p>
+        <ul id="dok12-kart-liste" class="instans-liste dok12-kart-liste"></ul>
+      </div>
+
+      <div class="dok12-del">
+        <div class="panel-hode">
+          <p class="overlinje">Side om side</p>
+          <h3>Alle ti forslag sammenlignet</h3>
+        </div>
+        <p id="dok12-matrise-notat" class="dok12-forklaring"></p>
+        <div class="tabell-ramme">
+          <table id="dok12-matrise" class="historikk-tabell dok12-matrise"></table>
+        </div>
+      </div>
+    </section>
+
     <section class="panel" id="panel-historikk" aria-labelledby="historikk-tittel">
       <div class="panel-hode">
         <p class="overlinje">Diakron analyse · 1814–2026</p>
@@ -95,8 +154,8 @@
 
     <section class="hjemmel" aria-labelledby="om-lovlag">
       <h2 id="om-lovlag">Hva modellen viser — og ikke viser</h2>
-      <p>Lovgrensesnittene i <a href="../Grunnloven/Lovlag.lean">Lovlag.lean</a> og de seks historiske snittene i <a href="../Grunnloven/Historikk.lean">Historikk.lean</a> er kryssjekket i <a href="../tester/Lovlag.lean">tester/Lovlag.lean</a> over 480 forslagskombinasjoner, 264 parametriske grensetester, 300 historiske temaceller og alle 4 096 tolkningsprofiler over samtlige 6 snitt (24 576 vurderinger). For 2026-snittet beviser <code>snitt2026_samsvarer_med_konsistenskart</code> eksakt samsvar med <a href="profiler.html">konsistenskartet</a>.</p>
-      <p class="forbehold"><b>Forbehold:</b> Modellen prøver utvalgte, presise vilkår i lovene og i de historiske grunnlovssnittene. Den gir ikke en fullstendig kommentarutgave eller rettslig avgjørelse av gjeldende lovtolkning. Se <a href="../TOLKNINGER.md">forutsetningene</a> og <a href="funn.html">funnene</a>.</p>
+      <p>Lovgrensesnittene i <a href="../Grunnloven/Lovlag.lean">Lovlag.lean</a> og de seks historiske snittene i <a href="../Grunnloven/Historikk.lean">Historikk.lean</a> er kryssjekket i <a href="../tester/Lovlag.lean">tester/Lovlag.lean</a> over 480 forslagskombinasjoner, 264 parametriske grensetester, 300 historiske temaceller og alle 4 096 tolkningsprofiler over samtlige 6 snitt (24 576 vurderinger). For 2026-snittet beviser <code>snitt2026_samsvarer_med_konsistenskart</code> eksakt samsvar med <a href="profiler.html">konsistenskartet</a>. Dokument 12-laboratoriet i <a href="../Grunnloven/Dokument12.lean">Dokument12.lean</a> er kryssjekket i <a href="../tester/Dokument12.lean">tester/Dokument12.lean</a> over 600 lovlagskombinasjoner, 1 400 detaljerte situasjonsceller og 81 920 profil-forslag-vurderinger (alle 4 096 profiler × 2 nødmodi × 10 forslag).</p>
+      <p class="forbehold"><b>Forbehold:</b> Modellen prøver utvalgte, presise vilkår i lovene, i de ti Dokument 12-forslagene (behandlingsstatus per desember 2026) og i de historiske grunnlovssnittene. For Dokument 12:41 (§ 89) og 12:17 (§ 76) markerer modellen lovtilpasningsbehov, ikke at tause lover automatisk blir ugyldige. For Dokument 12:19 er bare Alternativ 1 modellert (EMK art. 6 krever fortsatt egen derogasjon etter art. 15). Modellen gir ingen rettslig avgjørelse av gjeldende lovtolkning. Se <a href="../TOLKNINGER.md#dokument-12-laboratorium-for-20252029">forutsetningene</a> og <a href="funn.html">funnene</a>.</p>
     </section>
   </main>
 
@@ -106,5 +165,7 @@
 <script src="profilregler.js"></script>
 <script src="lovlagregler.js"></script>
 <script src="lovlag.js"></script>
+<script src="dok12regler.js"></script>
+<script src="dok12.js"></script>
 </body>
 </html>

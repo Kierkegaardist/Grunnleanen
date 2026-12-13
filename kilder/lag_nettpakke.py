@@ -13,7 +13,7 @@ mål.parent.mkdir(exist_ok=True)
 utvalg = [
     "nettside", "Grunnloven", "Grunnloven.lean", "tester/*.lean", "tester/nettside.cjs",
     "kilder/LESMEG.md", "kilder/grunnloven_inventar.json", "kilder/historiske_snitt.json",
-    "kilder/valgdata_2021_2025.json",
+    "kilder/valgdata_2021_2025.json", "kilder/dokument12_2025_2029.json",
     "README.md", "FUNN.md", "GJENNOMGANG.md", "TOLKNINGER.md", "RETTSKILDER.md",
     "LICENSE", "CC-BY-4.0.txt",
 ]

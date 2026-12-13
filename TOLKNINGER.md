@@ -1758,5 +1758,89 @@ og konsistenskartet i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean).
 - **Rettsvitenskapelig gjennomgang for funn 137 og 145.**
   [RETTSKILDER.md](RETTSKILDER.md) samler gjennomgangen av lover, forarbeider,
   høyesteretts- og EMD-praksis og norsk statsrettslig litteratur for de to
-  funnene av motstrid under faste fakta, innarbeidet i [MOTSTRID.md](MOTSTRID.md). Gjennomgangen avklarer rettskildebildet, men er
+  funnene av motstrid under faste fakta, innarbeidet i [MOTSTRID.md](MOTSTRID.md)
+  og [ARTIKKEL.md](ARTIKKEL.md). Gjennomgangen avklarer rettskildebildet, men er
   ingen uttømmende kommentarutgave.
+
+## Dokument 12-laboratorium for 2025–2029
+
+[Dokument12.lean](Grunnloven/Dokument12.lean) og
+[dokument12_2025_2029.json](kilder/dokument12_2025_2029.json) sporer ti reelle,
+fremsatte *Dokument 12*-grunnlovsforslag fra stortingssesjonen 2023–2024 til
+behandling i stortingsperioden 2025–2029, hentet fra Stortingets åpne data
+(`data.stortinget.no`) med direkte lenker til sak og publikasjon på
+`stortinget.no`.
+
+- **Utvalg og avgrensning.** Det ble fremsatt 41 Dokument 12-forslag på det
+  167. og 168. storting for avgjørelse i perioden 2025–2029 (Dokument 12:1
+  (2022–2023) og Dokument 12:2–12:41 (2023–2024)). Laboratoriet modellerer ti
+  sentrale forslag som direkte berører lovgrensesnittene i
+  [Lovlag.lean](Grunnloven/Lovlag.lean), situasjonene i
+  [Konsistenskart.lean](Grunnloven/Konsistenskart.lean), eller tjener som
+  kontrollforslag (språklig endring i Dokument 12:39 og allerede vedtatt
+  endring i Dokument 12:16).
+- **Behandlingsstatus per desember 2026.** Seks av de ti forslagene står til
+  behandling i perioden 2025–2029 (12:35, 12:27, 12:39, 12:41, 12:17 og 12:19),
+  tre er behandlet og ikke bifalt i 2026 (12:13 og 12:15 den 3. februar 2026,
+  12:34 den 3. november 2026), og ett er enstemmig vedtatt 3. november 2026
+  (12:16 om § 41, allerede innarbeidet i Grunnleanens 2026-modell).
+- **Lovlagsvirkning og eksplisitte forutsetninger.**
+  - *Dokument 12:35 (§§ 12, 50, 61)* og *Dokument 12:27 (§ 59)* rokker direkte
+    ved gjeldende `valgloven2023` (henholdsvis 18 → 16 års stemmerett og
+    4 % → 5 % sperregrense). For Dokument 12:27 viser
+    `dok12_27_skjerper145Grense` både monotonitet (`20 * s ≥ t → 25 * s ≥ t`)
+    og de skarpe grensene ved like store partier: 20 klarer 5 %, 21 faller
+    under 5 %, mens 21–25 klarer dagens 4 % og først 26 faller under 4 %.
+  - *Dokument 12:41 (§ 89 nytt annet ledd)* gir Høyesterett kompetanse til
+    abstrakt prøving på eget initiativ eller etter borgerhenvendelse, og
+    *Dokument 12:17 (§§ 49, 76 nytt fjerde ledd)* innfører vedtakssperre i
+    Stortinget inntil en krevd rådgivende folkeavstemning er avholdt. En taus
+    vanlig lov eller forretningsorden blir ikke automatisk ugyldig i sin helhet,
+    men krever prosessuell lovtilpasning og viker ved motstrid. Modellen fanger
+    dette gjennom egenskapene `harAbstraktPrøvingshjemmel` og
+    `harFolkeavstemningSperre` (begge `false` for dagens lovinstanser).
+  - *Dokument 12:13 (republikk)* (som berører ca. 70 paragrafer, inkludert
+    §§ 86, 90 og 121) og *Dokument 12:15 (§ 121-prosedyre)* krever omfattende
+    følgelover og endringer utenfor de fem strukturskrankene i `Lovlag.lean`;
+    i modellen prøves bare de fem definerte grensesnittene, og det forutsettes
+    at de redaksjonelle endringene i §§ 86, 90 og 121 i 12:13 ikke endrer
+    strukturen i funn 137, 146, 149 eller s1.
+- **Virkning på konsistenskartet og derogasjon (§ 113 b).**
+  - `ingenDok12LøserFunn145` viser at funn 145 (§§ 57 og 59) forblir `motstrid`
+    under samtlige ti forslag og alle 4 096 tolkningsprofiler.
+  - `dok12_34_løser148` viser at oppheving av § 4 gjør funn 148 konsistent i
+    alle 4 096 profiler og løser motstriden i alle 2 048 profiler med likt
+    religionsfrihetsvern (`strengOrdlyd`: 6 → 5 motstrider).
+  - `dok12_13_løserTreFunn` viser at republikkforslaget gjør funn 148 (§ 4),
+    funn 151 (§ 35) og funn 154 (§ 21, «og kongen» fjernes) konsistente i alle
+    4 096 profiler og gir eksakte ekvivalenser for hvilke profiler som får hver
+    spenning løst (`strengOrdlyd`: 6 → 4 motstrider, 2 → 1 tomme regler), mens
+    funn 145 og funn 137 består.
+  - `dok12_15_stengerToVedtakISammePeriode` bygger på samme forutsetninger som
+    i `Valgkrav.lean` (strengt ordnet rekke `v1 < f2 < v2`, umiddelbar virkning,
+    selv under en hypotetisk oppheving av valgkravet, og uten å modellere
+    4.-stortings-tilrådingen som krever 2/3 flertall): ved å begrense både
+    fremsettelse og avgjørelse til 1. eller 2. storting stenges to påfølgende
+    grunnlovsvedtak i én valgperiode, mens selvendringsspenningen
+    (`s1_selvendring`) består.
+  - `dok12_19_derogasjonSkiller95Fra16Og145` modellerer **Alternativ 1** av
+    Dokument 12:19 (dokumentet har fire alternativer, bl.a. Alt. 2 med
+    «offentlig bekjentgjort krig» og rådgivende uttalelse fra Høyesterett på
+    krav fra 20 representanter, samt Alt. 3–4 nummerert § 113 a). I normal
+    drift (`normal`) løses ingen motstrid. Under vedtatt 2/3-derogasjon (inntil
+    30 dager om gangen; Kongens nødvedtak og kravet om «strengt nødvendig» er
+    ikke modellert) kan § 95 første ledd (`fravikeligRettighet`, funn 137)
+    midlertidig fravikes i Grunnloven (EMK art. 6 gjennom menneskerettsloven
+    krever likevel egen derogasjon etter EMK art. 15). Derimot freder § 113 b
+    uttrykkelig §§ 16 første punktum, 49 første ledd andre punktum, 93 med
+    unntak av tvangsarbeid, 95 andre ledd, 96 og 97 i spørsmål om straff
+    (`ufravikeligRettighet`, funn 148), mens §§ 57 og 59 (`strukturregelUtenfor113b`,
+    funn 145) er statsrettslige strukturregler som faller utenfor
+    rettighetsderogasjonen i § 113 b.
+- **Fullstendig kryssjekk mot nettsiden.** [tester/kontroller.cjs](tester/kontroller.cjs)
+  kontrollerer alle felt i [dokument12_2025_2029.json](kilder/dokument12_2025_2029.json)
+  og sammenligner 10 metadata-rader, 600 lovlagskombinasjoner, 1 400 detaljerte
+  situasjonsceller (5 hovedprofiler × 2 modi × 10 forslag) og 81 920 fullstendige
+  kartvurderinger (alle 4 096 profiler × 2 modi × 10 forslag) i
+  [dok12regler.js](nettside/dok12regler.js) direkte mot
+  [tester/Dokument12.lean](tester/Dokument12.lean).

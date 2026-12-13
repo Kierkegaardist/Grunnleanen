@@ -32,6 +32,7 @@ execFileSync("lake", ["env", "lean", "tester/Vranglaas.lean"], { stdio: "inherit
 execFileSync("lake", ["env", "lean", "tester/Kjerne.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Konsistenskart.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Lovlag.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Dokument12.lean"], { stdio: "inherit" });
 const data = {};
 require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
 const deklarasjoner = new Map();
@@ -601,3 +602,101 @@ for (let maske = 0; maske < 4096; maske++) {
 }
 strictEqual(llIdx, lovlagFasit.length);
 console.log(`Lovlag og historikk: ${antL} forslagstester, ${antP} grensesnittester, ${antH} historiske celler og ${antT} snitt-profil-vurderinger stemmer med Lean.`);
+
+// Milepæl 7: Dokument 12-laboratorium (JSON-inventar + full kryssjekk mot tester/Dokument12.lean)
+const dok12Json = JSON.parse(readFileSync("kilder/dokument12_2025_2029.json", "utf8"));
+strictEqual(dok12Json.skjemaversjon, 1, "dokument12_2025_2029.json må ha skjemaversjon 1");
+strictEqual(dok12Json.antall_forslag, 10, "Forventet 10 Dokument 12-forslag i JSON");
+strictEqual(dok12Json.forslag.length, 10);
+
+const Dok12Regler = require("../nettside/dok12regler.js");
+strictEqual(Dok12Regler.DOKUMENT12.length, 10);
+for (let k = 0; k < 10; k++) {
+  const j = dok12Json.forslag[k];
+  const d = Dok12Regler.DOKUMENT12[k];
+  strictEqual(d.id, j.id);
+  strictEqual(d.dokumentNr, j.dokument_nr);
+  strictEqual(d.sakId, j.sak_id);
+  strictEqual(d.kortTittel, j.kort_tittel);
+  strictEqual(d.fullTittel, j.full_tittel);
+  strictEqual(d.fremsattDato, j.fremsatt_dato);
+  strictEqual(d.status, j.status);
+  strictEqual(d.statusTekst, j.status_tekst);
+  strictEqual(d.innstilling, j.innstilling);
+  strictEqual(d.sakUrl, j.sak_url);
+  strictEqual(d.dokumentUrl, j.dokument_url);
+  strictEqual(d.sammendrag, j.sammendrag);
+  deepStrictEqual(d.paragrafer, j.paragrafer);
+  deepStrictEqual(d.forslagsstillere, j.forslagsstillere);
+  if (j.votering) {
+    strictEqual(d.votering.dato, j.votering.dato);
+    strictEqual(d.votering.for, j.votering.for);
+    strictEqual(d.votering.mot, j.votering.mot);
+    strictEqual(d.votering.ikkeTilstede, j.votering.ikke_tilstede);
+    strictEqual(d.votering.vedtatt, j.votering.vedtatt);
+  } else {
+    strictEqual(d.votering, null);
+  }
+}
+strictEqual(LovlagRegler.prøvValglov(Dok12Regler.VALGLOV_FEM_PROSENT), false);
+strictEqual(Dok12Regler.prøvValglovUnderDok12("dok12_27_sperregrense5", Dok12Regler.VALGLOV_FEM_PROSENT), true);
+
+const dok12Fasit = kjør("env", "lean", "--run", "tester/Dokument12.lean")
+  .trim()
+  .split(/\r?\n/)
+  .filter(linje => /^[MLKP]\|/.test(linje));
+let dIdx = 0;
+
+// 0. Metadata (sakId og status) for alle 10 Dokument 12-forslag mot Lean og JSON
+for (const d of Dok12Regler.DOKUMENT12) {
+  strictEqual(dok12Fasit[dIdx++], `M|${d.id}|${d.sakId}|${d.status}`);
+}
+
+// 1. Alle 600 kombinasjoner av lesning × Dokument 12-forslag × lovinstans
+let antDokL = 0;
+for (const t90 of ["faste", "alle"]) {
+  for (const s of ["lov", "streng"]) {
+    for (const d of Dok12Regler.DOKUMENT12) {
+      for (const inst of LovlagRegler.LOV_INSTANSER) {
+        const ok = Dok12Regler.prøvInstansUnderDok12(t90, s, d.id, inst.id) ? "1" : "0";
+        const eff = Dok12Regler.vurderDok12LovEffekt(t90, s, d.id, inst.id);
+        strictEqual(dok12Fasit[dIdx++], `L|${t90}|${s}|${d.id}|${inst.id}|${ok}|${eff}`);
+        antDokL++;
+      }
+    }
+  }
+}
+strictEqual(antDokL, 600);
+
+// 2. Alle 100 kombinasjoner av nødmodus × 5 hovedprofiler × 10 Dokument 12-forslag (1 400 celler)
+let antDokK = 0;
+for (const modus of ["normal", "derogasjon"]) {
+  for (const hp of ProfilRegler.PROFILER) {
+    for (const d of Dok12Regler.DOKUMENT12) {
+      const k = Dok12Regler.evaluerDok12Kart(modus, hp.profil, d.id);
+      const jsLinje = `K|${modus}|${hp.id}|${d.id}|${k.koder}|${k.endringer}|${k.antall.motstrid},${k.antall.hull},${k.antall.tomRegel},${k.antall.konsistent}|${k.løst}`;
+      strictEqual(dok12Fasit[dIdx++], jsLinje);
+      antDokK += ProfilRegler.SITUASJONER.length;
+    }
+  }
+}
+strictEqual(antDokK, 1400);
+
+// 3. Alle 4 096 profiler × 2 nødmodi over alle 10 Dokument 12-forslag (81 920 kartvurderinger)
+let antDokP = 0;
+for (const modus of ["normal", "derogasjon"]) {
+  for (let maske = 0; maske < 4096; maske++) {
+    const p = ProfilRegler.fraMaske(maske);
+    const løstListe = [];
+    const motListe = [];
+    for (const d of Dok12Regler.DOKUMENT12) {
+      const k = Dok12Regler.evaluerDok12Kart(modus, p, d.id);
+      løstListe.push(String(k.løst));
+      motListe.push(String(k.antall.motstrid));
+      antDokP++;
+    }
+    strictEqual(dok12Fasit[dIdx++], `P|${modus}|${maske}|${løstListe.join(",")}|${motListe.join(",")}`);
+  }
+}
+strictEqual(dIdx, dok12Fasit.length);
+console.log(`Dokument 12-laboratorium: ${antDokL} lovlagstester, ${antDokK} situasjonsceller og ${antDokP} profil-forslag-vurderinger stemmer med Lean.`);

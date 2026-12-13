@@ -33,3 +33,4 @@ import Grunnloven.Tolkningsprofiler
 import Grunnloven.Konsistenskart
 import Grunnloven.Lovlag
 import Grunnloven.Historikk
+import Grunnloven.Dokument12

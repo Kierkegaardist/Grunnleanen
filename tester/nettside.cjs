@@ -370,7 +370,29 @@ async function kontroller() {
     deepStrictEqual(await side.locator("#historikk-tabell tfoot td.celle").allTextContents(), ["1", "1", "1", "3", "4", "5"]);
     await side.locator('#hist-profil-knapper button[data-hprofil="nærliggende"]').click();
     deepStrictEqual(await side.locator("#historikk-tabell tfoot td.celle").allTextContents(), ["0", "0", "0", "1", "1", "1"]);
-    strictEqual(await side.locator("details.bevisspor").count(), 3);
+    // Dokument 12-laboratorium (milepæl 7)
+    strictEqual(await side.locator("#dok12-knapper button").count(), 10);
+    strictEqual(await side.locator("#dok12-matrise tbody tr").count(), 10);
+    strictEqual((await side.locator('#dok12-detalj a[href*="stortinget.no"]').first().getAttribute("href")).includes("stortinget.no"), true);
+    deepStrictEqual(await side.locator("#dok12-lov-telling dd").allTextContents(), ["1", "1", "5", "8"]);
+    await side.locator('#dok12-knapper button[data-dok12="dok12_34_statKirke"]').click();
+    deepStrictEqual(await side.locator("#dok12-kart-telling dd").allTextContents(), ["5", "1", "5", "2"]);
+    await side.locator('#dok12-knapper button[data-dok12="dok12_13_republikk"]').click();
+    deepStrictEqual(await side.locator("#dok12-kart-telling dd").allTextContents(), ["4", "3", "5", "1"]);
+    await side.locator('#dok12-knapper button[data-dok12="dok12_19_derogasjon113b"]').click();
+    deepStrictEqual(await side.locator("#dok12-kart-telling dd").allTextContents(), ["6", "0", "5", "2"]);
+    await side.locator("#dok12-derogasjon").check();
+    deepStrictEqual(await side.locator("#dok12-kart-telling dd").allTextContents(), ["5", "1", "5", "2"]);
+    await side.locator("#dok12-derogasjon").uncheck();
+    await side.locator('#dok12-profil-knapper button[data-dok12-profil="nærliggende"]').click();
+    deepStrictEqual(await side.locator("#dok12-kart-telling dd").allTextContents(), ["1", "0", "0", "0"]);
+    await side.locator('#dok12-filter button[data-dok12-filter="forkastet"]').click();
+    strictEqual(await side.locator("#dok12-knapper button").count(), 3);
+    await side.locator('#dok12-filter button[data-dok12-filter="alle"]').click();
+    strictEqual(await side.locator("#dok12-knapper button").count(), 10);
+    await side.locator("#panel-dok12 details.bevisspor > summary").click();
+    strictEqual((await side.locator("#panel-dok12 details.bevisspor").textContent()).includes("ingenDok12LøserFunn145"), true);
+    strictEqual(await side.locator("details.bevisspor").count(), 4);
     deepStrictEqual(feil, []);
     console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter og selvendring er prøvd.");
   } finally {

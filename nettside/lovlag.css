@@ -100,3 +100,79 @@
 .historikk-tabell td.celle { text-align:center }
 .historikk-tabell tfoot td { font-weight:700; background:var(--papir) }
 .tema-sub { display:block; font-size:12px; color:var(--dempet) }
+
+/* Dokument 12-laboratoriet 2025–2029 (milepæl 7) */
+#panel-dok12 { min-width:0; overflow-wrap:anywhere }
+#panel-dok12 > *,#panel-dok12 .dok12-del > * { min-width:0 }
+#panel-dok12 .fane-rad button { max-width:100%; white-space:normal; text-align:left }
+.dok12-filter button { min-height:34px; padding:6px 12px; font-size:13px }
+.dok12-etikett { display:block; margin:0 0 4px; font:700 11px/1.3 var(--sans); color:var(--dempet); text-transform:uppercase; letter-spacing:.05em }
+.dok12-sub { display:block; font-size:12px; color:var(--dempet) }
+
+.dok12-detalj { margin:6px 0 18px; padding:16px 18px; border:1px solid var(--linje); border-left:4px solid var(--rod); border-radius:7px; background:var(--papir); min-width:0; overflow-wrap:anywhere }
+.dok12-detalj-hode { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 12px }
+.dok12-detalj .par-merke { margin:0; font:700 12px/1.4 var(--sans); color:var(--dempet); letter-spacing:.04em }
+.dok12-detalj h3 { margin:6px 0 8px; font:600 24px/1.2 var(--serif) }
+.dok12-paragrafer { list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; padding:0 }
+.dok12-paragrafer li { padding:2px 8px; border:1px solid var(--linje); border-radius:4px; background:var(--ark); font:700 12px/1.4 var(--sans); color:var(--blekk) }
+.dok12-fulltittel { margin:0 0 8px; font:italic 14px/1.45 var(--sans); color:var(--dempet) }
+.dok12-stillere,.dok12-sammendrag,.dok12-statuslinje { margin:0 0 10px; font:14.5px/1.5 var(--sans); color:var(--blekk) }
+.dok12-statuslinje { font-weight:600 }
+.dok12-votering { display:grid; gap:2px; margin:0 0 10px; padding:10px 12px; border:1px solid var(--linje); border-left-width:4px; border-radius:6px; background:var(--ark); font:13.5px/1.45 var(--sans); color:var(--blekk) }
+.dok12-votering b { font:600 18px/1.25 var(--serif) }
+.dok12-votering.vedtatt { border-left-color:var(--ut-k) }
+.dok12-votering.forkastet { border-left-color:var(--ut-m) }
+.dok12-votering.ventende { border-left-color:var(--ut-t) }
+.dok12-lenker { margin:0; font:600 14px/1.5 var(--sans) }
+
+.dok12-innstillinger { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:12px; margin:0 0 6px }
+.dok12-innstilling { min-width:0; padding:12px 14px; border:1px solid var(--linje); border-radius:7px; background:var(--papir) }
+.dok12-innstilling .fane-rad { margin:6px 0 8px }
+.dok12-forklaring { margin:0; font:13.5px/1.45 var(--sans); color:var(--dempet) }
+.dok12-bryter { display:flex; align-items:flex-start; gap:8px; margin:0 0 6px; cursor:pointer; color:var(--blekk) }
+.dok12-bryter input { flex:none; width:18px; height:18px; margin-top:2px; accent-color:var(--rod) }
+
+.dok12-del { margin-top:22px; min-width:0 }
+.dok12-del .panel-hode h3 { margin:4px 0 0; font:600 22px/1.25 var(--serif) }
+.dok12-notat { margin:0 0 6px; padding:8px 12px; border-left:3px solid var(--linje); background:var(--papir); font:13.5px/1.45 var(--sans); color:var(--blekk) }
+.dok12-notat[hidden] { display:none }
+.instans-kort.berort { box-shadow:0 0 0 1px currentColor inset }
+.instans-kort.bu.berort { color:var(--ut-m) }
+.instans-kort.bg.berort { color:var(--ut-t) }
+.instans-kort.berort h4 { font-weight:700 }
+
+.dok12-kart-telling .motstrid dd { color:var(--ut-m) }
+.dok12-kart-telling .lost dd { color:var(--ut-k) }
+.dok12-kart-telling .hull dd { color:var(--ut-h) }
+.dok12-kart-telling .tomRegel dd { color:var(--ut-t) }
+.dok12-sit { padding:11px 13px; border:1px solid var(--linje); border-left-width:4px; border-radius:6px; background:var(--papir); min-width:0; overflow-wrap:anywhere }
+.dok12-sit h4 { margin:4px 0 6px; font:600 15px/1.3 var(--sans); color:var(--blekk) }
+.dok12-sit.en-uendret { border-left-color:var(--linje) }
+.dok12-sit.en-lost { border-left-color:var(--ut-k); background:var(--ut-k-bg); box-shadow:0 0 0 1px var(--ut-k) inset }
+.dok12-sit.en-ny { border-left-color:var(--ut-m); background:var(--ut-m-bg) }
+.dok12-sit.en-endret { border-left-color:var(--ut-h); background:var(--ut-h-bg) }
+.dok12-overgang { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 }
+.dok12-pil { font:700 14px var(--sans); color:var(--dempet) }
+
+.merke.st-behandling { background:var(--ut-t-bg); color:var(--ut-t); border:1px solid currentColor }
+.merke.st-forkastet,.merke.en-ny { background:var(--ut-m-bg); color:var(--ut-m); border:1px solid currentColor }
+.merke.st-vedtatt,.merke.en-lost { background:var(--ut-k); color:var(--ark) }
+.merke.en-uendret { background:var(--ut-ir-bg); color:var(--ut-ir); border:1px dashed var(--linje) }
+.merke.en-endret { background:var(--ut-h-bg); color:var(--ut-h); border:1px solid currentColor }
+
+.dok12-matrise { min-width:680px }
+.dok12-matrise tbody tr { cursor:pointer }
+.dok12-matrise tbody tr:hover { background:var(--papir) }
+.dok12-matrise tbody tr.valgt { background:var(--ut-t-bg); box-shadow:inset 4px 0 0 var(--rod) }
+.dok12-matrise tbody th { font-weight:400; text-align:left; vertical-align:top }
+.dok12-matrise td { vertical-align:top }
+.dok12-radknapp { min-height:0; padding:2px 8px; font:700 13px/1.4 var(--sans) }
+.dok12-tall { font:600 20px/1.1 var(--serif); font-variant-numeric:lining-nums tabular-nums; color:var(--blekk) }
+.dok12-tall.bu { color:var(--ut-m) }
+.dok12-tall.lost { color:var(--ut-k) }
+
+@media(max-width:560px) {
+  .dok12-detalj { padding:14px 12px }
+  .dok12-detalj h3 { font-size:21px }
+  .dok12-innstilling { padding:10px 12px }
+}
