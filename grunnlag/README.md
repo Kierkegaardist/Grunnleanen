@@ -80,6 +80,11 @@ avgjør første og fjerde mandat](FUNN.md#17-når-avgjør-loddet).
 kvotient får mandatet i hver runde, og at ingen mister et mandat når
 antallet økes med én ved uendret stemmetall og loddrekkefølge.
 Se [fordelingen ved tre, fire og fem mandater](FUNN.md#18-kan-en-liste-miste-et-direktemandat-når-distriktet-får-ett-til).
+I [Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) utvides dette til hele
+oppgjøret med 169 mandater i alle 19 valgdistrikter (150 direktemandater,
+omregning etter § 11-7 og plassering av de 19 utjevningsmandatene etter
+§ 11-8), og i [landsutforskeren](nettside/valg.html#panel-landsvalg) kan
+du prøve hele valget.
 Se også [Stortinget](Grunnloven/Storting.lean), [domstolene](Grunnloven/Domstoler.lean)
 og [rikets øvrige institusjoner](Grunnloven/Riket.lean).
 
@@ -277,7 +282,7 @@ og finne både demonstrasjonen og Lean-filen for § 121.
 - Alle 110 gjeldende paragrafer har en valgt definisjon. Det er 106 ulike
   definisjoner. §§ 49, 55 og 58 deler `gjennomført`. § 51 har en egen
   kontroll av lovgrunnlaget. Se [gjennomgangen av premissene](GJENNOMGANG.md).
-- «Med valgt bevis» viser 102 paragrafer med til sammen 100 ulike teoremer.
+- «Med valgt bevis» viser 103 paragrafer med til sammen 101 ulike teoremer.
   Eksempelvis gjelder `utenHjemmel` både frihetsberøvelse og ytringer.
   Utvalget er ikke uttømmende. Et bevis kan gjelde bare ett grensetilfelle.
 - «Med simulator» viser 25 paragrafer. En simulator kan prøve færre vilkår

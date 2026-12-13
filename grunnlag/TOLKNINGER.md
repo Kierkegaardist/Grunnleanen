@@ -443,6 +443,66 @@ Eksemplene er oppdiktet. Samme regelversjon brukes uansett hvilket valgår som a
   avgjøres ikke. Vi har ikke prøvd valgloven. Den kan etter femte ledd
   bestemme distriktene, men ikke fravike første ledd.
 
+### Fullt valgoppgjør med 169 mandater
+
+Punktene over gjelder delprøvene i [Valg.lean](Grunnloven/Valg.lean). Der
+de sier at en beregning gis utenfra, gjelder det fortsatt delprøvene.
+[Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) regner i tillegg ut hele
+oppgjøret fra distriktstall og stemmer, og
+[landsutforskeren](nettside/valg.html) gjør det samme i nettleseren
+(`landsvalgregler.js` og `landsvalg-data.js`). Her prøves også valgloven,
+men bare de bestemmelsene som er nevnt nedenfor. Distriktstallene og
+partiscenarioene i utforskeren er konstruerte eksempler, ikke offisielle
+valgresultater.
+
+- § 57 og valgloven § 11-3. Grunnloven gir poengvektene og minstekravet,
+  men overlater metoden til lov. `fordelDistrikter` fordeler 169 mandater
+  på 19 distrikter etter poeng `10 * innbyggere + 18 * km2`, altså
+  tideler som i delprøven. Delingstallene er rene oddetall, 1, 3, 5, 7
+  og så videre, ikke 1,4. Får et distrikt færre enn fire mandater, settes
+  det til fire, og resten fordeles på nytt blant de øvrige. Dette gjentas
+  til ingen er under kravet. `fordelDistrikter_krav` beviser 19 distrikter,
+  169 mandater og minst fire i hvert.
+- § 59 første og andre ledd. Hvert distrikt får `seter - 1`
+  direktemandater, fordelt med modifisert Sainte-Laguë: 1,4, 3, 5 og så
+  videre. Likhetsregelen er den samme som i delprøven. `direkteForParti`
+  gir partiets direktemandater i ett distrikt, og `direkteTotalt150`
+  beviser at summen over alle distrikter er 150.
+- § 59 tredje og fjerde ledd og valgloven § 11-7 femte ledd.
+  `beregnUtjevningskvoter` holder ukvalifiserte lister utenfor og fordeler
+  169 minus deres direktemandater på de kvalifiserte med 1,4 som første
+  delingstall. Har et kvalifisert parti flere direktemandater enn
+  landstallet (`landstall < direkte`), beholder det direktemandatene, holdes
+  utenfor og beregningen gjøres på nytt for de øvrige. Dette gjentas til
+  ingen gjenstående partier har overskudd. Utjevningsmandatene er
+  differansen mellom landstall og direktemandater. `utjevningskvoterSum19`
+  beviser at differansene til sammen er 19 når minst ett parti
+  kvalifiserer. `beregningStemmerKonstruktiv` viser at forutsetningen
+  `Grunnloven.Valg.beregningStemmer` dermed følger av beregningen og ikke
+  lenger må tas som premiss utenfra.
+- § 59 femte ledd og valgloven § 11-8 andre ledd bokstav b. Grunnloven
+  sier bare at loven bestemmer distriktene. Plasseringen er derfor
+  valglovens ordning, ikke Grunnlovens. `fordelUtjevning` gir hvert parti
+  en vektet restkvotient per distrikt:
+  `(stemmer * distriktDirekte) / ((2 * direkte + 1) * distriktStemmer)`.
+  Det er partiets stemmer delt på neste delingstall, med 1 og ikke 1,4 som
+  første delingstall, og så delt på gjennomsnittlig antall stemmer per
+  direktemandat i distriktet. Høyeste kvotient vinner, så lenge partiet
+  har kvote igjen og distriktet ikke har fått sitt utjevningsmandat. Ved
+  lik kvotient avgjør i rekkefølge: høyeste landsstemmetall, høyeste
+  distriktsstemmetall, oppgitt loddrekkefølge og til slutt
+  distriktsindeksen. Rekkefølgen etter kvotienten er vårt valg for å få et
+  deterministisk resultat. Loven sier loddtrekning. `totalt169Mandater`
+  beviser at hvert distrikt får nøyaktig ett utjevningsmandat, og at alle
+  169 plasser er fylt.
+- Funn 145. `komplettValgoppgjørMulig` viser at hele oppgjøret kan
+  gjennomføres med lovlige mandater når minst ett parti kvalifiserer.
+  `ingenKvalifisererHeleValget` viser at hvert fullstendige oppgjør bryter
+  en regel når ingen kvalifiserer. Se [MOTSTRID.md](MOTSTRID.md).
+- Som i delprøven forutsetter vi gyldige tall, ingen listeforbund og nok
+  kandidater på listene. Valglovens regler om kandidatkåring, frafall og
+  vararepresentanter står utenfor.
+
 ## Stortinget og domstolene
 
 - §§ 54 og 64. Vi forutsetter et faktisk vedtak og en opprinnelig valgt

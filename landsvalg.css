@@ -1,0 +1,146 @@
+/* Landsvalget: bygger på stil.css og valg.css. Alle egne klasser har forstavelsen lands-. */
+:root {
+  --lands-mettet: 50%; --lands-lys: 39%; --lands-paa: #fff; --lands-strek: #102945;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --lands-mettet: 62%; --lands-lys: 70%; --lands-paa: #0b1626; --lands-strek: #f4f0e9; }
+}
+:root[data-theme="dark"] { --lands-mettet: 62%; --lands-lys: 70%; --lands-paa: #0b1626; --lands-strek: #f4f0e9; }
+
+/* Oppsett: partiene til venstre, dommen til høyre; på smal skjerm dommen først. */
+.lands-kropp {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "kontroller status"; gap: 18px; align-items: start; margin-top: 14px;
+}
+.lands-kropp > * { min-width: 0; }
+.lands-kontroller { grid-area: kontroller; }
+.lands-status { grid-area: status; display: grid; gap: 10px; }
+@media (min-width: 861px) and (min-height: 760px) {
+  .lands-status { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+}
+@media (max-width: 860px) {
+  .lands-kropp { grid-template-columns: minmax(0, 1fr); grid-template-areas: "status" "kontroller"; }
+}
+.lands-status .kort { padding: 12px 16px 14px; }
+.lands-status .dom { font-size: 22px; margin: 2px 0; }
+.lands-blokk { margin-top: 26px; min-width: 0; }
+.lands-overskrift { margin: 0 0 4px; font: 700 13px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.lands-beskrivelse { max-width: 72ch; }
+.lands-verktoy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
+.lands-endret { font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--rod); }
+.lands-lenke a { font-weight: 700; }
+
+/* Motstridskortet */
+.lands-brudd { margin: 6px 0 4px; padding-left: 1.2em; font: 14px/1.45 var(--sans); }
+.lands-brudd li { margin: 4px 0; }
+.lands-brudd li::marker { color: var(--nei); }
+
+/* Partiredigering */
+.lands-partiliste { display: grid; gap: 6px; margin: 8px 0; }
+.lands-parti {
+  min-width: 0; padding: 6px 10px 8px; background: var(--ark);
+  border: 1px solid var(--linje); border-left: 4px solid var(--lands-farge); border-radius: 5px;
+}
+.lands-parti[hidden] { display: none; }
+.lands-parti-hode { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+.lands-parti-navn { display: inline-flex; align-items: center; gap: 7px; font: 600 15px var(--sans); }
+.lands-parti-info { font: 13px var(--sans); color: var(--dempet); font-variant-numeric: tabular-nums; }
+.lands-parti-valg { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.lands-parti-valg label.lands-valg { padding: 3px 0; font-size: 14px; }
+.lands-skala { display: flex; align-items: center; gap: 8px; flex: 1 1 220px; min-width: 0; }
+.lands-skala label { font: 13px var(--sans); color: var(--dempet); }
+.lands-skala input[type="range"] { flex: 1 1 0; width: auto; min-width: 60px; margin: 0; }
+.ark .lands-skala input[type="number"] { width: 4.6em; min-height: 34px; font-size: 16px; padding: 3px 4px; flex: none; }
+.lands-enhet { font: 14px var(--sans); color: var(--dempet); }
+.lands-parti-dist { margin: 2px 0 0; font: 12.5px/1.4 var(--sans); color: var(--dempet); }
+.lands-parti-dist.lands-advarsel { color: var(--nei); }
+.lands-visalle { margin-top: 2px; }
+.lands-visalle[hidden] { display: none; }
+
+/* Fargemerke og partinavn */
+.lands-merke {
+  display: inline-block; width: 12px; height: 12px; flex: none; border-radius: 2px;
+  background: var(--lands-farge); vertical-align: -1px;
+}
+.lands-partinavn { display: inline-flex; align-items: center; gap: 7px; }
+
+/* Bjelken med 169 plasser */
+.lands-bjelke-ramme { position: relative; padding-top: 20px; margin: 8px 0 6px; }
+.lands-bjelke {
+  display: flex; height: 34px; overflow: hidden;
+  background: var(--papir); border: 1px solid var(--linje); border-radius: 4px;
+}
+.lands-del {
+  flex: none; height: 100%; display: grid; place-items: center; overflow: hidden; white-space: nowrap;
+  background: var(--lands-farge); color: var(--lands-paa); box-shadow: inset -1px 0 0 var(--ark);
+  font: 700 12px var(--sans); font-variant-numeric: tabular-nums; transition: width .25s ease;
+}
+.lands-ubesatt {
+  background: repeating-linear-gradient(135deg, var(--feil-bg) 0 5px, var(--ark) 5px 10px);
+  color: var(--nei); border: 1px dashed var(--nei);
+}
+.lands-del.lands-ubesatt { border-width: 0 0 0 1px; }
+.lands-flertall {
+  position: absolute; top: 15px; bottom: -5px; width: 0; margin-left: -1px;
+  border-left: 2px dashed var(--lands-strek); opacity: .75; pointer-events: none;
+}
+.lands-flertall-tekst {
+  position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap;
+  font: 700 11px/1.2 var(--sans); letter-spacing: .06em; color: var(--blekk);
+}
+.lands-forklaring {
+  list-style: none; margin: 10px 0 14px; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 4px 18px; font: 14px var(--sans);
+}
+.lands-forklaring li { display: inline-flex; align-items: center; gap: 6px; }
+.lands-forklaring b { font-variant-numeric: tabular-nums; }
+
+/* Tabeller */
+.lands-rull { max-height: 560px; margin-top: 6px; }
+table.lands-tabell { width: 100%; border-collapse: collapse; font: 14px var(--sans); font-variant-numeric: tabular-nums; }
+.lands-tabell caption { text-align: left; padding: 6px 10px; color: var(--dempet); font-size: 13px; }
+.lands-tabell th, .lands-tabell td { padding: 6px 10px; border-top: 1px solid var(--linje); text-align: left; white-space: nowrap; vertical-align: middle; }
+.lands-tabell thead th {
+  position: sticky; top: 0; z-index: 1; background: var(--ark); border-top: 0;
+  font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dempet);
+}
+.lands-tabell tbody th { font-weight: 600; }
+.lands-tabell .lands-tall { text-align: right; }
+.lands-tabell tfoot th, .lands-tabell tfoot td { border-top: 2px solid var(--blekk); font-weight: 700; }
+.lands-tabell tr.lands-over > * { background: var(--feil-bg); }
+.lands-tabell tr.lands-ubesatt-rad > * { background: var(--papir); }
+.lands-tildelt { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.lands-liten { display: block; font-size: 12px; font-weight: 400; color: var(--dempet); }
+.lands-tildelt .lands-liten { display: inline; }
+
+/* Merkelapper */
+.lands-lapp {
+  display: inline-block; padding: 1px 9px; border: 1px solid var(--linje); border-radius: 999px;
+  font: 600 12px/1.6 var(--sans); white-space: nowrap;
+}
+.lands-lapp.lands-ja { color: var(--ja); background: var(--ok-bg); border-color: currentColor; }
+.lands-lapp.lands-nei { color: var(--nei); background: var(--feil-bg); border-color: currentColor; }
+
+/* Rundene i landsfordelingen */
+.lands-rundeliste { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
+.lands-runde {
+  min-width: 0; padding: 10px 12px 12px; background: var(--ark);
+  border: 1px solid var(--linje); border-left: 3px solid var(--blekk); border-radius: 5px;
+}
+.lands-runde.lands-har-over { border-left-color: var(--nei); }
+.lands-runde h4 { margin: 0 0 2px; font: 600 20px/1.2 var(--serif); }
+.lands-runde .lands-rull { max-height: none; }
+
+@media (max-width: 600px) {
+  .lands-status .dom { font-size: 20px; }
+  .lands-bjelke { height: 28px; }
+  .lands-del { font-size: 11px; }
+  .lands-forklaring { font-size: 13px; gap: 4px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .lands-del { transition: none; } }
+@media print {
+  .lands-verktoy, .lands-visalle, .lands-skala input[type="range"] { display: none; }
+  .lands-parti[hidden] { display: block; }
+  .lands-status { position: static; max-height: none; overflow: visible; }
+  .lands-rull { max-height: none; overflow: visible; }
+}
