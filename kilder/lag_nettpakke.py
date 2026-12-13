@@ -34,6 +34,8 @@ with ZipFile(io.BytesIO(arkiv)) as kilde, ZipFile(mål, "w") as ut:
                 data = re.sub(rb"## Fortsett arbeidet\n.*?(?=\n## )", b"", data, flags=re.S)
         ut.writestr(ZipInfo(sti), data, compress_type=ZIP_DEFLATED)
     ut.writestr(ZipInfo(".nojekyll"), b"")
+    # GitHub Pages leser domenet fra CNAME. Uten filen mister siden domenet ved neste publisering.
+    ut.writestr(ZipInfo("CNAME"), b"grunnleanen.no")
     ut.writestr(ZipInfo("versjon.txt"), (revisjon + "\n").encode())
 with ZipFile(mål) as pakke:
     for navn in pakke.namelist():
