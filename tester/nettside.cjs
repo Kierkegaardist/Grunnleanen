@@ -1,0 +1,256 @@
+// Valgfri kontroll med playwright-core og lokalt installert Edge.
+const { chromium } = require("playwright-core");
+const { strictEqual, deepStrictEqual } = require("node:assert");
+const { readdirSync } = require("node:fs");
+const { pathToFileURL } = require("node:url");
+const { join } = require("node:path");
+
+async function kontroller() {
+  const nettleser = await chromium.launch({ channel: "msedge" });
+  try {
+    const side = await nettleser.newPage({ offline: true });
+    const feil = [];
+    side.on("pageerror", e => feil.push(e.message));
+    side.on("requestfailed", r => feil.push(r.url()));
+    const mappe = process.env.NETTSIDE || "nettside";
+    const åpne = fil => side.goto(pathToFileURL(join(mappe, fil)).href);
+    for (const bredde of [360, 1280]) {
+      await side.setViewportSize({ width: bredde, height: 900 });
+      for (const fil of readdirSync(mappe).filter(f => f.endsWith(".html"))) {
+        await åpne(fil);
+        await side.evaluate(() => document.fonts.ready.then(() => true));
+        strictEqual(await side.locator("#meny a").count(), 9);
+        strictEqual(await side.locator('.menyrad [aria-current="page"]').getAttribute("href"), fil);
+        if (bredde === 360) {
+          const knapp = side.getByRole("button", { name: "Meny", exact: true });
+          await knapp.click();
+          strictEqual(await side.locator("#meny").isVisible(), true);
+          await side.keyboard.press("Escape");
+          strictEqual(await side.locator("#meny").isVisible(), false);
+        }
+        const over = await side.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        if (over > 0) feil.push(`${fil} går ${over} px utenfor ved ${bredde} px`);
+        if (process.env.BILDER) await side.screenshot({ path: join(process.env.BILDER, bredde + fil + ".png") });
+      }
+    }
+    await åpne("index.html");
+    await side.locator('a[href="funn.html#145"]').click();
+    await side.locator('details[id="145"][open]').waitFor();
+    strictEqual(await side.locator("#liste details").count(), 158);
+    await side.locator('details[id="145"] a[href="#137"]').click();
+    await side.locator('details[id="137"][open]').waitFor();
+    await side.locator("#sok").fill("145");
+    strictEqual(await side.locator("details:visible").count(), 1);
+    await side.locator("#sok").fill("rimeligTidMulig");
+    strictEqual(await side.locator('details[id="137"]').isVisible(), true);
+    await side.getByRole("button", { name: "Nullstill" }).click();
+    strictEqual(await side.locator("details:visible").count(), 158);
+    await åpne("votering.html");
+    strictEqual(await side.locator("#seter circle").count(), 169);
+    await side.getByRole("button", { name: "Én stemme for lite" }).click();
+    strictEqual(await side.locator("#dom-flertall").textContent(), "Ikke oppnådd");
+    await side.locator("#tilstede-tall").fill("0");
+    strictEqual(await side.locator("#ja").isDisabled(), true);
+    await side.getByRole("button", { name: "Fullt hus" }).click();
+    strictEqual(await side.locator("#ja").isEnabled(), true);
+    strictEqual(await side.locator("#tf-borte").textContent(), "0");
+    await åpne("statsrad.html");
+    const møte = () => side.locator("article").filter({ hasText: /§ 27|§ 29 andre/ }).locator(".dom").allTextContents();
+    await side.getByRole("button", { name: "Halvparten borte (§ 29)" }).click();
+    deepStrictEqual(await møte(), ["Alle har oppfylt møteplikten", "Kan ikke fatte beslutninger", "Må konstituere 1"]);
+    await side.locator("#lovlig").uncheck();
+    deepStrictEqual(await møte(), ["Brudd på møteplikten", "Kan ikke fatte beslutninger", "Uavklart"]);
+    await side.locator("#møtt").fill("6");
+    deepStrictEqual(await møte(), ["Brudd på møteplikten", "Over halvparten er til stede", "Ingen ekstra plasser trengs"]);
+    await side.locator("#lovlig").check();
+    deepStrictEqual(await møte(), ["Alle har oppfylt møteplikten", "Over halvparten er til stede", "Ingen ekstra plasser trengs"]);
+    const plikter = () => side.locator("article").filter({ hasText: "§ 15" }).locator(".dom").allTextContents();
+    await side.getByRole("button", { name: "Mistillit, ikke søkt" }).click();
+    const nødvendig = side.locator("#nødvendig");
+    const fri = "Ikke hindret av § 15 i modellen";
+    deepStrictEqual(await plikter(), ["Må søke avskjed", "Ingen plikt", fri]);
+    await nødvendig.uncheck();
+    deepStrictEqual(await plikter(), ["Må søke avskjed", "Ingen plikt", "Kan ikke utføres"]);
+    await side.locator("#søkt").check();
+    deepStrictEqual(await plikter(), ["Plikt oppfylt", "Kongen må innvilge", "Kan ikke utføres"]);
+    await nødvendig.check();
+    deepStrictEqual(await plikter(), ["Plikt oppfylt", "Kongen må innvilge", fri]);
+    await side.locator("#fratrådt").check();
+    strictEqual((await plikter())[2], "Utenfor modellen");
+    await nødvendig.uncheck();
+    strictEqual((await plikter())[2], "Utenfor modellen");
+    await side.getByRole("button", { name: "Hele rådet felt, ny sak" }).click();
+    deepStrictEqual(await plikter(), ["Plikt oppfylt", "Kongen må innvilge", "Kan ikke utføres"]);
+    await side.getByRole("button", { name: "Mistillit mot en annen", exact: true }).click();
+    deepStrictEqual(await plikter(), ["Ingen plikt", "Ingen plikt", fri]);
+    const signatur = side.locator("article").filter({ hasText: "§ 31" });
+    await side.getByRole("button", { name: "Statsministeren borte" }).click();
+    strictEqual(await signatur.locator(".dom").textContent(), "Riktig kontrasignert");
+    await side.locator("#kommando").check();
+    strictEqual(await signatur.locator(".dom").textContent(), "Ikke gyldig kontrasignert");
+    await side.locator('[value="foredragende"]').check();
+    strictEqual(await signatur.locator(".dom").textContent(), "Riktig kontrasignert");
+    await side.locator("#statsminister").check();
+    strictEqual(await signatur.locator(".dom").textContent(), "Riktig kontrasignert");
+    await side.locator("#kommando").uncheck();
+    strictEqual(await signatur.locator(".dom").textContent(), "Ikke gyldig kontrasignert");
+    await side.locator('[name="signert"][value="statsminister"]').check();
+    strictEqual(await signatur.locator(".dom").textContent(), "Riktig kontrasignert");
+    await åpne("valg.html");
+    const runder = async (vinnere, grunner) => {
+      deepStrictEqual(await side.locator(".runder tbody td:first-of-type").allTextContents(), vinnere);
+      deepStrictEqual(await side.locator(".runder .grunn").allTextContents(), grunner);
+    };
+    const størst = "Største kvotient", likt = "Likt i alt, antatt lodd";
+    const fjord = "Fjordlista", lyng = "Lyngpartiet";
+    for (const lodd of ["fram", "bak"]) {
+      const velg = async eksempel => {
+        await side.getByRole("button", { name: eksempel }).click();
+        await side.locator(`input[name=lodd][value=${lodd}]`).check();
+      };
+      await velg("Lik kvotient: 15 mot 7");
+      await runder([fjord, fjord, lyng], [størst, "Lik kvotient, flest stemmer", størst]);
+      await velg("Likt stemmetall");
+      const [først, andre] = lodd === "fram" ? [fjord, lyng] : [lyng, fjord];
+      const vinnere = [først, andre, "Måkelista", først, andre];
+      const grunner = [likt, størst, størst, likt, størst];
+      const fire = lodd === "fram" ? [2, 1, 1, 0] : [1, 2, 1, 0];
+      for (const [n, seter] of [[3, [1, 1, 1, 0]], [4, fire], [5, [2, 2, 1, 0]]]) {
+        await side.locator("#antall").fill(String(n));
+        await runder(vinnere.slice(0, n), grunner.slice(0, n));
+        deepStrictEqual(await side.locator(".soyle .tall b").allTextContents(), seter.map(String));
+      }
+    }
+
+    await åpne("arv.html");
+    const svar = () => side.locator("#ut-sosken .dom").allTextContents();
+    await side.getByRole("button", { name: "Søster 1989, bror 1990" }).click();
+    deepStrictEqual(await svar(), ["Eldste først", "Fødselsrekkefølgen avgjør."]);
+    await side.locator("#yngstÅr").fill("1989");
+    deepStrictEqual(await svar(), ["Yngste først", "Begge er født før 1990. Broren går foran søsteren."]);
+    await side.locator("#eldstÅr").fill("1970");
+    await side.locator("#yngstÅr").fill("1971");
+    deepStrictEqual(await svar(), ["Yngste alene arver", "Før 1971 tar vi bare med sønner i mannslinjen."]);
+    const tap = () => side.locator("#ut-taper .dom").allTextContents();
+    const tapt = ["Arveretten er tapt", "Taper også retten"];
+    const utenTap = ["Mister ikke retten ved disse handlingene", "Rammes ikke av disse handlingene"];
+    await side.getByRole("button", { name: "Akkurat to tredjedeler" }).click();
+    deepStrictEqual(await tap(), utenTap);
+    await side.locator("#ja").fill("75");
+    deepStrictEqual(await tap(), tapt);
+    await side.locator("#ja").fill("76");
+    deepStrictEqual(await tap(), utenTap);
+    await side.locator("#giftUtenLov").check();
+    deepStrictEqual(await tap(), tapt);
+    await side.locator("#giftUtenLov").uncheck();
+    await side.locator("#ja").fill("115");
+    deepStrictEqual(await tap(), []);
+    await side.locator("#kongensSamtykke").uncheck();
+    deepStrictEqual(await tap(), tapt);
+    await side.locator("#ja").fill("114");
+    deepStrictEqual(await tap(), tapt);
+    await side.locator("#kongensSamtykke").check();
+    deepStrictEqual(await tap(), utenTap);
+    await side.locator("#giftUtenLov").check();
+    deepStrictEqual(await tap(), tapt);
+    await side.locator("#annenKrone").uncheck();
+    deepStrictEqual(await tap(), tapt);
+    const regent = () => side.locator("#ut-regent .dom").allTextContents();
+    await side.getByRole("button", { name: "Kongen i felt" }).click();
+    deepStrictEqual(await regent(), ["Kongen selv", "Ingen ed etter § 44"]);
+    await side.locator("#iFelt").uncheck();
+    const nærmeste = ["Den nærmest arveberettigede", "Skriftlig ed for Stortinget"];
+    deepStrictEqual(await regent(), nærmeste);
+    await side.locator("#syk").check();
+    deepStrictEqual(await regent(), nærmeste);
+    await side.locator("#iFelt").check();
+    deepStrictEqual(await regent(), nærmeste);
+    await side.locator("#førsteEd").check();
+    deepStrictEqual(await regent(), ["Den nærmest arveberettigede", "Eden skal ikke gjentas"]);
+    await side.locator("#alder").fill("50");
+    await side.locator("#barnAlder").fill("18");
+    deepStrictEqual(await regent(), ["Den nærmest arveberettigede", "Eden skal ikke gjentas"]);
+    await side.locator("#nærmestKan").uncheck();
+    const barnet = "Barnet til den nærmest arveberettigede";
+    deepStrictEqual(await regent(), [barnet, "Skriftlig ed for Stortinget"]);
+    await side.locator("#samlet").uncheck();
+    deepStrictEqual(await regent(), [barnet, "Skriftlig ed i statsrådet"]);
+    strictEqual(await side.locator("#ut-regent").getByText(/sendes til neste storting/).count(), 1);
+    await side.locator("#barnEd").check();
+    deepStrictEqual(await regent(), [barnet, "Eden skal ikke gjentas"]);
+    await side.locator("#barnKan").uncheck();
+    deepStrictEqual(await regent(), ["Statsrådet", "Ingen ed etter § 44"]);
+    await åpne("oversikt.html");
+    const antall = () => side.locator(".par:visible").count();
+    strictEqual(await antall(), 122);
+    await side.locator('[value="bevis"]').check();
+    strictEqual(await antall(), await side.locator(".par-kode span:nth-of-type(2)").count());
+    await side.locator("#sok").fill("åpenStart");
+    strictEqual(await antall(), 1);
+    strictEqual(await side.locator(".par:visible h3").innerText(), "§ 121");
+    await side.locator('[value="interaktiv"]').check();
+    await side.locator(".par:visible a[href='selvendring.html']").click();
+    const dom = () => side.locator(".dom").allTextContents();
+    deepStrictEqual(await dom(), ["Begge vedtatt", "Senking avvist"]);
+    await side.locator("#forsøk").click();
+    deepStrictEqual(await dom(), ["Senking avvist", "Senking avvist"]);
+    await side.locator('[type="reset"]').click();
+    await side.locator("#tid").selectOption("1");
+    deepStrictEqual(await dom(), ["Bare senking", "Senking avvist"]);
+    for (const tema of ["frihet", "lukking", "ytring", "tilbakevirkning"]) {
+      await åpne("oversikt.html");
+      await side.locator(`a[href="rettigheter.html#${tema}"]`).first().click();
+      await side.locator(`#tema-${tema}[aria-selected="true"]`).waitFor();
+      if (tema === "frihet") {
+        await side.getByRole("button", { name: "Pågrepet, alt på plass" }).click();
+        const oppfylt = "De valgte vilkårene er oppfylt";
+        const ett = "Ett vilkår er ikke oppfylt";
+        for (const [hjemmel, utfall] of [
+          ["ja", [oppfylt, ett, "Uavklart"]],
+          ["nei", [ett, "Vilkår er ikke oppfylt", ett]]
+        ]) {
+          await side.locator(`[name="f-hjemmel"][value="${hjemmel}"]`).check();
+          for (const [i, svar] of ["ja", "nei", "ukjent"].entries()) {
+            await side.locator(`[name="f-prøving"][value="${svar}"]`).check();
+            strictEqual(await side.locator(".dom").textContent(), utfall[i]);
+          }
+        }
+      }
+      if (tema === "lukking") {
+        await side.getByRole("button", { name: "Barnefordeling" }).click();
+        const velg = (felt, svar) =>
+          side.locator(`label:has(input[name="f-${felt}"][value="${svar}"])`).click();
+        const ja = "De valgte vilkårene er oppfylt";
+        const nei = "Ett vilkår er ikke oppfylt";
+        for (const [privatliv, upartisk, utfall] of [
+          ["ja", "ja", [ja, ja, ja]],
+          ["nei", "ja", [ja, "Vilkår er ikke oppfylt", "Uavklart"]],
+          ["ukjent", "ja", [ja, "Uavklart", "Uavklart"]],
+          ["ja", "nei", [nei, nei, nei]]
+        ]) {
+          await velg("privatliv", privatliv);
+          await velg("upartisk", upartisk);
+          for (const [i, svar] of ["ja", "nei", "ukjent"].entries()) {
+            await velg("allment", svar);
+            strictEqual(await side.locator(".dom").textContent(), utfall[i]);
+          }
+        }
+      }
+      if (tema === "ytring") {
+        await side.getByRole("button", { name: "Forhåndssensur av en avis" }).click();
+        const resultat = side.locator(".dom");
+        strictEqual(await resultat.textContent(), "De valgte vilkårene er oppfylt");
+        strictEqual((await side.locator("#eks-tekst").textContent()).includes("fjerde ledd"), true);
+        await side.locator('[name="f-hjemmel"][value="ukjent"]').check();
+        strictEqual(await resultat.textContent(), "Uavklart");
+        await side.locator('[name="f-klar"][value="nei"]').check();
+        strictEqual(await resultat.textContent(), "Ett vilkår er ikke oppfylt");
+      }
+    }
+    deepStrictEqual(feil, []);
+    console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter og selvendring er prøvd.");
+  } finally {
+    await nettleser.close();
+  }
+}
+kontroller().catch(e => { console.error(e); process.exitCode = 1; });

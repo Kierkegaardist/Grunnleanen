@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – stortingsvalg</title>
+<meta name="description" content="Simulator for stortingsvalg etter Grunnloven §§ 50 og 59: fordeling av direktemandater i et valgdistrikt, sperregrensen for utjevningsmandater og stemmerett.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="valg.css">
+<link rel="icon" href="flagg.svg">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="valg">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Stortinget · Valg</p>
+    <h1>Stortingsvalg</h1>
+    <p class="ingress">Prøv tre regler om valget i Grunnloven <a href="#hjemmel">§§ 50 og 59</a>: hvordan mandatene i et valgdistrikt fordeles, hvem som kan få utjevningsmandater, og hvem som har stemmerett.</p>
+  </header>
+
+  <main class="valg">
+    <p id="mangler" class="forbehold" hidden><b>Mangler regelfil:</b> <code>valgregler.js</code> er ikke lastet. Legg den i samme mappe som denne siden.</p>
+
+    <!-- 1. § 59: direktemandater -->
+    <section class="panel" id="panel-fordel" aria-labelledby="fordel-tittel">
+      <header class="panel-hode">
+        <p class="paragraf">§ 59</p>
+        <h2 id="fordel-tittel">Direktemandater i et valgdistrikt</h2>
+        <p class="hjelp">Fire oppdiktede lister stiller i ett valgdistrikt. Skriv inn stemmetallene og se mandatene bli delt ut ett for ett etter Sainte-Laguës metode med 1,4 som første delingstall.</p>
+      </header>
+      <div class="snarveier" id="eks-fordel" role="group" aria-label="Eksempler for § 59"></div>
+      <div class="panel-kropp">
+        <form id="skjema-fordel" class="skjema" novalidate>
+          <fieldset>
+            <legend>Stemmer per liste</legend>
+            <div class="tallfelt liste-felt" style="--farge: var(--l0)">
+              <label for="st0"><span class="merke" aria-hidden="true"></span>Fjordlista</label>
+              <input type="number" id="st0" class="stemmer" min="0" max="10000000" step="1" inputmode="numeric" aria-describedby="st-hjelp">
+            </div>
+            <div class="tallfelt liste-felt" style="--farge: var(--l1)">
+              <label for="st1"><span class="merke" aria-hidden="true"></span>Lyngpartiet</label>
+              <input type="number" id="st1" class="stemmer" min="0" max="10000000" step="1" inputmode="numeric" aria-describedby="st-hjelp">
+            </div>
+            <div class="tallfelt liste-felt" style="--farge: var(--l2)">
+              <label for="st2"><span class="merke" aria-hidden="true"></span>Måkelista</label>
+              <input type="number" id="st2" class="stemmer" min="0" max="10000000" step="1" inputmode="numeric" aria-describedby="st-hjelp">
+            </div>
+            <div class="tallfelt liste-felt" style="--farge: var(--l3)">
+              <label for="st3"><span class="merke" aria-hidden="true"></span>Tindelaget</label>
+              <input type="number" id="st3" class="stemmer" min="0" max="10000000" step="1" inputmode="numeric" aria-describedby="st-hjelp">
+            </div>
+            <p class="hjelp" id="st-hjelp">Hele tall fra 0 til 10 000 000. Minst én liste må ha stemmer.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Distriktet</legend>
+            <div class="tallfelt">
+              <label for="antall">Direktemandater</label>
+              <input type="number" id="antall" min="3" max="30" step="1" value="7" inputmode="numeric" aria-describedby="antall-hjelp">
+            </div>
+            <p class="hjelp" id="antall-hjelp">Fra 3 til 30. Distriktets utjevningsmandat kommer i tillegg og fordeles ikke her.</p>
+            <div class="radio" role="radiogroup" aria-labelledby="lodd-tittel">
+              <p id="lodd-tittel" class="feltnavn">Antatt loddtrekning ved full likhet</p>
+              <label class="valg"><input type="radio" name="lodd" value="fram" checked> Fjordlista først (A, B, C, D)</label>
+              <label class="valg"><input type="radio" name="lodd" value="bak"> Tindelaget først (D, C, B, A)</label>
+            </div>
+            <p class="hjelp">I et virkelig valg trekkes det lodd. Her velger du på forhånd hvem loddet ville favorisere.</p>
+          </fieldset>
+        </form>
+        <div class="utfall" id="ut-fordel" aria-live="polite"></div>
+      </div>
+      <div class="runder-boks" id="runder-boks"></div>
+    </section>
+
+    <!-- 2. § 59 tredje ledd: sperregrensen -->
+    <section class="panel" id="panel-sperre" aria-labelledby="sperre-tittel">
+      <header class="panel-hode">
+        <p class="paragraf">§ 59 tredje ledd</p>
+        <h2 id="sperre-tittel">Kan partiet få utjevningsmandater?</h2>
+        <p class="hjelp">Et oppdiktet parti og stemmene i hele riket. Er partiet med i fordelingen av utjevningsmandater?</p>
+      </header>
+      <div class="snarveier" id="eks-sperre" role="group" aria-label="Eksempler for sperregrensen"></div>
+      <div class="panel-kropp">
+        <form id="skjema-sperre" class="skjema" novalidate>
+          <fieldset>
+            <legend>Partiet</legend>
+            <label class="valg"><input type="checkbox" id="registrert" checked> Er et registrert politisk parti</label>
+            <label class="valg"><input type="checkbox" id="alleDistrikter" checked> Har stilt liste i alle valgdistriktene</label>
+          </fieldset>
+          <fieldset>
+            <legend>Stemmer i hele riket</legend>
+            <div class="tallfelt">
+              <label for="partiStemmer">Partiets stemmer</label>
+              <input type="number" id="partiStemmer" class="bred" min="0" max="100000000" step="1" value="150000" inputmode="numeric">
+            </div>
+            <div class="tallfelt">
+              <label for="totalt">Godkjente stemmer i alt</label>
+              <input type="number" id="totalt" class="bred" min="1" max="100000000" step="1" value="3000000" inputmode="numeric">
+            </div>
+            <div class="andel" aria-hidden="true">
+              <div class="andel-spor"><div class="andel-fyll" id="andel-fyll"></div><div class="andel-grense" title="4 prosent"></div></div>
+              <div class="andel-skala"><span>0 %</span><span class="fire">4 %</span><span>10 %</span></div>
+            </div>
+            <p class="hjelp">Hele tall opptil 100 millioner. Partiets stemmer kan ikke være flere enn stemmene i alt.</p>
+          </fieldset>
+        </form>
+        <div class="utfall" id="ut-sperre" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. § 50: stemmerett -->
+    <section class="panel" id="panel-stemmerett" aria-labelledby="stemmerett-tittel">
+      <header class="panel-hode">
+        <p class="paragraf">§ 50</p>
+        <h2 id="stemmerett-tittel">Stemmerett</h2>
+        <p class="hjelp">En oppdiktet velger. Har hun eller han stemmerett ved stortingsvalget?</p>
+      </header>
+      <div class="snarveier" id="eks-stemmerett" role="group" aria-label="Eksempler for § 50"></div>
+      <div class="panel-kropp">
+        <form id="skjema-stemmerett" class="skjema" novalidate>
+          <fieldset>
+            <legend>Velgeren</legend>
+            <label class="valg"><input type="checkbox" id="norsk" checked> Er norsk borger</label>
+            <div class="tallfelt">
+              <label for="fodt">Fødselsår</label>
+              <input type="number" id="fodt" min="1800" max="2200" step="1" value="2007" inputmode="numeric">
+            </div>
+            <div class="tallfelt">
+              <label for="valgaar">Valgår</label>
+              <input type="number" id="valgaar" min="1800" max="2200" step="1" value="2025" inputmode="numeric">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Bosted</legend>
+            <label class="valg"><input type="checkbox" id="utenlands"> Bor utenfor riket på valgdagen</label>
+            <label class="valg innrykk" id="lov-rad"><input type="checkbox" id="lovvilkar"> Oppfyller vilkårene i valgloven for utenlandsboende</label>
+          </fieldset>
+        </form>
+        <div class="utfall" id="ut-stemmerett" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
+      <h2 id="hjemmel-tittel">Slik leses reglene</h2>
+      <ol>
+        <li><b>§ 59, direktemandater:</b> I hvert valgdistrikt får én representant utjevningsmandat. De andre mandatene er direktemandater og fordeles på stemmetallet i distriktet ved Sainte-Laguës metode med 1,4 som første delingstall. Hver liste får en kvotient: stemmetallet delt på 1,4 før den har mandater, og deretter på 3, 5, 7 og så videre (2 × mandater + 1). Den største kvotienten vinner neste mandat, og slik fortsetter det til alle er fordelt.</li>
+        <li><b>Likhet:</b> Grunnloven sier ikke hva som skjer når to kvotienter er like. Simulatoren følger valglovens ordning: Da går mandatet til listen med flest stemmer, og er også stemmetallet likt, avgjøres det ved loddtrekning. Siden kan ikke trekke lodd, så du velger en <em>antatt</em> rekkefølge. Det er ikke en virkelig trekning. I tabellen står hvilken regel som avgjorde hvert mandat.</li>
+        <li><b>Ingen sperregrense for direktemandater:</b> Fireprosentsgrensen i hele riket gjelder bare utjevningsmandatene. En liste kan vinne direktemandat i et distrikt uansett oppslutning i landet.</li>
+        <li><b>§ 59 tredje ledd, utjevningsmandater:</b> Bare registrerte politiske partier som har stilt liste i alle valgdistriktene, og som har fått minst fire prosent av de godkjente stemmene i hele riket, er med i fordelingen. Å klare grensen gir ingen garanti for mandat: Utjevningsmandatene går bare til partier som har fått færre direktemandater enn en landsomfattende beregning etter samme metode tilsier. Hvilket distrikt mandatet kommer fra, fastsettes ved lov. Listeforbund er ikke tillatt.</li>
+        <li><b>§ 50, stemmerett:</b> Norske borgere har stemmerett hvis de har fylt 18 år eller fyller 18 år i valgåret. For dem som bor utenfor riket på valgdagen, avgjør loven i hvilken utstrekning de har stemmerett. Siden lar deg bare si om lovens vilkår er oppfylt. Den vurderer ikke vilkårene selv. Manntallet (§ 51) og tap av stemmerett er ikke modellert.</li>
+      </ol>
+      <p class="forbehold"><b>Forbehold:</b> Simulatoren er en forenklet modell av ordlyden, ikke en juridisk vurdering. Listene, partiene og velgerne er oppdiktet. Alle avgjørelser gjøres av <code>valgregler.js</code>; denne siden viser bare resultatet.</p>
+      <p class="kilder"><a href="../Grunnloven/Valg.lean">Regler og bevis i Lean</a> · <a href="../TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17">Grunnloven på Lovdata</a> · <a href="https://www.valg.no/om-valg/valgene-i-norge/stortingsvalg/" rel="noopener">Stortingsvalg på valg.no</a></p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Forenklet modell, ikke juridisk rådgivning.</footer>
+</div>
+<script src="valgregler.js"></script>
+<script src="valg.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – lovgang og kongens veto</title>
+<meta name="description" content="Simulator for lovgangen i Grunnloven §§ 76–81: behandling i Stortinget, kongens sanksjon, utsettende veto og § 79.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="lovgang.css">
+<link rel="icon" href="flagg.svg">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="lovgang">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Stortinget · Lovgang</p>
+    <h1>Lovgang og veto</h1>
+    <p class="ingress">Følg et lovforslag gjennom Grunnloven <a href="#hjemmel">§§ 76–81</a>: behandlingene i Stortinget, kongens sanksjon og når et nei likevel ikke stanser loven.</p>
+  </header>
+
+  <main class="lovgang">
+    <section class="scenarioer" aria-labelledby="scen-tittel">
+      <h2 id="scen-tittel" class="seksjon">Eksempler</h2>
+      <p class="hjelp">Velg et eksempel for å fylle ut skjemaet. Du kan endre feltene etterpå.</p>
+      <div class="snarveier" id="scenarioer" role="group" aria-label="Eksempler"></div>
+    </section>
+
+    <form id="skjema" class="skjema" novalidate>
+      <fieldset>
+        <legend><span class="paragraf">§ 76</span> Første og andre behandling</legend>
+        <label class="valg"><input type="checkbox" id="forslagsrett" checked> Forslaget er fremsatt av en stortingsrepresentant eller av regjeringen ved en statsråd</label>
+        <label class="valg"><input type="checkbox" id="førsteVedtak" checked> Stortinget har antatt forslaget ved første behandling</label>
+        <div class="tallfelt">
+          <label for="dager">Dager mellom første og andre behandling</label>
+          <input type="number" id="dager" min="0" step="1" value="3" inputmode="numeric">
+        </div>
+        <div class="radio" role="radiogroup" aria-labelledby="andre-tittel">
+          <p id="andre-tittel" class="feltnavn">Andre behandling</p>
+          <label class="valg"><input type="radio" name="andre" value="ja" checked> Godkjent</label>
+          <label class="valg"><input type="radio" name="andre" value="merknader"> Forkastet med merknader</label>
+        </div>
+      </fieldset>
+
+      <fieldset id="tredje-blokk">
+        <legend><span class="paragraf">§ 76</span> Tredje behandling</legend>
+        <p class="hjelp">Gjelder bare når andre behandling forkastet forslaget med merknader.</p>
+        <div class="tallfelt">
+          <label for="dagerTilTredje">Dager mellom andre og tredje behandling</label>
+          <input type="number" id="dagerTilTredje" min="0" step="1" value="3" inputmode="numeric">
+        </div>
+        <label class="valg"><input type="checkbox" id="tredje" checked> Stortinget antar forslaget med merknadene (ellers henlegges det)</label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="paragraf">§ 79</span> Vedtak etter to valg</legend>
+        <p class="hjelp">Krav for at loven skal gjelde selv om kongen ikke sanksjonerer den.</p>
+        <label class="valg"><input type="checkbox" id="nesteValg"> Lovbeslutningen er antatt av to storting valgt ved to valg som følger etter hverandre</label>
+        <div class="tallfelt">
+          <label for="mellom">Mellomliggende storting</label>
+          <input type="number" id="mellom" min="0" step="1" value="0" inputmode="numeric">
+        </div>
+        <label class="valg"><input type="checkbox" id="uendret" checked> Teksten er uendret</label>
+        <label class="valg"><input type="checkbox" id="avvik"> Et storting har i mellomtiden fattet en avvikende lovbeslutning</label>
+        <label class="valg"><input type="checkbox" id="begjæring"> Lagt fram for kongen med begjæring om ikke å nekte sanksjon fordi Stortinget etter grundig overveielse anser beslutningen som gagnlig</label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="paragraf">§§ 77–80</span> Kongen og sesjonen</legend>
+        <div class="radio" role="radiogroup" aria-labelledby="svar-tittel">
+          <p id="svar-tittel" class="feltnavn">Kongens svar</p>
+          <label class="valg"><input type="radio" name="svar" value="venter" checked> Ikke svart ennå</label>
+          <label class="valg"><input type="radio" name="svar" value="ja"> Signert (sanksjonert)</label>
+          <label class="valg"><input type="radio" name="svar" value="nei"> Sendt tilbake med erklæring etter § 78</label>
+        </div>
+        <label class="valg"><input type="checkbox" id="avsluttet"> Stortinget er endelig adskilt (sesjonen er over)</label>
+      </fieldset>
+    </form>
+
+    <section class="utfall" aria-labelledby="utfall-tittel">
+      <h2 id="utfall-tittel" class="sr">Utfall</h2>
+      <div aria-live="polite" aria-atomic="true">
+        <article class="kort" id="utfall-kort">
+          <p class="paragraf" id="utfall-hjemmel">§ 77</p>
+          <h3 id="utfall-navn">Venter</h3>
+          <p class="dom" id="utfall-dom">Venter på kongen</p>
+          <p class="forklaring" id="utfall-forklaring"></p>
+          <p class="forklaring" id="krav79"></p>
+          <a href="../Grunnloven/Lovgang.lean">Se reglene og bevisene i Lean</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
+      <h2 id="hjemmel-tittel">Slik leses reglene</h2>
+      <ol>
+        <li><b>§ 76:</b> Et lovforslag fremsettes av en stortingsrepresentant eller av regjeringen ved en statsråd. Etter at det er antatt, behandles det på nytt. Forkastes det da, behandles det en tredje gang med merknadene, og forslaget enten henlegges eller antas med merknadene. Det må gå minst tre dager mellom hver behandling.</li>
+        <li><b>§ 77:</b> Når Stortinget har vedtatt lovbeslutningen to ganger etter hverandre, sendes den til kongen for sanksjon.</li>
+        <li><b>§ 78:</b> Signerer kongen, blir beslutningen lov. Ellers sendes den tilbake, og samme storting kan ikke legge den fram for kongen igjen.</li>
+        <li><b>§ 79:</b> Er beslutningen vedtatt uendret av to storting fra to valg etter hverandre, med minst to storting imellom og uten noen avvikende beslutning i mellomtiden, og legges den fram med særlig begjæring, blir den lov selv om kongen ikke sanksjonerer den før Stortinget adskilles.</li>
+        <li><b>§ 80:</b> Før sesjonen er over, gir kongen svar på beslutninger som ennå ikke er avgjort. Uten uttrykkelig godkjenning regnes beslutningen som forkastet av kongen. Den kan likevel bli lov etter § 79.</li>
+        <li><b>§ 81:</b> Lover utferdiges i kongens navn under rikets segl med formelen «Vi N.N. gjør vitterlig …». Lover etter § 79 er unntatt fordi kongen ikke har godtatt dem.</li>
+      </ol>
+      <p class="forbehold"><b>Forbehold:</b> Simulatoren er en forenklet modell av ordlyden, ikke en juridisk vurdering. Vurderingen gjøres av <code>lovregler.js</code>; denne siden viser bare resultatet. Vi forutsetter korrekt oversendelse etter § 77. Ved merknader teller vi andre og tredje behandling som tilslutning til den endrede teksten hvis merknadene vedtas. Kontrasignatur og beregning av kalenderfrister er utelatt.</p>
+      <p class="kilder">Kilde: Grunnloven §§ 76–81, <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Lovdata</a> (lokal kopi i <code>kilder/grunnloven_lovdata.html</code>).</p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Forenklet modell, ikke juridisk rådgivning.</footer>
+</div>
+<script src="lovregler.js"></script>
+<script src="lovgang.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+/* Arv og regentskap: bygger på stil.css */
+.lenker { margin-top: 10px; font: 14px var(--sans); }
+
+main.arv { display: block; }
+main.arv > * + * { margin-top: 26px; }
+
+.panel { border-top: 1px solid var(--blekk); padding-top: 10px; }
+.panel-hode h2 { margin: 2px 0 4px; font: 600 22px/1.2 var(--serif); }
+.panel-kropp {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; margin-top: 12px;
+}
+@media (max-width: 720px) { .panel-kropp { grid-template-columns: 1fr; } }
+
+.hjelp { margin: 0 0 6px; font: 13px/1.4 var(--sans); color: var(--dempet); }
+.panel .snarveier { margin-top: 8px; }
+.snarveier button[aria-pressed="true"] { background: var(--blekk); color: var(--ark); }
+
+.skjema fieldset { margin: 0 0 12px; padding: 8px 12px 10px; border: 1px solid var(--linje); min-width: 0; }
+.skjema legend { padding: 0 6px; font: 600 15px var(--serif); }
+.radio { display: flex; flex-wrap: wrap; gap: 0 18px; }
+
+label.valg {
+  display: flex; gap: 8px; align-items: flex-start; padding: 5px 0;
+  font: 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+label.valg.innrykk { padding-left: 26px; }
+label.valg input { margin: 3px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--rod); }
+.valg.av { opacity: .55; }
+.tallfelt { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; }
+.tallfelt label { font-size: 12px; }
+.tallfelt input { width: 6em; }
+
+.utfall { display: grid; gap: 10px; }
+.utfall .kort { padding: 8px 12px 10px; }
+.utfall .dom { font-size: 22px; margin: 2px 0; }
+.kort.info { background: var(--papir); border-left-color: var(--dempet); }
+.kort.info .dom::before { content: "• "; color: var(--dempet); }
+.forklaring { margin: 4px 0 0; font: 14px/1.45 var(--sans); }
+
+/* Arvelinjen i panel 1 */
+.linje { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.linje li {
+  display: flex; align-items: center; gap: 10px; padding: 6px 10px;
+  border: 1px solid var(--linje); background: var(--ark); font: 15px var(--sans);
+}
+.linje .nr {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--blekk); color: var(--ark); font-weight: 700; font-size: 13px;
+}
+.linje li.ute { border-style: dashed; color: var(--dempet); }
+.linje li.ute .nr { background: var(--borte); color: var(--dempet); }
+
+.ed { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid var(--linje); font: italic 15px/1.45 var(--serif); }
+
+code { font-size: .9em; }
+
+@media print {
+  .snarveier { display: none; }
+}

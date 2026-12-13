@@ -1,0 +1,202 @@
+const { execFileSync } = require("node:child_process");
+const { deepStrictEqual, strictEqual } = require("node:assert");
+const { beregn, ANTALL_REPRESENTANTER } = require("../nettside/beregning.js");
+const { readdirSync, existsSync, readFileSync } = require("node:fs");
+const { join, delimiter } = require("node:path");
+const elan = join(process.env.ELAN_HOME || join(require("node:os").homedir(), ".elan"), "bin");
+if (existsSync(elan)) process.env.PATH += delimiter + elan;
+
+for (const fil of readdirSync("nettside").filter(f => f.endsWith(".js"))) {
+  execFileSync(process.execPath, ["--check", "nettside/" + fil], { stdio: "inherit" });
+}
+const python = process.platform === "win32" ? "python" : "python3";
+execFileSync(process.execPath, ["kilder/lag_funn.cjs", "--sjekk"], { stdio: "inherit" });
+execFileSync(python, ["-I", "kilder/lag_oversikt.py", "--sjekk"], { stdio: "inherit" });
+const kilde = "kilder/grunnloven_lovdata.html";
+if (existsSync(kilde)) {
+  execFileSync(python, ["-I", "kilder/lag_grunnlovsinventar.py", kilde, "--sjekk"], { stdio: "inherit" });
+} else console.log("Lokal Lovdata-kopi mangler. Hopper over kildekontrollen.");
+
+const kjør = (...args) => execFileSync("lake", args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
+execFileSync("lake", ["build"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/StortingOgRiksrett.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Oppmote.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Valgkrav.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Regelvern.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Samspill.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/TreRegler.lean"], { stdio: "inherit" });
+const data = {};
+require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
+const deklarasjoner = new Map();
+for (const rad of kjør("env", "lean", "tester/Dekning.lean").trim().split(/\r?\n/)) {
+  const [modul, navn, type, brukt = ""] = rad.split("\t");
+  deklarasjoner.set(modul + "/" + navn, { type, brukt: brukt.split(",") });
+}
+let bevisAntall = 0;
+for (const [id, [, , fil, regel, bevis]] of Object.entries(data.GRUNNLOV_DATA.modeller)) {
+  const modul = "Grunnloven." + fil.split("/").pop().replace(/\.lean$/, "");
+  const rom = modul === "Grunnloven.Grunnlovsendring" ? "Grunnloven" : modul.replace(".Statsraad", ".Statsråd");
+  const nøkkel = modul + "/" + rom + ".";
+  strictEqual(deklarasjoner.get(nøkkel + regel)?.type, "def", "§ " + id + " mangler " + regel);
+  if (bevis) {
+    strictEqual(deklarasjoner.get(nøkkel + bevis)?.type, "bevis", "§ " + id + " mangler " + bevis);
+    // Følg definisjoner i samme modul fra teoremets utsagn, ikke fra beviskoden.
+    const brukt = new Set(deklarasjoner.get(nøkkel + bevis).brukt);
+    for (const navn of brukt) {
+      const d = deklarasjoner.get(modul + "/" + navn);
+      if (d?.type === "def") for (const n of d.brukt) brukt.add(n);
+    }
+    strictEqual(brukt.has(rom + "." + regel), true, `§ ${id}: ${bevis} viser ikke til ${regel}`);
+    bevisAntall++;
+  }
+}
+console.log(`Lean-referanser kontrollert for ${Object.keys(data.GRUNNLOV_DATA.modeller).length} paragrafer, ${bevisAntall} med valgt bevis.`);
+
+const rader = kjør("env", "lean", "--run", "tester/Stemmer.lean").trim().split(/\r?\n/);
+strictEqual(ANTALL_REPRESENTANTER, 169);
+let antall = 0;
+for (let t = 0; t <= ANTALL_REPRESENTANTER; t++) {
+  for (let j = 0; j <= t; j++) {
+    const svar = beregn(t, j);
+    deepStrictEqual(rader[antall++], [t, j, svar.vedtaksført, svar.flertall].join(","));
+  }
+}
+strictEqual(antall, rader.length);
+console.log(`Simulatoren og Lean er enige i alle ${antall} tilfeller.`);
+
+const { vurderLov } = require("../nettside/lovregler.js");
+const utfall = kjør("env", "lean", "--run", "tester/Lovgang.lean").trim().split(/\r?\n/);
+const valg = [false, true];
+const felt = {
+  forslagsrett: valg, førsteVedtak: valg, dager: [2, 3], andre: ["ja", "merknader"],
+  dagerTilTredje: [2, 3], tredje: valg, nesteValg: valg, mellom: [1, 2],
+  uendret: valg, avvik: valg, begjæring: valg, svar: ["ja", "nei", "venter"], avsluttet: valg
+};
+const saker = Object.entries(felt).reduce((saker, [navn, verdier]) =>
+  saker.flatMap(sak => verdier.map(verdi => ({ ...sak, [navn]: verdi }))), [{}]);
+strictEqual(utfall.length, saker.length);
+strictEqual(new Set(utfall).size, 9);
+saker.forEach((sak, i) => strictEqual(vurderLov(sak), utfall[i], JSON.stringify(sak)));
+console.log(`Alle ${saker.length} lovsaker stemmer med Lean. Alle ni utfall er prøvd.`);
+
+const { vurderRåd } = require("../nettside/statsregler.js");
+const fasit = kjør("env", "lean", "--run", "tester/Statsraad.lean").trim().split(/\r?\n/);
+let rad = 0;
+function sjekkRåd(sak, ...felt) {
+  const svar = vurderRåd(sak);
+  strictEqual(felt.map(f => String(svar[f])).join(","), fasit[rad++], JSON.stringify(sak));
+}
+for (let medlemmer = 1; medlemmer <= 40; medlemmer++) {
+  for (let møtt = 0; møtt <= medlemmer; møtt++) {
+    for (const lovlig of valg)
+      sjekkRåd({ medlemmer, møtt, lovlig }, "størrelse", "møtepliktOppfylt", "beslutningsdyktig", "måKonstituere");
+  }
+}
+for (const mistillit of ["ingen", "egen", "annen", "samlet"])
+  for (const søkt of valg)
+    for (const fratrådt of valg)
+      for (const nødvendig of valg)
+        sjekkRåd({ mistillit, søkt, fratrådt, nødvendig }, "måSøke", "måInnvilge", "driftTillatt");
+for (const kommando of valg)
+  for (const statsminister of valg)
+    for (const signert of ["ingen", "statsminister", "første", "foredragende", "annen"])
+      sjekkRåd({ kommando, statsminister, signert }, "rettSignatur", "kontrasignert");
+strictEqual(rad, fasit.length);
+console.log(`Alle ${rad} deltilfeller for statsrådet stemmer med Lean.`);
+
+const { søsken, taper, regent, regented } = require("../nettside/arvregler.js");
+const arv = kjør("env", "lean", "--run", "tester/Arv.lean").trim().split(/\r?\n/);
+let i = 0;
+const år = [1969, 1970, 1971, 1972, 1989, 1990, 1991, 2026];
+for (const a of år) for (const b of år) {
+  if (a > b) continue;
+  for (const m of valg) for (const n of valg)
+    deepStrictEqual(søsken(a, m, b, n), JSON.parse(arv[i++]), JSON.stringify({a, m, b, n}));
+}
+for (const g of valg) for (const k of valg) for (const s of valg)
+  for (let stemmer = 1; stemmer <= 169; stemmer++)
+    for (let ja = 0; ja <= stemmer; ja++)
+      strictEqual(taper(g, k, s, ja, stemmer), JSON.parse(arv[i++]), JSON.stringify({g, k, s, ja, stemmer}));
+const aldre = [17, 18, 19];
+for (const utenlands of valg) for (const iFelt of valg) for (const syk of valg)
+  for (const nærmestKan of valg) for (const barnErNeste of valg) for (const barnKan of valg)
+    for (const alder of aldre) for (const barnAlder of aldre) {
+      const sak = {utenlands, iFelt, syk, nærmestKan, barnErNeste, barnKan, alder, barnAlder};
+      strictEqual(regent(sak), arv[i++], JSON.stringify(sak));
+    }
+for (const utøver of ["kongen", "nærmeste", "barnet", "statsrådet"])
+  for (const avlagt of valg) for (const samlet of valg)
+    strictEqual(regented(utøver, avlagt, samlet), arv[i++], JSON.stringify({utøver, avlagt, samlet}));
+strictEqual(i, arv.length);
+console.log(`Alle ${i} tilfeller for arv og regentskap stemmer med Lean.`);
+
+const { stemmerett, kvalifisert, fordel } = require("../nettside/valgregler.js");
+const valgfasit = kjør("env", "lean", "--run", "tester/Valg.lean").trim().split(/\r?\n/);
+let linje = 0;
+for (const norsk of valg) for (const år of [2006, 2007, 2008])
+  for (const ute of valg) for (const lov of valg)
+    strictEqual(stemmerett(norsk, år, 2025, ute, lov), JSON.parse(valgfasit[linje++]));
+for (const registrert of valg) for (const alle of valg)
+  for (let t = 1; t <= 100; t++) for (let s = 0; s <= t; s++)
+    strictEqual(kvalifisert(registrert, alle, s, t), JSON.parse(valgfasit[linje++]));
+const rettigheter = linje;
+const tall = [0, 1, 7, 15, 10000000];
+for (const a of tall) for (const b of tall) for (const c of tall) for (const d of tall) {
+  if (a + b + c + d === 0) continue;
+  for (const lodd of [[0,1,2,3], [3,2,1,0]]) {
+    const { runder, mandater } = fordel([a,b,c,d], 30, lodd);
+    const forventet = valgfasit[linje++];
+    strictEqual(runder.map(r => r.vinner).join(""), forventet, JSON.stringify({a,b,c,d,lodd}));
+    deepStrictEqual(mandater, [0,1,2,3].map(p => forventet.split(String(p)).length - 1));
+  }
+}
+strictEqual(linje, valgfasit.length);
+strictEqual(fordel([15,7,0,0], 3, [3,2,1,0]).runder[1].grunn, "stemmetall");
+strictEqual(fordel([1,1,1,1], 3, [3,2,1,0]).runder[0].grunn, "lodd");
+strictEqual(kvalifisert(true, true, 119999, 3000000), false);
+strictEqual(kvalifisert(true, true, 120000, 3000000), true);
+strictEqual(fordel([45000,32000,19400,3600], 20, [0,1,2,3]).mandater[3], 1);
+console.log(`Valg: ${rettigheter} vilkårstester og ${linje - rettigheter} fordelinger à 30 mandater stemmer med Lean.`);
+
+const { vurderRett } = require("../nettside/rettsregler.js");
+const utprøving = kjør("env", "lean", "--run", "tester/Rettigheter.lean").trim().split(/\r?\n/);
+const temaer = {
+  frihet: ["hjemmel", "fremgang", "nødvendig", "forholdsmessig", "prøving"],
+  lukking: ["uavhengig", "upartisk", "rimeligTid", "rettferdig", "privatliv", "allment"],
+  ytring: ["hjemmel", "klar", "tungtveiende", "forsvarlig"],
+  tilbakevirkning: ["tilbakevirkning"]
+};
+let prøve = 0;
+for (const [tema, navn] of Object.entries(temaer)) {
+  const skjemaer = navn.reduce((xs, f) => xs.flatMap(s =>
+    ["ja", "nei", "ukjent"].map(v => ({...s, [f]: v}))), [{}]);
+  for (const skjema of skjemaer) {
+    const r = vurderRett(tema, skjema);
+    strictEqual(r.status, utprøving[prøve++], JSON.stringify(skjema));
+    for (const f of r.uavklart) strictEqual(skjema[f], "ukjent");
+    for (const f of r.mangler) strictEqual(skjema[f], tema === "tilbakevirkning" ? "ja" : "nei");
+  }
+}
+strictEqual(prøve, utprøving.length);
+strictEqual(prøve, 1056);
+deepStrictEqual(vurderRett("lukking", {privatliv: "ja"}).uavklart, temaer.lukking.slice(0,4));
+deepStrictEqual(vurderRett("lukking", {privatliv: "nei", allment: "nei"}).mangler, ["privatliv", "allment"]);
+console.log(`Alle ${prøve} svarmønstre for menneskerettigheter stemmer med Lean.`);
+
+const { vurderEndring } = require("../nettside/selvregler.js");
+const endringer = kjør("env", "lean", "--run", "tester/Selvendring.lean").trim().split(/\r?\n/);
+let nr = 0;
+for (const streng of valg)
+  for (const senk of valg)
+    for (const [t,j] of [[0,0],[112,112],[113,56],[113,57],[113,75],[113,76],
+      [113,114],[114,57],[114,58],[169,112],[169,113],[170,170]])
+      for (const tid of [[1,3,2,1],[2,1,3,1],[2,2,3,1],[2,3,3,3],[2,4,3,1],
+        [2,2,2,1],[2,2,4,1],[2,2,3,4],[3,1,4,1],[2,0,3,1],[2,2,3,0]])
+        for (const a of valg)
+          for (const b of valg)
+            for (const c of valg) {
+              const args = [streng, senk, t, j, tid, a, b, c];
+              strictEqual(String(vurderEndring(...args).tillatt), endringer[nr++], JSON.stringify(args));
+            }
+strictEqual(nr, endringer.length);
+console.log(`Selvendring: alle ${nr} tilfeller stemmer med Lean.`);

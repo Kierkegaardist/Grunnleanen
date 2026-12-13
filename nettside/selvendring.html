@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kan § 121 endre seg selv? – Grunnleanen</title>
+<link rel="stylesheet" href="stil.css">
+<style>
+main { display: block; }
+fieldset { min-width: 0; margin: 0; border: 1px solid var(--linje); padding: 14px; }
+legend, h2 { font: bold 21px var(--serif); }
+label { display: block; text-transform: none; letter-spacing: normal; font-size: 15px; }
+select { font: inherit; max-width: 100%; padding: 4px; }
+output { color: var(--rod); font: bold 24px var(--serif); }
+form, fieldset p { margin: 0 0 14px; }
+.kort p { margin: 6px 0; }
+@media (max-width: 640px) { .kort-rad { grid-template-columns: 1fr; } }
+</style>
+<link rel="icon" href="flagg.svg">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="selvendring">
+<div class="ark">
+<header class="hode">
+  <p class="overlinje">Grunnlovsendring · § 121</p>
+  <h1>Kan § 121 endre seg selv?</h1>
+  <p class="ingress">Først foreslås et lavere flertallskrav. Kan det gi et annet utfall i neste sak?</p>
+</header>
+<main>
+  <p>I begge saker møter 113 av 169. Det er akkurat nok etter § 73. Alle stemmer ja eller nei.
+  Vi forutsetter at begge forslag er kunngjort ved trykken og ellers forenlige med Grunnlovens ånd og prinsipper.</p>
+  <form id="valg">
+    <div class="kort-rad">
+      <fieldset>
+        <legend>1 · Senk kravet</legend>
+        <p>Fra minst to tredjedeler til mer enn halvparten. Forslaget fremmes på tredje storting i periode 1 og avgjøres på første storting i periode 2.</p>
+        <label for="første">Ja-stemmer <output id="a" for="første"></output> av 113</label>
+        <input id="første" type="range" min="0" max="113" value="76">
+        <p class="krav">Gammel regel gjelder her. Minst 76 ja.</p>
+      </fieldset>
+      <fieldset>
+        <legend>2 · Ordinær endring</legend>
+        <p>Forslaget avgjøres på første storting i periode 3. Når fremmes det i periode 2?</p>
+        <select id="tid" aria-label="Storting for andre forslag">
+          <option value="1">Første storting</option>
+          <option value="2" selected>Andre storting</option>
+          <option value="3">Tredje storting</option>
+          <option value="4">Fjerde storting</option>
+        </select>
+        <label for="andre">Ja-stemmer <output id="b" for="andre"></output> av 113</label>
+        <input id="andre" type="range" min="0" max="113" value="57">
+        <p class="krav">Etter en senking kreves minst 57 ja.</p>
+      </fieldset>
+    </div>
+    <div class="snarveier">
+      <button type="button" id="forsøk">Prøv 57 ja i begge saker</button>
+      <button type="reset">Tilbakestill</button>
+    </div>
+  </form>
+  <div class="kort-rad" aria-live="polite">
+    <section class="kort" id="åpen">
+      <h3>Åpen tolkning</h3>
+      <p>Ånd og prinsipper antas å tillate senking.</p>
+      <p class="dom"></p><p class="beskjed"></p>
+    </section>
+    <section class="kort" id="streng">
+      <h3>Streng tolkning</h3>
+      <p>To tredjedeler er et vernet minimum.</p>
+      <p class="dom"></p><p class="beskjed"></p>
+    </section>
+  </div>
+  <p class="samlet" id="referanse"></p>
+  <section class="hjemmel">
+    <h2>Hva viser forsøket?</h2>
+    <p>En senking får virkning straks etter vedtaket. Vi følger bare rekker av vedtatte forslag.
+    Faller første sak, stopper rekken. Neste forslag må fremmes på et senere storting.
+    Begge saker må fremmes og avgjøres på første til tredje storting i to påfølgende valgperioder.</p>
+    <p class="forbehold">Begge tolkningene er hypoteser. Forsøket avgjør ikke om en slik endring er lovlig.</p>
+  </section>
+</main>
+<footer class="fot">Grunnleanen</footer>
+</div>
+<script src="selvregler.js"></script>
+<script src="selvendring.js"></script>
+</body>
+</html>

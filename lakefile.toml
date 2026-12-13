@@ -1,0 +1,6 @@
+name = "grunnleanen"
+defaultTargets = ["Grunnloven"]
+
+[[lean_lib]]
+name = "Grunnloven"
+leanOptions = { warningAsError = true }
