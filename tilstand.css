@@ -1,0 +1,123 @@
+/* Tilstandsmaskin: bygger på stil.css */
+:root {
+  --sperre-bg: #fdf5e4; --sperre-linje: #e8d3a2; --sperre: #8a5a00;
+  --endret: #fff3c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sperre-bg: #3a2f17; --sperre-linje: #6b5525; --sperre: #f2c66d;
+    --endret: #4a3d16;
+  }
+}
+
+main.tilstand {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas: "scen scen" "status status" "organer handlinger" "sti sti" "hjemmel hjemmel";
+  align-items: start;
+}
+main.tilstand > .scenarioer { grid-area: scen; }
+.status-felt { grid-area: status; }
+.organer-felt { grid-area: organer; }
+.handlinger-felt { grid-area: handlinger; }
+.sti-felt { grid-area: sti; }
+main.tilstand > .hjemmel { grid-area: hjemmel; }
+
+.seksjon { margin: 0 0 4px; font: 700 13px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.seksjon:focus { outline: none; }
+.seksjon:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
+.hjelp { margin: 0 0 10px; font: 13px/1.4 var(--sans); color: var(--dempet); }
+.tom { margin: 6px 0; font: 14px/1.45 var(--sans); color: var(--dempet); }
+.h-meta { font: 13px/1.35 var(--sans); color: var(--dempet); }
+code { font-size: .9em; overflow-wrap: anywhere; }
+
+/* Utgangspunkt */
+.scenarioer .snarveier { margin-top: 6px; }
+.scenarioer button { text-align: left; white-space: normal; }
+.scenarioer button[aria-pressed="true"] { background: var(--blekk); color: var(--ark); border-color: var(--blekk); }
+.scen-beskrivelse { margin: 14px 0 0; max-width: 90ch; font: 15px/1.5 var(--sans); }
+
+/* Statuskort */
+.kort.status { padding: clamp(16px, 2.2vw, 26px); border-left-width: 5px; }
+.kort.status.ok { border-left-color: var(--ja); }
+.kort.status.ikke { border-left-color: var(--nei); }
+.kort.sperre { background: var(--sperre-bg); border-color: var(--sperre-linje); }
+.kort.status.sperre { border-left-color: var(--sperre); }
+.kort.sperre .dom::before { content: "! "; color: var(--sperre); }
+.kort.info .dom::before { content: "• "; color: var(--dempet); }
+.kort.status .dom { font-size: clamp(26px, 3.2vw, 34px); }
+.kort.status .paragraf { color: var(--dempet); }
+.forklaring { margin: 6px 0 0; max-width: 80ch; font: 15px/1.5 var(--sans); }
+.grunner { margin: 10px 0 0; padding-left: 1.2em; font: 14px/1.5 var(--sans); }
+.grunner li { margin: 3px 0; }
+.lean { margin: 12px 0 0; font: 13px/1.5 var(--sans); color: var(--dempet); }
+.funnlenke { margin: 8px 0 0; font: 600 15px var(--sans); }
+
+/* Organkort */
+#organer { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.kort.organ { padding: 12px 14px 14px; }
+.kort.organ h3 { margin: 0; font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--dempet); }
+.kort.organ .dom { font-size: 20px; margin: 2px 0 8px; }
+.kort.organ dl { margin: 0; font: 13.5px/1.4 var(--sans); }
+.kort.organ dl > div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 4px; border-top: 1px solid var(--linje); border-radius: 3px; }
+.kort.organ dt { color: var(--dempet); }
+.kort.organ dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kort.organ .endret { background: var(--endret); }
+
+.lovstige { display: flex; margin: 10px 0 0; padding: 0; list-style: none; font: 600 11.5px var(--sans); }
+.lovstige li { flex: 1 1 0; min-width: 0; padding: 4px 2px; text-align: center; border-bottom: 3px solid var(--linje); color: var(--dempet); overflow-wrap: anywhere; }
+.lovstige li.nådd { border-bottom-color: var(--ja); color: var(--blekk); }
+.lovstige li[aria-current] { border-bottom-color: var(--rod); }
+.lovstige li.nådd[aria-current] { border-bottom-color: var(--ja); }
+
+/* Handlinger */
+
+#handlinger { display: grid; gap: 16px; }
+.gruppe { background: var(--ark); border: 1px solid var(--linje); border-radius: 7px; padding: 14px 16px; box-shadow: var(--skygge); }
+.gruppe h3 { margin: 0 0 8px; font: 600 20px var(--serif); }
+.handlingsliste, .sperreliste { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.handlingsliste button {
+  width: 100%; display: grid; gap: 1px; text-align: left; white-space: normal;
+  padding: 8px 12px; border-left: 4px solid var(--ja);
+}
+.handlingsliste .h-navn { font: 600 15px/1.35 var(--sans); }
+.handlingsliste button:hover .h-meta { color: inherit; }
+.sperreliste li { padding: 7px 10px; border-left: 4px solid var(--nei); background: var(--feil-bg); border-radius: 4px; }
+.sperreliste p { margin: 0; }
+.s-navn { font: 14.5px/1.35 var(--sans); }
+.s-grunn { font: 13.5px/1.4 var(--sans); margin-top: 2px; }
+.sperrede details { margin-top: 10px; }
+.sperrede summary { cursor: pointer; font: 600 14px var(--sans); color: var(--rod); padding: 4px 0; }
+.sperrede details .sperreliste { margin-top: 8px; }
+
+/* Handlingssti */
+.sti-felt { background: var(--ark); border: 1px solid var(--linje); border-radius: 7px; padding: clamp(16px, 2.2vw, 26px); box-shadow: var(--skygge); }
+.sti-hode { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.sti-hode .seksjon { margin: 0; }
+.sti-knapper { display: flex; flex-wrap: wrap; gap: 8px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:disabled:hover { background: var(--ark); color: var(--blekk); border-color: #c6cdd5; }
+.stiliste { margin: 0; padding-left: 1.8em; display: grid; gap: 6px; font: 14.5px/1.4 var(--sans); }
+.stiliste li { padding: 6px 0; border-top: 1px solid var(--linje); }
+.stiliste li > * { display: inline-block; margin-right: 10px; vertical-align: middle; max-width: 100%; }
+.s-kode { color: var(--dempet); font-size: 12.5px; }
+.merke { padding: 1px 9px; border-radius: 999px; font: 600 12px/1.6 var(--sans); white-space: nowrap; }
+.merke.ok { background: var(--ok-bg); color: var(--ja); }
+.merke.sperre { background: var(--sperre-bg); color: var(--sperre); }
+.merke.ikke { background: var(--feil-bg); color: var(--nei); }
+
+@media (max-width: 900px) {
+  main.tilstand { grid-template-columns: minmax(0, 1fr); grid-template-areas: "scen" "status" "handlinger" "organer" "sti" "hjemmel"; }
+
+}
+@media (max-width: 480px) {
+  .gruppe { padding: 12px; }
+  .kort.organ dl > div { flex-wrap: wrap; }
+  .kort.organ dd { text-align: left; }
+}
+@media (prefers-color-scheme: dark) {
+  button:disabled:hover { background: var(--ark); color: var(--blekk); }
+}
+@media print {
+  .scenarioer, .handlinger-felt, .sti-knapper { display: none; }
+  main.tilstand { grid-template-columns: 1fr; grid-template-areas: "status" "organer" "sti" "hjemmel"; }
+}

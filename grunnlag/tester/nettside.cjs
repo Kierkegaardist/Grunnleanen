@@ -19,7 +19,7 @@ async function kontroller() {
       for (const fil of readdirSync(mappe).filter(f => f.endsWith(".html"))) {
         await åpne(fil);
         await side.evaluate(() => document.fonts.ready.then(() => true));
-        strictEqual(await side.locator("#meny a").count(), 9);
+        strictEqual(await side.locator("#meny a").count(), 10);
         strictEqual(await side.locator('.menyrad [aria-current="page"]').getAttribute("href"), fil);
         if (bredde === 360) {
           const knapp = side.getByRole("button", { name: "Meny", exact: true });
@@ -272,6 +272,31 @@ async function kontroller() {
         strictEqual(await resultat.textContent(), "Ett vilkår er ikke oppfylt");
       }
     }
+    await åpne("tilstand.html");
+    strictEqual(await side.locator("#scenarioer button").count(), 8);
+    await side.getByRole("button", { name: "Mistillit sperrer lovsanksjon (§§ 15, 78)" }).click();
+    strictEqual((await side.locator("#tilstand-status").textContent()).includes("Løsbar sperre"), true);
+    await side.getByRole("button", { name: /Statsrådet søker avskjed/ }).click();
+    await side.getByRole("button", { name: /Kongen innvilger avskjeden/ }).click();
+    await side.getByRole("button", { name: /Utnevn nytt statsråd med ti medlemmer/ }).click();
+    await side.getByRole("button", { name: /Kongen sanksjonerer loven i statsråd/ }).click();
+    strictEqual((await side.locator("#tilstand-status").textContent()).includes("Livlig"), true);
+    strictEqual((await side.locator("#organer").textContent()).includes("Lov med sanksjon"), true);
+    await side.locator("#angre").click();
+    strictEqual((await side.locator("#organer").textContent()).includes("Forelagt Kongen"), true);
+    await side.locator("#nullstill").click();
+    strictEqual((await side.locator("#tilstand-status").textContent()).includes("Løsbar sperre"), true);
+    await side.getByRole("button", { name: "Funn 145: Vranglås i valgoppgjøret (§§ 57, 59)" }).click();
+    strictEqual((await side.locator("#tilstand-status").textContent()).includes("Vranglås"), true);
+    strictEqual(await side.locator('#tilstand-status a[href="funn.html#145"]').isVisible(), true);
+    await side.getByRole("button", { name: "Funn 137: Vranglås i domstolene (§§ 90, 95)" }).click();
+    strictEqual((await side.locator("#tilstand-status").textContent()).includes("Vranglås"), true);
+    strictEqual(await side.locator('#tilstand-status a[href="funn.html#137"]').isVisible(), true);
+    await side.getByRole("button", { name: "Innstilling i tide løser sak (§§ 90, 95)" }).click();
+    await side.getByRole("button", { name: /Gå til neste dag/ }).click();
+    await side.getByRole("button", { name: /Utnevn dommer etter innstilling/ }).click();
+    await side.getByRole("button", { name: /Avgjør saken/ }).click();
+    strictEqual((await side.locator("#organer").textContent()).includes("Avgjort i tide"), true);
     deepStrictEqual(feil, []);
     console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter og selvendring er prøvd.");
   } finally {

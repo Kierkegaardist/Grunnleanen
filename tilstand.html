@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – tilstandsmaskin</title>
+<meta name="description" content="Utforsk Grunnlovens globale tilstandsmaskin: fem statsorganer, lovlige og sperrede handlinger, løsbare sperrer og vranglåser fra funn 137 og 145.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="tilstand.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script defer src="meny.js"></script>
+<script defer src="kjerneregler.js"></script>
+<script defer src="tilstand.js"></script>
+</head>
+<body data-side="tilstand">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Grunnlovskjernen</p>
+    <h1>Tilstandsmaskin</h1>
+    <p class="ingress">Kongen, statsrådet, Stortinget, lovgangen og domstolene i én felles modell. Velg et utgangspunkt, ta lovlige steg og se hvor Grunnloven <a href="#hjemmel">sperrer veien</a>.</p>
+  </header>
+
+  <main class="tilstand">
+    <section class="scenarioer" aria-labelledby="scen-tittel">
+      <h2 id="scen-tittel" class="seksjon">Utgangspunkt</h2>
+      <p class="hjelp">Hvert eksempel starter maskinen i en ny tilstand. Stien nullstilles.</p>
+      <div class="snarveier" id="scenarioer" role="group" aria-labelledby="scen-tittel"></div>
+      <p class="scen-beskrivelse" id="scen-beskrivelse"></p>
+    </section>
+
+    <section class="status-felt" aria-labelledby="status-tittel">
+      <h2 id="status-tittel" class="sr">Vurdering av tilstanden</h2>
+      <div id="tilstand-status" aria-live="polite"></div>
+    </section>
+
+    <section class="organer-felt" aria-labelledby="organer-tittel">
+      <h2 id="organer-tittel" class="seksjon">Statsorganene nå</h2>
+      <p class="hjelp">Felt som endret seg i siste steg, er uthevet.</p>
+      <div id="organer"></div>
+    </section>
+
+    <section class="handlinger-felt" aria-labelledby="handlinger-tittel">
+      <h2 id="handlinger-tittel" class="seksjon" tabindex="-1">Handlinger</h2>
+      <div id="handlinger"></div>
+    </section>
+
+    <section class="sti-felt" aria-labelledby="sti-tittel">
+      <div class="sti-hode">
+        <h2 id="sti-tittel" class="seksjon">Handlingssti</h2>
+        <div class="sti-knapper">
+          <button type="button" id="angre">Angre siste steg</button>
+          <button type="button" id="nullstill">Nullstill</button>
+        </div>
+      </div>
+      <div id="sti"></div>
+    </section>
+
+    <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
+      <h2 id="hjemmel-tittel">Slik virker tilstandsmaskinen</h2>
+      <p>Hele det konstitusjonelle maskineriet beskrives som én <b>tilstand</b> med fem deler: klokken, Kongen, statsrådet, Stortinget med lovgangen, og domstolene med Riksretten. En <b>handling</b> er noe et statsorgan kan gjøre, for eksempel å vedta mistillit, sanksjonere en lov eller utnevne en dommer. Funksjonen <code>utførSteg</code> avgjør for hvert par av tilstand og handling om handlingen er grunnlovsmessig, og i så fall hvilken tilstand den fører til. Denne siden regner med en nøyaktig JavaScript-kopi av funksjonen, og kontrollen sammenligner den med Lean.</p>
+      <ol>
+        <li><b>Livlig:</b> alle organene fungerer. Maskinen kan gå videre, og ingen paragraf står i veien for de vanlige oppgavene.</li>
+        <li><b>Løsbar sperre:</b> en viktig handling er sperret akkurat nå, for eksempel sanksjon under mistillit (§§ 15, 78) eller i et statsråd der høyst halvparten er til stede (§§ 27, 29). Men det finnes en lovlig omvei: avskjed og nytt statsråd, konstituering, ed eller innkalling. I Lean heter dette <code>LøsbarSperre</code>.</li>
+        <li><b>Vranglås:</b> målet kan aldri nås, uansett hvilke lovlige steg som tas. I Lean heter dette <code>VranglåsFor</code>, og det bevises med en invariant som hvert lovlig steg bevarer (<code>vranglås_av_invariant</code>). Funn <a href="funn.html#145">145</a> (valgoppgjøret) og <a href="funn.html#137">137</a> (dommerutnevnelse mot frist) er slike tilstander.</li>
+      </ol>
+      <p>Klassifiseringen på siden er en rask prøve. Den ser først etter de kjente vranglåsene, deretter etter løsbare sperrer, og kaller resten livlig. Selve bevisene for at sperrene kan løses og vranglåsene ikke kan det, står i Lean-filene nedenfor.</p>
+      <p class="forbehold"><b>Forbehold:</b> Maskinen er en forenklet modell av ordlyden, ikke en juridisk vurdering. Den følger én lovsak, én rettssak og ett statsråd om gangen, og parametre som antall partier eller dager mellom behandlingene er valgt på forhånd for hver knapp. Valgene står i <a href="grunnlag/TOLKNINGER.md">tolkningene</a>.</p>
+      <p class="kilder"><a href="grunnlag/Grunnloven/Kjerne.lean">Kjerne.lean</a> · <a href="grunnlag/Grunnloven/Livlighet.lean">Livlighet.lean</a> · <a href="grunnlag/Grunnloven/Vranglaas.lean">Vranglaas.lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Grunnloven på Lovdata</a></p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Forenklet modell, ikke juridisk rådgivning.</footer>
+</div>
+</body>
+</html>
