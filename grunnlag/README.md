@@ -1,7 +1,5 @@
 # Grunnleanen
 
-[Åpne Grunnleanen på nett](https://kierkegaardist.github.io/Grunnleanen/)
-
 En norsk modell av Grunnloven i Lean 4. Åpne [forsiden](nettside/index.html) eller [funnene](nettside/funn.html)
 lokalt i en nettleser. [Paragrafoversikten](nettside/oversikt.html), [lovgangen](nettside/lovgang.html),
 [stemmesimulatoren](nettside/votering.html), [statsrådet](nettside/statsrad.html),
@@ -9,7 +7,7 @@ lokalt i en nettleser. [Paragrafoversikten](nettside/oversikt.html), [lovgangen]
 [rettighetssiden](nettside/rettigheter.html), [selvendring](nettside/selvendring.html),
 [tilstandsmaskinen](nettside/tilstand.html),
 [tolkningsprofilene](nettside/profiler.html) og
-[lovlaget og historikken](nettside/lovlag.html)
+[lovlaget, Dokument 12-laboratoriet og historikken](nettside/lovlag.html)
 virker uten nettforbindelse.
 
 [Katalogen over funn](FUNN.md) viser hvordan 76, 57 og 43 ja kan være nok
@@ -106,8 +104,9 @@ samt det [normative rammeverket og konsistenskartet](Grunnloven/Normer.lean)
 [konsistenskart](Grunnloven/Konsistenskart.lean) og
 [profilutforskeren](nettside/profiler.html)), og
 [lovlaget under Grunnloven](Grunnloven/Lovlag.lean) med
-[historiske grunnlovssnitt for 1814–2026](Grunnloven/Historikk.lean)
-([lovlag og historikk på nettsiden](nettside/lovlag.html)).
+[historiske grunnlovssnitt for 1814–2026](Grunnloven/Historikk.lean) og
+[Dokument 12-laboratoriet for 2025–2029](Grunnloven/Dokument12.lean)
+([lovlag, Dokument 12 og historikk på nettsiden](nettside/lovlag.html#panel-dok12)).
 
 ## Hvem mister arveretten?
 
@@ -338,7 +337,8 @@ Etter lokal commit lager `python -I kilder/lag_nettpakke.py` en zip-fil i
 `.lake` fra siste commit. Pakk den ut og åpne `index.html`. Kildehenvisninger
 går til mappen `grunnlag`. Sett `NETTSIDE` til den utpakkede mappen for å
 kjøre nettleserkontrollen mot utgaven. Pakken har ingen Git-historikk,
-lokal kopi av Lovdata eller artikkelutkast. GitHub Actions kjører kontroll og pakking uten publisering.
+lokal kopi av Lovdata, artikkelutkast eller interne arbeidsinstrukser fra
+HANDOFF. GitHub Actions kjører kontroll og pakking uten publisering.
 
 ## Kontroller arbeidet
 
@@ -367,7 +367,10 @@ For tolkningsprofilene prøves alle 4 096 profiler over alle 14 situasjoner
 (57 344 vurderinger) mot Lean. For lovlaget og de seks historiske snittene
 (1814–2026) prøves 480 forslagstester, 264 grensesnittester, 300 historiske
 temaceller og alle 4 096 profiler over samtlige 6 snitt (24 576 vurderinger)
-mot Lean. I tillegg kontrolleres Valgdirektoratets offisielle valgdata for
+mot Lean. For Dokument 12-laboratoriet (ti reelle grunnlovsforslag fra
+2023–2024 for perioden 2025–2029) prøves 10 metadata-rader, 600 lovlagstester,
+1 400 detaljerte situasjonsceller og 81 920 profil-forslag-vurderinger
+(4 096 profiler × 2 nødmodi × 10 forslag) mot Lean. I tillegg kontrolleres Valgdirektoratets offisielle valgdata for
 2021 og 2025 ([valgdata_2021_2025.json](kilder/valgdata_2021_2025.json)) og
 samtlige sporbare bevisvisninger i [bevisspor.js](nettside/bevisspor.js) mot
 Lean-miljøet. Testen kontrollerer også inventaret hvis

@@ -644,6 +644,33 @@
         "Alle 24 576 kombinasjoner av 6 snitt × 4 096 profiler er kryssjekket mot tester/Lovlag.lean."
       ],
       tolkning: "grunnlag/TOLKNINGER.md#lovlaget-under-grunnloven-og-historiske-snitt"
+    },
+
+    /* ---------- Dokument 12-laboratoriet 2025–2029 (milepæl 7) ---------- */
+    "lovlag.dok12": {
+      tittel: "Ti reelle Dokument 12-forslag mot lovlaget og konsistenskartet",
+      fil: "grunnlag/Grunnloven/Dokument12.lean",
+      modul: "Grunnloven.Dokument12",
+      definisjon: "Grunnloven.Dokument12.evaluerDok12Situasjon",
+      teorem: "Grunnloven.Dokument12.ingenDok12LøserFunn145",
+      ekstraTeoremer: [
+        "Grunnloven.Dokument12.dok12_35_rokkerValgloven",
+        "Grunnloven.Dokument12.dok12_27_rokkerValgloven",
+        "Grunnloven.Dokument12.dok12_34_løser148",
+        "Grunnloven.Dokument12.dok12_13_løserTreFunn",
+        "Grunnloven.Dokument12.dok12_19_derogasjonSkiller95Fra16Og145",
+        "Grunnloven.Dokument12.dok12_15_stengerToVedtakISammePeriode"
+      ],
+      utsagn: "Intet av de ti reelle Dokument 12-forslagene fra 2023–2024 løser funn 145 (§§ 57 og 59) under noen av de 4 096 tolkningsprofilene — heller ikke ved vedtatt nødderogasjon etter ny § 113 b, fordi §§ 57 og 59 er strukturregler utenfor rettighetsderogasjonen. 12:35 og 12:27 rokker ved gjeldende valglov, 12:34 gjør funn 148 konsistent, og 12:13 gjør funn 148, 151 og 154 konsistente.",
+      forutsetninger: [
+        "Status og voteringer er registrert per desember 2026 fra Stortingets åpne data (kilder/dokument12_2025_2029.json).",
+        "Bare de grunnlovsrelevante vilkårene som er formalisert i Lovlag.lean og Konsistenskart.lean prøves; overgangsregler og følgelover er ikke modellert.",
+        "For 12:41 (§ 89) og 12:17 (§ 76) markerer modellen lovtilpasningsbehov (en taus lov blir ikke automatisk ugyldig i sin helhet).",
+        "Under 12:19 modelleres Alternativ 1 (vedtatt derogasjon inntil 30 dager om gangen med 2/3 flertall); § 95 første ledd kan midlertidig fravikes i Grunnloven, men EMK art. 6 krever fortsatt egen derogasjon etter EMK art. 15.",
+        "Modellen avgjør verken politiske vurderinger eller gjeldende lovtolkning."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#dokument-12-laboratorium-for-20252029",
+      funn: "funn.html#145"
     }
   };
 

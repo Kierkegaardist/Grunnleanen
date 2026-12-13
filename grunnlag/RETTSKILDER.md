@@ -11,8 +11,9 @@ faste fakta** i [MOTSTRID.md](MOTSTRID.md):
 
 Formålet er å prøve om gjeldende norsk rett — utover Grunnlovens ordlyd — har
 sikre løsninger som opphever spenningen, eller om motstriden i modellen speiler
-en reell mangel på uttrykkelig reserveregel i rettskildebildet. Gjennomgangen dokumenterer
-kildegrunnlaget for funn 137 og 145 utover Grunnlovens ordlyd.
+en reell mangel på uttrykkelig reserveregel i rettskildebildet. Gjennomgangen
+er et ledd i milepæl 6 i [VEIKART.md](VEIKART.md) og danner kildegrunnlaget
+for [artikkelen](ARTIKKEL.md).
 
 ---
 
