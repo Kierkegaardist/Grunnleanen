@@ -72,13 +72,32 @@ mandat til et parti som ikke kvalifiserer, eller mandat til et parti uten
 underskudd. `ingenKvalifiserer` i [Valg.lean](Grunnloven/Valg.lean) viser
 dette. `utjevningMulig` gjelder én plass. Når de kvalifiserte partienes landstall
 samlet overstiger direktemandatene deres med 19, har minst ett av dem
-underskudd. Beviset dekker ikke hele valgoppgjøret.
+underskudd.
+
+Tidligere dekket beviset bare én plass under en forutsetning om
+landstallene, ikke hele valgoppgjøret. Det forbeholdet er nå løftet i
+modellen. [Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) regner ut hele
+oppgjøret over alle 19 distrikter og 169 mandater: fordeling på distrikter
+(`fordelDistrikter`), 150 direktemandater (`direkteTotalt150`), landsberegning
+med omregning etter valgloven § 11-7 femte ledd (`beregnUtjevningskvoter`,
+`utjevningskvoterSum19`) og plassering i distriktene etter § 11-8
+(`fordelUtjevning`, `utjevningPerDistrikt`, `totalt169Mandater`). Forutsetningen om landstallene
+følger nå av beregningen (`beregningStemmerKonstruktiv`).
+`komplettValgoppgjørMulig` viser at et fullstendig, lovlig oppgjør finnes
+når minst ett parti kvalifiserer, og `ingenKvalifisererHeleValget` viser at
+hvert fullstendige oppgjør bryter en regel når ingen gjør det.
+
+Plasseringen i distriktene følger av valgloven, ikke av Grunnloven. § 59
+femte ledd overlater den til lov. Motstriden avhenger ikke av den: når
+ingen kvalifiserer, finnes ingen lovlig mottaker uansett hvilket distrikt
+plassen står i.
 Vi finner ingen uttrykkelig reserveregel i §§ 57 og 59, og omvalg etter § 54 forutsetter at
 velgere er hindret. Situasjonen krever et svært oppsplittet valg, for
 eksempel 26 like store partier, men ingen bestemmelse utelukker den.
 
 Funn 145 er det sterkeste i søket. Det avhenger bare av stemmetallene og av
-hvordan landstallet beregnes. Funn 137 avhenger i tillegg av en fastsatt
+hvordan landstallet beregnes, og beregningen er nå modellert etter valgloven
+§ 11-7. Funn 137 avhenger i tillegg av en fastsatt
 frist, av at bare en utnevnt dommer kan avgjøre saken
 ([spørsmål 134](FUNN.md#134-kan-en-utpeking-bøte-på-en-manglende-innstilling)),
 og av lesningen av «dommere».
@@ -170,12 +189,15 @@ og `Quot.sound`, eller ingen aksiomer.
 
 Modellen avgjør ikke hvilken lesning som er riktig, hva som strider mot
 Grunnloven i et konkret tilfelle, eller om noen kan straffes. Fristen i 137
-og beregningen av landstallet i 145 er forutsetninger.
+er en forutsetning. Beregningen av landstallet i 145 er en forutsetning i
+[Valg.lean](Grunnloven/Valg.lean), men regnes ut etter valgloven § 11-7 i
+[Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean). Der er det valglovens
+ordning, ikke Grunnlovens tekst alene, som er lagt til grunn.
 
 | Spørsmål | Test |
 |---|---|
 | 137, 146, 148–154, 156 | [tester/Arv.lean](tester/Arv.lean) |
-| 145, 147 | [tester/Valg.lean](tester/Valg.lean) |
+| 145, 147 | [tester/Valg.lean](tester/Valg.lean), [tester/Valgoppgjor.lean](tester/Valgoppgjor.lean) |
 | 155 | [tester/StortingOgRiksrett.lean](tester/StortingOgRiksrett.lean) |
 
 Kjør `node tester/kontroller.cjs` fra prosjektroten for full kontroll, eller

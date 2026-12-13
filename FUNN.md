@@ -3956,19 +3956,36 @@ har underskudd. `utjevningMulig` viser at tredje ledd alene avgjør om
 plassen kan besettes. [Testen](tester/Valg.lean) prøver begge eksemplene
 og et parti med nøyaktig 4 %, som får alle de 19 mandatene.
 
+I [Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) er dette løftet til et
+fullstendig bevis over alle 19 distrikter og alle 169 mandater:
+`fordelDistrikter_krav` gir 19 distrikter og 169 plasser etter § 57 og
+valgloven § 11-3, `direkteTotalt150` gir 150 direktemandater,
+`beregningStemmerKonstruktiv` utleder landstallsummen konstruktivt fra
+omregningen i valgloven § 11-7 femte ledd (`beregnUtjevningskvoter`,
+`utjevningskvoterSum19`), og `fordelUtjevning` (`utjevningPerDistrikt`,
+`totalt169Mandater`) plasserer alle 19 utjevningsmandatene i distriktene
+etter valgloven § 11-8. `komplettValgoppgjørMulig` og
+`ingenKvalifisererHeleValget` viser ende-til-ende at et fullstendig,
+lovlig valgoppgjør finnes nøyaktig når minst ett parti kvalifiserer.
+[Testen for hele valgoppgjøret](tester/Valgoppgjor.lean) prøver dette, og
+du kan utforske hele 169-mandaters oppgjøret i
+[landsutforskeren](nettside/valg.html#panel-landsvalg).
+
 Dette er en motstrid i modellen under faste fakta, som i
 [spørsmål 137](#137-kan-en-utsatt-utnevnelse-hindre-en-avgjørelse-i-tide).
 Vi finner ingen uttrykkelig reserveregel i §§ 57 og 59.
 [Valgloven §§ 11-7 og 11-8](https://lovdata.no/lov/2023-06-16-62/§11-7)
 gir heller ingen alternativ mottaker når alle faller utenfor. Ny beregning
 etter § 11-7 femte ledd gjelder partier med flere direktemandater enn
-landstallet tilsier. Beviset gjelder én plass under forutsetningen om
-landstallene, ikke hele valgoppgjøret. Grunnloven § 59 femte ledd overlater til loven å
-bestemme i hvilke distrikter partiene får mandatene. Omvalg etter
-[§ 54](https://lovdata.no/lov/1814-05-17-bm/§54) forutsetter at velgere
-er blitt hindret i å stemme, så det hjelper ikke. Situasjonen krever et
-oppsplittet valg i eksempelet med 26 partier. Vi har ikke modellert listegodkjenningen. Beregningen
-av landstallet er [en forutsetning](TOLKNINGER.md#stortingsvalg).
+landstallet tilsier. Mens [Valg.lean](Grunnloven/Valg.lean) tar landstallet
+som en forutsetning for én plass, regner
+[Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) ut hele valgoppgjøret
+etter ordningen i [valgloven](TOLKNINGER.md#stortingsvalg). Grunnloven § 59
+femte ledd overlater til loven å bestemme i hvilke distrikter partiene
+får mandatene. Omvalg etter [§ 54](https://lovdata.no/lov/1814-05-17-bm/§54)
+forutsetter at velgere er blitt hindret i å stemme, så det hjelper ikke.
+Situasjonen krever et oppsplittet valg i eksempelet med 26 partier. Vi har
+ikke modellert listegodkjenningen.
 
 ## 146. Må Kongen utnevne Riksrettens valgte dommere?
 

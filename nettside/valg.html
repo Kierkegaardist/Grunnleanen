@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grunnleanen – stortingsvalg</title>
-<meta name="description" content="Simulator for stortingsvalg etter Grunnloven §§ 50 og 59: fordeling av direktemandater i et valgdistrikt, sperregrensen for utjevningsmandater og stemmerett.">
+<meta name="description" content="Simulator for stortingsvalg etter Grunnloven §§ 50, 57 og 59: direktemandater, hele oppgjøret med 169 mandater i 19 valgdistrikter, sperregrense og stemmerett.">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="valg.css">
+<link rel="stylesheet" href="landsvalg.css">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <script defer src="meny.js"></script>
 </head>
@@ -15,7 +16,7 @@
   <header class="hode">
     <p class="overlinje">Stortinget · Valg</p>
     <h1>Stortingsvalg</h1>
-    <p class="ingress">Prøv tre regler om valget i Grunnloven <a href="#hjemmel">§§ 50 og 59</a>: hvordan mandatene i et valgdistrikt fordeles, hvem som kan få utjevningsmandater, og hvem som har stemmerett.</p>
+    <p class="ingress">Prøv reglene om valget i Grunnloven <a href="#hjemmel">§§ 50, 57 og 59</a>: direktemandater i et distrikt, hele valgoppgjøret med 169 mandater i 19 distrikter, sperregrensen og stemmerett.</p>
   </header>
 
   <main class="valg">
@@ -107,7 +108,24 @@
       </div>
     </section>
 
-    <!-- 3. § 50: stemmerett -->
+    <!-- 3. §§ 57 og 59: hele landsvalget -->
+    <section class="panel" id="panel-landsvalg" aria-labelledby="landsvalg-tittel">
+      <header class="panel-hode">
+        <p class="paragraf">§§ 57 og 59 · valgloven §§ 11-7 og 11-8</p>
+        <h2 id="landsvalg-tittel">Hele valget: 169 mandater</h2>
+        <p class="hjelp">Oppdiktede partier stiller i alle 19 valgdistrikter. Se 150 direktemandater og 19 utjevningsmandater bli fordelt, skru på partienes stemmer og vilkår, og se hva som skjer når ingen kvalifiserer.</p>
+      </header>
+      <div class="snarveier" id="eks-landsvalg" role="group" aria-label="Scenarioer for hele valget"></div>
+      <div class="lands-kropp">
+        <div class="lands-status" id="lands-status" aria-live="polite"></div>
+        <div class="lands-kontroller" id="lands-kontroller"></div>
+      </div>
+      <div class="lands-blokk" id="lands-mandater"></div>
+      <div class="lands-blokk" id="lands-omregning"></div>
+      <div class="lands-blokk" id="lands-distrikter"></div>
+    </section>
+
+    <!-- 4. § 50: stemmerett -->
     <section class="panel" id="panel-stemmerett" aria-labelledby="stemmerett-tittel">
       <header class="panel-hode">
         <p class="paragraf">§ 50</p>
@@ -146,10 +164,11 @@
         <li><b>Likhet:</b> Grunnloven sier ikke hva som skjer når to kvotienter er like. Simulatoren følger valglovens ordning: Da går mandatet til listen med flest stemmer, og er også stemmetallet likt, avgjøres det ved loddtrekning. Siden kan ikke trekke lodd, så du velger en <em>antatt</em> rekkefølge. Det er ikke en virkelig trekning. I tabellen står hvilken regel som avgjorde hvert mandat.</li>
         <li><b>Ingen sperregrense for direktemandater:</b> Fireprosentsgrensen i hele riket gjelder bare utjevningsmandatene. En liste kan vinne direktemandat i et distrikt uansett oppslutning i landet.</li>
         <li><b>§ 59 tredje ledd, utjevningsmandater:</b> Bare registrerte politiske partier som har stilt liste i alle valgdistriktene, og som har fått minst fire prosent av de godkjente stemmene i hele riket, er med i fordelingen. Å klare grensen gir ingen garanti for mandat: Utjevningsmandatene går bare til partier som har fått færre direktemandater enn en landsomfattende beregning etter samme metode tilsier. Hvilket distrikt mandatet kommer fra, fastsettes ved lov. Listeforbund er ikke tillatt.</li>
+        <li><b>§§ 57 og 59, hele oppgjøret med 169 mandater:</b> Landsutforskeren følger hele oppgjøret i 19 valgdistrikter: 150 direktemandater per distrikt, landsberegning etter valgloven § 11-7 med utelukkelse av overrepresenterte partier og omregning, og plassering av de 19 utjevningsmandatene etter vektede restkvotienter i valgloven § 11-8. Dersom intet parti oppfyller § 59 tredje ledd, finnes ingen lovlig løsning for de 19 utjevningsmandatene (<a href="funn.html#145">funn 145</a>).</li>
         <li><b>§ 50, stemmerett:</b> Norske borgere har stemmerett hvis de har fylt 18 år eller fyller 18 år i valgåret. For dem som bor utenfor riket på valgdagen, avgjør loven i hvilken utstrekning de har stemmerett. Siden lar deg bare si om lovens vilkår er oppfylt. Den vurderer ikke vilkårene selv. Manntallet (§ 51) og tap av stemmerett er ikke modellert.</li>
       </ol>
-      <p class="forbehold"><b>Forbehold:</b> Simulatoren er en forenklet modell av ordlyden, ikke en juridisk vurdering. Listene, partiene og velgerne er oppdiktet. Alle avgjørelser gjøres av <code>valgregler.js</code>; denne siden viser bare resultatet.</p>
-      <p class="kilder"><a href="../Grunnloven/Valg.lean">Regler og bevis i Lean</a> · <a href="../TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17">Grunnloven på Lovdata</a> · <a href="https://www.valg.no/om-valg/valgene-i-norge/stortingsvalg/" rel="noopener">Stortingsvalg på valg.no</a></p>
+      <p class="forbehold"><b>Forbehold:</b> Simulatoren er en forenklet modell av ordlyden, ikke en juridisk vurdering. Listene, partiene og velgerne er oppdiktet. Alle avgjørelser gjøres av <code>valgregler.js</code> og <code>landsvalgregler.js</code>; denne siden viser bare resultatet.</p>
+      <p class="kilder"><a href="../Grunnloven/Valg.lean">Regler og bevis i Lean</a> · <a href="../Grunnloven/Valgoppgjor.lean">Fullt valgoppgjør i Lean</a> · <a href="../TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17">Grunnloven på Lovdata</a> · <a href="https://www.valg.no/om-valg/valgene-i-norge/stortingsvalg/" rel="noopener">Stortingsvalg på valg.no</a></p>
     </section>
   </main>
 
@@ -157,5 +176,8 @@
 </div>
 <script src="valgregler.js"></script>
 <script src="valg.js"></script>
+<script src="landsvalg-data.js"></script>
+<script src="landsvalgregler.js"></script>
+<script src="landsvalg.js"></script>
 </body>
 </html>

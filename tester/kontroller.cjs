@@ -25,6 +25,7 @@ execFileSync("lake", ["env", "lean", "tester/Valgkrav.lean"], { stdio: "inherit"
 execFileSync("lake", ["env", "lean", "tester/Regelvern.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Samspill.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/TreRegler.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Valgoppgjor.lean"], { stdio: "inherit" });
 const data = {};
 require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
 const deklarasjoner = new Map();
@@ -200,3 +201,81 @@ for (const streng of valg)
             }
 strictEqual(nr, endringer.length);
 console.log(`Selvendring: alle ${nr} tilfeller stemmer med Lean.`);
+
+const { fordelDistrikter, beregnLandsvalg } = require("../nettside/landsvalgregler.js");
+const { VALGDISTRIKTER, LANDSVALG_SCENARIOER } = require("../nettside/landsvalg-data.js");
+const seter2025 = VALGDISTRIKTER.map(d => d.seter);
+deepStrictEqual(fordelDistrikter(VALGDISTRIKTER).seter, seter2025);
+
+const distriktTilfeller = [
+  VALGDISTRIKTER,
+  Array.from({ length: 19 }, (_, k) => k < 18 ? { innbyggere: 1000000, km2: 1000 } : { innbyggere: 100, km2: 1 }),
+  Array.from({ length: 19 }, (_, k) => k < 15 ? { innbyggere: 1000000, km2: 1000 } : k < 17 ? { innbyggere: 50000, km2: 10 } : { innbyggere: 10, km2: 1 }),
+];
+
+const lagLik = (n, reg = true, alle = true) => ({ registrert: reg, alleDistrikter: alle, stemmer: Array(19).fill(n) });
+const byttK = (liste, k, v) => liste.map((x, i) => i === k ? v : x);
+
+const landsvalgTilfeller = [
+  ...LANDSVALG_SCENARIOER.map(s => ({ distriktSeter: seter2025, partier: s.partier })),
+  { distriktSeter: seter2025, partier: LANDSVALG_SCENARIOER[0].partier, lodd: [...Array(LANDSVALG_SCENARIOER[0].partier.length).keys()].reverse() },
+  { distriktSeter: seter2025, partier: LANDSVALG_SCENARIOER[1].partier, lodd: [...Array(LANDSVALG_SCENARIOER[1].partier.length).keys()].reverse() },
+  // Flere runder med omregning etter § 11-7 femte ledd
+  {
+    distriktSeter: seter2025,
+    partier: [
+      lagLik(1000),
+      lagLik(900),
+      { registrert: true, alleDistrikter: true, stemmer: Array.from({ length: 19 }, (_, k) => k === 1 || k === 2 ? 12000 : 10) },
+      { registrert: true, alleDistrikter: true, stemmer: Array.from({ length: 19 }, (_, k) => k === 16 ? 8000 : 200) },
+    ],
+  },
+  // Lik vektet restkvotient og loddrekkefølge i begge retninger, samt tomt distrikt
+  ...[false, true].map(omvendt => ({
+    distriktSeter: seter2025,
+    partier: [
+      { registrert: true, alleDistrikter: true, stemmer: byttK(Array(19).fill(200), 18, 0) },
+      { registrert: true, alleDistrikter: true, stemmer: byttK(Array(19).fill(200), 18, 0) },
+      { registrert: true, alleDistrikter: true, stemmer: byttK(Array(19).fill(400), 18, 0) },
+    ],
+    lodd: omvendt ? [2, 1, 0] : [0, 1, 2],
+  })),
+  // Lik vektet restkvotient brutt på landsstemmer (nivå 2) og distriktsstemmer (nivå 3)
+  {
+    distriktSeter: seter2025,
+    partier: [
+      { registrert: true, alleDistrikter: true, stemmer: byttK(byttK(Array(19).fill(1000), 0, 3000), 1, 1000) },
+      { registrert: true, alleDistrikter: true, stemmer: byttK(byttK(Array(19).fill(1000), 0, 1000), 1, 3000) },
+      { registrert: true, alleDistrikter: true, stemmer: byttK(Array(19).fill(2500), 0, 15000) },
+    ],
+    lodd: [1, 0, 2],
+  },
+];
+
+const landsInput = [
+  ...distriktTilfeller.map(ds => "D|" + ds.map(d => `${d.innbyggere},${d.km2}`).join(";")),
+  ...landsvalgTilfeller.map(t => {
+    const l = t.lodd || t.partier.map((_, idx) => idx);
+    const ps = t.partier.map(p => `${p.registrert ? 1 : 0},${p.alleDistrikter ? 1 : 0},${p.stemmer.join(",")}`).join(";");
+    return `V|${t.distriktSeter.join(",")}|${l.join(",")}|${ps}`;
+  }),
+].join("\n") + "\n";
+
+const landsFasit = execFileSync("lake", ["env", "lean", "--run", "tester/Valgoppgjor.lean"], {
+  input: landsInput, stdio: ["pipe", "pipe", "inherit"], encoding: "utf8"
+}).trim().split(/\r?\n/);
+
+let lf = 0;
+for (const ds of distriktTilfeller) {
+  const f = fordelDistrikter(ds);
+  strictEqual("D|" + f.seter.join(","), landsFasit[lf++]);
+}
+for (const t of landsvalgTilfeller) {
+  const r = beregnLandsvalg(t);
+  const runderStr = r.omregninger.map(o => o.aktive.join(",")).join(";");
+  const utjStr = r.utjevningPerDistrikt.map(u => u ? String(u.parti) : "-").join(",");
+  const jsLinje = ["V", r.status, r.direktePerParti.join(","), runderStr, r.utjevningskvoter.join(","), utjStr].join("|");
+  strictEqual(jsLinje, landsFasit[lf++], JSON.stringify(t.lodd || []));
+}
+strictEqual(lf, landsFasit.length);
+console.log(`Landsvalg: alle ${lf} distrikts- og valgoppgjør (169 mandater) stemmer med Lean.`);

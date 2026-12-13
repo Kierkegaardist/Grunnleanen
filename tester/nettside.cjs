@@ -122,6 +122,31 @@ async function kontroller() {
       }
     }
 
+    // Hele valget: 169 mandater i 19 valgdistrikter
+    await side.locator('#eks-landsvalg button').nth(0).waitFor();
+    strictEqual(await side.locator('#eks-landsvalg button').count(), 5);
+    strictEqual((await side.locator('#lands-status').textContent()).includes("169 mandater fordelt"), true);
+    strictEqual(await side.locator('#lands-distrikter tbody tr').count(), 19);
+
+    await side.getByRole("button", { name: "Omregning etter § 11-7 (overrepresentert parti)" }).click();
+    strictEqual((await side.locator('#lands-status').textContent()).includes("169 mandater fordelt"), true);
+    strictEqual((await side.locator('#lands-omregning').textContent()).includes("Kystpartiet"), true);
+
+    await side.getByRole("button", { name: "Funn 145: 26 like store partier" }).click();
+    strictEqual(await side.locator('#lands-status .kort.ikke').isVisible(), true);
+    strictEqual(await side.locator('#lands-status a[href="funn.html#145"]').isVisible(), true);
+
+    await side.getByRole("button", { name: "Funn 145: Stort parti mangler ett distrikt" }).click();
+    strictEqual(await side.locator('#lands-status .kort.ikke').isVisible(), true);
+    await side.locator('#lands-kontroller input[data-parti="0"][data-felt="alle"]').check();
+    strictEqual(await side.locator('#lands-status .kort.ok').isVisible(), true);
+    strictEqual((await side.locator('#lands-status').textContent()).includes("169 mandater fordelt"), true);
+
+    await side.getByRole("button", { name: "Ett parti på nøyaktig 4 %" }).click();
+    strictEqual(await side.locator('#lands-status .kort.ok').isVisible(), true);
+    strictEqual((await side.locator('#lands-mandater').textContent()).includes("Tindelaget"), true);
+    await side.getByRole("button", { name: "Vanlig stortingsvalg (9 partier)" }).click();
+
     await åpne("arv.html");
     const svar = () => side.locator("#ut-sosken .dom").allTextContents();
     await side.getByRole("button", { name: "Søster 1989, bror 1990" }).click();
