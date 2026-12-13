@@ -89,7 +89,19 @@ label { font:600 15px var(--sans) }
 .hjemmel p,.hjemmel li { margin:8px 0; max-width:88ch }
 .forbehold { padding:14px 18px; border-left:3px solid var(--rod); background:#f1ece5 }
 .kilder,.fot { font:14px/1.6 var(--sans); color:var(--dempet) }
-.fot { margin-top:36px; border-top:1px solid var(--linje); padding:22px 0 36px }
+.fot { margin-top:36px; border-top:1px solid var(--linje); padding:22px 0 36px;
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px 48px }
+.fot-om { flex:1 1 420px; max-width:680px }
+.signatur { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px }
+.signatur p { margin:0; text-align:right }
+.signatur a:not(.kofi) { color:var(--blekk) }
+.kofi { display:inline-flex; align-items:center; gap:10px; padding:11px 20px 11px 17px;
+  border-radius:999px; background:#ac2035; color:#fff; border:1px solid #c3a162;
+  font:600 15px/1 var(--sans); letter-spacing:.01em; text-decoration:none;
+  box-shadow:0 2px 8px #ac203533; transition:background .15s,transform .15s }
+.kofi:hover { background:#102945; transform:translateY(-1px) }
+@media(max-width:700px) { .signatur p { text-align:left } }
+@media print { .kofi { display:none } }
 
 /* Votering */
 .votering { grid-template-columns:1fr 1.06fr; grid-template-areas:"styring sal" "resultat resultat" "hjemmel hjemmel" }
@@ -189,5 +201,6 @@ label { font:600 15px var(--sans) }
   .forbehold { background:var(--ark) }
   .styring input[type="range"] { background-image:linear-gradient(to right,#8dbcf2 var(--andel),#53667a var(--andel)) }
   button:hover,button[aria-pressed="true"] { color:var(--ark) }
+  .kofi:hover { background:#f4f0e9; color:#081728 }
 }
 @media print { .hode,.hode .overlinje,.ingress,.ingress a { background:white; color:black } }

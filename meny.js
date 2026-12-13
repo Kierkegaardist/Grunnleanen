@@ -36,5 +36,16 @@
   kreditering.innerHTML = foto
     ? 'Foto: <a href="https://commons.wikimedia.org/wiki/File:Norwegian_Parliament_-_Oslo.jpg">Norwegian Parliament – Oslo</a> av Guy Delsaut, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (utsnitt).'
     : 'Maleri: <a href="https://commons.wikimedia.org/wiki/File:Eidsvoll_riksraad_1814.jpeg">Eidsvold 1814</a> av Oscar Wergeland (falt i det fri).';
-  document.querySelector(".fot").append(kreditering);
+  const fot = document.querySelector(".fot");
+  const om = document.createElement("div");
+  om.className = "fot-om";
+  om.append(...fot.childNodes, kreditering);
+  const signatur = document.createElement("div");
+  signatur.className = "signatur";
+  signatur.innerHTML = `<p>Laget av <a href="https://github.com/Kierkegaardist">Kierkegaardist</a><br>
+    <a href="https://github.com/Kierkegaardist/Grunnleanen">Kildekoden på GitHub</a></p>
+    <a class="kofi" href="https://ko-fi.com/kierkegaardist"><svg width="22" height="18" viewBox="0 0 22 18" fill="none"
+      stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h13v6a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z"/>
+      <path d="M15 7h2a2.5 2.5 0 0 1 0 5h-2.4M6 1.5v1.5M9.5 1v2M13 1.5V3"/></svg>Spander en kaffe</a>`;
+  fot.append(om, signatur);
 })();
