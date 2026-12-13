@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Grunnleanen – flertallsbuen">
+  <style>
+    .bue { stroke: #102945; }
+    .grunn { fill: #102945; }
+    .del { stroke: #ac2035; }
+    .gull { stroke: #c3a162; }
+    @media (prefers-color-scheme: dark) {
+      .bue { stroke: #f4f0e9; }
+      .grunn { fill: #f4f0e9; }
+      .del { stroke: #e0556a; }
+      .gull { stroke: #e5c586; }
+    }
+  </style>
+  <g class="bue" fill="none" stroke-width="4.4" stroke-linecap="butt">
+    <path d="M8.0 43 A24.0 24.0 0 0 1 42.52 21.43"/>
+    <path d="M14.5 43 A17.5 17.5 0 0 1 39.67 27.27"/>
+    <path d="M21.0 43 A11.0 11.0 0 0 1 36.82 33.11"/>
+  </g>
+  <g class="del" fill="none" stroke-width="4.4" stroke-linecap="butt">
+    <path d="M45.42 23.10 A24.0 24.0 0 0 1 56.0 43"/>
+    <path d="M41.79 28.49 A17.5 17.5 0 0 1 49.5 43"/>
+    <path d="M38.15 33.88 A11.0 11.0 0 0 1 43.0 43"/>
+  </g>
+  <line class="gull" x1="36.40" y1="35.38" x2="45.10" y2="20.31" stroke-width="2.2" stroke-linecap="butt"/>
+  <path class="gull" d="M29.4 36.5 V43 M29.4 39.8 H35.4" fill="none" stroke-width="2.0" stroke-linecap="square"/>
+  <line class="gull" x1="8.0" y1="47.8" x2="56.0" y2="47.8" stroke-width="1.9"/>
+  <rect class="grunn" x="11.0" y="51.4" width="42.0" height="4.2" rx="1"/>
+</svg>
