@@ -1,0 +1,92 @@
+/* Tolkningsprofiler og konsistenskart (milepæl 4). Bygger på stil.css. */
+:root {
+  --ut-m: var(--nei);
+  --ut-m-bg: var(--feil-bg);
+  --ut-h: #8a5600;
+  --ut-h-bg: #fbf4e4;
+  --ut-t: #1a508b;
+  --ut-t-bg: #edf3fa;
+  --ut-k: var(--ja);
+  --ut-k-bg: var(--ok-bg);
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --ut-h: #f1cb81;
+    --ut-h-bg: #3b2d14;
+    --ut-t: #8dbcf2;
+    --ut-t-bg: #18304d;
+  }
+}
+
+.profiler-side { display:grid; gap:24px }
+.norm-forklaring { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:10px }
+.norm-forklaring li { padding:10px 12px; border:1px solid var(--linje); border-radius:6px; background:var(--papir); font-size:14px; line-height:1.4 }
+.norm-forklaring p { margin:5px 0 0; color:var(--dempet) }
+
+.nt-merke { display:inline-block; font:700 10px/1.2 var(--sans); letter-spacing:.08em; text-transform:uppercase; padding:2px 6px; border-radius:4px; white-space:nowrap }
+.nt-merke.plikt { background:var(--ut-m-bg); color:var(--ut-m) }
+.nt-merke.forbud { background:#f5e6f0; color:#7a1f5c }
+.nt-merke.tillatelse { background:var(--ut-k-bg); color:var(--ut-k) }
+.nt-merke.kompetanse { background:var(--ut-t-bg); color:var(--ut-t) }
+.nt-merke.vern { background:var(--ut-h-bg); color:var(--ut-h) }
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) .nt-merke.forbud { background:#3d1d34; color:#f0a8d8 }
+}
+
+.profil-telling { display:grid; grid-template-columns:repeat(4,1fr); margin:18px 0 10px; border:1px solid var(--linje); border-radius:7px; background:var(--papir) }
+.profil-telling div { display:flex; flex-direction:column-reverse; text-align:center; padding:12px 6px; border-left:1px solid var(--linje) }
+.profil-telling div:first-child { border-left:0 }
+.profil-telling dt { font:600 13px var(--sans); color:var(--dempet) }
+.profil-telling dd { margin:0; font:600 34px/1.1 var(--serif); font-variant-numeric:lining-nums tabular-nums }
+.profil-telling .motstrid dd { color:var(--ut-m) }
+.profil-telling .hull dd { color:var(--ut-h) }
+.profil-telling .tomRegel dd { color:var(--ut-t) }
+.profil-telling .konsistent dd { color:var(--ut-k) }
+@media(max-width:560px) {
+  .profil-telling { grid-template-columns:repeat(2,1fr) }
+  .profil-telling div:nth-child(3) { border-left:0 }
+  .profil-telling div:nth-child(n+3) { border-top:1px solid var(--linje) }
+}
+
+.profil-merknad { margin:0 0 14px; font:14px/1.45 var(--sans); color:var(--dempet) }
+
+.akser-detalj { border-top:1px solid var(--linje); padding-top:12px; margin-top:8px }
+.akser-detalj > summary { cursor:pointer; font:600 15px var(--sans); color:var(--blekk); padding:4px 0 }
+.akser-detalj > summary code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; color:var(--dempet) }
+.akser-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr)); gap:12px; margin-top:14px }
+.akse { padding:12px 14px; border:1px solid var(--linje); border-radius:6px; background:var(--papir); min-width:0; overflow-wrap:anywhere }
+.akse-hode { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px }
+.akse-tittel { font:600 14px/1.35 var(--sans); color:var(--blekk); margin:0 }
+.akse-par { font:700 11px var(--sans); color:var(--dempet); white-space:nowrap }
+.akse-valg { display:grid; gap:4px; margin-top:6px }
+.akse-valg label { display:flex; align-items:flex-start; gap:7px; font:400 13.5px/1.35 var(--sans); padding:5px 7px; border-radius:5px; cursor:pointer }
+.akse-valg label:has(:checked) { background:var(--ark); font-weight:600; color:var(--rod); box-shadow:0 1px 2px #0001 }
+.akse-valg input { margin:2px 0 0; flex-shrink:0 }
+
+.kart-filter { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 16px }
+.kart-liste { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:14px; align-items:start }
+.sit-kort { padding:16px 18px; border:1px solid var(--linje); border-left-width:4px; border-radius:7px; background:var(--papir); min-width:0; overflow-wrap:anywhere }
+.sit-kort.motstrid { border-left-color:var(--ut-m); background:var(--ut-m-bg) }
+.sit-kort.hull { border-left-color:var(--ut-h) }
+.sit-kort.tomRegel { border-left-color:var(--ut-t) }
+.sit-kort.konsistent { border-left-color:var(--ut-k) }
+.sit-hode { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 10px }
+.sit-par { font:700 12px var(--sans); color:var(--dempet); letter-spacing:.04em }
+.ut-merke { font:700 10px/1.2 var(--sans); letter-spacing:.08em; text-transform:uppercase; padding:2px 7px; border-radius:4px; white-space:nowrap }
+.ut-merke.motstrid { background:var(--ut-m); color:#fff }
+.ut-merke.hull { background:var(--ut-h-bg); color:var(--ut-h); border:1px solid currentColor }
+.ut-merke.tomRegel { background:var(--ut-t-bg); color:var(--ut-t); border:1px solid currentColor }
+.ut-merke.konsistent { background:var(--ut-k-bg); color:var(--ut-k) }
+.sit-kort h3 { margin:6px 0 6px; font:600 20px/1.2 var(--serif) }
+.sit-kort > p { margin:0 0 10px; font:14px/1.45 var(--sans); color:var(--blekk) }
+.sit-normer { list-style:none; margin:0 0 10px; padding:8px 0 0; border-top:1px solid var(--linje); display:grid; gap:6px }
+.sit-normer li { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 7px; font:13px/1.4 var(--sans); color:var(--dempet) }
+.sit-normer b { color:var(--blekk); font-weight:600 }
+.sit-lenker { margin:0; font:13px var(--sans); display:flex; flex-wrap:wrap; gap:6px 14px }
+
+.tabell-ramme { overflow-x:auto; max-width:100%; margin-top:12px }
+.sammenlign-tabell { width:100%; border-collapse:collapse; font:13.5px/1.4 var(--sans); min-width:560px }
+.sammenlign-tabell th,.sammenlign-tabell td { padding:8px 10px; border-bottom:1px solid var(--linje); text-align:left }
+.sammenlign-tabell thead th { font-weight:700; background:var(--papir); white-space:nowrap }
+.sammenlign-tabell td.celle-ut { text-align:center }
+.sammenlign-tabell tfoot td { font-weight:700; background:var(--papir) }

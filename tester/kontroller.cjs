@@ -30,6 +30,7 @@ execFileSync("lake", ["env", "lean", "tester/Valgoppgjor.lean"], { stdio: "inher
 execFileSync("lake", ["env", "lean", "tester/Livlighet.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Vranglaas.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Kjerne.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Konsistenskart.lean"], { stdio: "inherit" });
 const data = {};
 require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
 const deklarasjoner = new Map();
@@ -421,3 +422,19 @@ for (let idx = 0; idx < kjerneForventet.length; idx++) {
   strictEqual(kjerneFasit[idx], kjerneForventet[idx], kjerneSpørringer[idx]);
 }
 console.log(`Tilstandsmaskin: alle ${kjerneForventet.length} overganger og klassifiseringer stemmer med Lean.`);
+
+const ProfilRegler = require("../nettside/profilregler.js");
+const profilFasit = kjør("env", "lean", "--run", "tester/Konsistenskart.lean")
+  .trim()
+  .split(/\r?\n/)
+  .filter(linje => /^\d+\|/.test(linje));
+strictEqual(profilFasit.length, 4096, "Forventet 4 096 tolkningsprofiler fra Lean");
+let profilSjekk = 0;
+for (let maske = 0; maske < 4096; maske++) {
+  const p = ProfilRegler.fraMaske(maske);
+  const k = ProfilRegler.konsistenskart(p);
+  const jsLinje = `${maske}|${k.bitstreng}|${k.koder}|${k.antall.motstrid},${k.antall.hull},${k.antall.tomRegel},${k.antall.konsistent}`;
+  strictEqual(profilFasit[maske], jsLinje, `Avvik i tolkningsprofil ${maske}`);
+  profilSjekk += ProfilRegler.SITUASJONER.length;
+}
+console.log(`Tolkningsprofiler: alle ${profilFasit.length} profiler (${profilSjekk} situasjonsvurderinger) stemmer med Lean.`);

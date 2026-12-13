@@ -1660,3 +1660,31 @@ av paragrafene uten å endre definisjonene i de eksisterende enkeltmodulene.
   `vranglåsValg145`, `vranglåsFristBrutt`, `vranglåsDommer137`, `løsbarSperre`
   og `livlig`. [tester/kontroller.cjs](tester/kontroller.cjs) sammenligner 903
   overganger og klassifiseringer direkte mot [tester/Kjerne.lean](tester/Kjerne.lean).
+
+## Normativt rammeverk og tolkningsprofiler
+
+[Normer.lean](Grunnloven/Normer.lean),
+[Tolkningsprofiler.lean](Grunnloven/Tolkningsprofiler.lean) og
+[Konsistenskart.lean](Grunnloven/Konsistenskart.lean) skiller eksplisitt mellom
+fem førsteordens normtyper (`plikt`, `forbud`, `tillatelse`, `kompetanse` og
+`vern`) og samler 12 dokumenterte tolkningsakser i `Tolkningsprofil`
+(4 096 profiler totalt).
+
+- **Motstrid krever bindende kollisjon.** `adgangEndrerIkkeLovlighet` og
+  `unnlatelseLøserUtenPlikt` i [Normer.lean](Grunnloven/Normer.lean) viser at
+  tillatelser og kompetanser alene aldri skaper motstrid; når en bindende norm
+  stenger en adgang uten samtidig plikt, oppstår i stedet en `tomRegel`.
+  `pliktSkillerMotstridFraTomRegel` i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean)
+  viser dette konkret for §§ 84 og 100 (funn 155).
+- **Broteoremer mot enkeltmodulene.** Alle 14 situasjonene i konsistenskartet
+  kobles med eksakte ekvivalensbevis (`bro_s145_utjevning` … `bro_s1_selvendring`)
+  til de opprinnelige bevisene i `Valgoppgjor`, `Dommervalg`, `Dommerkrav`,
+  `Riket`, `Riksrettsvern`, `Fullmakter`, `Storting` og `Selvendring`.
+- **Global nedre grense.** `ingenProfilUtenMotstrid` og `nærliggendeErMinimal`
+  viser at funn 145 (§§ 57 og 59) forblir `motstrid` under alle 4 096 profiler,
+  slik at én motstrid er det beviste globalminimumet i kartet. Kartet avgjør
+  ikke hvilken tolkningsprofil som er gjeldende rett.
+- **Fullstendig sammenligning mot nettsiden.** [tester/kontroller.cjs](tester/kontroller.cjs)
+  sammenligner alle 4 096 profiler over alle 14 situasjoner (57 344 vurderinger)
+  i [profilregler.js](nettside/profilregler.js) direkte mot
+  [tester/Konsistenskart.lean](tester/Konsistenskart.lean).

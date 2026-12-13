@@ -6,8 +6,9 @@ En norsk modell av Grunnloven i Lean 4. Åpne [forsiden](nettside/index.html) el
 lokalt i en nettleser. [Paragrafoversikten](nettside/oversikt.html), [lovgangen](nettside/lovgang.html),
 [stemmesimulatoren](nettside/votering.html), [statsrådet](nettside/statsrad.html),
 [arvefølgen](nettside/arv.html), [stortingsvalget](nettside/valg.html),
-[rettighetssiden](nettside/rettigheter.html), [selvendring](nettside/selvendring.html)
-og [tilstandsmaskinen](nettside/tilstand.html)
+[rettighetssiden](nettside/rettigheter.html), [selvendring](nettside/selvendring.html),
+[tilstandsmaskinen](nettside/tilstand.html) og
+[tolkningsprofilene](nettside/profiler.html)
 virker uten nettforbindelse.
 
 [Katalogen over funn](FUNN.md) viser hvordan 76, 57 og 43 ja kan være nok
@@ -91,7 +92,11 @@ Se også [Stortinget](Grunnloven/Storting.lean), [domstolene](Grunnloven/Domstol
 [rikets øvrige institusjoner](Grunnloven/Riket.lean) og den samlede
 [grunnlovskjernen og tilstandsmaskinen](Grunnloven/Kjerne.lean)
 ([livlighet](Grunnloven/Livlighet.lean), [vranglåser](Grunnloven/Vranglaas.lean),
-[broer](Grunnloven/KjerneBro.lean) og [tilstandsmaskinen på nettsiden](nettside/tilstand.html)).
+[broer](Grunnloven/KjerneBro.lean) og [tilstandsmaskinen på nettsiden](nettside/tilstand.html)),
+samt det [normative rammeverket og konsistenskartet](Grunnloven/Normer.lean)
+([tolkningsprofiler](Grunnloven/Tolkningsprofiler.lean),
+[konsistenskart](Grunnloven/Konsistenskart.lean) og
+[profilutforskeren](nettside/profiler.html)).
 
 ## Hvem mister arveretten?
 
@@ -346,7 +351,9 @@ og sammenligner 1 248 mandatfordelinger runde for runde med Lean.
 På rettighetssiden prøves alle 1 056 kombinasjoner av ja, nei og ukjent.
 For selvendring prøves 4 224 kombinasjoner av regel, tolkning, stemmetall,
 tidspunkter og eksterne premisser. For tilstandsmaskinen prøves 903 overganger
-og klassifiseringer over de åtte scenariene og grensetilfellene mot Lean. Testen kontrollerer også inventaret hvis
+og klassifiseringer over de åtte scenariene og grensetilfellene mot Lean.
+For tolkningsprofilene prøves alle 4 096 profiler over alle 14 situasjoner
+(57 344 vurderinger) mot Lean. Testen kontrollerer også inventaret hvis
 den lokale HTML-kopien finnes. Du trenger Node.js og Python 3.9 eller nyere.
 Prosjektet har ingen avhengigheter utenfor Lean. En ren klone uten
 Lovdata-kopien bygger og består kontrollen. Da hoppes bare kildekontrollen over.
@@ -379,7 +386,7 @@ node tester/nettside.cjs
 Remove-Item -Recurse -Force $mappe
 ~~~
 
-Testen åpner alle elleve sider uten nett ved 360 og 1280 pikslers bredde.
+Testen åpner alle tolv sider uten nett ved 360 og 1280 pikslers bredde.
 Den ser etter skriptfeil, mislykkede ressurskall og horisontal rulling.
 Den prøver også søk, filtrering, oppmøte i statsrådet, mistillit, fratreden,
 kontrasignatur med og uten statsministeren,

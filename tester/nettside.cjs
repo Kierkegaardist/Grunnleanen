@@ -19,7 +19,7 @@ async function kontroller() {
       for (const fil of readdirSync(mappe).filter(f => f.endsWith(".html"))) {
         await åpne(fil);
         await side.evaluate(() => document.fonts.ready.then(() => true));
-        strictEqual(await side.locator("#meny a").count(), 10);
+        strictEqual(await side.locator("#meny a").count(), 11);
         strictEqual(await side.locator('.menyrad [aria-current="page"]').getAttribute("href"), fil);
         if (bredde === 360) {
           const knapp = side.getByRole("button", { name: "Meny", exact: true });
@@ -318,6 +318,21 @@ async function kontroller() {
     await side.getByRole("button", { name: /Utnevn dommer etter innstilling/ }).click();
     await side.getByRole("button", { name: /Avgjør saken/ }).click();
     strictEqual((await side.locator("#organer").textContent()).includes("Avgjort i tide"), true);
+    await åpne("profiler.html");
+    strictEqual(await side.locator("#forhandsvalg button").count(), 5);
+    strictEqual(await side.locator("#akser .akse").count(), 12);
+    strictEqual(await side.locator("#kart-liste .sit-kort").count(), 14);
+    deepStrictEqual(await side.locator("#profil-telling dd").allTextContents(), ["1", "0", "0", "13"]);
+    await side.getByRole("button", { name: "Streng ordlyd", exact: true }).click();
+    deepStrictEqual(await side.locator("#profil-telling dd").allTextContents(), ["6", "5", "2", "1"]);
+    await side.getByRole("button", { name: "Rettighetsforrang", exact: true }).click();
+    deepStrictEqual(await side.locator("#profil-telling dd").allTextContents(), ["3", "0", "1", "10"]);
+    await side.getByRole("button", { name: "Åpen selvendring (§ 121)", exact: true }).click();
+    deepStrictEqual(await side.locator("#profil-telling dd").allTextContents(), ["1", "1", "0", "12"]);
+    await side.locator('input[name="akse-religion"][value="likVern"]').check();
+    deepStrictEqual(await side.locator("#profil-telling dd").allTextContents(), ["2", "1", "0", "11"]);
+    await side.locator('#kart-filter button[data-filter="motstrid"]').click();
+    strictEqual(await side.locator("#kart-liste .sit-kort").count(), 2);
     deepStrictEqual(feil, []);
     console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter og selvendring er prøvd.");
   } finally {
