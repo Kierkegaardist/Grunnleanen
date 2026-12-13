@@ -52,6 +52,9 @@ main > * { min-width:0 }
 .overlinje { display:flex; align-items:center; gap:12px }
 .overlinje::before { content:""; width:34px; height:2px; background:currentColor }
 h1 { margin:12px 0; font-size:clamp(38px,5.25vw,76px); letter-spacing:-.035em; line-height:1.04; font-weight:600; max-width:57% }
+.hode-tittel { display:flex; align-items:center; gap:clamp(12px,1.7vw,22px); margin:12px 0; max-width:57% }
+.hode-tittel h1 { margin:0; max-width:none; min-width:0 }
+.hode-merke { width:clamp(42px,4.2vw,56px); height:auto; flex-shrink:0; filter:drop-shadow(0 3px 10px #00000045) }
 .ingress { margin:0; width:min(49%,510px); font-size:19px; color:#f4f3ef }
 .ingress a { font-weight:600 }
 button,select,input[type="number"],input[type="search"] {
@@ -111,6 +114,7 @@ label { font:600 15px var(--sans) }
 .votering .hjemmel { grid-area:hjemmel }
 :is(.styring,.sal) h2 { display:flex; align-items:center; gap:12px; margin:0; font:600 31px var(--serif); letter-spacing:-.02em }
 .votering h2 svg { width:25px; fill:none; stroke:var(--rod); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+.votering h2 img { width:32px; height:32px; flex-shrink:0 }
 .felt { padding:16px 0 12px; border-bottom:1px solid var(--linje) }
 .felt-hode,.tall-boks { display:flex; align-items:center; gap:10px }
 .felt-hode { justify-content:space-between }
@@ -157,8 +161,9 @@ label { font:600 15px var(--sans) }
   .resultat .kort-rad,main { gap:16px }
   main { margin-top:18px }
   .hode { padding:26px 5% 0 }
-  h1,.ingress { width:100%; max-width:none }
+  h1,.hode-tittel,.ingress { width:100%; max-width:none }
   h1 { font-size:clamp(30px,9vw,46px) }
+  .hode-merke { width:38px }
   .hode::before { order:1; position:static; width:111.11%; height:min(42vw,215px); margin:0 -5.555%; mask-image:linear-gradient(transparent,#000 35%) }
   .tegnforklaring { gap:6px 14px; font-size:14px }
   .merkevare { font-size:27px }
@@ -203,4 +208,4 @@ label { font:600 15px var(--sans) }
   button:hover,button[aria-pressed="true"] { color:var(--ark) }
   .kofi:hover { background:#f4f0e9; color:#081728 }
 }
-@media print { .hode,.hode .overlinje,.ingress,.ingress a { background:white; color:black } }
+@media print { .hode,.hode .overlinje,.ingress,.ingress a { background:white; color:black } .hode-merke[src$="merke-flertall-lys.svg"] { filter:invert(1) } }

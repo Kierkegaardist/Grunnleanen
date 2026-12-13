@@ -30,7 +30,9 @@ Dette omfatter ikke eksterne kilder, sitater, bilder eller skrifter.
 Sidene viser utsnitt av Oscar Wergelands [Eidsvold 1814](https://commons.wikimedia.org/wiki/File:Eidsvoll_riksraad_1814.jpeg)
 (falt i det fri) og Guy Delsauts [Norwegian Parliament – Oslo](https://commons.wikimedia.org/wiki/File:Norwegian_Parliament_-_Oslo.jpg)
 ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), samme lisens for utsnittet).
-[Flagget](https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg) er fritt å bruke.
+Prosjektets egne merker ([bevisseglet](nettside/logo.svg),
+[flertallsbuen](nettside/merke-flertall.svg) og
+[paragrafseglet](nettside/merke-paragraf.svg)) følger [CC BY 4.0](CC-BY-4.0.txt).
 Skriftene [Cormorant Garamond](nettside/Cormorant-LICENSE.txt) og
 [Source Sans 3](nettside/SourceSans-LICENSE.txt) følger med under SIL Open Font License 1.1.
 

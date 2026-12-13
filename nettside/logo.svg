@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Grunnleanen – bevissegl">
+  <defs>
+    <linearGradient id="gl-rod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bf233b"/>
+      <stop offset="100%" stop-color="#92172a"/>
+    </linearGradient>
+    <linearGradient id="gl-gull" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8cc92"/>
+      <stop offset="50%" stop-color="#c3a162"/>
+      <stop offset="100%" stop-color="#9e7b3f"/>
+    </linearGradient>
+    <linearGradient id="gl-bla" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#143357"/>
+      <stop offset="100%" stop-color="#07182d"/>
+    </linearGradient>
+    <clipPath id="gl-skjold">
+      <path d="M12.5 8.5 H51.5 V33 C51.5 45.2 42.6 53.3 32 57.3 C21.4 53.3 12.5 45.2 12.5 33 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M10.2 6.2 H53.8 V33 C53.8 46.7 43.9 55.6 32 60 C20.1 55.6 10.2 46.7 10.2 33 Z" fill="url(#gl-gull)"/>
+  <g clip-path="url(#gl-skjold)">
+    <rect x="10" y="6" width="44" height="54" fill="url(#gl-rod)"/>
+    <path d="M19.5 6 H29.5 V25.8 H45.2 V36.2 H29.5 V60 H19.5 Z" fill="#fffaf0"/>
+    <path d="M21.8 6 H27.2 V28.1 H42.9 V33.9 H27.2 V60 H21.8 Z" fill="url(#gl-bla)"/>
+  </g>
+  <path d="M12.5 8.5 H51.5 V33 C51.5 45.2 42.6 53.3 32 57.3 C21.4 53.3 12.5 45.2 12.5 33 Z" fill="none" stroke="url(#gl-gull)" stroke-width="0.85" opacity="0.75"/>
+</svg>
