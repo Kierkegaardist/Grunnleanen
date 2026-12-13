@@ -3,7 +3,7 @@
   const sider = {
     oversikt: "Grunnloven", funn: "Funn", votering: "Votering", selvendring: "Selvendring",
     lovgang: "Lovgang", statsrad: "Statsråd", arv: "Arvefølge",
-    valg: "Valg", rettigheter: "Rettigheter", tilstand: "Tilstandsmaskin"
+    valg: "Valg", rettigheter: "Rettigheter", tilstand: "Tilstandsmaskin", profiler: "Profiler"
   };
   const topp = document.createElement("div");
   topp.className = "topp";

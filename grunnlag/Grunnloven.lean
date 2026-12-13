@@ -27,3 +27,6 @@ import Grunnloven.Riksrettsvern
 import Grunnloven.PunktumAB
 import Grunnloven.PunktumC
 import Grunnloven.PunktumDEF
+import Grunnloven.Normer
+import Grunnloven.Tolkningsprofiler
+import Grunnloven.Konsistenskart

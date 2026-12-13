@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – normativt rammeverk og tolkningsprofiler</title>
+<meta name="description" content="Utforsk de fem førsteordens normtypene og alle 4 096 tolkningsprofilene i Grunnleanen. Se hvilke lesninger som gir motstrid, hull eller tomme regler.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="profiler.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="profiler">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Normativt rammeverk · Milepæl 4</p>
+    <h1>Tolkningsprofiler</h1>
+    <p class="ingress">Velg mellom 12 tolkningsakser (4 096 profiler) og se hvilke grunnlovssituasjoner som gir motstrid, hull eller tomme regler — kontrollert i Lean.</p>
+  </header>
+
+  <main class="profiler-side">
+    <section class="panel" aria-labelledby="normtyper-tittel">
+      <div class="panel-hode">
+        <p class="overlinje">Førsteordens skille</p>
+        <h2 id="normtyper-tittel">Fem normtyper</h2>
+      </div>
+      <p class="hjelp">I <a href="grunnlag/Grunnloven/Normer.lean">Normer.lean</a> skilles grunnlovsreglene i fem typer. Motstrid oppstår bare der bindende normer (plikt mot forbud, to disjunkte plikter eller plikt mot vern) stenger alle handlingsvalg. Tillatelser og kompetanser alene skaper aldri motstrid — de blir i stedet <em>tomme regler</em> når et forbud eller vern sperrer bruken.</p>
+      <ul class="norm-forklaring" id="normtyper"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="profil-tittel">
+      <div class="panel-hode">
+        <p class="overlinje">Forhåndsvalg og 12 akser</p>
+        <h2 id="profil-tittel">Velg tolkningsprofil</h2>
+      </div>
+      <div id="forhandsvalg" class="snarveier" role="group" aria-label="Forhåndsvalgte profiler"></div>
+      <p id="profil-beskrivelse" class="hjelp"></p>
+
+      <dl id="profil-telling" class="profil-telling" aria-live="polite"></dl>
+      <p id="profil-merknad" class="profil-merknad"></p>
+
+      <details class="akser-detalj" open>
+        <summary>Tilpass alle 12 tolkningsakser (<span id="profil-kode"></span>)</summary>
+        <div id="akser" class="akser-grid"></div>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="kart-tittel">
+      <div class="panel-hode">
+        <p class="overlinje">Konsistenskart</p>
+        <h2 id="kart-tittel">14 grunnlovssituasjoner under valgt profil</h2>
+      </div>
+      <div class="kart-filter" role="group" aria-label="Filtrer etter utfall" id="kart-filter"></div>
+      <ul id="kart-liste" class="kart-liste"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="sammenlign-tittel">
+      <div class="panel-hode">
+        <p class="overlinje">Side ved side</p>
+        <h2 id="sammenlign-tittel">Sammenligning av de fem hovedprofilene</h2>
+      </div>
+      <p class="hjelp">Tabellen viser hvordan hver situasjon slår ut under de fem navngitte profilene. Funn 145 (§§ 57 og 59) er motstrid under alle 4 096 profiler.</p>
+      <div class="tabell-ramme">
+        <table id="sammenlign-tabell" class="sammenlign-tabell"></table>
+      </div>
+    </section>
+
+    <section class="hjemmel" aria-labelledby="om-profiler">
+      <h2 id="om-profiler">Hva konsistenskartet viser — og ikke viser</h2>
+      <p>Konsistenskartet beregnes fra det førsteordens normative rammeverket i <a href="grunnlag/Grunnloven/Normer.lean">Normer.lean</a>, tolkningsprofilene i <a href="grunnlag/Grunnloven/Tolkningsprofiler.lean">Tolkningsprofiler.lean</a> og broteoremene i <a href="grunnlag/Grunnloven/Konsistenskart.lean">Konsistenskart.lean</a>. Alle 4 096 profiler og 57 344 situasjonsvurderinger er kryssjekket direkte mot <a href="grunnlag/tester/Konsistenskart.lean">tester/Konsistenskart.lean</a>.</p>
+      <p class="forbehold"><b>Forbehold:</b> Kartet avgjør ikke hvilken tolkningsprofil som er gjeldende rett i Norge. Det viser bare hvilke kombinasjoner av lesninger som gir motstrid, hull eller tomme regler i den formelle modellen. Se <a href="grunnlag/TOLKNINGER.md">forutsetningene</a> og <a href="funn.html">funnene</a>.</p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Ikke juridisk rådgivning.</footer>
+</div>
+<script src="profilregler.js"></script>
+<script src="profiler.js"></script>
+</body>
+</html>
