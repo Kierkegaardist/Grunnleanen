@@ -241,7 +241,13 @@
     if (info.funn) {
       kort.append(el("p", { klasse: "funnlenke", html: '<a href="funn.html#' + info.funn + '">Les funn ' + info.funn + " og beviset</a>" }));
     }
-    $("tilstand-status").replaceChildren(kort);
+    var boks = $("tilstand-status");
+    var varÅpen = Boolean(boks.querySelector("details.bevisspor") && boks.querySelector("details.bevisspor").open);
+    if (window.Bevisspor) {
+      var spor = window.Bevisspor.bygg("tilstand." + klasse, { åpen: varÅpen });
+      if (spor) kort.append(spor);
+    }
+    boks.replaceChildren(kort);
   }
 
   /* Organkort: hver rad har en nøkkel, så vi kan utheve endrede felt. */

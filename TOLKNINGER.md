@@ -448,12 +448,16 @@ Eksemplene er oppdiktet. Samme regelversjon brukes uansett hvilket valgår som a
 Punktene over gjelder delprøvene i [Valg.lean](Grunnloven/Valg.lean). Der
 de sier at en beregning gis utenfra, gjelder det fortsatt delprøvene.
 [Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) regner i tillegg ut hele
-oppgjøret fra distriktstall og stemmer, og
+oppgjøret fra distriktstall og stemmer, [Valgdata.lean](Grunnloven/Valgdata.lean)
+inneholder Valgdirektoratets offisielle, endelige stemmetall for stortingsvalgene
+2021 og 2025 ([valgdata_2021_2025.json](kilder/valgdata_2021_2025.json)), og
 [landsutforskeren](nettside/valg.html) gjør det samme i nettleseren
 (`landsvalgregler.js` og `landsvalg-data.js`). Her prøves også valgloven,
-men bare de bestemmelsene som er nevnt nedenfor. Distriktstallene og
-partiscenarioene i utforskeren er konstruerte eksempler, ikke offisielle
-valgresultater.
+men bare de bestemmelsene som er nevnt nedenfor. De fem øvrige partiscenarioene
+i utforskeren og de kalibrerte befolknings-/arealtallene i `VALGDISTRIKTER` er
+konstruerte eksempler; de to offisielle valgene (2021 og 2025) bruker ekte
+stemmetall og offisielle mandattall per distrikt, uten blanke stemmer (jf.
+valgloven § 11-7).
 
 - § 57 og valgloven § 11-3. Grunnloven gir poengvektene og minstekravet,
   men overlater metoden til lov. `fordelDistrikter` fordeler 169 mandater
@@ -1730,3 +1734,29 @@ og konsistenskartet i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean).
   4 096 profiler over samtlige 6 snitt (24 576 vurderinger) i
   [lovlagregler.js](nettside/lovlagregler.js) direkte mot
   [tester/Lovlag.lean](tester/Lovlag.lean).
+
+## Rettsvitenskapelig forankring, valgdata 2021/2025 og sporbar bevisvisning
+
+- **Offisielle valgdata for 2021 og 2025.**
+  [kilder/valgdata_2021_2025.json](kilder/valgdata_2021_2025.json) og
+  [Grunnloven/Valgdata.lean](Grunnloven/Valgdata.lean) lagrer Valgdirektoratets
+  endelige oppgjør fra `valgresultat.no/api/2021/st` (26 lister, 2 984 187
+  godkjente partistemmer, 19 103 blanke stemmer utenfor, 3 omregningsrunder) og
+  `valgresultat.no/api/2025/st` (22 lister, 3 219 888 godkjente partistemmer,
+  26 430 blanke stemmer utenfor, 2 omregningsrunder). Blanke stemmer holdes
+  utenfor i samsvar med valgloven § 11-7. Uregistrerte lister (`partikategori 3`,
+  som Pasientfokus i 2021) registreres med `registrert = false`. Både
+  `tester/Valgoppgjor.lean` (`#guard`) og `tester/kontroller.cjs` bekrefter 0
+  avvik over samtlige 150 direktemandater og samtlige 19 utjevningsmandater
+  distrikt for distrikt i begge valg.
+- **Sporbar bevisvisning (`nettside/bevisspor.js`).** Alle ti interaktive
+  utforskersider viser et utvidbart bevisspor (`details.bevisspor`) koblet til
+  det gjeldende svaret i utforskeren, med Lean-teorem, definisjon, aksiomstatus
+  og forutsetninger. Hver definisjon, hvert hovedteorem, hvert ekstra teorem og
+  hver filhenvisning i `BEVISSPOR` kontrolleres maskinelt mot det kompilerte
+  Lean-miljøet (uten egne aksiomer eller `sorry`) i `tester/kontroller.cjs`.
+- **Rettsvitenskapelig gjennomgang for funn 137 og 145.**
+  [RETTSKILDER.md](RETTSKILDER.md) samler gjennomgangen av lover, forarbeider,
+  høyesteretts- og EMD-praksis og norsk statsrettslig litteratur for de to
+  funnene av motstrid under faste fakta, innarbeidet i [MOTSTRID.md](MOTSTRID.md). Gjennomgangen avklarer rettskildebildet, men er
+  ingen uttømmende kommentarutgave.

@@ -168,6 +168,13 @@
         ? "Denne profilen når det beviste globalminimumet i modellen: bare funn 145 (§§ 57 og 59) gjenstår som motstrid."
         : `Under denne profilen oppstår ${kart.antall.motstrid} motstrid${kart.antall.motstrid === 1 ? "" : "er"}, ${kart.antall.hull} hull og ${kart.antall.tomRegel} ${kart.antall.tomRegel === 1 ? "tom regel" : "tomme regler"}.`;
 
+    if (window.Bevisspor) {
+      const erMin = kart.antall.motstrid === 1 && kart.antall.hull === 0 && kart.antall.tomRegel === 0;
+      window.Bevisspor.oppdater($("profil-merknad").parentElement, erMin ? "profiler.minimal" : "profiler.generell", {
+        detalj: `Valgt profil nr. ${kart.maske + 1} av 4 096 (${kart.antall.motstrid} motstrid, ${kart.antall.hull} hull, ${kart.antall.tomRegel} tom regel).`
+      });
+    }
+
     // Oppdater filterknapper
     for (const { verdi, btn } of filterKnapper) {
       btn.setAttribute("aria-pressed", aktivtFilter === verdi ? "true" : "false");

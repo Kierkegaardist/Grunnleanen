@@ -99,6 +99,32 @@ for (const [id, [, , fil, regel, bevis]] of Object.entries(data.GRUNNLOV_DATA.mo
 console.log(`Lean-referanser kontrollert for ${Object.keys(data.GRUNNLOV_DATA.modeller).length} paragrafer, ${bevisAntall} med valgt bevis.`);
 console.log(`Ledd- og punktumdekning kontrollert: ${pktTot} punktum (${pktM} modellert, ${pktL} delegert til lov, ${pktS} åpen standard), inkl. 2 negative porttester.`);
 
+// Milepæl 6: kontroller alle sporbare bevisvisninger i nettside/bevisspor.js mot Lean-miljøet.
+const navnTilDekl = new Map();
+for (const [k, v] of deklarasjoner.entries()) {
+  const slash = k.indexOf("/");
+  navnTilDekl.set(k.slice(slash + 1), v);
+}
+const { BEVISSPOR } = require("../nettside/bevisspor.js");
+let sporAntall = 0;
+let sporTeoremAntall = 0;
+for (const [id, s] of Object.entries(BEVISSPOR)) {
+  const filSti = s.fil.replace(/^\.\.\//, "");
+  strictEqual(existsSync(filSti), true, `Bevisspor ${id}: fil mangler (${filSti})`);
+  strictEqual(navnTilDekl.get(s.definisjon)?.type, "def", `Bevisspor ${id}: ukjent definisjon ${s.definisjon}`);
+  strictEqual(navnTilDekl.get(s.teorem)?.type, "bevis", `Bevisspor ${id}: ukjent teorem ${s.teorem}`);
+  sporTeoremAntall++;
+  for (const ekstra of s.ekstraTeoremer || []) {
+    strictEqual(navnTilDekl.get(ekstra)?.type, "bevis", `Bevisspor ${id}: ukjent ekstra teorem ${ekstra}`);
+    sporTeoremAntall++;
+  }
+  strictEqual(Array.isArray(s.forutsetninger) && s.forutsetninger.length > 0, true, `Bevisspor ${id}: mangler forutsetninger`);
+  if (s.tolkning) strictEqual(existsSync(s.tolkning.split("#")[0].replace(/^\.\.\//, "")), true, `Bevisspor ${id}: mangler tolkning`);
+  if (s.rettskilder) strictEqual(existsSync(s.rettskilder.split("#")[0].replace(/^\.\.\//, "")), true, `Bevisspor ${id}: mangler rettskilder`);
+  sporAntall++;
+}
+console.log(`Bevisspor kontrollert: ${sporAntall} sporbare visninger (${sporTeoremAntall} teoremreferanser) stemmer med Lean uten egne aksiomer.`);
+
 const rader = kjør("env", "lean", "--run", "tester/Stemmer.lean").trim().split(/\r?\n/);
 strictEqual(ANTALL_REPRESENTANTER, 169);
 let antall = 0;
@@ -262,10 +288,27 @@ const distriktTilfeller = [
 const lagLik = (n, reg = true, alle = true) => ({ registrert: reg, alleDistrikter: alle, stemmer: Array(19).fill(n) });
 const byttK = (liste, k, v) => liste.map((x, i) => i === k ? v : x);
 
+const valgdataJson = JSON.parse(readFileSync("kilder/valgdata_2021_2025.json", "utf8"));
+strictEqual(valgdataJson.skjemaversjon, 1, "valgdata_2021_2025.json må ha skjemaversjon 1");
+for (const aar of ["2021", "2025"]) {
+  const v = valgdataJson.valg[aar];
+  const sc = LANDSVALG_SCENARIOER.find(s => s.id === "stortingsvalg-" + aar);
+  strictEqual(Boolean(sc && sc.offisiell), true, `Mangler offisielt scenario for ${aar}`);
+  deepStrictEqual(sc.distriktSeter, v.distriktSeter);
+  strictEqual(sc.partier.length, v.partier.length);
+  const res = beregnLandsvalg({ distriktSeter: v.distriktSeter, partier: sc.partier });
+  strictEqual(res.status, "ok");
+  deepStrictEqual(res.direktePerParti, v.offisielt.direktePerParti);
+  deepStrictEqual(res.utjevningskvoter, v.offisielt.utjevningskvoter);
+  deepStrictEqual(res.totaltPerParti, v.offisielt.totaltPerParti);
+  deepStrictEqual(res.utjevningPerDistrikt.map(u => u.parti), v.offisielt.utjevningPerDistrikt);
+  strictEqual(res.omregninger.length, v.offisielt.omregningsrunder);
+}
+
 const landsvalgTilfeller = [
-  ...LANDSVALG_SCENARIOER.map(s => ({ distriktSeter: seter2025, partier: s.partier })),
-  { distriktSeter: seter2025, partier: LANDSVALG_SCENARIOER[0].partier, lodd: [...Array(LANDSVALG_SCENARIOER[0].partier.length).keys()].reverse() },
-  { distriktSeter: seter2025, partier: LANDSVALG_SCENARIOER[1].partier, lodd: [...Array(LANDSVALG_SCENARIOER[1].partier.length).keys()].reverse() },
+  ...LANDSVALG_SCENARIOER.map(s => ({ distriktSeter: s.distriktSeter || seter2025, partier: s.partier })),
+  { distriktSeter: seter2025, partier: LANDSVALG_SCENARIOER.find(s => s.id === "normalt").partier, lodd: [...Array(LANDSVALG_SCENARIOER.find(s => s.id === "normalt").partier.length).keys()].reverse() },
+  { distriktSeter: seter2025, partier: LANDSVALG_SCENARIOER.find(s => s.id === "omregning").partier, lodd: [...Array(LANDSVALG_SCENARIOER.find(s => s.id === "omregning").partier.length).keys()].reverse() },
   // Flere runder med omregning etter § 11-7 femte ledd
   {
     distriktSeter: seter2025,

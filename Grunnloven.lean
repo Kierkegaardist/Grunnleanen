@@ -8,6 +8,7 @@ import Grunnloven.Fullmakter
 import Grunnloven.Arv
 import Grunnloven.Valg
 import Grunnloven.Valgoppgjor
+import Grunnloven.Valgdata
 import Grunnloven.Storting
 import Grunnloven.Domstoler
 import Grunnloven.Riket

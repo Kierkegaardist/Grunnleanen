@@ -30,7 +30,7 @@
   var MAKS_FAKTOR = 1000;  // tallfeltet: 0–1000 % av scenarioets stemmer
   var MAKS_GLIDER = 300;   // glideren: 0–300 %
   var KOMPAKT_FRA = 11;    // fra så mange partier skjules de siste radene bak en knapp
-  var VIS_FØRST = 8;
+  var VIS_FØRST = 9;
   // Fargetoner for de første partiene; resten spres med den gylne vinkelen.
   var NYANSER = [212, 4, 148, 278, 36, 188, 328, 88, 250, 18];
 
@@ -131,6 +131,28 @@
   var DISTRIKTSETER = distrikter.map(function (d) { return Number(d.seter); });
   var MANDATER = sum(DISTRIKTSETER);              // 169 etter § 57
   var FLERTALL = Math.floor(MANDATER / 2) + 1;    // 85
+
+  function aktivDistriktSeter() {
+    var s = tilstand.scenario;
+    return s && Array.isArray(s.distriktSeter) && s.distriktSeter.length === D
+      ? s.distriktSeter.map(Number)
+      : DISTRIKTSETER;
+  }
+
+  function stemmerMedOffisielt(s, r) {
+    if (!s || !s.offisiell || !s.offisielt || !r || r.status !== "ok") return false;
+    var off = s.offisielt;
+    if (!Array.isArray(off.direktePerParti) || !Array.isArray(off.utjevningskvoter) || !Array.isArray(off.utjevningPerDistrikt)) return false;
+    for (var i = 0; i < off.direktePerParti.length; i++) {
+      if (r.direktePerParti[i] !== off.direktePerParti[i]) return false;
+      if (r.utjevningskvoter[i] !== off.utjevningskvoter[i]) return false;
+    }
+    for (var d = 0; d < D; d++) {
+      var u = r.utjevningPerDistrikt[d];
+      if (!u || u.parti !== off.utjevningPerDistrikt[d]) return false;
+    }
+    return true;
+  }
 
   var tilstand = {
     scenario: null,
@@ -282,6 +304,20 @@
 
     kontroller.appendChild(el("h3", "lands-overskrift", "Partiene"));
     if (s.beskrivelse) kontroller.appendChild(el("p", "hjelp lands-beskrivelse", s.beskrivelse));
+    if (s.offisiell && s.kilde) {
+      var kildeP = el("p", "hjelp lands-kilde");
+      kildeP.appendChild(el("b", null, "Kilde: "));
+      var a = el("a", null, s.kilde.tekst);
+      a.href = s.kilde.url;
+      a.rel = "noopener";
+      kildeP.appendChild(a);
+      kildeP.appendChild(document.createTextNode(" · " + tall.format(s.kilde.godkjentePartistemmer) +
+        " godkjente partistemmer (" + tall.format(s.kilde.blankeStemmer) + " blanke holdes utenfor) · "));
+      var jsonA = el("a", null, "valgdata_2021_2025.json");
+      jsonA.href = "../kilder/valgdata_2021_2025.json";
+      kildeP.appendChild(jsonA);
+      kontroller.appendChild(kildeP);
+    }
 
     var verktøy = el("div", "lands-verktoy");
     var nullstill = el("button", "lands-nullstill", "Tilbakestill scenarioet");
@@ -368,7 +404,7 @@
     if (!Array.isArray(lodd) || lodd.length !== partier.length) lodd = undefined;
     var r;
     try {
-      r = hentBeregning()({ distriktSeter: DISTRIKTSETER.slice(), partier: partier, lodd: lodd ? lodd.slice() : undefined });
+      r = hentBeregning()({ distriktSeter: aktivDistriktSeter(), partier: partier, lodd: lodd ? lodd.slice() : undefined });
     } catch (feil) {
       return { feil: ["beregnLandsvalg avviste inndataene: " + (feil && feil.message ? feil.message : String(feil))] };
     }
@@ -431,10 +467,14 @@
      så en glider som dras, ikke gir en strøm av like opplesninger. */
   function visStatus(noder) {
     var ny = el("div");
-    noder.forEach(function (n) { ny.appendChild(n); });
+    noder.forEach(function (n) { if (n) ny.appendChild(n); });
     if (ny.textContent === statusBoks.textContent) return;
+    var gammel = statusBoks.querySelector("details.bevisspor");
+    var varÅpen = Boolean(gammel && gammel.open);
     tøm(statusBoks);
     while (ny.firstChild) statusBoks.appendChild(ny.firstChild);
+    var nySpor = statusBoks.querySelector("details.bevisspor");
+    if (nySpor && varÅpen) nySpor.open = true;
   }
 
   /* ---------- Status ---------- */
@@ -509,6 +549,7 @@
           " av " + MANDATER + " plasser står ubesatt i modellen.",
         flertallTekst
       ]));
+      if (window.Bevisspor) ut.push(window.Bevisspor.bygg("valg.lands.motstrid145"));
       return ut;
     }
 
@@ -532,8 +573,23 @@
       linjer.push("Landsfordelingen ble regnet om " + (runder.length - 1) + " " + flertall(runder.length - 1, "gang", "ganger") +
         " fordi " + navnListe(tatt) + " var overrepresentert (valgloven § 11-7 femte ledd). Se trinnene nedenfor.");
     }
+    if (tilstand.scenario.offisiell) {
+      if (!tilstand.endret && stemmerMedOffisielt(tilstand.scenario, r)) {
+        linjer.push("✓ Kontrollert mot Valgdirektoratets offisielle " + tilstand.scenario.aar +
+          "-oppgjør: alle 150 direktemandater og alle 19 utjevningsmandater stemmer distrikt for distrikt.");
+      } else if (tilstand.endret) {
+        linjer.push("Kontrafaktisk utgave av det offisielle " + tilstand.scenario.aar +
+          "-valget (tall eller vilkår er endret). Klikk «Tilbakestill scenarioet» for å gå tilbake.");
+      }
+    }
     ut.push(kort(helt ? "ok" : "ikke", "§§ 57 og 59", tilstand.scenario.navn,
       helt ? MANDATER + " mandater fordelt" : "Bare " + fordelt + " av " + MANDATER + " mandater fordelt", linjer));
+    if (window.Bevisspor) {
+      var sporId = !tilstand.endret && tilstand.scenario.id === "stortingsvalg-2025" ? "valg.lands.2025" :
+        !tilstand.endret && tilstand.scenario.id === "stortingsvalg-2021" ? "valg.lands.2021" :
+        "valg.lands.ok";
+      ut.push(window.Bevisspor.bygg(sporId));
+    }
     return ut;
   }
 
@@ -789,13 +845,14 @@
       ["Utjevningsmandat til", ""], ["Partiets stemmer i distriktet", "lands-tall"],
       ["Vektet restkvotient (§ 11-8)", "lands-tall"], ["Rekkefølge", "lands-tall"]
     ]);
+    var seter = aktivDistriktSeter();
     var kropp = el("tbody");
     rekkefølge.forEach(function (d) {
       var u = utjevning[d];
       var tr = el("tr", u ? null : "lands-ubesatt-rad");
       tr.appendChild(th(distrikter[d].navn, null, "row"));
-      tr.appendChild(td(String(DISTRIKTSETER[d]), "lands-tall"));
-      var dir = Array.isArray(r.distriktDirekte) ? r.distriktDirekte[d] : DISTRIKTSETER[d] - 1;
+      tr.appendChild(td(String(seter[d]), "lands-tall"));
+      var dir = Array.isArray(r.distriktDirekte) ? r.distriktDirekte[d] : seter[d] - 1;
       tr.appendChild(td(String(dir), "lands-tall"));
       if (u) {
         var celle = el("span", "lands-tildelt");
@@ -825,7 +882,7 @@
     var fot = el("tfoot"), fr = el("tr");
     fr.appendChild(th("Sum", null, "row"));
     fr.appendChild(td(String(MANDATER), "lands-tall"));
-    fr.appendChild(td(String(sum(r.distriktDirekte || DISTRIKTSETER.map(function (s) { return s - 1; }))), "lands-tall"));
+    fr.appendChild(td(String(sum(r.distriktDirekte || seter.map(function (s) { return s - 1; }))), "lands-tall"));
     fr.appendChild(td(plassert + " av " + D + " plassert"));
     fr.appendChild(td(null));
     fr.appendChild(td(null));

@@ -209,3 +209,43 @@ label { font:600 15px var(--sans) }
   .kofi:hover { background:#f4f0e9; color:#081728 }
 }
 @media print { .hode,.hode .overlinje,.ingress,.ingress a { background:white; color:black } .hode-merke[src$="merke-flertall-lys.svg"] { filter:invert(1) } }
+
+/* Sporbar bevisvisning (bevisspor.js) */
+.bevisspor {
+  margin-top:14px; border:1px solid var(--linje); border-left:3px solid #b69861;
+  border-radius:6px; background:#faf8f3; font:14px/1.5 var(--sans); overflow-wrap:anywhere;
+}
+.bevisspor-hode {
+  cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px;
+  padding:9px 13px; font-weight:600; color:var(--blekk);
+}
+.bevisspor-hode::-webkit-details-marker { display:none }
+.bevisspor-hode::after { content:"▾"; margin-left:auto; color:var(--dempet); font-size:13px }
+.bevisspor[open] > .bevisspor-hode::after { content:"▴" }
+.bevisspor-merke {
+  display:inline-block; padding:1px 8px; border-radius:999px;
+  background:#102945; color:#fffaf0; font:700 11px/1.6 var(--sans); letter-spacing:.08em; text-transform:uppercase;
+}
+.bevisspor-kode {
+  font:600 13px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;
+  padding:1px 6px; border-radius:4px; background:#ece7dc; color:var(--blekk);
+}
+.bevisspor-hint { color:var(--dempet); font-weight:400; font-size:13px }
+.bevisspor-kropp { padding:4px 14px 13px; border-top:1px solid var(--linje) }
+.bevisspor-tittel { margin:8px 0 4px; font-weight:700; color:var(--blekk) }
+.bevisspor-utsagn { margin:0 0 10px; color:var(--blekk) }
+.bevisspor-meta { margin:0 0 10px; display:grid; gap:4px }
+.bevisspor-meta > div { display:flex; flex-wrap:wrap; gap:2px 8px }
+.bevisspor-meta dt { font-weight:700; color:var(--dempet); min-width:86px }
+.bevisspor-meta dd { margin:0; flex:1 1 200px }
+.bevisspor-meta code { font:600 12.5px ui-monospace,SFMono-Regular,Consolas,monospace }
+.bevisspor-under { margin:8px 0 4px; font:700 12px/1.3 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--dempet) }
+.bevisspor-liste { margin:0 0 10px; padding-left:1.3em }
+.bevisspor-liste li { margin:3px 0 }
+.bevisspor-lenker { margin:6px 0 0; font-size:13px; color:var(--dempet) }
+.bevisspor-lenker a { font-weight:600 }
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) .bevisspor { background:#0d2034; border-color:#35485d }
+  :root:not([data-theme="light"]) .bevisspor-merke { background:#1c3a57; color:#f1d299 }
+  :root:not([data-theme="light"]) .bevisspor-kode { background:#183049; color:#f4f0e9 }
+}

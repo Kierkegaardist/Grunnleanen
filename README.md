@@ -87,8 +87,15 @@ Se [fordelingen ved tre, fire og fem mandater](FUNN.md#18-kan-en-liste-miste-et-
 I [Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) utvides dette til hele
 oppgjøret med 169 mandater i alle 19 valgdistrikter (150 direktemandater,
 omregning etter § 11-7 og plassering av de 19 utjevningsmandatene etter
-§ 11-8), og i [landsutforskeren](nettside/valg.html#panel-landsvalg) kan
-du prøve hele valget.
+§ 11-8), og i [Valgdata.lean](Grunnloven/Valgdata.lean) og
+[landsutforskeren](nettside/valg.html#panel-landsvalg) er modellen kontrollert
+mot Valgdirektoratets offisielle oppgjør for både stortingsvalget 2021 og
+stortingsvalget 2025 (0 avvik over alle 169 mandater i begge valg). Alle ti
+interaktive utforskersider har nå også sporbar bevisvisning
+([bevisspor.js](nettside/bevisspor.js)) fra hvert svar til Lean-teoremet og
+forutsetningene, og [RETTSKILDER.md](RETTSKILDER.md) samler den
+rettsvitenskapelige gjennomgangen av rettspraksis og litteratur for funn 137
+og 145.
 Se også [Stortinget](Grunnloven/Storting.lean), [domstolene](Grunnloven/Domstoler.lean),
 [rikets øvrige institusjoner](Grunnloven/Riket.lean) og den samlede
 [grunnlovskjernen og tilstandsmaskinen](Grunnloven/Kjerne.lean)
@@ -360,7 +367,10 @@ For tolkningsprofilene prøves alle 4 096 profiler over alle 14 situasjoner
 (57 344 vurderinger) mot Lean. For lovlaget og de seks historiske snittene
 (1814–2026) prøves 480 forslagstester, 264 grensesnittester, 300 historiske
 temaceller og alle 4 096 profiler over samtlige 6 snitt (24 576 vurderinger)
-mot Lean. Testen kontrollerer også inventaret hvis
+mot Lean. I tillegg kontrolleres Valgdirektoratets offisielle valgdata for
+2021 og 2025 ([valgdata_2021_2025.json](kilder/valgdata_2021_2025.json)) og
+samtlige sporbare bevisvisninger i [bevisspor.js](nettside/bevisspor.js) mot
+Lean-miljøet. Testen kontrollerer også inventaret hvis
 den lokale HTML-kopien finnes. Du trenger Node.js og Python 3.9 eller nyere.
 Prosjektet har ingen avhengigheter utenfor Lean. En ren klone uten
 Lovdata-kopien bygger og består kontrollen. Da hoppes bare kildekontrollen over.

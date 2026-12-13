@@ -18,9 +18,11 @@ Utgangspunktet er den registrerte grunnlovsteksten fra Lovdata, versjon
 **Hva et funn sier:** Under disse fakta og denne lesningen finnes ingen
 lovlig handling i modellen. Det sier ikke at gjeldende rett er
 selvmotsigende. Funnene bygger på ordlyden og forutsetningene i
-[TOLKNINGER.md](TOLKNINGER.md). For 137 og 145 er utvalgte lovbestemmelser og
-forarbeider drøftet i prosjektet. Praksis og
-juridisk litteratur er ikke systematisk gjennomgått.
+[TOLKNINGER.md](TOLKNINGER.md). For 137 og 145 er lover, forarbeider,
+rettspraksis (Høyesterett og EMD) og statsrettslig litteratur systematisk
+gjennomgått i [RETTSKILDER.md](RETTSKILDER.md), og valgoppgjøret er
+kontrollert mot Valgdirektoratets offisielle oppgjør for 2021 og 2025 i
+[Valgdata.lean](Grunnloven/Valgdata.lean).
 
 ## Resultat
 
