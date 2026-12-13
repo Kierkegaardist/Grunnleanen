@@ -2,7 +2,8 @@
 """Lager nettside/data.js for oversiktssiden (oversikt.html) fra grunnloven_inventar.json.
 
 Bare struktur og metadata tas med: kapitler, paragraf-ID-er, status, antall ledd og
-listepunkter og eventuelle opphevelsesmerknader. Ingen lovtekst.
+listepunkter, eventuelle opphevelsesmerknader og dekningen per ledd og punktum
+(status, kort beskrivelse og Lean-navn eller henvisning). Ingen lovtekst.
 
 Bruk:
     python -I lag_oversikt.py            # skriv nettside/data.js på nytt
@@ -13,9 +14,11 @@ Kun standardbiblioteket.
 import argparse
 import json
 import os
+import re
 import sys
 
 HER = os.path.dirname(os.path.abspath(__file__))
+ROT = os.path.dirname(HER)
 INVENTAR = os.path.join(HER, "grunnloven_inventar.json")
 UT = os.path.join(HER, "..", "nettside", "data.js")
 
@@ -134,6 +137,58 @@ MODELLER = {
     "121": ("Grunnlovsendring og frister. Kan et vedtak senke flertallskravet for neste sak?", "selvendring.html", "Selvendring", "tillatt", "åpenStart"),
 }
 STATUSKODE = {"gjeldende": "g", "opphevet": "o", "tom": "t"}
+PUNKTUMKODE = {"modellert": "m", "lov": "l", "standard": "s"}
+PUNKTUMTALL = ("punktum_totalt", "punktum_modellert", "punktum_lov", "punktum_standard")
+
+
+def lean_fil(modul):
+    return "../Grunnloven/%s.lean" % modul
+
+
+def henvisning_rel(henvisning):
+    return "../" + henvisning
+
+
+def punktumrad(pkt):
+    """Kompakt punktum: [nr, bokstav, kode, beskrivelse, ...].
+
+    m: [Lean-fil, definisjon, teorem]
+    l: [lovgrunnlag, henvisning] og eventuelt [Lean-fil, definisjon, teorem]
+    s: [premiss, Lean-fil, henvisning]
+    """
+    kode = PUNKTUMKODE[pkt["status"]]
+    rad = [pkt["nr"], pkt.get("bokstav", ""), kode, pkt["beskrivelse"]]
+    if kode == "m":
+        rad += [lean_fil(pkt["modul"]), pkt["definisjon"], pkt["teorem"]]
+    elif kode == "l":
+        rad += [pkt["lov_grunnlag"], henvisning_rel(pkt["henvisning"])]
+        if pkt.get("definisjon") or pkt.get("teorem"):
+            rad += [lean_fil(pkt["modul"]) if pkt.get("modul") else "", pkt.get("definisjon", ""), pkt.get("teorem", "")]
+    else:
+        rad += [pkt["premiss"], lean_fil(pkt["modul"]), henvisning_rel(pkt["henvisning"])]
+    return rad
+
+
+def overskriftsankre(sti):
+    """Ankrene GitHub lager for overskriftene i en Markdown-fil."""
+    ankre, sett, i_kode = set(), {}, False
+    with open(sti, encoding="utf-8") as f:
+        for linje in f:
+            if linje.lstrip().startswith("```"):
+                i_kode = not i_kode
+                continue
+            m = None if i_kode else re.match(r"#{1,6}\s+(.*?)\s*#*\s*$", linje)
+            if not m:
+                continue
+            anker = re.sub(r"[^\w\- ]", "", m.group(1).strip().lower()).replace(" ", "-")
+            n = sett.get(anker, 0)
+            sett[anker] = n + 1
+            ankre.add(anker if n == 0 else "%s-%d" % (anker, n))
+    return ankre
+
+
+TOLKNINGER = os.path.join(ROT, "TOLKNINGER.md")
+ANKRE = overskriftsankre(TOLKNINGER) if os.path.isfile(TOLKNINGER) else set()
 
 
 def lag_data(inv):
@@ -146,12 +201,15 @@ def lag_data(inv):
         },
         "sammendrag": {n: inv["sammendrag"][n] for n in (
             "kapitler", "paragrafer", "gjeldende_paragrafer", "opphevede_paragrafer",
-            "tomme_paragrafer", "ledd_totalt", "listepunkter_totalt")},
+            "tomme_paragrafer", "ledd_totalt", "listepunkter_totalt") + PUNKTUMTALL},
         "kapitler": [[kap["bokstav"], kap["tittel"], kap["id"]] for kap in inv["kapitler"]],
         # [id, kapittel, status, ledd, listepunkter, anker-suffiks, merknad, flyttet til]
         "paragrafer": [],
         "modeller": {pid: [tekst, side, f"../Grunnloven/{modul}.lean", regel, bevis]
                      for pid, (tekst, side, modul, regel, bevis) in MODELLER.items()},
+        # pid -> ledd -> punktum, se punktumrad.
+        "punktum": {p["id"]: [[punktumrad(pkt) for pkt in ledd["punktum"]] for ledd in p["ledd_liste"]]
+                    for p in inv["paragrafer"] if p["status"] == "gjeldende"},
     }
     for p in inv["paragrafer"]:
         rad = [p["id"], p["kapittel"], STATUSKODE[p["status"]], p["ledd"], p["listepunkter"],
@@ -185,6 +243,48 @@ def kontroller(inv, data):
         feil.append("mangler delmodell for gjeldende § %s" % pid)
     for pid in sorted(MODELLER.keys() - gjeldende):
         feil.append("modellert § %s er ikke gjeldende" % pid)
+
+    # Ledd og punktum.
+    pd = data["punktum"]
+    if set(pd) != gjeldende:
+        feil.append("punktumdekningen dekker ikke nøyaktig de gjeldende paragrafene")
+    leddtall = {r[0]: r[3] for r in ps}
+    telling = {k: 0 for k in PUNKTUMKODE.values()}
+    for pid, ledd in pd.items():
+        if len(ledd) != leddtall.get(pid):
+            feil.append("§ %s: %d ledd i punktumdekningen, forventet %s" % (pid, len(ledd), leddtall.get(pid)))
+        for lnr, punktum in enumerate(ledd, 1):
+            if not punktum:
+                feil.append("§ %s %d. ledd har ingen punktum" % (pid, lnr))
+            for rad in punktum:
+                telling[rad[2]] += 1
+                hvor = "%s:%d:%d" % (pid, lnr, rad[0])
+                if not rad[3].strip():
+                    feil.append("%s: tom beskrivelse" % hvor)
+                lenker = {"m": rad[4:5], "l": rad[5:7], "s": rad[5:7]}[rad[2]]
+                navn = {"m": rad[5:7], "l": rad[7:9], "s": rad[4:5]}[rad[2]]
+                if rad[2] == "l" and not rad[4].strip():
+                    feil.append("%s: mangler lovgrunnlag" % hvor)
+                for lenke in lenker:
+                    if not lenke:
+                        continue
+                    fil, _, anker = lenke.partition("#")
+                    if not fil.startswith("../") or not os.path.isfile(os.path.join(ROT, fil[3:])):
+                        feil.append("%s: lenkemålet %s finnes ikke" % (hvor, fil))
+                    if fil == "../TOLKNINGER.md":
+                        if not anker.strip():
+                            feil.append("%s: henvisningen til TOLKNINGER.md mangler anker" % hvor)
+                        elif anker not in ANKRE:
+                            feil.append("%s: TOLKNINGER.md har ingen overskrift med ankeret #%s" % (hvor, anker))
+                for n in navn:
+                    if n and not n.startswith("Grunnloven."):
+                        feil.append("%s: Lean-navnet %s ligger utenfor Grunnloven" % (hvor, n))
+    antall = sum(telling.values())
+    for felt, verdi in zip(PUNKTUMTALL, (antall, telling["m"], telling["l"], telling["s"])):
+        if s.get(felt) != verdi:
+            feil.append("%s er %s i inventaret, men data.js har %d" % (felt, s.get(felt), verdi))
+        if data["sammendrag"].get(felt) != verdi:
+            feil.append("%s i data.js avviker fra punktumlisten" % felt)
     return feil
 
 
@@ -199,9 +299,16 @@ def som_js(data):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--sjekk", action="store_true", help="sammenlign med lagret data.js uten å skrive")
+    ap.add_argument("--inventar", default=INVENTAR, help="inventaret som leses (standard: %(default)s)")
+    ap.add_argument("--ut", default=UT, help="data.js som skrives eller sjekkes (standard: %(default)s)")
     a = ap.parse_args()
-    with open(INVENTAR, encoding="utf-8") as f:
+    for strom in (sys.stdout, sys.stderr):
+        strom.reconfigure(encoding="utf-8")
+    with open(a.inventar, encoding="utf-8") as f:
         inv = json.load(f)
+    if inv.get("skjemaversjon", 1) < 2 or "punktum_totalt" not in inv["sammendrag"]:
+        print("Inventaret mangler ledd- og punktumdekning (skjemaversjon 2). Kjør lag_grunnlovsinventar.py først.", file=sys.stderr)
+        return 1
     data = lag_data(inv)
     feil = kontroller(inv, data)
     for side in sorted({mål for rad in data["modeller"].values() for mål in rad[1:3] if mål}):
@@ -213,7 +320,7 @@ def main():
     tekst = som_js(data)
     if a.sjekk:
         try:
-            with open(UT, encoding="utf-8") as f:
+            with open(a.ut, encoding="utf-8") as f:
                 lagret = f.read()
         except FileNotFoundError:
             print("data.js finnes ikke.", file=sys.stderr)
@@ -221,11 +328,12 @@ def main():
         if lagret != tekst:
             print("data.js er utdatert. Kjør lag_oversikt.py på nytt.", file=sys.stderr)
             return 1
-        print("data.js stemmer med inventaret (%d paragrafer)." % len(data["paragrafer"]))
+        print("data.js stemmer med inventaret (%d paragrafer, %d punktum)." % (len(data["paragrafer"]), data["sammendrag"]["punktum_totalt"]))
         return 0
-    with open(UT, "w", encoding="utf-8", newline="\n") as f:
+    with open(a.ut, "w", encoding="utf-8", newline="\n") as f:
         f.write(tekst)
-    print("Skrev %s (%d paragrafer, %d byte)." % (os.path.normpath(UT), len(data["paragrafer"]), len(tekst.encode("utf-8"))))
+    print("Skrev %s (%d paragrafer, %d punktum, %d byte)." % (os.path.normpath(a.ut), len(data["paragrafer"]),
+          data["sammendrag"]["punktum_totalt"], len(tekst.encode("utf-8"))))
     return 0
 
 

@@ -1,8 +1,9 @@
-const { execFileSync } = require("node:child_process");
+const { execFileSync, spawnSync } = require("node:child_process");
 const { deepStrictEqual, strictEqual } = require("node:assert");
 const { beregn, ANTALL_REPRESENTANTER } = require("../nettside/beregning.js");
-const { readdirSync, existsSync, readFileSync } = require("node:fs");
+const { readdirSync, existsSync, readFileSync, writeFileSync, unlinkSync } = require("node:fs");
 const { join, delimiter } = require("node:path");
+const { tmpdir } = require("node:os");
 const elan = join(process.env.ELAN_HOME || join(require("node:os").homedir(), ".elan"), "bin");
 if (existsSync(elan)) process.env.PATH += delimiter + elan;
 
@@ -32,10 +33,49 @@ execFileSync("lake", ["env", "lean", "tester/Kjerne.lean"], { stdio: "inherit" }
 const data = {};
 require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
 const deklarasjoner = new Map();
+let punktumLinje = null;
 for (const rad of kjør("env", "lean", "tester/Dekning.lean").trim().split(/\r?\n/)) {
+  if (rad.startsWith("punktumdekning\t")) {
+    punktumLinje = rad.split("\t").slice(1).map(Number);
+    continue;
+  }
   const [modul, navn, type, brukt = ""] = rad.split("\t");
   deklarasjoner.set(modul + "/" + navn, { type, brukt: brukt.split(",") });
 }
+strictEqual(Array.isArray(punktumLinje) && punktumLinje.length === 4, true, "Dekning.lean skrev ikke punktumdekning");
+const inventar = JSON.parse(readFileSync("kilder/grunnloven_inventar.json", "utf8"));
+strictEqual(inventar.skjemaversjon, 2, "Inventaret må ha skjemaversjon 2");
+const [pktTot, pktM, pktL, pktS] = punktumLinje;
+strictEqual(pktTot, inventar.sammendrag.punktum_totalt);
+strictEqual(pktM, inventar.sammendrag.punktum_modellert);
+strictEqual(pktL, inventar.sammendrag.punktum_lov);
+strictEqual(pktS, inventar.sammendrag.punktum_standard);
+strictEqual(pktM + pktL + pktS, pktTot);
+strictEqual(data.GRUNNLOV_DATA.sammendrag.punktum_totalt, pktTot);
+strictEqual(data.GRUNNLOV_DATA.sammendrag.punktum_modellert, pktM);
+strictEqual(data.GRUNNLOV_DATA.sammendrag.punktum_lov, pktL);
+strictEqual(data.GRUNNLOV_DATA.sammendrag.punktum_standard, pktS);
+
+// Negative tester for Dekning.lean: må feile ved manglende status og ved ukjent Lean-navn.
+for (const [navn, endre] of [
+  ["mangler-status", inv => { delete inv.paragrafer.find(p => p.id === "1").ledd_liste[0].punktum[0].status; }],
+  ["ukjent-lean", inv => { inv.paragrafer.find(p => p.id === "1").ledd_liste[0].punktum[0].teorem = "Grunnloven.Riket.finnesIkke"; }],
+]) {
+  const kopi = structuredClone(inventar);
+  endre(kopi);
+  const midl = join(tmpdir(), `grunnleanen-dekning-${navn}-${process.pid}.json`);
+  writeFileSync(midl, JSON.stringify(kopi), "utf8");
+  try {
+    const res = spawnSync("lake", ["env", "lean", "tester/Dekning.lean"], {
+      env: { ...process.env, GRUNNLEANEN_INVENTAR: midl },
+      encoding: "utf8",
+    });
+    strictEqual(res.status !== 0, true, `Dekning.lean skulle feilet for ${navn}`);
+  } finally {
+    unlinkSync(midl);
+  }
+}
+
 let bevisAntall = 0;
 for (const [id, [, , fil, regel, bevis]] of Object.entries(data.GRUNNLOV_DATA.modeller)) {
   const modul = "Grunnloven." + fil.split("/").pop().replace(/\.lean$/, "");
@@ -55,6 +95,7 @@ for (const [id, [, , fil, regel, bevis]] of Object.entries(data.GRUNNLOV_DATA.mo
   }
 }
 console.log(`Lean-referanser kontrollert for ${Object.keys(data.GRUNNLOV_DATA.modeller).length} paragrafer, ${bevisAntall} med valgt bevis.`);
+console.log(`Ledd- og punktumdekning kontrollert: ${pktTot} punktum (${pktM} modellert, ${pktL} delegert til lov, ${pktS} åpen standard), inkl. 2 negative porttester.`);
 
 const rader = kjør("env", "lean", "--run", "tester/Stemmer.lean").trim().split(/\r?\n/);
 strictEqual(ANTALL_REPRESENTANTER, 169);

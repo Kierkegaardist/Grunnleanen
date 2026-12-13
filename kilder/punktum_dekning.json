@@ -1,0 +1,2274 @@
+{
+ "1:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Riket skal være fritt, selvstendig, udelelig og uavhendelig.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.riketsKjennetegn",
+  "teorem": "Grunnloven.PunktumAB.manglendeRikskjennetegn"
+ },
+ "1:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Regjeringsformen er et innskrenket og arvelig monarki.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.regjeringsformkrav",
+  "teorem": "Grunnloven.PunktumAB.manglendeRegjeringsform"
+ },
+ "2:1:1": {
+  "status": "standard",
+  "beskrivelse": "Grunnlovens verdigrunnlag er en åpen rettslig standard som tas inn som ekstern vurdering.",
+  "modul": "PunktumAB",
+  "premiss": "Grunnloven.PunktumAB.GrunnlovensVerdigrunnlag",
+  "henvisning": "TOLKNINGER.md#rikets-kjennetegn-og-grunnlovens-formål"
+ },
+ "2:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Grunnloven har tre uttrykkelige sikringsformål: demokrati, rettsstat og menneskerettigheter.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.formålOppfylt",
+  "teorem": "Grunnloven.Riket.sisteFormålAvgjør"
+ },
+ "3:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Den utøvende makt ligger hos kongen, eller hos dronningen ved gyldig erverv etter §§ 6, 7 eller 48.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.utøvendeMaktInnehaver",
+  "teorem": "Grunnloven.PunktumAB.dronningKreverGrunnlag"
+ },
+ "3:1:2": {
+  "status": "modellert",
+  "beskrivelse": "En regjerende dronning har samme rettigheter og plikter som kongen uansett ervervsgrunnlag.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.likStilling",
+  "teorem": "Grunnloven.Riket.sammeUtelatelse"
+ },
+ "4:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Monarken har kontinuerlig plikt til å bekjenne seg til den evangelisk-lutherske religion.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.bekjennelsesplikt",
+  "teorem": "Grunnloven.Riket.ettAvvikNok"
+ },
+ "5:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Monarkens person har konstitusjonelt vern mot å lastes eller anklages.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.personligVern",
+  "teorem": "Grunnloven.Riket.vernAleneIkkeNok"
+ },
+ "5:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Det konstitusjonelle ansvaret hviler på kongens råd som motstykke til personvernet.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.ansvarsdeling",
+  "teorem": "Grunnloven.Riket.vernAleneIkkeNok"
+ },
+ "6:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Tronarvefølgen er lineal med krav om ekteskapelig fødsel og forrang for nærmere linje og eldre gren.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.gren",
+  "teorem": "Grunnloven.Arv.eldreGrenFørYngre"
+ },
+ "6:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Ufødte barn regnes med blant arveberettigede og får sin plass ved fødselen.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.plassVedFødsel",
+  "teorem": "Grunnloven.Arv.rettFørPlass"
+ },
+ "6:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Arveretten er avgrenset til siste monarks etterkommere, søsken og søskens etterkommere.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.innenforSlektskrets",
+  "teorem": "Grunnloven.PunktumAB.utenforSlektskretsIngenArv"
+ },
+ "6:4:1": {
+  "status": "modellert",
+  "beskrivelse": "Fødsel av en arveberettiget skal meldes til neste storting og føres i protokollen.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.fødselsmeldingOppfylt",
+  "teorem": "Grunnloven.PunktumAB.protokollføringKreves"
+ },
+ "6:5:1": {
+  "status": "modellert",
+  "beskrivelse": "For personer født før 1971 gjelder eldre mannslinjeregler fra 1905.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.Arv.historisk",
+  "teorem": "Grunnloven.PunktumAB.før1971KreverMannslinje"
+ },
+ "6:5:2": {
+  "status": "modellert",
+  "beskrivelse": "For personer født før 1990 har menn forrang foran kvinner; senere fødte er likestilt.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.søsken",
+  "teorem": "Grunnloven.Arv.likestilt"
+ },
+ "7:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Uten arveberettigede kan kongen foreslå etterfølger, og Stortinget velger ved avslag.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.kanForeslå",
+  "teorem": "Grunnloven.Arv.ufødtHindrerForslag"
+ },
+ "8:1:1": {
+  "status": "lov",
+  "beskrivelse": "Kongens myndighetsalder overlates til nærmere fastsettelse i vanlig lov.",
+  "lov_grunnlag": "Lov om kongens myndighetsalder",
+  "henvisning": "TOLKNINGER.md#arv-og-regentskap"
+ },
+ "8:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Når myndighetsalderen er nådd, skal kongen erklære seg myndig offentlig.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.måErklære",
+  "teorem": "Grunnloven.Arv.erklæringsplikt"
+ },
+ "9:1:1": {
+  "status": "modellert",
+  "beskrivelse": "En myndig konge som tiltrer mens Stortinget er samlet, avlegger kongeeden for Stortinget.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.kongeedVedSamletStorting",
+  "teorem": "Grunnloven.PunktumAB.edForSamletStorting"
+ },
+ "9:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Uten samlet storting leveres eden skriftlig i statsrådet før høytidelig gjentakelse ved første storting.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.kongeed",
+  "teorem": "Grunnloven.Arv.måGjentaEden"
+ },
+ "11:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen skal bo i riket og trenger stortingssamtykke for utenlandsopphold over seks måneder.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.utenlandsgrense",
+  "teorem": "Grunnloven.Riket.samtykkerErUavhengige"
+ },
+ "11:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Mottak av annen krone eller regjering krever to tredjedels flertall i Stortinget.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.annenKrone",
+  "teorem": "Grunnloven.Riket.samtykkerErUavhengige"
+ },
+ "12:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen utpeker statsrådet blant stemmeberettigede norske statsborgere.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.valgbareRådsmedlemmer",
+  "teorem": "Grunnloven.PunktumAB.kreverNorskOgStemmerett"
+ },
+ "12:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Statsrådet skal ha én statsminister og minst syv øvrige ordinære medlemmer.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.størrelse",
+  "teorem": "Grunnloven.Statsråd.tilkalteTellerIkke"
+ },
+ "12:2:1": {
+  "status": "standard",
+  "beskrivelse": "Tjenlig arbeidsfordeling blant statsrådene beror på en skjønnsmessig hensiktsmessighetsvurdering.",
+  "modul": "PunktumAB",
+  "premiss": "Grunnloven.PunktumAB.TjenligForretningsfordeling",
+  "henvisning": "TOLKNINGER.md#statsrådet-og-utøvende-myndighet"
+ },
+ "12:2:2": {
+  "status": "modellert",
+  "beskrivelse": "Ved overordentlige anledninger kan andre norske borgere tilkalles, men ikke stortingsrepresentanter.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.sammensetning",
+  "teorem": "Grunnloven.Statsråd.stortingsmedlemUtelukket"
+ },
+ "12:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Ektefeller, foreldre og barn eller søsken kan ikke samtidig sitte i statsrådet.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.utenNærFamilieIRådet",
+  "teorem": "Grunnloven.PunktumAB.familieparUtelukket"
+ },
+ "13:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen kan overdra riksstyret til statsrådet under reiser innenlands.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.kanOverdraStyrePåReise",
+  "teorem": "Grunnloven.PunktumAB.overdragelseKreverInnenlandsreise"
+ },
+ "13:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Statsrådet utøver det overdratte styret i kongens navn og på hans vegne.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.regjeringIKongensNavn",
+  "teorem": "Grunnloven.PunktumAB.beggeRepresentasjonskrav"
+ },
+ "13:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Rådet må følge Grunnloven samt kongens instrukser som samsvarer med den.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.instruksEtterlevelse",
+  "teorem": "Grunnloven.PunktumAB.grunnlovsstridigInstruksBinderIkke"
+ },
+ "13:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Saker avgjøres ved avstemning med dobbeltstemme for statsministeren eller første møtende ved likhet.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.vedtatt",
+  "teorem": "Grunnloven.Fullmakter.dobbeltstemme"
+ },
+ "13:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Statsrådet har plikt til å gi innberetning til kongen om avgjorte saker.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.innberetningsplikt",
+  "teorem": "Grunnloven.Fullmakter.pliktVedStemmelikhet"
+ },
+ "14:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen kan utnevne statssekretærer til bistand for statsråder utenfor statsrådet.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.utnevnelseAvStatssekretær",
+  "teorem": "Grunnloven.PunktumAB.statssekretærBistårUtenforRådet"
+ },
+ "14:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Statssekretæren handler på vegne av sitt eget statsrådsmedlem innenfor gitt fullmakt.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.innenFullmakt",
+  "teorem": "Grunnloven.Fullmakter.bareEgetMedlem"
+ },
+ "15:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Etter mistillitsvedtak plikter den rammede statsråden eller hele rådet å søke avskjed.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.måSøke",
+  "teorem": "Grunnloven.Statsråd.plikterVedMistillit"
+ },
+ "15:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen plikter å innvilge en avskjedssøknad levert etter mistillitsvedtak.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.måInnvilge",
+  "teorem": "Grunnloven.Statsråd.ingenAutomatiskSøknad"
+ },
+ "15:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Etter mistillit kan bare forretninger nødvendige for forsvarlig embetsførsel utføres frem til fratreden.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.driftTillatt",
+  "teorem": "Grunnloven.Statsråd.plikterVedMistillit"
+ },
+ "16:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Enhver innbygger har vern om fri religionsutøvelse.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.friReligionsutøvelse",
+  "teorem": "Grunnloven.PunktumAB.religionsinngrepKreverGrunnlag"
+ },
+ "16:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Den norske kirke består som evangelisk-luthersk folkekirke med statlig støtte.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.folkekirkeStøtte",
+  "teorem": "Grunnloven.PunktumAB.folkekirkeKreverStøtte"
+ },
+ "16:1:3": {
+  "status": "lov",
+  "beskrivelse": "Nærmere regler om ordningen av Den norske kirke fastsettes ved lov.",
+  "lov_grunnlag": "Trossamfunnsloven",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+ },
+ "16:1:4": {
+  "status": "modellert",
+  "beskrivelse": "Alle tros- og livssynssamfunn skal motta offentlig støtte på like vilkår.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.støttePåLikLinje",
+  "teorem": "Grunnloven.Fullmakter.utenStøtte"
+ },
+ "17:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen kan gi og oppheve anordninger på angitte saksområder uten strid mot Grunnloven eller lov.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.kanGi",
+  "teorem": "Grunnloven.Fullmakter.vilkårForAnordning"
+ },
+ "17:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Provisoriske anordninger gjelder midlertidig frem til neste storting.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.anordning",
+  "teorem": "Grunnloven.Fullmakter.utløpt"
+ },
+ "18:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen sørger ordinært for innkreving av skatter og avgifter pålagt av Stortinget.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.innkrevingsplikt",
+  "teorem": "Grunnloven.Fullmakter.pliktOppfylt"
+ },
+ "19:1:1": {
+  "status": "standard",
+  "beskrivelse": "Hva som tjener samfunnet best ved forvaltning av statens eiendommer, tas inn som ekstern nyttevurdering.",
+  "modul": "PunktumAB",
+  "premiss": "Grunnloven.PunktumAB.SamfunnsnytteVurdering",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+ },
+ "20:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Benådning kan gis av kongen i statsrådet først etter at dom er avsagt.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.benådningEtterDom",
+  "teorem": "Grunnloven.PunktumAB.benådningKreverDomOgRåd"
+ },
+ "20:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Domfelte bestemmer selv om vedkommende vil motta benådning eller sone idømt straff.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.domfeltesValgrett",
+  "teorem": "Grunnloven.PunktumAB.utenSamtykkeIngenNåde"
+ },
+ "20:2:1": {
+  "status": "modellert",
+  "beskrivelse": "I riksrettssaker krever benådning utover fritak fra dødsstraff samtykke fra Stortinget.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.benådning",
+  "teorem": "Grunnloven.Fullmakter.riksrettKreverSamtykke"
+ },
+ "21:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Sivile og militære embetsmenn utnevnes av kongen etter forutgående høring i statsrådet.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.utnevnelse",
+  "teorem": "Grunnloven.Fullmakter.kreverRettHøring"
+ },
+ "21:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Embetsmenn har lydighets- og troskapsplikt overfor både konstitusjonen og kongen.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.lydighetsbrudd",
+  "teorem": "Grunnloven.Fullmakter.lydighetsvalg"
+ },
+ "21:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Kongelige prinser har forbud mot å inneha sivile embeter.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.forbudMotÅBekle",
+  "teorem": "Grunnloven.Fullmakter.utnevntMenSperret"
+ },
+ "22:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Regjeringsmedlemmer og statssekretærer kan avskjediges uten dom etter statsrådets betenkning.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.avskjedNå",
+  "teorem": "Grunnloven.Fullmakter.søknadOgHøring"
+ },
+ "22:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Angitte høyere sivile og militære embetsmenn omfattes av samme avskjedsadgang etter høring.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.avskjedSærgruppe",
+  "teorem": "Grunnloven.PunktumAB.særgruppeKreverHøring"
+ },
+ "22:1:3": {
+  "status": "standard",
+  "beskrivelse": "Om pensjon bør tilstås etter avskjed i særgruppen, avgjøres skjønnsmessig av neste storting.",
+  "modul": "PunktumAB",
+  "premiss": "Grunnloven.PunktumAB.PensjonsvurderingAvskjed",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+ },
+ "22:1:4": {
+  "status": "modellert",
+  "beskrivelse": "Frem til Stortingets avgjørelse har den avskjedigede krav på to tredjedeler av tidligere lønn.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.mellomtidGasje",
+  "teorem": "Grunnloven.PunktumAB.mellomtidGasjeGrense"
+ },
+ "22:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Øvrige embetsmenn kan bare suspenderes av kongen og må straks tiltales for domstol.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.suspensjonKrav22",
+  "teorem": "Grunnloven.PunktumAB.suspensjonKreverStraksTiltale"
+ },
+ "22:2:2": {
+  "status": "modellert",
+  "beskrivelse": "Ordinære embetsmenn kan verken avsettes uten dom eller forflyttes mot egen vilje.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.stillingsvern22",
+  "teorem": "Grunnloven.PunktumAB.forflytningMotViljeForbudt"
+ },
+ "22:3:1": {
+  "status": "lov",
+  "beskrivelse": "Aldersgrensen som åpner for avskjed av embetsmenn uten dom, fastsettes ved lov.",
+  "lov_grunnlag": "Aldersgrenseloven",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.avskjedUtenDom",
+  "teorem": "Grunnloven.Fullmakter.vernFørAldersgrensen"
+ },
+ "22:3:2": {
+  "status": "lov",
+  "beskrivelse": "Adgangen til åremålsutnevnelse for andre embetsmenn enn dommere fastsettes ved lov.",
+  "lov_grunnlag": "Statsansatteloven",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.Fullmakter.åremål",
+  "teorem": "Grunnloven.PunktumAB.dommerIkkeÅremål"
+ },
+ "23:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen kan tildele ordener for utmerkede fortjenester med plikt til offentlig kunngjøring.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.orden",
+  "teorem": "Grunnloven.Fullmakter.tildelingUtenKunngjøring"
+ },
+ "23:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Rang og titler uten tilknytning til et embete kan ikke deles ut.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.rangEllerTittelForbudt",
+  "teorem": "Grunnloven.Fullmakter.beholdeUtenTildeling"
+ },
+ "23:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Ordener gir verken fritak fra felles borgerplikter eller fortrinn til embeter.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.ulovligOrdensfordel",
+  "teorem": "Grunnloven.Fullmakter.utnevntUtenFordeler"
+ },
+ "23:1:4": {
+  "status": "modellert",
+  "beskrivelse": "Embetsmenn som får avskjed i nåde, beholder embetets tittel og rang.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.beholderRangOgTittel",
+  "teorem": "Grunnloven.Fullmakter.nårUlikTittelrett"
+ },
+ "23:1:5": {
+  "status": "modellert",
+  "beskrivelse": "Retten til å beholde tittel og rang gjelder ikke statsråder eller statssekretærer.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.beholderRangOgTittel",
+  "teorem": "Grunnloven.Fullmakter.pliktUtenTittelrett"
+ },
+ "23:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Nye personlige eller blandede arvelige privilegier kan ikke tilstås.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.arveprivilegiumForbud",
+  "teorem": "Grunnloven.PunktumAB.nyttArveprivilegiumForbudt"
+ },
+ "24:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongens myndighet til tilsetting og avskjed etter eget omdømme omfatter hoffstat og hoffbetjenter.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.hoffmyndighet",
+  "teorem": "Grunnloven.Fullmakter.grenseForHoffmyndighet"
+ },
+ "25:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Den øverste befalingsmyndigheten over rikets forsvarsmakt ligger hos kongen.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.øverstkommanderende",
+  "teorem": "Grunnloven.PunktumAB.befalingTilkommerKongen"
+ },
+ "25:1:2": {
+  "status": "standard",
+  "beskrivelse": "Vurderingen av om maktbruk og mobilisering skjer til forsvar av landet, tas inn som ekstern premiss.",
+  "modul": "PunktumAB",
+  "premiss": "Grunnloven.PunktumAB.ForsvarskrigVurdering",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+ },
+ "25:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Forsvarsmakten kan ikke overlates til fremmede makter, men begrenset alliert kommando tillates i felles operasjoner.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.kommandotildelingTillatt",
+  "teorem": "Grunnloven.PunktumAB.utenAlliertOperasjonIngenKommando"
+ },
+ "25:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Endring i forsvarsmaktens størrelse krever Stortingets samtykke.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.kreverSamtykke25",
+  "teorem": "Grunnloven.Fullmakter.alliertAdgang"
+ },
+ "25:4:1": {
+  "status": "standard",
+  "beskrivelse": "Om utsending av styrker gir vesentlig svekkelse av forsvaret, er en åpen sikkerhetsvurdering.",
+  "modul": "PunktumAB",
+  "premiss": "Grunnloven.PunktumAB.VesentligSvekkelseAvForsvaret",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+ },
+ "25:5:1": {
+  "status": "modellert",
+  "beskrivelse": "Adgang for fremmede styrker utenom allierte krever Stortingets samtykke.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.fremmedAdgangKreverSamtykke",
+  "teorem": "Grunnloven.PunktumAB.ikkeAlliertKreverSamtykke"
+ },
+ "25:6:1": {
+  "status": "lov",
+  "beskrivelse": "Bruk av militær makt mot innbyggerne krever særskilt hjemmel fastsatt ved lov.",
+  "lov_grunnlag": "Forsvarsloven og politiloven",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.Fullmakter.manglerLovgrunnlag25",
+  "teorem": "Grunnloven.PunktumAB.militærMaktKreverLov"
+ },
+ "26:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen har myndighet til å inngå og oppheve traktater samt sende og motta diplomater.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.traktatKompetanse",
+  "teorem": "Grunnloven.PunktumAB.avtaleOgDiplomatiTilkommerKongen"
+ },
+ "26:2:1": {
+  "status": "standard",
+  "beskrivelse": "Om en folkerettslig avtale gjelder en sak av særlig stor viktighet, er en åpen standard som utløser samtykkekrav.",
+  "modul": "PunktumAB",
+  "premiss": "Grunnloven.PunktumAB.SærligStorViktighet",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+ },
+ "27:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Alle statsrådsmedlemmer har personlig møteplikt med mindre de har lovlig forfall.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.møtepliktOppfylt",
+  "teorem": "Grunnloven.Statsråd.enesteRådsvalg"
+ },
+ "27:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Statsrådet er bare beslutningsdyktig når mer enn halvparten av medlemmene møter.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.beslutningsdyktig",
+  "teorem": "Grunnloven.Statsråd.akkuratHalvparten"
+ },
+ "28:1:1": {
+  "status": "standard",
+  "beskrivelse": "Avgrensningen av hvilke øvrige saker som er av viktighet for foredrag i statsrådet, er en åpen standard.",
+  "modul": "PunktumAB",
+  "premiss": "Grunnloven.PunktumAB.SakAvViktighet",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+ },
+ "28:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Egentlige militære kommandosaker kan unntas fra statsrådsbehandling etter kongens beslutning.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.foredrag",
+  "teorem": "Grunnloven.Fullmakter.unntakFraForedrag"
+ },
+ "29:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Ved fagstatsrådens lovlige forfall konstituerer kongen en annen statsråd til å foredra sakene.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.foredrag",
+  "teorem": "Grunnloven.Fullmakter.viktigSivilSak"
+ },
+ "29:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Når lovlig forfall hindrer beslutningsdyktighet, må nødvendig antall midlertidige medlemmer konstitueres.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.mangler",
+  "teorem": "Grunnloven.Statsråd.minsteTillegg"
+ },
+ "30:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Alle saker som behandles i statsrådet, skal innføres i protokoll.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.protokollføringsplikt",
+  "teorem": "Grunnloven.PunktumAB.alleSakerProtokollføres"
+ },
+ "30:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Diplomatiske saker som besluttes hemmeligholdt, føres i en særskilt protokoll.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.protokoll",
+  "teorem": "Grunnloven.Fullmakter.egenProtokoll"
+ },
+ "30:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Hemmeligholdte militære kommandosaker føres på samme måte i egen protokoll.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.protestISakensProtokoll",
+  "teorem": "Grunnloven.Fullmakter.protestIEgenProtokoll"
+ },
+ "30:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Alle med sete i statsrådet plikter å uttale sin mening, og kongen plikter å lytte.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.rådVedForedrag",
+  "teorem": "Grunnloven.Fullmakter.avvikendeRåd"
+ },
+ "30:2:2": {
+  "status": "standard",
+  "beskrivelse": "Kongens endelige beslutning etter eget omdømme hviler på et åpent politisk skjønn.",
+  "modul": "PunktumAB",
+  "premiss": "Grunnloven.PunktumAB.KongensEgetOmdømme",
+  "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
+ },
+ "30:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Ved opplevd grunnlovs- eller lovstrid plikter statsrådsmedlemmet å protestere kraftig og føre meningen til protokoll.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Fullmakter.protestpliktOppfylt",
+  "teorem": "Grunnloven.Fullmakter.muntligAleneUtilstrekkelig"
+ },
+ "30:3:2": {
+  "status": "modellert",
+  "beskrivelse": "Uteblitt protest likestilles med samtykke og kan utløse ansvar for Riksretten.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.ansvarVedUteblittProtest",
+  "teorem": "Grunnloven.PunktumAB.utenProtestAnsesEnig"
+ },
+ "31:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongens utferdigede beslutninger er bare gyldige når de kontrasigneres.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.gyldig",
+  "teorem": "Grunnloven.Statsråd.ugyldigUtenSignatur"
+ },
+ "31:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Kontrasignatur gis av foredragende i kommandosaker, ellers av statsministeren eller første møtende statsråd.",
+  "modul": "Statsraad",
+  "definisjon": "Grunnloven.Statsråd.kontrasignert",
+  "teorem": "Grunnloven.Statsråd.entydigRolle"
+ },
+ "32:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Ved kongens fravær utferdiges regjeringsbeslutninger i monarkens navn med statsrådets underskrift.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.utferdiget",
+  "teorem": "Grunnloven.Riket.beggeFormkrav"
+ },
+ "34:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen har myndighet til å fastsette titler for arveberettigede til kronen.",
+  "modul": "Fullmakter",
+  "definisjon": "Grunnloven.Riket.tittelkrav",
+  "teorem": "Grunnloven.Fullmakter.regelOgTildeling"
+ },
+ "35:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Fra fylte 18 år har tronarvingen rett til sete i statsrådet uten stemmerett eller ansvar.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.rådssete",
+  "teorem": "Grunnloven.Riket.seteUtenStemmeEllerAnsvar"
+ },
+ "36:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Arveberettigede prinser og prinsesser må ha kongens tillatelse for å inngå ekteskap.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.ekteskapUtenTillatelse",
+  "teorem": "Grunnloven.PunktumAB.ekteskapUtenLovGirTap"
+ },
+ "36:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Mottak av annen krone eller regjering krever samtykke fra både kongen og Stortinget.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.taper",
+  "teorem": "Grunnloven.Arv.samtykkekrav"
+ },
+ "36:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Stortingets samtykke til annen krone eller regjering krever to tredjedeler av stemmene.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.samtykkeFlertall36",
+  "teorem": "Grunnloven.PunktumAB.toTredjedelerKreves36"
+ },
+ "36:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Brudd på vilkårene medfører tap av troneretten for både vedkommende og etterkommerne.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.tapILinjen",
+  "teorem": "Grunnloven.Arv.tapGårIArv"
+ },
+ "37:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongelige prinser og prinsesser svarer personlig bare overfor kongen eller hans utpekte dommer.",
+  "modul": "Prins",
+  "definisjon": "Grunnloven.Arv.rettDommer",
+  "teorem": "Grunnloven.Prins.møteUtenDom"
+ },
+ "39:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Dør kongen med umyndig tronfølger, plikter statsrådet straks å innkalle Stortinget.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.straksinnkalling",
+  "teorem": "Grunnloven.Arv.innkallingsvilkår"
+ },
+ "40:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Statsrådet styrer riket i samsvar med Grunnloven til Stortinget har anordnet formynderstyret.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.underMindreårighet",
+  "teorem": "Grunnloven.Arv.formynderstyre"
+ },
+ "41:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Ved utenlandsopphold utenom felt eller hindrende sykdom fungerer nærmeste myndige arving som regent.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.regent",
+  "teorem": "Grunnloven.Arv.nærmestFørst"
+ },
+ "41:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Er nærmeste arving forhindret, overtar dennes myndige barn hvis det er neste i arverekken.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.regent",
+  "teorem": "Grunnloven.Arv.barnetsVilkår"
+ },
+ "41:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Når verken nærmeste arving eller dennes barn kan styre, overtar statsrådet bestyrelsen.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.regent",
+  "teorem": "Grunnloven.Arv.rådetsVilkår"
+ },
+ "43:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget har enerett til å velge formyndere for en umyndig monark.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.rettValgorgan",
+  "teorem": "Grunnloven.Arv.bareStortinget"
+ },
+ "44:1:1": {
+  "status": "modellert",
+  "beskrivelse": "En prins eller prinsesse som overtar styret etter § 41, skal avlegge skriftlig ed for Stortinget.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.regented",
+  "teorem": "Grunnloven.Arv.edsplikt"
+ },
+ "44:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Er Stortinget ikke samlet, nedlegges regenteden i statsrådet og sendes til neste storting.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.regented",
+  "teorem": "Grunnloven.Arv.edssted"
+ },
+ "44:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Har regenten tidligere avlagt eden, skal den ikke gjentas senere.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.regented",
+  "teorem": "Grunnloven.Arv.ingenGjentakelse"
+ },
+ "45:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Når formynderstyret opphører, skal formynderne avlegge regnskap for både kongen og Stortinget.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.regnskapspliktOppfylt",
+  "teorem": "Grunnloven.Arv.beggeMottakere"
+ },
+ "46:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Uteblir straksinnkallingen etter § 39 i fire uker, har Høyesterett ubetinget plikt til å innkalle.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.høyesterett",
+  "teorem": "Grunnloven.Arv.fireUker"
+ },
+ "47:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget bør ordne den umyndige kongens oppdragelse når begge foreldre er døde uten skriftlig bestemmelse.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.børOrdneOppdragelse",
+  "teorem": "Grunnloven.Arv.vilkårForOppdragelse"
+ },
+ "48:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget velger ny monark dersom kongestammen er utdødd og ingen tronfølger er utpekt.",
+  "modul": "PunktumAB",
+  "definisjon": "Grunnloven.PunktumAB.kongevalgUtløst",
+  "teorem": "Grunnloven.PunktumAB.nyvalgKreverUtdøddStamme"
+ },
+ "48:1:2": {
+  "status": "modellert",
+  "beskrivelse": "I overgangstiden frem til nytt kongevalg styres den utøvende makt av statsrådet etter § 40.",
+  "modul": "Arv",
+  "definisjon": "Grunnloven.Arv.nyvalg",
+  "teorem": "Grunnloven.Arv.mellomstyreVedNyvalg"
+ },
+ "49:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Den lovgivende makten ligger hos Stortinget som folkets organ.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.lovgivendeOrgan",
+  "teorem": "Grunnloven.PunktumC.lovgivningenErStortingets"
+ },
+ "49:1:2": {
+  "status": "standard",
+  "beskrivelse": "Om valget er fritt og hemmelig, vurderes utenfor modellen og oppgis som eget svar.",
+  "modul": "Valg",
+  "premiss": "Grunnloven.Valg.Gjennomføring.fritt",
+  "henvisning": "TOLKNINGER.md#stortingsvalg"
+ },
+ "49:2:1": {
+  "status": "standard",
+  "beskrivelse": "Hva som er et lokalt anliggende, og om det styres lokalt, tas inn som premiss.",
+  "modul": "PunktumC",
+  "premiss": "Grunnloven.PunktumC.LokaltSelvstyre.lokaltAnliggende",
+  "henvisning": "TOLKNINGER.md#stortingsvalg"
+ },
+ "49:2:2": {
+  "status": "lov",
+  "beskrivelse": "Ordningen av det lokale folkevalgte nivået overlates til lov.",
+  "lov_grunnlag": "Kommuneloven",
+  "henvisning": "TOLKNINGER.md#stortingsvalg"
+ },
+ "50:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Norske borgere som fyller 18 år senest i valgåret, har stemmerett.",
+  "modul": "Valg",
+  "definisjon": "Grunnloven.Valg.stemmerett",
+  "teorem": "Grunnloven.Valg.fyllerAtten"
+ },
+ "50:2:1": {
+  "status": "lov",
+  "beskrivelse": "Stemmeretten for utenlandsbosatte avgjøres av lovens vilkår.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#stortingsvalg",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valg.stemmerett",
+  "teorem": "Grunnloven.PunktumC.utenlandsbosattEtterLov"
+ },
+ "51:1:1": {
+  "status": "lov",
+  "beskrivelse": "Manntallsføring og innføring i manntallet reguleres ved lov.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#stortingsvalg",
+  "modul": "Valg",
+  "definisjon": "Grunnloven.Valg.manntallsregler",
+  "teorem": "Grunnloven.Valg.beggeEmnerKreves"
+ },
+ "54:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Ordinært valg holdes fire år etter forrige og senest i september.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valg.ordinærtValg",
+  "teorem": "Grunnloven.PunktumC.ordinærtValgHvertFjerdeÅr"
+ },
+ "54:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget kan forlenge valgtinget én dag eller utsette det med to tredjedeler av alle medlemmer.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valg.kanEndreValgting",
+  "teorem": "Grunnloven.PunktumC.stortingetsEndringKreverToTredjedeler"
+ },
+ "54:3:1": {
+  "status": "standard",
+  "beskrivelse": "Om forlengelse eller utsettelse er nødvendig for å sikre stemmegivningen, tas inn som premiss.",
+  "modul": "PunktumC",
+  "premiss": "Grunnloven.PunktumC.Valghindring.nødvendigForÅSikreStemmegivning",
+  "henvisning": "TOLKNINGER.md#stortingsvalg"
+ },
+ "54:3:2": {
+  "status": "modellert",
+  "beskrivelse": "Valgtinget må være avsluttet innen én måned fra fastsatt valgdag.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valg.kanEndreValgting",
+  "teorem": "Grunnloven.PunktumC.månedsfristenGjelder"
+ },
+ "54:4:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen i statsråd kan bare gripe inn når Stortinget ikke kan samles, og utsette høyst sju dager.",
+  "modul": "Valg",
+  "definisjon": "Grunnloven.Valg.kanEndreValgting",
+  "teorem": "Grunnloven.Valg.kongensUtsettelsesgrense"
+ },
+ "54:5:1": {
+  "status": "modellert",
+  "beskrivelse": "Omvalg krever faktisk hindring og to tredjedeler av alle medlemmer.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valg.kanVedtaOmvalg",
+  "teorem": "Grunnloven.PunktumC.omvalgKreverToTredjedeler"
+ },
+ "54:5:2": {
+  "status": "standard",
+  "beskrivelse": "Om omvalg er nødvendig for å sikre stemmegivningen, tas inn som premiss.",
+  "modul": "PunktumC",
+  "premiss": "Grunnloven.PunktumC.Omvalgsvurdering.nødvendigForÅSikreStemmegivning",
+  "henvisning": "TOLKNINGER.md#stortingsvalg"
+ },
+ "54:5:3": {
+  "status": "modellert",
+  "beskrivelse": "De valgte sitter til omvalget er endelig godkjent.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.sitterIVervet",
+  "teorem": "Grunnloven.Storting.vervVedOmvalg"
+ },
+ "54:6:1": {
+  "status": "modellert",
+  "beskrivelse": "Det nyvalgte stortinget er avskåret fra å oppheve et foregående omvalgsvedtak.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.omgjøringsforbud",
+  "teorem": "Grunnloven.PunktumC.nyvalgtKanIkkeOmgjøreOmvalg"
+ },
+ "55:1:1": {
+  "status": "lov",
+  "beskrivelse": "Fremgangsmåten ved valget fastsettes ved lov.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#stortingsvalg",
+  "modul": "Valg",
+  "definisjon": "Grunnloven.Valg.gjennomført",
+  "teorem": "Grunnloven.Valg.øvrigeReglerAvgjørNårRestenErOppfylt"
+ },
+ "56:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Riket har nøyaktig 19 valgdistrikter.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valg.distriktskrav",
+  "teorem": "Grunnloven.PunktumC.nittenValgdistrikter"
+ },
+ "56:2:1": {
+  "status": "lov",
+  "beskrivelse": "Distriktsgrensene fastsettes ved lov.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#stortingsvalg"
+ },
+ "57:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Et fullstendig valgoppgjør gir 169 representanter.",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valgoppgjor.GyldigValgoppgjør",
+  "teorem": "Grunnloven.Valgoppgjor.gyldigValgoppgjørGir169"
+ },
+ "57:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Distriktenes mandattall avhenger bare av poeng for innbyggere og areal.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valgoppgjor.fordelDistrikter",
+  "teorem": "Grunnloven.PunktumC.fordelingBestemmesAvPoeng"
+ },
+ "57:2:2": {
+  "status": "modellert",
+  "beskrivelse": "Én innbygger gir 1 poeng og én kvadratkilometer 1,8 poeng.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valg.poengTideler",
+  "teorem": "Grunnloven.PunktumC.arealvekt"
+ },
+ "57:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Hvert distrikt får minst fire mandater.",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valg.distriktskrav",
+  "teorem": "Grunnloven.Valgoppgjor.fordelDistrikter_krav"
+ },
+ "57:4:1": {
+  "status": "modellert",
+  "beskrivelse": "Mandatene mellom distriktene fordeles på nytt hvert fjerde år.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.fordelingsår",
+  "teorem": "Grunnloven.PunktumC.fordelingHvertFjerdeÅr"
+ },
+ "57:5:1": {
+  "status": "lov",
+  "beskrivelse": "Den nærmere metoden for å fordele mandater mellom distriktene fastsettes ved lov.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#fullt-valgoppgjør-med-169-mandater",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valgoppgjor.fordelDistrikter",
+  "teorem": "Grunnloven.Valgoppgjor.fordelDistrikter_krav"
+ },
+ "58:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Valget holdes særskilt for hver kommune.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valg.gjennomført",
+  "teorem": "Grunnloven.PunktumC.kommunevisValgKreves"
+ },
+ "59:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Hvert distrikt får ett utjevningsmandat fordelt på grunnlag av landsresultatet.",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valgoppgjor.fordelUtjevning",
+  "teorem": "Grunnloven.Valgoppgjor.utjevningPerDistrikt"
+ },
+ "59:1:2": {
+  "status": "modellert",
+  "beskrivelse": "De øvrige mandatene i distriktet er direktemandater etter distriktets stemmer.",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valgoppgjor.direkteIDistrikt",
+  "teorem": "Grunnloven.Valgoppgjor.direkteAntall"
+ },
+ "59:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Direktemandater fordeles etter modifisert Sainte-Laguë med første delingstall 1,4.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Valg.deler",
+  "teorem": "Grunnloven.PunktumC.førsteDelingstall"
+ },
+ "59:2:2": {
+  "status": "modellert",
+  "beskrivelse": "Mandatene tildeles etter høyeste kvotient, ett om gangen.",
+  "modul": "Valg",
+  "definisjon": "Grunnloven.Valg.vinner",
+  "teorem": "Grunnloven.Valg.høyesteKvotient"
+ },
+ "59:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Bare registrerte partier med liste i alle distrikter og minst fire prosent kan få utjevningsmandat.",
+  "modul": "Valg",
+  "definisjon": "Grunnloven.Valg.kvalifisert",
+  "teorem": "Grunnloven.Valg.sperregrense"
+ },
+ "59:4:1": {
+  "status": "modellert",
+  "beskrivelse": "Utjevningen bygger på partienes samlede stemmetall i hele riket.",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valgoppgjor.landsStemmer",
+  "teorem": "Grunnloven.Valgoppgjor.utjevningskvoterSum19"
+ },
+ "59:4:2": {
+  "status": "modellert",
+  "beskrivelse": "Partier som ikke oppfyller sperrekravene, holdes utenfor utjevningsberegningen.",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valgoppgjor.partiKvalifisert",
+  "teorem": "Grunnloven.Valgoppgjor.bareKvalifiserteFårKvote"
+ },
+ "59:4:3": {
+  "status": "modellert",
+  "beskrivelse": "Landsberegningen bruker modifisert Sainte-Laguë på landsstemmene.",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valgoppgjor.landstallFordeling",
+  "teorem": "Grunnloven.Valgoppgjor.landstallSum"
+ },
+ "59:4:4": {
+  "status": "modellert",
+  "beskrivelse": "Bare partier med færre direktemandater enn landsberegningen gir, får utjevningsmandater.",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valgoppgjor.utjevningskvote",
+  "teorem": "Grunnloven.Valgoppgjor.ingenOverrepresentertFårKvote"
+ },
+ "59:5:1": {
+  "status": "lov",
+  "beskrivelse": "Hvilke distrikter partiene får utjevningsmandatene i, fastsettes ved lov.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#fullt-valgoppgjør-med-169-mandater",
+  "modul": "Valgoppgjor",
+  "definisjon": "Grunnloven.Valgoppgjor.fordelUtjevning",
+  "teorem": "Grunnloven.Valgoppgjor.utjevningPerDistrikt"
+ },
+ "59:6:1": {
+  "status": "modellert",
+  "beskrivelse": "Lister kan ikke inngå forbund med hverandre.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.tillattListe",
+  "teorem": "Grunnloven.PunktumC.listeforbundUtelukket"
+ },
+ "61:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Den som ikke har stemmerett, er ikke valgbar.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.valgbar",
+  "teorem": "Grunnloven.Storting.utenStemmerett"
+ },
+ "62:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Departementsansatte kan ikke stille til valg, med unntak for politisk ledelse.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.kanStille",
+  "teorem": "Grunnloven.PunktumC.departementsansatteUtenPolitiskLedelse"
+ },
+ "62:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Høyesterettsdommere og ansatte i utenrikstjenesten kan ikke stille til valg.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.kanStille",
+  "teorem": "Grunnloven.PunktumC.dommereOgUtenrikstjenestenKanIkkeStille"
+ },
+ "62:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Statsråder, statssekretærer og politiske rådgivere kan ikke møte på Stortinget.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.utenMøteforbud",
+  "teorem": "Grunnloven.PunktumC.møteforbudetsKrets"
+ },
+ "63:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Plikten til å stå på liste faller bort ved skriftlig reservasjon for listen.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.pliktTilÅFøresOpp",
+  "teorem": "Grunnloven.PunktumC.reservasjonOppheverPlikt"
+ },
+ "63:1:2": {
+  "status": "lov",
+  "beskrivelse": "Frist og form for reservasjon fra listeplikten fastsettes ved lov.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "63:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Den som velges, plikter å motta valget.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.pliktTilÅMotta",
+  "teorem": "Grunnloven.PunktumC.valgtPlikterÅMotta"
+ },
+ "63:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Den som velges i flere distrikter, må melde hvilket valg som mottas.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.pliktTilMelding",
+  "teorem": "Grunnloven.PunktumC.meldingVedFlereDistrikter"
+ },
+ "63:3:2": {
+  "status": "lov",
+  "beskrivelse": "Frist og form for meldingen ved valg i flere distrikter fastsettes ved lov.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "64:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Hver valgt representant får fullmakt.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.fullmaktsstatus",
+  "teorem": "Grunnloven.PunktumC.valgtFårFullmakt"
+ },
+ "64:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Bare Stortinget avgjør om fullmaktene er lovlige.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.avgjørFullmaktenesLovlighet",
+  "teorem": "Grunnloven.PunktumC.stortingetAvgjørFullmakter"
+ },
+ "64:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Den som stilte liste ved valget, kan klage over Stortingets fullmaktsavgjørelse.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.klageinstans",
+  "teorem": "Grunnloven.Storting.beggeKlagevilkår"
+ },
+ "64:2:2": {
+  "status": "lov",
+  "beskrivelse": "Klagerett og klagegrunner utover grunnlaget fastsettes ved lov.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "64:2:3": {
+  "status": "modellert",
+  "beskrivelse": "Høyesterett er klageinstans.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.klageinstans",
+  "teorem": "Grunnloven.PunktumC.høyesterettAvgjørKlagene"
+ },
+ "64:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Ved kjent ugyldighet sitter de valgte til et omvalg er endelig godkjent.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.sitterIVervet",
+  "teorem": "Grunnloven.PunktumC.ugyldighetGirSammeOvergang"
+ },
+ "65:1:1": {
+  "status": "lov",
+  "beskrivelse": "Reiseutgifter, også til og fra hjemmet i lengre ferier, dekkes etter lov.",
+  "lov_grunnlag": "Stortingsgodtgjørelsesloven",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.feriereiseDekkes",
+  "teorem": "Grunnloven.Storting.ferieForVara"
+ },
+ "65:2:1": {
+  "status": "lov",
+  "beskrivelse": "Godtgjørelsen for arbeidet på Stortinget fastsettes ved lov.",
+  "lov_grunnlag": "Stortingsgodtgjørelsesloven",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "66:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Representantene er vernet mot personlig heftelse på reise og under opphold, unntatt ved offentlig forbrytelse.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.vernMotHeftelse",
+  "teorem": "Grunnloven.Storting.grepetUtenVern"
+ },
+ "66:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Meninger ytret i Stortingets forsamlinger gir ikke ansvar utenfor dem.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.ansvarsvernUtenfor",
+  "teorem": "Grunnloven.Storting.unntaketGjelderBareHeftelse"
+ },
+ "66:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Alle må følge ordenen Stortinget har vedtatt for forsamlingen.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.pliktTilÅFølgeOrden",
+  "teorem": "Grunnloven.PunktumC.ordenenGjelderEnhver"
+ },
+ "67:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget består av nøyaktig de valgte representantene.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.rettSammensatt",
+  "teorem": "Grunnloven.Storting.medlemstallBevart"
+ },
+ "68:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om det foreligger overordentlige omstendigheter som gir grunn til å møte i en annen by, tas inn som premiss.",
+  "modul": "PunktumC",
+  "premiss": "Grunnloven.PunktumC.Møtestedsvurdering.overordentligeOmstendigheter",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "68:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Valg av annen møteby må kunngjøres.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.måBekjentgjøres",
+  "teorem": "Grunnloven.Storting.kunngjøringsplikt"
+ },
+ "69:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om Kongen finner sammenkalling nødvendig, er Kongens egen vurdering og tas inn som premiss.",
+  "modul": "PunktumC",
+  "premiss": "Grunnloven.PunktumC.Sammenkallingsvurdering.kongenFinnerNødvendig",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "71:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Valgperioden er fire sammenhengende år.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.iValgperioden",
+  "teorem": "Grunnloven.Storting.fireÅr"
+ },
+ "72:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Riksvalgstyret har fem medlemmer.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.gyldigSammensetning",
+  "teorem": "Grunnloven.PunktumC.riksvalgstyretHarFemMedlemmer"
+ },
+ "72:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Lederen og to andre medlemmer er dommere.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.gyldigSammensetning",
+  "teorem": "Grunnloven.PunktumC.lederenOgToAndreErDommere"
+ },
+ "72:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Tre felles varamedlemmer for dommerne og to for de øvrige.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.gyldigSammensetning",
+  "teorem": "Grunnloven.PunktumC.varamedlemmerIToGrupper"
+ },
+ "72:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Riksvalgstyret fungerer i fire år fra andre årsskifte etter valget.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.fungerer",
+  "teorem": "Grunnloven.Storting.sammenhengendeFunksjon"
+ },
+ "72:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Regjeringsmedlemmer kan ikke oppnevnes til riksvalgstyret.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.kanOppnevnes",
+  "teorem": "Grunnloven.PunktumC.regjeringsmedlemKanIkkeOppnevnes"
+ },
+ "72:3:2": {
+  "status": "modellert",
+  "beskrivelse": "Medlemmer og vara i storting, fylkesting og kommunestyre kan ikke oppnevnes.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.kanOppnevnes",
+  "teorem": "Grunnloven.PunktumC.folkevalgtKanIkkeOppnevnes"
+ },
+ "72:3:3": {
+  "status": "modellert",
+  "beskrivelse": "Statssekretærer og politiske rådgivere kan ikke oppnevnes.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.kanOppnevnes",
+  "teorem": "Grunnloven.PunktumC.politiskLedelseKanIkkeOppnevnes"
+ },
+ "72:4:1": {
+  "status": "modellert",
+  "beskrivelse": "Den som stiller til valg til et folkevalgt organ, går ut av riksvalgstyret.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.blirSittende",
+  "teorem": "Grunnloven.Storting.fratredenVedKandidatur"
+ },
+ "72:5:1": {
+  "status": "standard",
+  "beskrivelse": "Om et medlem grovt har krenket pliktene i vervet, tas inn som premiss.",
+  "modul": "Storting",
+  "premiss": "Grunnloven.Storting.Grunnlag.grovPliktkrenkelse",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "72:6:1": {
+  "status": "standard",
+  "beskrivelse": "Om det er et særlig tilfelle der løsning er nødvendig for styrets oppgaver, tas inn som premiss.",
+  "modul": "Storting",
+  "premiss": "Grunnloven.Storting.Grunnlag.nødvendigISærligTilfelle",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "72:7:1": {
+  "status": "modellert",
+  "beskrivelse": "Løsning fra vervet krever to tredjedeler, men vanlig flertall når vedkommende selv ber om det.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.gyldigLøsning",
+  "teorem": "Grunnloven.PunktumC.løsningsflertall"
+ },
+ "72:8:1": {
+  "status": "lov",
+  "beskrivelse": "Nærmere regler om riksvalgstyret gis ved lov.",
+  "lov_grunnlag": "Valgloven",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "73:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget utnevner én president, fem visepresidenter og to sekretærer.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.riktigUtnevnt",
+  "teorem": "Grunnloven.PunktumC.åttePlasser"
+ },
+ "73:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Storting holdes bare når minst halvparten av medlemmene er til stede.",
+  "modul": "Grunnlovsendring",
+  "definisjon": "Grunnloven.ordinærtOppmøte",
+  "teorem": "Grunnloven.ordinærGrense"
+ },
+ "73:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Grunnlovsforslag behandles bare med minst to tredjedeler av medlemmene til stede.",
+  "modul": "Grunnlovsendring",
+  "definisjon": "Grunnloven.vedtaksført",
+  "teorem": "Grunnloven.oppmøtegrense"
+ },
+ "74:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Etter konstitueringen åpner Kongen eller den Kongen beskikker, forhandlingene med en tale.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.gyldigÅpning",
+  "teorem": "Grunnloven.PunktumC.åpningensVilkår"
+ },
+ "74:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Det kan ikke drøftes mens Kongen er til stede.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.deliberasjonTillatt",
+  "teorem": "Grunnloven.Storting.kongensNærværStanserDebatt"
+ },
+ "74:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Statsrådene kan delta uten stemmerett, for lukkede dører bare med Stortingets samtykke.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.statsrådKanDelta",
+  "teorem": "Grunnloven.Storting.lukketKreverSamtykke"
+ },
+ "75:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget gir lover og skatter, og skatter gjelder høyst ut neste år uten fornyelse.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.innenSkattefrist",
+  "teorem": "Grunnloven.PunktumC.lovOgSkatt"
+ },
+ "75:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Bare Stortinget kan ta opp lån på rikets kreditt.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.kanÅpneLån",
+  "teorem": "Grunnloven.PunktumC.lånPåRiketsKreditt"
+ },
+ "75:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget fører tilsyn med rikets pengevesen.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.kanFøreOppsynMedPengevesenet",
+  "teorem": "Grunnloven.PunktumC.pengevesenetsTilsyn"
+ },
+ "75:1:4": {
+  "status": "modellert",
+  "beskrivelse": "Statens utgifter må være dekket av Stortingets bevilgning.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.utgiftDekket",
+  "teorem": "Grunnloven.PunktumC.utgifterKreverBevilgning"
+ },
+ "75:1:5": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget fastsetter hoffstat og apanasje, og apanasjen kan ikke være fast eiendom.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.gyldigApanasje",
+  "teorem": "Grunnloven.PunktumC.apanasjeUtenFastEiendom"
+ },
+ "75:1:6": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget kan kreve statsrådsprotokoller og offentlige papirer forelagt.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.kanKrevesForelagt",
+  "teorem": "Grunnloven.PunktumC.protokollerOgOffentligePapirer"
+ },
+ "75:1:7": {
+  "status": "modellert",
+  "beskrivelse": "Folkerettslige avtaler inngått av Kongen med fremmede makter skal meddeles Stortinget.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.avtaleMåMeddeles",
+  "teorem": "Grunnloven.PunktumC.avtalerMeddeles"
+ },
+ "75:1:8": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget kan innkalle alle i statssaker unntatt Kongen og kongefamilien uten embete.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.kanInnkalles",
+  "teorem": "Grunnloven.PunktumC.innkallingsunntak"
+ },
+ "75:1:9": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget kan revidere midlertidige gasje- og pensjonslister.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.kanRevidereListe",
+  "teorem": "Grunnloven.PunktumC.bareMidlertidigeLister"
+ },
+ "75:1:10": {
+  "status": "modellert",
+  "beskrivelse": "Fem revisorer gjennomgår statsregnskapet, som må leveres innen seks måneder.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.regnskapIRettTid",
+  "teorem": "Grunnloven.PunktumC.revisjonAvRegnskapene"
+ },
+ "75:1:11": {
+  "status": "lov",
+  "beskrivelse": "Stortinget utnevner et ombud utenfor Stortinget til forvaltningskontroll etter nærmere lov.",
+  "lov_grunnlag": "Sivilombudsloven",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Storting.kanVæreOmbud",
+  "teorem": "Grunnloven.PunktumC.ombudetStårUtenforStortinget"
+ },
+ "75:1:12": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget naturaliserer fremmede.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.kanNaturaliseres",
+  "teorem": "Grunnloven.PunktumC.naturaliseringAvFremmede"
+ },
+ "76:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Lovforslag fremmes av Stortingets medlemmer eller av regjeringen ved en statsråd.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.harForslagsrett",
+  "teorem": "Grunnloven.PunktumC.forslagFraAndreStanser"
+ },
+ "76:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Et antatt forslag drøftes på nytt og godkjennes eller forkastes.",
+  "modul": "Lovgang",
+  "definisjon": "Grunnloven.Lovgang.forelegg",
+  "teorem": "Grunnloven.Lovgang.avslagVedFørsteBehandling"
+ },
+ "76:2:2": {
+  "status": "modellert",
+  "beskrivelse": "Ved merknader behandles forslaget en tredje gang og henlegges uten tilslutning.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Lovgang.forelegg",
+  "teorem": "Grunnloven.PunktumC.merknaderUtenAntakelseHenlegges"
+ },
+ "76:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Det må gå minst tre dager mellom behandlingene.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Lovgang.forelegg",
+  "teorem": "Grunnloven.PunktumC.underTreDagerForTidlig"
+ },
+ "77:1:1": {
+  "status": "modellert",
+  "beskrivelse": "En lovbeslutning bifalt to ganger sendes Kongen til sanksjon.",
+  "modul": "Lovgang",
+  "definisjon": "Grunnloven.Lovgang.forelegg",
+  "teorem": "Grunnloven.Lovgang.vilkårForForeleggelse"
+ },
+ "78:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongens underskrift gjør beslutningen til lov.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Lovgang.steg",
+  "teorem": "Grunnloven.PunktumC.underskriftGirLov"
+ },
+ "78:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Nekter Kongen sanksjon, går beslutningen tilbake uten å bli lov.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Lovgang.steg",
+  "teorem": "Grunnloven.PunktumC.returGirIkkeLov"
+ },
+ "78:2:2": {
+  "status": "modellert",
+  "beskrivelse": "En returnert beslutning kan ikke forelegges på nytt i samme sesjon.",
+  "modul": "Lovgang",
+  "definisjon": "Grunnloven.Lovgang.steg",
+  "teorem": "Grunnloven.Lovgang.returBinder"
+ },
+ "79:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Uendret beslutning fra to storting etter påfølgende valg blir lov uten sanksjon.",
+  "modul": "Lovgang",
+  "definisjon": "Grunnloven.Lovgang.unntak",
+  "teorem": "Grunnloven.Lovgang.ingenVarigBlokkering"
+ },
+ "80:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om Stortinget finner det nødvendig å fortsette, er Stortingets egen vurdering og tas inn som premiss.",
+  "modul": "PunktumC",
+  "premiss": "Grunnloven.PunktumC.Sesjonsvurdering.finnerNødvendigÅFortsette",
+  "henvisning": "TOLKNINGER.md#når-svar-uteblir-eller-er-negativt"
+ },
+ "80:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Forhandlingene kan gjenopptas etter forretningsordenen, men senest til siste hverdag i september.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.kanForhandle",
+  "teorem": "Grunnloven.PunktumC.senestSisteHverdagISeptember"
+ },
+ "80:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Før sesjonsslutt får hver forelagt beslutning et endelig utfall.",
+  "modul": "Lovgang",
+  "definisjon": "Grunnloven.Lovgang.vurder",
+  "teorem": "Grunnloven.Lovgang.avsluttetSak"
+ },
+ "80:3:2": {
+  "status": "modellert",
+  "beskrivelse": "Det Kongen ikke uttrykkelig antar, regnes som forkastet.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.Lovgang.regnesSomForkastetAvKongen",
+  "teorem": "Grunnloven.PunktumC.taushetErForkastelse"
+ },
+ "81:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Sanksjonerte lover utferdiges i Kongens navn med rikets segl og fast formel.",
+  "modul": "Lovgang",
+  "definisjon": "Grunnloven.Lovgang.kreverKongeligForm",
+  "teorem": "Grunnloven.Lovgang.formkrav"
+ },
+ "82:1:1": {
+  "status": "standard",
+  "beskrivelse": "Hvilke opplysninger som er nødvendige for regjeringens saker, tas inn som premiss.",
+  "modul": "PunktumC",
+  "premiss": "Grunnloven.PunktumC.Opplysningsbehov.nødvendigForBehandlingen",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "82:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Statsrådsmedlemmer må ikke gi Stortinget eller dets organer uriktige eller villedende opplysninger.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.bruddPåOpplysningsplikt",
+  "teorem": "Grunnloven.Storting.bruddVedOpplysning"
+ },
+ "83:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Stortinget kan be Høyesterett om betenkning om juridiske emner.",
+  "modul": "PunktumC",
+  "definisjon": "Grunnloven.PunktumC.kanBeOmBetenkning",
+  "teorem": "Grunnloven.PunktumC.betenkningFraHøyesterett"
+ },
+ "84:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Forhandlingene er åpne og trykkes, med mindre flertallet bestemmer noe annet.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.vedtattUnntak",
+  "teorem": "Grunnloven.Storting.likeStemmerGirIkkeUnntak"
+ },
+ "85:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Å adlyde en befaling rettet mot Stortingets frihet og sikkerhet er forræderi.",
+  "modul": "Storting",
+  "definisjon": "Grunnloven.Storting.forræderi",
+  "teorem": "Grunnloven.Storting.beggeFormålKreves"
+ },
+ "86:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Riksretten dømmer bare i saker Stortinget anlegger mot medlemmer av statsrådet, Høyesterett eller Stortinget for brudd på konstitusjonelle plikter.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.riksrettssak",
+  "teorem": "Grunnloven.Domstoler.bareStortingetAnlegger"
+ },
+ "86:2:1": {
+  "status": "lov",
+  "beskrivelse": "De nærmere reglene for Stortingets påtale i riksrettssaker er overlatt til lov.",
+  "lov_grunnlag": "Riksrettergangsloven",
+  "henvisning": "TOLKNINGER.md#konstitusjon-riksrett-og-dom"
+ },
+ "86:2:2": {
+  "status": "modellert",
+  "beskrivelse": "En lovfestet foreldelsesfrist for riksrettstiltale må være minst 15 år.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.gyldigForeldelsesfrist",
+  "teorem": "Grunnloven.Domstoler.fristMonoton"
+ },
+ "86:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Riksretten har seks stortingsvalgte dommere og de fem eldste faste høyesterettsdommerne, med justitiarius alltid blant dem.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.høyesterettsmedlemmer",
+  "teorem": "Grunnloven.PunktumDEF.justitiariusErMed"
+ },
+ "86:3:2": {
+  "status": "modellert",
+  "beskrivelse": "Stortingets valg av medlemmer og stedfortredere gjelder for en periode på seks år.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.periodeLøper",
+  "teorem": "Grunnloven.PunktumDEF.seksÅrsperiode"
+ },
+ "86:3:3": {
+  "status": "modellert",
+  "beskrivelse": "Den som sitter i regjeringen eller på Stortinget, er ikke valgbar til Riksretten.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.kanVelgesTilRiksretten",
+  "teorem": "Grunnloven.PunktumDEF.velgbarTilRiksretten"
+ },
+ "86:3:4": {
+  "status": "modellert",
+  "beskrivelse": "Høyesteretts justitiarius leder Riksretten.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.forsete",
+  "teorem": "Grunnloven.PunktumDEF.justitiariusHarForsetet"
+ },
+ "86:4:1": {
+  "status": "modellert",
+  "beskrivelse": "Et stortingsvalgt medlem som har tatt sete, blir sittende i saken selv om valgperioden løper ut.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.sitterIRiksretten",
+  "teorem": "Grunnloven.Domstoler.fratredenUtenBetydning"
+ },
+ "86:4:2": {
+  "status": "modellert",
+  "beskrivelse": "En høyesterettsdommer i Riksretten blir sittende i saken selv etter fratreden fra Høyesterett.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.sitterIRiksretten",
+  "teorem": "Grunnloven.Domstoler.fratredenUtenBetydning"
+ },
+ "86:5:1": {
+  "status": "lov",
+  "beskrivelse": "Riksrettens sammensetning og saksbehandling reguleres nærmere i lov.",
+  "lov_grunnlag": "Riksrettergangsloven",
+  "henvisning": "TOLKNINGER.md#konstitusjon-riksrett-og-dom"
+ },
+ "87:1:1": {
+  "status": "modellert",
+  "beskrivelse": "De alminnelige domstolene består av tre typer: Høyesterett, lagmannsrett og tingrett.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.alminneligeDomstoler",
+  "teorem": "Grunnloven.PunktumDEF.treAlminneligeDomstoler"
+ },
+ "87:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Hver alminnelig domstol behandler både sivile saker og straffesaker uten skille.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.behandler",
+  "teorem": "Grunnloven.PunktumDEF.beggeSakstyper"
+ },
+ "88:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Høyesterett er den eneste domstolen som er siste instans etter Grunnloven.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.sisteInstans",
+  "teorem": "Grunnloven.PunktumDEF.bareHøyesterettErSisteInstans"
+ },
+ "88:1:2": {
+  "status": "lov",
+  "beskrivelse": "Lov kan begrense adgangen til å få en sak prøvd av Høyesterett.",
+  "lov_grunnlag": "Tvisteloven og straffeprosessloven",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "88:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Høyesterett har én justitiarius og mellom 4 og 21 andre medlemmer.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.gyldigStørrelse",
+  "teorem": "Grunnloven.Domstoler.størrelsesspenn"
+ },
+ "88:2:2": {
+  "status": "modellert",
+  "beskrivelse": "Ingen kan utnevnes til Høyesterett før fylte 30 år.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.oppfyllerAlderskrav",
+  "teorem": "Grunnloven.PunktumDEF.aldersgrense30"
+ },
+ "88:3:1": {
+  "status": "modellert",
+  "beskrivelse": "En dom fra Høyesterett kan ikke ankes.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.domKanAnkes",
+  "teorem": "Grunnloven.Domstoler.ingenAnkeOverHøyesterettsdom"
+ },
+ "89:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Domstolene prøver lover mot Grunnloven og andre myndighetsbeslutninger mot Grunnloven og lovene i saker for dem.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.kanAnvendes",
+  "teorem": "Grunnloven.Domstoler.målestokkSamsvar"
+ },
+ "90:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Kongen utnevner dommere, og bare når et uavhengig råd har gitt innstilling.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.utnevnelseskrav",
+  "teorem": "Grunnloven.PunktumDEF.utnevnelseKreverBegge"
+ },
+ "90:1:2": {
+  "status": "lov",
+  "beskrivelse": "Nærmere regler om dommerutnevnelser er overlatt til lov.",
+  "lov_grunnlag": "Domstolloven",
+  "henvisning": "TOLKNINGER.md#dommerutnevnelse-og-saksfordeling"
+ },
+ "90:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Dommere under 70 år kan ikke avsettes uten dom eller forflyttes mot sin vilje.",
+  "modul": "Domstoler",
+  "definisjon": "Grunnloven.Domstoler.grunnlovenForbyrAvsetting",
+  "teorem": "Grunnloven.Domstoler.vernTil70"
+ },
+ "91:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om administrasjonen av hver domstolstype er uavhengig, vurderes utenfra som premiss.",
+  "modul": "Domstoler",
+  "premiss": "Grunnloven.Domstoler.uavhengigAdministrasjon",
+  "henvisning": "TOLKNINGER.md#stortinget-og-domstolene"
+ },
+ "92:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Rettigheter forankret i Grunnloven eller bindende traktater utløser både respekt- og sikringsplikt.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.myndighetsplikt",
+  "teorem": "Grunnloven.Rettigheter.respektAleneIkkeNok"
+ },
+ "93:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Retten til liv krever både respekt og beskyttelse fra staten.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.vern93",
+  "teorem": "Grunnloven.Rettigheter.beskyttelseErIkkeRespekt"
+ },
+ "93:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Dødsdom er forbudt uavhengig av andre tiltak.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.vern93",
+  "teorem": "Grunnloven.PunktumDEF.dødsdomBryterVernet"
+ },
+ "93:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Tortur og inhuman eller nedverdigende straff og behandling er absolutt forbudt og skal motarbeides.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.mishandling",
+  "teorem": "Grunnloven.PunktumDEF.mishandlingForbudt"
+ },
+ "93:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Slaveri og tvangsarbeid er forbudt og skal motarbeides.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.tvang",
+  "teorem": "Grunnloven.PunktumDEF.tvangForbudt"
+ },
+ "93:4:1": {
+  "status": "modellert",
+  "beskrivelse": "Staten skal beskytte livet og aktivt motarbeide de forbudte handlingene.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.vern93",
+  "teorem": "Grunnloven.Rettigheter.vernKreverTiltak"
+ },
+ "94:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Frihetsberøvelse krever lovhjemmel og lovbestemt fremgangsmåte.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.frihet",
+  "teorem": "Grunnloven.Rettigheter.utenHjemmel"
+ },
+ "94:1:2": {
+  "status": "standard",
+  "beskrivelse": "Om frihetsberøvelsen er nødvendig og forholdsmessig, gis inn som premiss.",
+  "modul": "Rettigheter",
+  "premiss": "Grunnloven.Rettigheter.Felt.nødvendig",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "94:2:1": {
+  "status": "standard",
+  "beskrivelse": "Om den pågrepne er fremstilt for domstol snarest mulig, vurderes utenfra.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Domstolsprøving.fremstiltSnarestMulig",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "94:2:2": {
+  "status": "standard",
+  "beskrivelse": "Om andre frihetsberøvede kan få prøving uten ugrunnet opphold, vurderes utenfra.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Domstolsprøving.prøvdUtenUgrunnetOpphold",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "94:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Den som berøver noen friheten uten at prøven i § 94 er oppfylt, blir ansvarlig overfor vedkommende.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.ansvarForBerøvelse",
+  "teorem": "Grunnloven.PunktumDEF.ansvarUtenHjemmel"
+ },
+ "95:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om domstolen er uavhengig og upartisk og avgjør saken innen rimelig tid, gis inn som premiss.",
+  "modul": "Rettigheter",
+  "premiss": "Grunnloven.Rettigheter.Felt.rimeligTid",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "95:1:2": {
+  "status": "standard",
+  "beskrivelse": "Om rettergangen er rettferdig og offentlig, gis inn som premiss.",
+  "modul": "Rettigheter",
+  "premiss": "Grunnloven.Rettigheter.Felt.rettferdig",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "95:1:3": {
+  "status": "standard",
+  "beskrivelse": "Retten kan lukke møtet bare når partenes privatliv eller sterke hensyn til allmennheten krever det.",
+  "modul": "Rettigheter",
+  "premiss": "Grunnloven.Rettigheter.Felt.allment",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "95:2:1": {
+  "status": "standard",
+  "beskrivelse": "Om staten har sikret at domstoler og dommere er uavhengige og upartiske, vurderes utenfra.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.domstolenesUavhengighet",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "96:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Domfellelse krever lovhjemmel, og straff krever dom.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.straffekrav",
+  "teorem": "Grunnloven.Rettigheter.straffKreverHjemmel"
+ },
+ "96:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Den som ikke er bevist skyldig etter loven, skal anses som uskyldig.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.straffekrav",
+  "teorem": "Grunnloven.Rettigheter.domErIkkeBevispremiss"
+ },
+ "96:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Dom på avståelse av fast eiendom eller hele formuen krever tilknytning til en straffbar handling.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.avståelseForbudt",
+  "teorem": "Grunnloven.Rettigheter.utenTilknytning"
+ },
+ "97:1:1": {
+  "status": "modellert",
+  "beskrivelse": "En lov med forbudt tilbakevirkning kan ikke anvendes.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.tilbakevirkning",
+  "teorem": "Grunnloven.Rettigheter.tilbakevirkningHindrerAnvendelse"
+ },
+ "98:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om loven anvendes likt overfor hver person, gis inn som premiss.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.LikhetForLoven.likAnvendt",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "98:2:1": {
+  "status": "standard",
+  "beskrivelse": "Forskjellsbehandling må være saklig og forholdsmessig, vurdert utenfra.",
+  "modul": "Rettigheter",
+  "premiss": "Grunnloven.Rettigheter.likebehandling",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "100:1:1": {
+  "status": "standard",
+  "beskrivelse": "Ytringsfriheten er et grunnprinsipp som inngrep prøves mot med åpne vurderinger.",
+  "modul": "Rettigheter",
+  "premiss": "Grunnloven.Rettigheter.ytring",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "100:2:1": {
+  "status": "standard",
+  "beskrivelse": "Rettslig ansvar for ytringer må kunne forsvares mot begrunnelsene for ytringsfriheten, vurdert utenfra.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Ytringsansvar.forsvarligMotBegrunnelsene",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "100:2:2": {
+  "status": "modellert",
+  "beskrivelse": "Rettslig ansvar for ytringer krever i tillegg grunnlag i lov.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.ansvarTillatt",
+  "teorem": "Grunnloven.PunktumDEF.ansvarKreverLov"
+ },
+ "100:3:1": {
+  "status": "modellert",
+  "beskrivelse": "Frimodige ytringer er tillatt for enhver, og et inngrep uten lovgrunnlag består ikke.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.ytring",
+  "teorem": "Grunnloven.Rettigheter.utenHjemmel"
+ },
+ "100:3:2": {
+  "status": "standard",
+  "beskrivelse": "Grenser for frimodige ytringer krever klart definerte grenser og særlig tungtveiende hensyn, vurdert utenfra.",
+  "modul": "Rettigheter",
+  "premiss": "Grunnloven.Rettigheter.Felt.tungtveiende",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "100:4:1": {
+  "status": "modellert",
+  "beskrivelse": "Forhåndssensur er bare mulig når den trengs for å verne barn og unge mot skadelige levende bilder.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.inngrepsvilkår",
+  "teorem": "Grunnloven.Rettigheter.hjemmelAleneIkkeNok"
+ },
+ "100:4:2": {
+  "status": "modellert",
+  "beskrivelse": "Brevsensur er utelukket utenfor anstalter.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.brevvilkår",
+  "teorem": "Grunnloven.Vern.utenforAnstalt"
+ },
+ "100:5:1": {
+  "status": "modellert",
+  "beskrivelse": "Innsyn i offentlige dokumenter og adgang til rettsmøter og møter i folkevalgte organer er utgangspunktet.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.innsynsrett",
+  "teorem": "Grunnloven.PunktumDEF.innsynSomUtgangspunkt"
+ },
+ "100:5:2": {
+  "status": "lov",
+  "beskrivelse": "Begrensninger i innsynsretten må fastsettes i lov ut fra personvern eller andre tungtveiende grunner.",
+  "lov_grunnlag": "Offentleglova og domstolloven",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.innsynsrett",
+  "teorem": "Grunnloven.PunktumDEF.begrensningKreverGrunnOgLov"
+ },
+ "100:6:1": {
+  "status": "standard",
+  "beskrivelse": "Om staten tilrettelegger for et åpent og opplyst offentlig ordskifte, vurderes utenfra.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.åpenOffentligSamtale",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "101:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Retten til å stifte, gå inn i og forlate foreninger gjelder alle foreningstyper.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.omfattetForening",
+  "teorem": "Grunnloven.Vern.utmeldingLikeVernet"
+ },
+ "101:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Bare fredelige møter og demonstrasjoner er vernet.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.omfattetForsamling",
+  "teorem": "Grunnloven.Vern.voldeligIkkeVernet"
+ },
+ "102:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om respekten for privatliv, familieliv, hjem og kommunikasjon er ivaretatt, vurderes utenfra.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Privatlivsinngrep.respektIvaretatt",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "102:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Husransakelse er forbudt utenfor kriminelle tilfeller.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.husransakelseTillatt",
+  "teorem": "Grunnloven.Vern.husransakelseUtenKriminaltilfelle"
+ },
+ "102:2:1": {
+  "status": "standard",
+  "beskrivelse": "Om staten verner den personlige integriteten, vurderes utenfra.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.personligIntegritet",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "104:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om barnets menneskeverd respekteres, gis inn som premiss.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Barnevern.menneskeverdRespektert",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "104:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Barn har rett til å bli hørt i egne saker, og meningen skal vektlegges etter alder og utvikling.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.vurder104",
+  "teorem": "Grunnloven.Vern.hørtErIkkeNok"
+ },
+ "104:2:1": {
+  "status": "standard",
+  "beskrivelse": "Om barnets beste er et grunnleggende hensyn i avgjørelsen, gis inn som premiss.",
+  "modul": "Vern",
+  "premiss": "Grunnloven.Vern.Barnesak.barnetsBesteGrunnleggende",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "104:3:1": {
+  "status": "standard",
+  "beskrivelse": "Om barnets personlige integritet er vernet, gis inn som premiss.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Barnevern.integritetVernet",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "104:3:2": {
+  "status": "standard",
+  "beskrivelse": "Om staten tilrettelegger for barnets utvikling og nødvendige trygghet, vurderes utenfra.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.barnetsUtvikling",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "105:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Avståelse til offentlig bruk når statens tarv krever det, gir krav på full erstatning fra statskassen.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.oppfylt105",
+  "teorem": "Grunnloven.Vern.delvisErstatningErBrudd"
+ },
+ "106:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Den som har lovlig opphold i riket, kan bevege seg fritt og velge bosted.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.rettTilBevegelse",
+  "teorem": "Grunnloven.Vern.sammePersonkrets"
+ },
+ "106:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Utreise kan bare nektes når det er nødvendig for rettsforfølgning eller verneplikt.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.nektUtreiseTillatt",
+  "teorem": "Grunnloven.Vern.grunnUtenNødvendighet"
+ },
+ "106:2:2": {
+  "status": "modellert",
+  "beskrivelse": "Norske statsborgere kan aldri nektes innreise.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.nektInnreiseTillatt",
+  "teorem": "Grunnloven.Vern.statsborgerAlltidInn"
+ },
+ "108:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om staten legger til rette for samisk språk, kultur og samfunnsliv, vurderes utenfra for hvert område.",
+  "modul": "Vern",
+  "premiss": "Grunnloven.Vern.dekker108",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "109:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Retten til utdannelse gjelder enhver, ikke bare barn.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.normer",
+  "teorem": "Grunnloven.Vern.utdannelseOgsåForVoksne"
+ },
+ "109:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Barn har rett til grunnleggende opplæring.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.rettTilGrunnleggendeOpplæring",
+  "teorem": "Grunnloven.PunktumDEF.grunnleggendeOpplæringForBarn"
+ },
+ "109:1:3": {
+  "status": "standard",
+  "beskrivelse": "Om opplæringen ivaretar evner og behov og fremmer de angitte verdiene, vurderes utenfra.",
+  "modul": "PunktumDEF",
+  "premiss": "Grunnloven.PunktumDEF.Sikringsplikter.opplæringensInnhold",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "109:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Like kvalifiserte søkere skal ha samme sjanse til opptak i høyere utdanning.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.likeKvalifisert",
+  "teorem": "Grunnloven.Vern.likeKvalifiserteLikePoeng"
+ },
+ "110:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om staten legger til rette for arbeid eller næring for arbeidsdyktige, vurderes utenfra.",
+  "modul": "Vern",
+  "premiss": "Grunnloven.Vern.Livsopphold.lagtTilRette",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "110:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Den som ikke kan sørge for eget livsopphold, har rett til offentlig støtte.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.rettTilStøtte",
+  "teorem": "Grunnloven.Vern.støttevilkår"
+ },
+ "110:2:1": {
+  "status": "lov",
+  "beskrivelse": "De ansattes rett til medbestemmelse på egen arbeidsplass reguleres nærmere i lov.",
+  "lov_grunnlag": "Arbeidsmiljøloven",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.normer",
+  "teorem": "Grunnloven.Vern.medbestemmelseVedLov"
+ },
+ "112:1:1": {
+  "status": "standard",
+  "beskrivelse": "Om miljøet sikrer helsen og naturens produksjonsevne og artsmangfold blir bevart, vurderes utenfra.",
+  "modul": "Vern",
+  "premiss": "Grunnloven.Vern.miljøvilkår",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "112:1:2": {
+  "status": "modellert",
+  "beskrivelse": "En disponering som ikke ivaretar etterslekten, bryter kravet til langsiktig og allsidig forvaltning.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.vurder112",
+  "teorem": "Grunnloven.Vern.utenEtterslektenBrudd"
+ },
+ "112:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Borgerne kan kreve kunnskap om miljøtilstanden og om virkningene av inngrep, både planlagte og gjennomførte.",
+  "modul": "Vern",
+  "definisjon": "Grunnloven.Vern.rettTilKunnskap",
+  "teorem": "Grunnloven.Vern.kunnskapFørOgEtter"
+ },
+ "112:3:1": {
+  "status": "standard",
+  "beskrivelse": "Om statens tiltak gjennomfører miljøgrunnsetningene, vurderes utenfra.",
+  "modul": "Vern",
+  "premiss": "Grunnloven.Vern.oppfyltTiltaksplikt",
+  "henvisning": "TOLKNINGER.md#avgrensninger-etter-paragraf"
+ },
+ "113:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Når myndighetene griper inn overfor den enkelte, kreves lovgrunnlag.",
+  "modul": "Rettigheter",
+  "definisjon": "Grunnloven.Rettigheter.vurder113",
+  "teorem": "Grunnloven.Rettigheter.virkeområde113"
+ },
+ "114:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Norsk borger som taler språket og er født i riket av norske foreldre, kan utnevnes til embete.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.embetskrav",
+  "teorem": "Grunnloven.PunktumDEF.fødtIRiketAvNorske"
+ },
+ "114:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Norsk borger som taler språket og er født i utlandet av foreldre som bare var norske, kan utnevnes.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.embetskrav",
+  "teorem": "Grunnloven.PunktumDEF.fødtUtenlandsAvNorske"
+ },
+ "114:1:3": {
+  "status": "modellert",
+  "beskrivelse": "Norsk borger som taler språket og har ti års opphold i riket, kan utnevnes.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.embetskrav",
+  "teorem": "Grunnloven.Riket.oppholdSomEnesteTilknytning"
+ },
+ "114:1:4": {
+  "status": "modellert",
+  "beskrivelse": "Norsk borger som taler språket og er naturalisert av Stortinget, kan utnevnes.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.embetskrav",
+  "teorem": "Grunnloven.PunktumDEF.naturalisertAvStortinget"
+ },
+ "114:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Lærere ved universitet og lærde skoler, leger og konsuler i utlandet er unntatt fra kravene.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.embetskrav",
+  "teorem": "Grunnloven.Riket.unntakFraAlleKrav"
+ },
+ "115:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Myndighetsoverføring til en internasjonal organisasjon krever formål, avgrensning og tre fjerdedels flertall, og aldri endringsmyndighet.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.overføring",
+  "teorem": "Grunnloven.Riket.ingenEndringsmyndighet"
+ },
+ "115:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Ved samtykke etter § 115 må minst to tredjedeler av Stortinget være til stede.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.tallkrav115",
+  "teorem": "Grunnloven.PunktumDEF.oppmøte115"
+ },
+ "115:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Deltakelse der beslutningene bare virker folkerettslig for Norge, faller utenfor § 115.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.overføring",
+  "teorem": "Grunnloven.Riket.utenfor115"
+ },
+ "116:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Eiendom som tilhører en mild stiftelse, skal bare brukes til gagn for den stiftelsen.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.stiftelsesbruk",
+  "teorem": "Grunnloven.Riket.annenStiftelseIkkeNok"
+ },
+ "117:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Både odelsretten og åsetesretten må bestå.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.vern",
+  "teorem": "Grunnloven.Riket.énOpphevelseNok"
+ },
+ "117:1:2": {
+  "status": "lov",
+  "beskrivelse": "Vilkårene for odels- og åsetesretten er overlatt til Stortinget som lovgiver.",
+  "lov_grunnlag": "Odelsloven",
+  "henvisning": "TOLKNINGER.md#stiftelser-odel-og-eiendomsformer"
+ },
+ "118:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Det kan ikke lenger opprettes adelige len eller bundne familiegods som grevskap, baroni, stamhus eller fideikommiss.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.forbudtNyopprettelse",
+  "teorem": "Grunnloven.Riket.bareSenereOpprettelse"
+ },
+ "119:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Plikten til å verne om landet er lik, uansett fødsel og formue.",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.likPlikt",
+  "teorem": "Grunnloven.Riket.pliktForSammeVilkår"
+ },
+ "119:2:1": {
+  "status": "lov",
+  "beskrivelse": "Anvendelsen og begrensningene av verneplikten fastsettes i lov.",
+  "lov_grunnlag": "Forsvarsloven",
+  "henvisning": "TOLKNINGER.md#forsvarsplikt-flagg-og-sentralbank"
+ },
+ "120:1:1": {
+  "status": "lov",
+  "beskrivelse": "Flaggets form og farger fastsettes i lov.",
+  "lov_grunnlag": "Flaggloven",
+  "henvisning": "TOLKNINGER.md#forsvarsplikt-flagg-og-sentralbank",
+  "modul": "Riket",
+  "definisjon": "Grunnloven.Riket.flaggkrav",
+  "teorem": "Grunnloven.Riket.bareFargerIkkeNok"
+ },
+ "120 a:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Norges Bank er den eneste institusjonen som er landets sentralbank.",
+  "modul": "PunktumDEF",
+  "definisjon": "Grunnloven.PunktumDEF.erSentralbank",
+  "teorem": "Grunnloven.PunktumDEF.bareNorgesBank"
+ },
+ "121:1:1": {
+  "status": "modellert",
+  "beskrivelse": "Et grunnlovsforslag må fremsettes på ett av de tre første stortingene etter et valg og offentliggjøres trykt.",
+  "modul": "Grunnlovsendring",
+  "definisjon": "Grunnloven.tidskrav",
+  "teorem": "Grunnloven.PunktumDEF.forslagInnenTreStorting"
+ },
+ "121:1:2": {
+  "status": "modellert",
+  "beskrivelse": "Vedtak om forslaget hører til ett av de tre første stortingene etter neste valg.",
+  "modul": "Grunnlovsendring",
+  "definisjon": "Grunnloven.tidskrav",
+  "teorem": "Grunnloven.PunktumDEF.vedtakEtterNesteValg"
+ },
+ "121:1:3": {
+  "status": "standard",
+  "beskrivelse": "Om endringen er forenlig med Grunnlovens prinsipper og ånd, gis inn som premiss; totredjedelskravet prøves i tallkrav.",
+  "modul": "Grunnlovsendring",
+  "premiss": "Grunnloven.Endringssak.bevarerGrunnlovensÅnd",
+  "henvisning": "TOLKNINGER.md#selvendring-av--121"
+ },
+ "121:2:1": {
+  "status": "modellert",
+  "beskrivelse": "Et vedtatt grunnlovsforslag skal underskrives av presidenten og sekretæren og oversendes Kongen for kunngjøring.",
+  "modul": "Grunnlovsendring",
+  "definisjon": "Grunnloven.Endringssak.fulgtOpp",
+  "teorem": "Grunnloven.kunngjøringeneErUavhengige"
+ }
+}
