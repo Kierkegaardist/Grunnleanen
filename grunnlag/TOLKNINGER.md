@@ -1688,3 +1688,45 @@ fem førsteordens normtyper (`plikt`, `forbud`, `tillatelse`, `kompetanse` og
   sammenligner alle 4 096 profiler over alle 14 situasjoner (57 344 vurderinger)
   i [profilregler.js](nettside/profilregler.js) direkte mot
   [tester/Konsistenskart.lean](tester/Konsistenskart.lean).
+
+## Lovlaget under Grunnloven og historiske snitt
+
+[Lovlag.lean](Grunnloven/Lovlag.lean) og [Historikk.lean](Grunnloven/Historikk.lean)
+bygger videre på de 28 `lov`-delegerte punktumene i [punktum_dekning.json](kilder/punktum_dekning.json)
+og konsistenskartet i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean).
+
+- **Fem typeklasser/grensesnitt under Grunnloven.** `Valglov` (§§ 50, 51, 55, 56, 57, 59),
+  `Domstollov` (§§ 88–91), `Forretningsorden` (Stortingets forretningsorden, §§ 72–84),
+  `Riksrettslov` (§ 86) og `Menneskerettslov` (§ 92) samler utvalgte, presise skranker
+  Grunnloven stiller til det underliggende lovverket. Hvert grensesnitt har både et
+  `Prop`-predikat og en beregnbar `Bool`-kontroll med ekvivalensbevis (`prøv*_iff`).
+- **Avgrensning av lovinstansene.** De 15 navngitte instansene (gjeldende hovedlover og
+  hypotetiske varianter) representerer ikke hele lovteksten i hver enkelt lov, bare de
+  grunnlovsrelevante vilkårene som er trukket inn i grensesnittet. `gyldigValglovLøserIkke145`
+  og `reserveregelBryterGrunnloven` viser at en vanlig valglov ikke kan omgå 4 %-kravet i
+  § 59 fjerde ledd uten grunnlovsendring. `domstolloven_gyldig_faste` og
+  `domstolloven_strider_alle` (samt tilsvarende for `riksrettergangslovenGjeldende`) viser
+  at gjeldende lovs grunnlovsmessighet i modellen avhenger av tolkningslesningen i §§ 90 og 86.
+- **Konsekvenskontroll av grunnlovsforslag.** `vurderForslagEffekt` prøver åtte scenarier
+  (`ingenEndring` og sju konkrete grunnlovsforslag) mot alle 15 lovinstanser under alle
+  fire kombinasjoner av `Dommerbegrep` og `Sammensetning` (480 tilfeller) og viser hvilke
+  eksisterende lover som rokkes (`blirUgyldig`) eller åpnes (`blirGyldig`).
+- **Seks historiske grunnlovssnitt.** [Historikk.lean](Grunnloven/Historikk.lean) og
+  [historiske_snitt.json](kilder/historiske_snitt.json) modellerer 1814 (17. mai), 1884
+  (1. juli, statsrådenes møterett), 1905 (18. november, unionsoppløsningen), 1990 (29. mai,
+  165 representanter med 8 utjevningsmandater fra 1988, religionsfrihet fra 1964 og
+  kjønnsnøytral arvefølge), 2014 (13. mai, 169 representanter med 19 utjevningsmandater,
+  ettkammer-Storting, ny Riksrett 6+5, kapittel E og § 121) og 2026 (gjeldende versjon,
+  inkludert § 89 fra 2015 og domstolreformen i §§ 87–90 fra 21. mai 2024).
+- **Diakron analyse og bro til milepæl 4.** `funn145_oppsto_i_1990`,
+  `funn137_oppsto_etter_2014`, `funn148_oppsto_mellom_1905_og_1990` og
+  `riksrettSpenninger_oppsto_etter_1990` viser når de sentrale motstridene og hullene oppsto
+  i grunnlovsteksten. `snitt2026_samsvarer_med_konsistenskart` beviser at 2026-snittet på
+  samtlige åtte delte situasjoner og for alle 4 096 profiler samsvarer eksakt med
+  [Konsistenskart.lean](Grunnloven/Konsistenskart.lean).
+- **Fullstendig sammenligning mot nettsiden.** [tester/kontroller.cjs](tester/kontroller.cjs)
+  kontrollerer [historiske_snitt.json](kilder/historiske_snitt.json) og sammenligner
+  480 forslagstester, 264 parametriske grensesnittester, 300 historiske temaceller og alle
+  4 096 profiler over samtlige 6 snitt (24 576 vurderinger) i
+  [lovlagregler.js](nettside/lovlagregler.js) direkte mot
+  [tester/Lovlag.lean](tester/Lovlag.lean).

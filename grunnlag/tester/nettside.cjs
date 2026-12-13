@@ -19,7 +19,7 @@ async function kontroller() {
       for (const fil of readdirSync(mappe).filter(f => f.endsWith(".html"))) {
         await åpne(fil);
         await side.evaluate(() => document.fonts.ready.then(() => true));
-        strictEqual(await side.locator("#meny a").count(), 11);
+        strictEqual(await side.locator("#meny a").count(), 12);
         strictEqual(await side.locator('.menyrad [aria-current="page"]').getAttribute("href"), fil);
         if (bredde === 360) {
           const knapp = side.getByRole("button", { name: "Meny", exact: true });
@@ -333,6 +333,29 @@ async function kontroller() {
     deepStrictEqual(await side.locator("#profil-telling dd").allTextContents(), ["2", "1", "0", "11"]);
     await side.locator('#kart-filter button[data-filter="motstrid"]').click();
     strictEqual(await side.locator("#kart-liste .sit-kort").count(), 2);
+    await åpne("lovlag.html");
+    strictEqual(await side.locator("#lag-faner button").count(), 5);
+    strictEqual(await side.locator("#forslag-knapper button").count(), 8);
+    strictEqual(await side.locator("#instans-liste .instans-kort").count(), 15);
+    strictEqual(await side.locator("#snitt-knapper button").count(), 6);
+    strictEqual(await side.locator("#historikk-tabell tbody tr").count(), 10);
+    strictEqual(await side.locator("#lag-dom.ok").isVisible(), true);
+    await side.locator('#instans-forhandsvalg button[data-instans="valgReserveregel"]').click();
+    strictEqual(await side.locator("#lag-dom.feil").isVisible(), true);
+    await side.locator('#lag-faner button[data-lag="domstol"]').click();
+    strictEqual(await side.locator("#lag-dom.ok").isVisible(), true);
+    await side.locator('input[name="lesning-t90"][value="alle"]').check();
+    strictEqual(await side.locator("#lag-dom.feil").isVisible(), true);
+    await side.locator('input[name="lesning-t90"][value="faste"]').check();
+    await side.locator('#forslag-knapper button[data-forslag="senkStemmerettTil16"]').click();
+    deepStrictEqual(await side.locator("#effekt-telling dd").allTextContents(), ["1", "1", "7", "6"]);
+    await side.locator('#forslag-knapper button[data-forslag="tillatReserveregel59"]').click();
+    deepStrictEqual(await side.locator("#effekt-telling dd").allTextContents(), ["0", "1", "8", "6"]);
+    await side.locator('#snitt-knapper button[data-snitt="s1814"]').click();
+    strictEqual((await side.locator("#snitt-detalj h3").textContent()).includes("1814"), true);
+    deepStrictEqual(await side.locator("#historikk-tabell tfoot td.celle").allTextContents(), ["1", "1", "1", "3", "4", "5"]);
+    await side.locator('#hist-profil-knapper button[data-hprofil="nærliggende"]').click();
+    deepStrictEqual(await side.locator("#historikk-tabell tfoot td.celle").allTextContents(), ["0", "0", "0", "1", "1", "1"]);
     deepStrictEqual(feil, []);
     console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter og selvendring er prøvd.");
   } finally {

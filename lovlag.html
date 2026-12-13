@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – lovlaget under Grunnloven og historiske snitt</title>
+<meta name="description" content="Prøv fem lovgrensesnitt under Grunnloven, test om grunnlovsforslag rokker ved gjeldende lover, og følg ti grunnlovstemaer fra 1814 til 2026 i Lean.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="lovlag.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="lovlag">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Lovlag og tidslinje · Milepæl 5</p>
+    <h1>Lovlaget og historikk</h1>
+    <p class="ingress">Prøv fem lovgrensesnitt under Grunnloven mot gjeldende og hypotetiske lover, test virkningen av grunnlovsforslag, og se når motstrider oppsto mellom 1814 og 2026.</p>
+  </header>
+
+  <main class="lovlag-side">
+    <section class="panel" aria-labelledby="grensesnitt-tittel">
+      <div class="panel-hode">
+        <p class="overlinje">Fem Lean-typeklasser</p>
+        <h2 id="grensesnitt-tittel">Prøv lovlaget mot Grunnloven</h2>
+      </div>
+      <p class="hjelp">Grunnloven overlater gjennomføringen til vanlig lov i 28 registrerte punktum. Velg et av de fem hovedgrensesnittene fra <a href="grunnlag/Grunnloven/Lovlag.lean">Lovlag.lean</a>, prøv en ferdig lovinstans eller endre reglene direkte.</p>
+
+      <div id="lag-faner" class="snarveier fane-rad" role="group" aria-label="Velg lovgrensesnitt"></div>
+      <p id="lag-beskrivelse" class="hjelp"></p>
+
+      <div id="instans-forhandsvalg" class="snarveier fane-rad" role="group" aria-label="Velg ferdig lovinstans"></div>
+
+      <div class="lov-rutenett">
+        <div class="lov-boks">
+          <p class="par-merke" id="lag-par"></p>
+          <h3 id="lag-navn"></h3>
+          <div id="lag-felter" class="felt-liste"></div>
+        </div>
+        <div class="lov-boks">
+          <p class="par-merke">Grunnlovskontroll</p>
+          <h3>Oppfyller loven Grunnloven?</h3>
+          <div id="lag-dom" class="dom-kort" aria-live="polite"></div>
+          <ul id="lag-krav" class="krav-liste"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="forslag-tittel">
+      <div class="panel-hode">
+        <p class="overlinje">Konsekvenskontroll</p>
+        <h2 id="forslag-tittel">Rokker et grunnlovsforslag ved eksisterende lover?</h2>
+      </div>
+      <p class="hjelp">Velg et grunnlovsforslag og se hvilke av de 15 lovinstansene som forblir gyldige, rokkes (blir grunnlovsstridige) eller åpnes (blir lovlige) — kryssjekket i alle 480 kombinasjoner mot <a href="grunnlag/tester/Lovlag.lean">tester/Lovlag.lean</a>.</p>
+
+      <div class="lesning-rad">
+        <fieldset>
+          <legend>§ 90 dommere:</legend>
+          <label><input type="radio" name="lesning-t90" value="faste" checked> Bare faste</label>
+          <label><input type="radio" name="lesning-t90" value="alle"> Alle (også konstituerte)</label>
+        </fieldset>
+        <fieldset>
+          <legend>§ 86 Riksretten:</legend>
+          <label><input type="radio" name="lesning-sam" value="lov" checked> Lov kan erstatte</label>
+          <label><input type="radio" name="lesning-sam" value="streng"> Streng sammensetning</label>
+        </fieldset>
+      </div>
+
+      <div id="forslag-knapper" class="snarveier fane-rad" role="group" aria-label="Velg grunnlovsforslag"></div>
+      <p id="forslag-beskrivelse" class="hjelp"></p>
+
+      <dl id="effekt-telling" class="effekt-telling" aria-live="polite"></dl>
+      <ul id="instans-liste" class="instans-liste"></ul>
+    </section>
+
+    <section class="panel" id="panel-historikk" aria-labelledby="historikk-tittel">
+      <div class="panel-hode">
+        <p class="overlinje">Diakron analyse · 1814–2026</p>
+        <h2 id="historikk-tittel">Historiske grunnlovssnitt</h2>
+      </div>
+      <p class="hjelp">Velg et av de seks grunnlovssnittene fra <a href="grunnlag/Grunnloven/Historikk.lean">Historikk.lean</a> og <a href="grunnlag/kilder/historiske_snitt.json">historiske_snitt.json</a>, og se når motstrider, hull og rettighetsregler oppsto eller forsvant.</p>
+
+      <div id="snitt-knapper" class="snarveier fane-rad" role="group" aria-label="Velg historisk grunnlovssnitt"></div>
+      <div id="snitt-detalj" class="tidslinje-detalj" aria-live="polite"></div>
+
+      <div class="panel-hode">
+        <p class="overlinje">Når oppsto motstridene?</p>
+        <h3>Ti grunnlovstemaer gjennom seks tidssnitt</h3>
+      </div>
+      <div id="hist-profil-knapper" class="snarveier fane-rad" role="group" aria-label="Velg tolkningsprofil for historisk tabell"></div>
+      <div class="tabell-ramme">
+        <table id="historikk-tabell" class="historikk-tabell"></table>
+      </div>
+    </section>
+
+    <section class="hjemmel" aria-labelledby="om-lovlag">
+      <h2 id="om-lovlag">Hva modellen viser — og ikke viser</h2>
+      <p>Lovgrensesnittene i <a href="grunnlag/Grunnloven/Lovlag.lean">Lovlag.lean</a> og de seks historiske snittene i <a href="grunnlag/Grunnloven/Historikk.lean">Historikk.lean</a> er kryssjekket i <a href="grunnlag/tester/Lovlag.lean">tester/Lovlag.lean</a> over 480 forslagskombinasjoner, 264 parametriske grensetester, 300 historiske temaceller og alle 4 096 tolkningsprofiler over samtlige 6 snitt (24 576 vurderinger). For 2026-snittet beviser <code>snitt2026_samsvarer_med_konsistenskart</code> eksakt samsvar med <a href="profiler.html">konsistenskartet</a>.</p>
+      <p class="forbehold"><b>Forbehold:</b> Modellen prøver utvalgte, presise vilkår i lovene og i de historiske grunnlovssnittene. Den gir ikke en fullstendig kommentarutgave eller rettslig avgjørelse av gjeldende lovtolkning. Se <a href="grunnlag/TOLKNINGER.md">forutsetningene</a> og <a href="funn.html">funnene</a>.</p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Ikke juridisk rådgivning.</footer>
+</div>
+<script src="profilregler.js"></script>
+<script src="lovlagregler.js"></script>
+<script src="lovlag.js"></script>
+</body>
+</html>
