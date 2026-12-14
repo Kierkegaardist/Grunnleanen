@@ -23,10 +23,20 @@ function landsDeler(n) {
   return n === 0 ? 7n : BigInt(5 * (2 * n + 1));
 }
 
-/* § 59 tredje ledd: registrert, lister i alle distrikter og minst 4 % av stemmene i hele riket. */
-function landsKvalifisert(registrert, alleDistrikter, stemmer, totalt) {
+/* Gjeldende sperregrense i § 59 tredje ledd: 4 % = 40 promille. */
+const STANDARD_SPERRE_PROMILLE = 40;
+
+/* § 59 tredje ledd med valgfri sperregrense i promille (samme regel som i
+   Grunnloven.Valgoppgjor): registrert, lister i alle distrikter og minst sperrePromille/1000 av
+   stemmene i hele riket, sammenlignet eksakt som sperrePromille · totalt ≤ 1000 · stemmer. */
+function landsKvalifisertMedSperre(sperrePromille, registrert, alleDistrikter, stemmer, totalt) {
   return Boolean(registrert && alleDistrikter) && totalt > 0 && stemmer <= totalt
-    && BigInt(totalt) <= 25n * BigInt(stemmer);
+    && BigInt(sperrePromille) * BigInt(totalt) <= 1000n * BigInt(stemmer);
+}
+
+/* § 59 tredje ledd slik den lyder: minst 4 % av stemmene i hele riket. */
+function landsKvalifisert(registrert, alleDistrikter, stemmer, totalt) {
+  return landsKvalifisertMedSperre(STANDARD_SPERRE_PROMILLE, registrert, alleDistrikter, stemmer, totalt);
 }
 
 // Poeng i tideler: én per innbygger og 1,8 per km².
@@ -114,8 +124,11 @@ function landsSjekkInndata(distriktSeter, partier, lodd) {
 
 /* Hele oppgjøret: direktemandater (§ 59 annet ledd), sperregrense og utjevningskvoter
    (§ 59 tredje og fjerde ledd, valgloven § 11-7) og fordeling på distrikter
-   (§ 59 femte ledd, valgloven § 11-8). */
-function beregnLandsvalg({ distriktSeter, partier, lodd }) {
+   (§ 59 femte ledd, valgloven § 11-8). sperrePromille er sperregrensen i promille
+   (standard 40 = 4 %, som i § 59 tredje ledd); andre verdier gir et kontrafaktisk oppgjør. */
+function beregnLandsvalg({ distriktSeter, partier, lodd, sperrePromille = STANDARD_SPERRE_PROMILLE }) {
+  if (!Number.isInteger(sperrePromille) || sperrePromille < 0 || sperrePromille > 1000)
+    throw new Error("sperrePromille må være et heltall fra 0 til 1000.");
   const P = partier.length;
   if (lodd === undefined) lodd = partier.map((_, p) => p);
   landsSjekkInndata(distriktSeter, partier, lodd);
@@ -138,7 +151,7 @@ function beregnLandsvalg({ distriktSeter, partier, lodd }) {
   const landsStemmer = partier.map(parti => parti.stemmer.reduce((a, b) => a + b, 0));
   const totaltStemmer = landsStemmer.reduce((a, b) => a + b, 0);
   const kvalifisert = partier.map((parti, p) =>
-    landsKvalifisert(parti.registrert, parti.alleDistrikter, landsStemmer[p], totaltStemmer));
+    landsKvalifisertMedSperre(sperrePromille, parti.registrert, parti.alleDistrikter, landsStemmer[p], totaltStemmer));
   const harKvalifisert = kvalifisert.some(Boolean);
 
   const omregninger = [];
@@ -215,7 +228,7 @@ function beregnLandsvalg({ distriktSeter, partier, lodd }) {
   const totaltPerParti = partier.map((_, p) => direktePerParti[p] + utjevningskvoter[p]);
   const totaltMandater = totaltPerParti.reduce((a, b) => a + b, 0);
   return {
-    totaltStemmer, distriktDirekte, distriktStemmer, direkteMatrise, direktePerParti,
+    sperrePromille, totaltStemmer, distriktDirekte, distriktStemmer, direkteMatrise, direktePerParti,
     landsStemmer, kvalifisert, harKvalifisert, status, omregninger, utjevningskvoter,
     utjevningPerDistrikt, totaltPerParti, totaltMandater,
   };
@@ -224,6 +237,6 @@ function beregnLandsvalg({ distriktSeter, partier, lodd }) {
 if (typeof module !== "undefined") module.exports = {
   fordelDistrikter, beregnLandsvalg,
   renDeler: landsRenDeler, deler: landsDeler, kvalifisert: landsKvalifisert,
-  landsRenDeler, landsDeler, landsKvalifisert, landsPoengTideler,
-  ANTALL_DISTRIKTER, ANTALL_MANDATER, MINSTE_DISTRIKT,
+  landsRenDeler, landsDeler, landsKvalifisert, landsKvalifisertMedSperre, landsPoengTideler,
+  ANTALL_DISTRIKTER, ANTALL_MANDATER, MINSTE_DISTRIKT, STANDARD_SPERRE_PROMILLE,
 };

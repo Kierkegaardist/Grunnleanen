@@ -13,6 +13,7 @@ for (const fil of readdirSync("nettside").filter(f => f.endsWith(".js"))) {
 const python = process.platform === "win32" ? "python" : "python3";
 execFileSync(process.execPath, ["kilder/lag_funn.cjs", "--sjekk"], { stdio: "inherit" });
 execFileSync(python, ["-I", "kilder/lag_oversikt.py", "--sjekk"], { stdio: "inherit" });
+execFileSync(python, ["-I", "kilder/lag_kildeviser.py", "--sjekk"], { stdio: "inherit" });
 const kilde = "kilder/grunnloven_lovdata.html";
 if (existsSync(kilde)) {
   execFileSync(python, ["-I", "kilder/lag_grunnlovsinventar.py", kilde, "--sjekk"], { stdio: "inherit" });
@@ -38,10 +39,19 @@ execFileSync("lake", ["env", "lean", "tester/Rettighetssamspill.lean"], { stdio:
 const data = {};
 require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
 const deklarasjoner = new Map();
+const liveDeklRanges = new Map();
 let punktumLinje = null;
 for (const rad of kjør("env", "lean", "tester/Dekning.lean").trim().split(/\r?\n/)) {
   if (rad.startsWith("punktumdekning\t")) {
     punktumLinje = rad.split("\t").slice(1).map(Number);
+    continue;
+  }
+  if (rad.startsWith("dekl\t")) {
+    const [, modul, navn, slag, start, linje, slutt, ax = ""] = rad.split("\t");
+    liveDeklRanges.set(navn, {
+      modul, slag, start: Number(start), linje: Number(linje), slutt: Number(slutt),
+      aksiomer: ax ? ax.split(",").filter(Boolean).sort() : [],
+    });
     continue;
   }
   const [modul, navn, type, brukt = ""] = rad.split("\t");
@@ -109,16 +119,47 @@ for (const [k, v] of deklarasjoner.entries()) {
   navnTilDekl.set(k.slice(slash + 1), v);
 }
 const { BEVISSPOR } = require("../nettside/bevisspor.js");
+const BEVIS_INDEKS = require("../nettside/bevis-indeks.js");
+const LEAN_KILDER = require("../nettside/lean-kilder.js");
+const leanIndeksJson = JSON.parse(readFileSync("kilder/lean_indeks.json", "utf8"));
+strictEqual(leanIndeksJson.skjemaversjon, 1, "lean_indeks.json må ha skjemaversjon 1");
+strictEqual(LEAN_KILDER.filer.length, leanIndeksJson.filer.length);
+
+// Milepæl 9: verifiser at kilder/lean_indeks.json og nettside/bevis-indeks.js samsvarer
+// med direkte DeclarationRanges og collectAxioms fra tester/Dekning.lean.
+let kildeDeklAntall = 0;
+for (const f of leanIndeksJson.filer) {
+  for (const d of f.dekl) {
+    const live = liveDeklRanges.get(d.navn);
+    strictEqual(Boolean(live), true, `lean_indeks.json har ukjent symbol: ${d.navn}`);
+    strictEqual(d.slag, live.slag, `Slag avviker for ${d.navn}`);
+    strictEqual(d.start, live.start, `Startlinje avviker for ${d.navn}`);
+    strictEqual(d.linje, live.linje, `Linjenummer avviker for ${d.navn}`);
+    strictEqual(d.slutt, live.slutt, `Sluttlinje avviker for ${d.navn}`);
+    deepStrictEqual([...d.aksiomer].sort(), live.aksiomer, `Aksiomer avviker for ${d.navn}`);
+    const b = BEVIS_INDEKS.symboler[d.navn];
+    strictEqual(Array.isArray(b), true, `bevis-indeks.js mangler ${d.navn}`);
+    strictEqual(b[0], f.sti);
+    strictEqual(b[1], d.linje);
+    strictEqual(b[2], d.slutt);
+    kildeDeklAntall++;
+  }
+}
+console.log(`Lean-kildeviser kontrollert: ${leanIndeksJson.filer.length} filer og ${kildeDeklAntall} deklarasjoner stemmer med Lean DeclarationRanges og collectAxioms.`);
+
 let sporAntall = 0;
 let sporTeoremAntall = 0;
 for (const [id, s] of Object.entries(BEVISSPOR)) {
   const filSti = s.fil.replace(/^\.\.\//, "");
   strictEqual(existsSync(filSti), true, `Bevisspor ${id}: fil mangler (${filSti})`);
   strictEqual(navnTilDekl.get(s.definisjon)?.type, "def", `Bevisspor ${id}: ukjent definisjon ${s.definisjon}`);
+  strictEqual(Boolean(BEVIS_INDEKS.symboler[s.definisjon]), true, `Bevisspor ${id}: definisjon mangler i bevis-indeks.js (${s.definisjon})`);
   strictEqual(navnTilDekl.get(s.teorem)?.type, "bevis", `Bevisspor ${id}: ukjent teorem ${s.teorem}`);
+  strictEqual(Boolean(BEVIS_INDEKS.symboler[s.teorem]), true, `Bevisspor ${id}: teorem mangler i bevis-indeks.js (${s.teorem})`);
   sporTeoremAntall++;
   for (const ekstra of s.ekstraTeoremer || []) {
     strictEqual(navnTilDekl.get(ekstra)?.type, "bevis", `Bevisspor ${id}: ukjent ekstra teorem ${ekstra}`);
+    strictEqual(Boolean(BEVIS_INDEKS.symboler[ekstra]), true, `Bevisspor ${id}: ekstra teorem mangler i bevis-indeks.js (${ekstra})`);
     sporTeoremAntall++;
   }
   strictEqual(Array.isArray(s.forutsetninger) && s.forutsetninger.length > 0, true, `Bevisspor ${id}: mangler forutsetninger`);
@@ -291,9 +332,9 @@ const distriktTilfeller = [
 const lagLik = (n, reg = true, alle = true) => ({ registrert: reg, alleDistrikter: alle, stemmer: Array(19).fill(n) });
 const byttK = (liste, k, v) => liste.map((x, i) => i === k ? v : x);
 
-const valgdataJson = JSON.parse(readFileSync("kilder/valgdata_2021_2025.json", "utf8"));
-strictEqual(valgdataJson.skjemaversjon, 1, "valgdata_2021_2025.json må ha skjemaversjon 1");
-for (const aar of ["2021", "2025"]) {
+const valgdataJson = JSON.parse(readFileSync("kilder/valgdata_2009_2025.json", "utf8"));
+strictEqual(valgdataJson.skjemaversjon, 2, "valgdata_2009_2025.json må ha skjemaversjon 2");
+for (const aar of ["2009", "2013", "2017", "2021", "2025"]) {
   const v = valgdataJson.valg[aar];
   const sc = LANDSVALG_SCENARIOER.find(s => s.id === "stortingsvalg-" + aar);
   strictEqual(Boolean(sc && sc.offisiell), true, `Mangler offisielt scenario for ${aar}`);
@@ -306,6 +347,20 @@ for (const aar of ["2021", "2025"]) {
   deepStrictEqual(res.totaltPerParti, v.offisielt.totaltPerParti);
   deepStrictEqual(res.utjevningPerDistrikt.map(u => u.parti), v.offisielt.utjevningPerDistrikt);
   strictEqual(res.omregninger.length, v.offisielt.omregningsrunder);
+}
+
+const sperreTilfeller = [];
+for (const aar of ["2009", "2013", "2017", "2021", "2025"]) {
+  const sc = LANDSVALG_SCENARIOER.find(s => s.id === "stortingsvalg-" + aar);
+  for (let sp = 20; sp <= 60; sp++) {
+    sperreTilfeller.push({ sperrePromille: sp, distriktSeter: sc.distriktSeter, partier: sc.partier });
+  }
+}
+for (const [id, grenser] of [["ett-parti", [39, 40, 41, 50]], ["motstrid-26", [30, 38, 39, 40]]]) {
+  const sc = LANDSVALG_SCENARIOER.find(s => s.id === id);
+  for (const sp of grenser) {
+    sperreTilfeller.push({ sperrePromille: sp, distriktSeter: sc.distriktSeter || seter2025, partier: sc.partier });
+  }
 }
 
 const landsvalgTilfeller = [
@@ -351,6 +406,11 @@ const landsInput = [
     const ps = t.partier.map(p => `${p.registrert ? 1 : 0},${p.alleDistrikter ? 1 : 0},${p.stemmer.join(",")}`).join(";");
     return `V|${t.distriktSeter.join(",")}|${l.join(",")}|${ps}`;
   }),
+  ...sperreTilfeller.map(t => {
+    const l = t.lodd || t.partier.map((_, idx) => idx);
+    const ps = t.partier.map(p => `${p.registrert ? 1 : 0},${p.alleDistrikter ? 1 : 0},${p.stemmer.join(",")}`).join(";");
+    return `S|${t.sperrePromille}|${t.distriktSeter.join(",")}|${l.join(",")}|${ps}`;
+  }),
 ].join("\n") + "\n";
 
 const landsFasit = execFileSync("lake", ["env", "lean", "--run", "tester/Valgoppgjor.lean"], {
@@ -369,8 +429,15 @@ for (const t of landsvalgTilfeller) {
   const jsLinje = ["V", r.status, r.direktePerParti.join(","), runderStr, r.utjevningskvoter.join(","), utjStr].join("|");
   strictEqual(jsLinje, landsFasit[lf++], JSON.stringify(t.lodd || []));
 }
+for (const t of sperreTilfeller) {
+  const r = beregnLandsvalg(t);
+  const runderStr = r.omregninger.map(o => o.aktive.join(",")).join(";");
+  const utjStr = r.utjevningPerDistrikt.map(u => u ? String(u.parti) : "-").join(",");
+  const jsLinje = ["S", String(t.sperrePromille), r.status, r.direktePerParti.join(","), runderStr, r.utjevningskvoter.join(","), utjStr].join("|");
+  strictEqual(jsLinje, landsFasit[lf++], `Sperregrense ${t.sperrePromille}`);
+}
 strictEqual(lf, landsFasit.length);
-console.log(`Landsvalg: alle ${lf} distrikts- og valgoppgjør (169 mandater) stemmer med Lean.`);
+console.log(`Landsvalg: alle ${lf} distrikts-, valgoppgjørs- og sperregrenseprøver (169 mandater, inkl. 2009–2025 ved 2–6 %) stemmer med Lean.`);
 
 const Kjerne = require("../nettside/kjerneregler.js");
 const kjerneHandlinger = [

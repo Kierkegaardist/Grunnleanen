@@ -1076,4 +1076,329 @@ theorem ingenKvalifisererHeleValget (v : Landsvalg)
   rw [h i hi] at hq
   exact Bool.false_ne_true hq
 
+/-! ## Parametrisert sperregrense i promille (NOU 2020: 6 og kontrafaktiske terskler)
+
+Gjeldende Grunnloven § 59 tredje ledd fastsetter 4,0 % (40 promille). Her
+generaliseres kvalifikasjon, landsberegning (§ 11-7) og distriktsplassering
+(§ 11-8) til en vilkårlig heltallig sperregrense i promille (`sperrePromille`,
+f.eks. 30 = 3,0 %, 40 = 4,0 %, 50 = 5,0 %), slik at kontrafaktiske terskler
+(jf. NOU 2020: 6 og Dokument 12:27 (2023–2024)) kan prøves på ekte valgdata
+med eksakt heltallsaritmetikk og bevises sammenfallende med hovedmodellen ved
+40 promille. -/
+
+/-- Kvalifikasjon til utjevningsmandater ved en gitt sperregrense i promille
+    (`sperrePromille / 1000`, eksakt ved kryssmultiplikasjon uten avrunding). -/
+def kvalifisertMedSperre (sperrePromille : Nat) (registrert alleDistrikter : Bool)
+    (stemmer totalt : Nat) : Bool :=
+  registrert && alleDistrikter &&
+    decide (0 < totalt ∧ stemmer ≤ totalt ∧ sperrePromille * totalt ≤ 1000 * stemmer)
+
+/-- Ved 40 promille (4,0 %) er den parametriserte regelen identisk med § 59 tredje ledd. -/
+theorem kvalifisertMedSperre_40 (registrert alleDistrikter : Bool) (stemmer totalt : Nat) :
+    kvalifisertMedSperre 40 registrert alleDistrikter stemmer totalt =
+      kvalifisert registrert alleDistrikter stemmer totalt := by
+  unfold kvalifisertMedSperre kvalifisert
+  cases registrert <;> cases alleDistrikter <;> simp only [Bool.false_and, Bool.true_and]
+  apply Bool.eq_iff_iff.mpr
+  simp only [decide_eq_true_eq]
+  omega
+
+/-- Antitonisitet: å heve sperregrensen kan aldri kvalifisere et nytt parti, og
+    å senke sperregrensen kan aldri diskvalifisere et allerede kvalifisert parti. -/
+theorem kvalifisertMedSperre_antiton {s1 s2 : Nat} (hle : s1 ≤ s2)
+    (registrert alleDistrikter : Bool) (stemmer totalt : Nat)
+    (h : kvalifisertMedSperre s2 registrert alleDistrikter stemmer totalt = true) :
+    kvalifisertMedSperre s1 registrert alleDistrikter stemmer totalt = true := by
+  simp only [kvalifisertMedSperre, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+  obtain ⟨⟨hreg, halle⟩, hpos, hst, hkrav⟩ := h
+  refine ⟨⟨hreg, halle⟩, hpos, hst, Nat.le_trans (Nat.mul_le_mul_right totalt hle) hkrav⟩
+
+/-- Kvalifikasjon for parti `p` ved gitt sperregrense i promille. -/
+def partiKvalifisertMed (sperrePromille : Nat) (v : Landsvalg) (p : Nat) : Bool :=
+  kvalifisertMedSperre sperrePromille (partiRegistrert v p) (partiIAlleDistrikter v p)
+    (landsStemmer v p) (totaltStemmer v)
+
+theorem partiKvalifisertMed_40 (v : Landsvalg) (p : Nat) :
+    partiKvalifisertMed 40 v p = partiKvalifisert v p :=
+  kvalifisertMedSperre_40 _ _ _ _
+
+/-- Partiene som kvalifiserer ved `sperrePromille`, i loddrekkefølge. -/
+def startAktiveMed (sperrePromille : Nat) (v : Landsvalg) : List Nat :=
+  v.lodd.filter (partiKvalifisertMed sperrePromille v)
+
+theorem startAktiveMed_40 (v : Landsvalg) :
+    startAktiveMed 40 v = startAktive v := by
+  unfold startAktiveMed startAktive
+  have h : partiKvalifisertMed 40 v = partiKvalifisert v :=
+    funext (partiKvalifisertMed_40 v)
+  rw [h]
+
+/-- De aktive partiene som står igjen etter omregning etter § 11-7 ved `sperrePromille`. -/
+def sluttAktiveMedSperre (sperrePromille : Nat) (v : Landsvalg) : List Nat :=
+  sluttAktiveMed (landsStemmer v) (direkteForParti v) (startAktiveMed sperrePromille v)
+
+theorem sluttAktiveMedSperre_40 (v : Landsvalg) :
+    sluttAktiveMedSperre 40 v = sluttAktive v := by
+  unfold sluttAktiveMedSperre sluttAktive
+  have h := startAktiveMed_40 v
+  generalize startAktiveMed 40 v = a at h ⊢
+  subst h
+  rfl
+
+/-- Landstallet i siste omregningsrunde ved `sperrePromille`. -/
+def landstallMedSperre (sperrePromille : Nat) (v : Landsvalg) (p : Nat) : Nat :=
+  (landstallFordeling (landsStemmer v) (direkteForParti v)
+    (sluttAktiveMedSperre sperrePromille v)).count p
+
+theorem landstallMedSperre_40 (v : Landsvalg) (p : Nat) :
+    landstallMedSperre 40 v p = landstall v p := by
+  unfold landstallMedSperre landstall
+  rw [sluttAktiveMedSperre_40]
+
+/-- Utjevningskvoten for parti `p` ved `sperrePromille`. -/
+def utjevningskvoteMedSperre (sperrePromille : Nat) (v : Landsvalg) (p : Nat) : Nat :=
+  if p ∈ sluttAktiveMedSperre sperrePromille v then
+    landstallMedSperre sperrePromille v p - direkteForParti v p
+  else 0
+
+theorem utjevningskvoteMedSperre_40 (v : Landsvalg) (p : Nat) :
+    utjevningskvoteMedSperre 40 v p = utjevningskvote v p := by
+  unfold utjevningskvoteMedSperre utjevningskvote
+  rw [sluttAktiveMedSperre_40, landstallMedSperre_40]
+
+/-- Utjevningskvotene for alle partier `0, …, P - 1` ved `sperrePromille`, med tabelloppslag. -/
+def kvotelisteMedSperre (sperrePromille : Nat) (v : Landsvalg) : List Nat :=
+  let dt := direkteTabell v
+  let d := fun p => slåOpp dt (direkteForParti v) p
+  let st := (List.range v.partier.length).map (landsStemmer v)
+  let s := fun p => slåOpp st (landsStemmer v) p
+  let F := sluttAktiveMed s d (startAktiveMed sperrePromille v)
+  let L := landstallFordeling s d F
+  (List.range v.partier.length).map fun p => if p ∈ F then L.count p - d p else 0
+
+theorem kvotelisteMedSperre_eq (sperrePromille : Nat) (v : Landsvalg) :
+    kvotelisteMedSperre sperrePromille v =
+      (List.range v.partier.length).map (utjevningskvoteMedSperre sperrePromille v) := by
+  simp only [kvotelisteMedSperre, direkteTabell_eq, slåOpp_tabell]
+  rfl
+
+/-- Utjevningskvotene ved `sperrePromille`, eller `none` når intet parti kvalifiserer. -/
+def beregnUtjevningskvoterMedSperre (sperrePromille : Nat) (v : Landsvalg) : Option (List Nat) :=
+  if startAktiveMed sperrePromille v = [] then none else some (kvotelisteMedSperre sperrePromille v)
+
+theorem beregnUtjevningskvoterMedSperre_40 (v : Landsvalg) :
+    beregnUtjevningskvoterMedSperre 40 v = beregnUtjevningskvoter v := by
+  unfold beregnUtjevningskvoterMedSperre beregnUtjevningskvoter
+  rw [startAktiveMed_40, kvotelisteMedSperre_eq, kvoteliste_eq]
+  have hk : utjevningskvoteMedSperre 40 v = utjevningskvote v :=
+    funext (utjevningskvoteMedSperre_40 v)
+  rw [hk]
+
+/-- Omregningsrundene i § 11-7 ved `sperrePromille`. -/
+def utjevningsRunderMedSperre (sperrePromille : Nat) (v : Landsvalg) : List (List Nat) :=
+  let dt := direkteTabell v
+  let d := fun p => slåOpp dt (direkteForParti v) p
+  let st := (List.range v.partier.length).map (landsStemmer v)
+  let s := fun p => slåOpp st (landsStemmer v) p
+  runderMed s d (startAktiveMed sperrePromille v)
+
+theorem utjevningsRunderMedSperre_40 (v : Landsvalg) :
+    utjevningsRunderMedSperre 40 v = utjevningsRunder v := by
+  unfold utjevningsRunderMedSperre utjevningsRunder
+  have h := startAktiveMed_40 v
+  generalize startAktiveMed 40 v = a at h ⊢
+  subst h
+  rfl
+
+/-- Plassering av de 19 utjevningsmandatene på distriktene ved `sperrePromille`. -/
+def fordelUtjevningMedSperre (sperrePromille : Nat) (v : Landsvalg) : List (Option Nat) :=
+  let nøkler := (List.range v.partier.length).map fun p =>
+    (List.range distrikter).map (utjevningsnøkkel v p)
+  let kvoter := kvotelisteMedSperre sperrePromille v
+  fordelUtjevningMed v.lodd (fun p k => slåOpp2 nøkler (utjevningsnøkkel v) p k)
+    (fun p => slåOpp kvoter (utjevningskvoteMedSperre sperrePromille v) p)
+
+theorem fordelUtjevningMedSperre_eq (sperrePromille : Nat) (v : Landsvalg) :
+    fordelUtjevningMedSperre sperrePromille v =
+      fordelUtjevningMed v.lodd (utjevningsnøkkel v) (utjevningskvoteMedSperre sperrePromille v) := by
+  simp only [fordelUtjevningMedSperre, kvotelisteMedSperre_eq, slåOpp_tabell, slåOpp2_tabell]
+
+theorem fordelUtjevningMedSperre_40 (v : Landsvalg) :
+    fordelUtjevningMedSperre 40 v = fordelUtjevning v := by
+  rw [fordelUtjevningMedSperre_eq, fordelUtjevning_eq]
+  have h : utjevningskvoteMedSperre 40 v = utjevningskvote v :=
+    funext (utjevningskvoteMedSperre_40 v)
+  rw [h]
+
+theorem startMedNodup (sperrePromille : Nat) {v : Landsvalg} (h : GyldigLandsvalg v) :
+    (startAktiveMed sperrePromille v).Nodup :=
+  List.filter_sublist.nodup (loddNodup h)
+
+theorem startMedIkkeTom (sperrePromille : Nat) {v : Landsvalg} (h : GyldigLandsvalg v) :
+    startAktiveMed sperrePromille v ≠ [] ↔
+      ∃ i, i < v.partier.length ∧ partiKvalifisertMed sperrePromille v i = true := by
+  constructor
+  · intro hne
+    obtain ⟨p, hp⟩ := List.exists_mem_of_ne_nil _ hne
+    obtain ⟨hl, hq⟩ := List.mem_filter.mp hp
+    exact ⟨p, (loddMem h).mp hl, hq⟩
+  · rintro ⟨i, hi, hq⟩ he
+    have : i ∈ startAktiveMed sperrePromille v := List.mem_filter.mpr ⟨(loddMem h).mpr hi, hq⟩
+    simp [he] at this
+
+theorem sluttMedDel (sperrePromille : Nat) (v : Landsvalg) :
+    (sluttAktiveMedSperre sperrePromille v).Sublist (startAktiveMed sperrePromille v) :=
+  (sluttEgenskaper _ _ _ _ rfl).1
+
+theorem sluttMedIkkeTom (sperrePromille : Nat) {v : Landsvalg} (h : GyldigLandsvalg v)
+    (hne : startAktiveMed sperrePromille v ≠ []) :
+    sluttAktiveMedSperre sperrePromille v ≠ [] :=
+  (sluttEgenskaper _ _ _ _ rfl).2.1 hne (startMedNodup sperrePromille h)
+
+theorem sluttMedDekket (sperrePromille : Nat) (v : Landsvalg) :
+    ∀ p ∈ sluttAktiveMedSperre sperrePromille v,
+      direkteForParti v p ≤ landstallMedSperre sperrePromille v p :=
+  (sluttEgenskaper _ _ _ _ rfl).2.2
+
+theorem iSluttMedKvalifisert (sperrePromille : Nat) (v : Landsvalg) {p : Nat}
+    (hp : p ∈ sluttAktiveMedSperre sperrePromille v) :
+    partiKvalifisertMed sperrePromille v p = true ∧ p ∈ v.lodd := by
+  have := List.mem_filter.mp ((sluttMedDel sperrePromille v).subset hp)
+  exact ⟨this.2, this.1⟩
+
+theorem kvoteMedNullUtenfor (sperrePromille : Nat) (v : Landsvalg) (p : Nat)
+    (hp : p ∉ sluttAktiveMedSperre sperrePromille v) :
+    utjevningskvoteMedSperre sperrePromille v p = 0 := by
+  simp [utjevningskvoteMedSperre, hp]
+
+theorem kvoteMedSumSlutt (sperrePromille : Nat) {v : Landsvalg} (h : GyldigLandsvalg v)
+    (hne : startAktiveMed sperrePromille v ≠ []) :
+    ((sluttAktiveMedSperre sperrePromille v).map
+      (utjevningskvoteMedSperre sperrePromille v)).sum = 19 := by
+  have hF := sluttMedIkkeTom sperrePromille h hne
+  have hnd : (sluttAktiveMedSperre sperrePromille v).Nodup :=
+    (sluttMedDel sperrePromille v).nodup (startMedNodup sperrePromille h)
+  rw [sumKongruens _ _ (fun p => landstallMedSperre sperrePromille v p - direkteForParti v p)
+    (fun p hp => by simp [utjevningskvoteMedSperre, hp])]
+  let L := landstallFordeling (landsStemmer v) (direkteForParti v)
+    (sluttAktiveMedSperre sperrePromille v)
+  have h1 : ((sluttAktiveMedSperre sperrePromille v).map fun p => L.count p - direkteForParti v p).sum +
+      ((sluttAktiveMedSperre sperrePromille v).map (direkteForParti v)).sum =
+      ((sluttAktiveMedSperre sperrePromille v).map fun p => L.count p).sum :=
+    sumMinus _ (fun p => L.count p) (direkteForParti v) (sluttMedDekket sperrePromille v)
+  have h2 : ((sluttAktiveMedSperre sperrePromille v).map fun p => L.count p).sum =
+      ((sluttAktiveMedSperre sperrePromille v).map (direkteForParti v)).sum + distrikter :=
+    landstallSum (landsStemmer v) (direkteForParti v) (sluttAktiveMedSperre sperrePromille v) hF hnd
+  unfold distrikter at h2
+  change ((sluttAktiveMedSperre sperrePromille v).map fun p => L.count p - direkteForParti v p).sum = 19
+  omega
+
+/-- For enhver sperregrense i promille summerer utjevningskvotene seg til 19
+    når minst ett parti kvalifiserer. -/
+theorem utjevningskvoterSum19MedSperre (sperrePromille : Nat) (v : Landsvalg)
+    (h : GyldigLandsvalg v)
+    (hk : ∃ i, i < v.partier.length ∧ partiKvalifisertMed sperrePromille v i = true) :
+    ((List.range v.partier.length).map (utjevningskvoteMedSperre sperrePromille v)).sum = 19 := by
+  have hne := (startMedIkkeTom sperrePromille h).mpr hk
+  rw [← (h.2.1.map _).sum_nat,
+    sumDelliste (sluttAktiveMedSperre sperrePromille v) v.lodd
+      ((sluttMedDel sperrePromille v).trans List.filter_sublist) (loddNodup h) _
+      (fun p _ hp => kvoteMedNullUtenfor sperrePromille v p hp)]
+  exact kvoteMedSumSlutt sperrePromille h hne
+
+/-- For enhver sperregrense får hvert av de 19 distriktene ett utjevningsmandat
+    og hvert parti nøyaktig sin utjevningskvote når minst ett parti kvalifiserer. -/
+theorem utjevningPerDistriktMedSperre (sperrePromille : Nat) (v : Landsvalg)
+    (h : GyldigLandsvalg v)
+    (hk : ∃ i, i < v.partier.length ∧ partiKvalifisertMed sperrePromille v i = true) :
+    (fordelUtjevningMedSperre sperrePromille v).length = distrikter ∧
+    (∀ x ∈ fordelUtjevningMedSperre sperrePromille v, x.isSome = true) ∧
+    ∀ p, (fordelUtjevningMedSperre sperrePromille v).count (some p) =
+      utjevningskvoteMedSperre sperrePromille v p := by
+  rw [fordelUtjevningMedSperre_eq]
+  refine fordelUtjevningMed_egenskaper _ _ _ (loddNodup h) ?_ ?_
+  · rw [(h.2.1.map _).sum_nat, utjevningskvoterSum19MedSperre sperrePromille v h hk]
+    rfl
+  · intro p hp
+    exact kvoteMedNullUtenfor sperrePromille v p (fun hs => hp (iSluttMedKvalifisert sperrePromille v hs).2)
+
+/-- 150 direktemandater + 19 utjevningsmandater = 169 mandater ved enhver sperregrense. -/
+theorem totalt169MandaterMedSperre (sperrePromille : Nat) (v : Landsvalg)
+    (h : GyldigLandsvalg v)
+    (hk : ∃ i, i < v.partier.length ∧ partiKvalifisertMed sperrePromille v i = true) :
+    ((List.range v.partier.length).map fun p =>
+      direkteForParti v p + (fordelUtjevningMedSperre sperrePromille v).count (some p)).sum = 169 := by
+  rw [sumPluss, direkteTotalt150 v h,
+    sumKongruens _ _ (utjevningskvoteMedSperre sperrePromille v)
+      (fun p _ => (utjevningPerDistriktMedSperre sperrePromille v h hk).2.2 p),
+    utjevningskvoterSum19MedSperre sperrePromille v h hk]
+
+/-- Kravene til et fullstendig valgoppgjør med parametrisert sperregrense i promille. -/
+def GyldigValgoppgjørMedSperre (sperrePromille : Nat) (v : Landsvalg)
+    (f : KomplettFordeling) : Prop :=
+  f.direkte = direkteFordeling v ∧
+  f.utjevning.length = distrikter ∧ (∀ x ∈ f.utjevning, x.isSome = true) ∧
+  (∀ p, some p ∈ f.utjevning →
+    p < v.partier.length ∧ partiKvalifisertMed sperrePromille v p = true) ∧
+  (∀ p, some p ∈ f.utjevning → direkteForParti v p < landstallMedSperre sperrePromille v p) ∧
+  ∀ p, f.utjevning.count (some p) = utjevningskvoteMedSperre sperrePromille v p
+
+theorem gyldigValgoppgjørMedSperre_40 (v : Landsvalg) (f : KomplettFordeling) :
+    GyldigValgoppgjørMedSperre 40 v f ↔ GyldigValgoppgjør v f := by
+  unfold GyldigValgoppgjørMedSperre GyldigValgoppgjør
+  simp only [partiKvalifisertMed_40, landstallMedSperre_40, utjevningskvoteMedSperre_40]
+
+/-- Et fullstendig og lovlig 169-mandaters oppgjør ved `sperrePromille` finnes
+    nøyaktig når minst ett parti kvalifiserer under den valgte sperregrensen. -/
+theorem komplettValgoppgjørMuligMedSperre (sperrePromille : Nat) (v : Landsvalg)
+    (h : GyldigLandsvalg v) :
+    (∃ f, GyldigValgoppgjørMedSperre sperrePromille v f) ↔
+      ∃ i, i < v.partier.length ∧ partiKvalifisertMed sperrePromille v i = true := by
+  constructor
+  · rintro ⟨f, -, hl, hs, hq, -⟩
+    cases hu : f.utjevning with
+    | nil =>
+      rw [hu] at hl
+      simp [distrikter] at hl
+    | cons x xs =>
+      have hx : x ∈ f.utjevning := by simp [hu]
+      obtain ⟨p, rfl⟩ := Option.isSome_iff_exists.mp (hs x hx)
+      exact ⟨p, hq p hx⟩
+  · intro hk
+    obtain ⟨hl, hs, hc⟩ := utjevningPerDistriktMedSperre sperrePromille v h hk
+    have hpos : ∀ p, some p ∈ fordelUtjevningMedSperre sperrePromille v →
+        0 < utjevningskvoteMedSperre sperrePromille v p := by
+      intro p hp
+      rw [← hc p]
+      exact List.count_pos_iff.mpr hp
+    have hslutt : ∀ p, some p ∈ fordelUtjevningMedSperre sperrePromille v →
+        p ∈ sluttAktiveMedSperre sperrePromille v := by
+      intro p hp
+      by_cases hn : p ∈ sluttAktiveMedSperre sperrePromille v
+      · exact hn
+      have := hpos p hp
+      rw [kvoteMedNullUtenfor sperrePromille v p hn] at this
+      omega
+    refine ⟨⟨direkteFordeling v, fordelUtjevningMedSperre sperrePromille v⟩, rfl, hl, hs, ?_, ?_, hc⟩
+    · intro p hp
+      have := iSluttMedKvalifisert sperrePromille v (hslutt p hp)
+      exact ⟨(loddMem h).mp this.2, this.1⟩
+    · intro p hp
+      have hq := hpos p hp
+      unfold utjevningskvoteMedSperre at hq
+      split at hq <;> omega
+
+/-- Å heve sperregrensen (f.eks. fra 4 % til 5 % som i Dokument 12:27) kan aldri
+    løse funn 145: består motstriden ved lavere sperregrense, består den også
+    ved enhver høyere sperregrense. -/
+theorem høyereSperreBevarerMotstrid145 {s1 s2 : Nat} (hle : s1 ≤ s2)
+    (v : Landsvalg) (h : GyldigLandsvalg v)
+    (hm : ¬∃ f, GyldigValgoppgjørMedSperre s1 v f) :
+    ¬∃ f, GyldigValgoppgjørMedSperre s2 v f := by
+  intro h2
+  obtain ⟨i, hi, hq2⟩ := (komplettValgoppgjørMuligMedSperre s2 v h).mp h2
+  have hq1 : partiKvalifisertMed s1 v i = true :=
+    kvalifisertMedSperre_antiton hle _ _ _ _ hq2
+  exact hm ((komplettValgoppgjørMuligMedSperre s1 v h).mpr ⟨i, hi, hq1⟩)
+
 end Grunnloven.Valgoppgjor

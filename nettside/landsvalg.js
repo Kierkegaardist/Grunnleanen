@@ -26,11 +26,22 @@
   var tall = new Intl.NumberFormat("nb-NO");
   var prosent = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
   var kvotient = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  var prosent2 = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var promilleTekst = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   var MAKS_FAKTOR = 1000;  // tallfeltet: 0–1000 % av scenarioets stemmer
   var MAKS_GLIDER = 300;   // glideren: 0–300 %
   var KOMPAKT_FRA = 11;    // fra så mange partier skjules de siste radene bak en knapp
   var VIS_FØRST = 9;
+  // Sperregrensen i promille: 40 = 4 % er gjeldende § 59 tredje ledd; glideren går fra 2 til 6 %.
+  var STANDARD_SPERRE = 40, MIN_SPERRE = 20, MAKS_SPERRE = 60;
+  var SPERRE_VALG = [
+    [20, "2 %"],
+    [30, "3 %"],
+    [40, "4 % (§ 59)"],
+    [50, "5 % (Dok. 12:27)"],
+    [60, "6 %"]
+  ];
   // Fargetoner for de første partiene; resten spres med den gylne vinkelen.
   var NYANSER = [212, 4, 148, 278, 36, 188, 328, 88, 250, 18];
 
@@ -49,6 +60,11 @@
     if (navn.length <= 1) return navn.join("");
     return navn.slice(0, -1).join(", ") + " og " + navn[navn.length - 1];
   }
+
+  /* Sperregrensen som tekst: «4 %» for gjeldende regel, ellers med én desimal («5,0 %»). */
+  function sperreProsent(promille) { return promilleTekst.format(promille / 10) + " %"; }
+  function erKontrafaktisk() { return tilstand.sperrePromille !== STANDARD_SPERRE; }
+  function sperreTekst() { return erKontrafaktisk() ? sperreProsent(tilstand.sperrePromille) : "4 %"; }
 
   function kort(klasse, hjemmel, navn, dom, tekst) {
     var a = el("article", "kort " + klasse);
@@ -159,7 +175,8 @@
     partier: [],
     rader: [],
     visAlle: false,
-    endret: false,
+    endret: false,            // partienes stemmer eller vilkår er endret
+    sperrePromille: STANDARD_SPERRE,
     sorterEtterTildeling: false
   };
 
@@ -311,10 +328,13 @@
       a.href = s.kilde.url;
       a.rel = "noopener";
       kildeP.appendChild(a);
+      var blanke = s.kilde.blankeStemmer == null
+        ? "blanke stemmer oppgis ikke separat i " + s.aar + "-API-et"
+        : tall.format(s.kilde.blankeStemmer) + " blanke holdes utenfor";
       kildeP.appendChild(document.createTextNode(" · " + tall.format(s.kilde.godkjentePartistemmer) +
-        " godkjente partistemmer (" + tall.format(s.kilde.blankeStemmer) + " blanke holdes utenfor) · "));
-      var jsonA = el("a", null, "valgdata_2021_2025.json");
-      jsonA.href = "../kilder/valgdata_2021_2025.json";
+        " godkjente partistemmer (" + blanke + ") · "));
+      var jsonA = el("a", null, "valgdata_2009_2025.json");
+      jsonA.href = "../kilder/valgdata_2009_2025.json";
       kildeP.appendChild(jsonA);
       kontroller.appendChild(kildeP);
     }
@@ -332,6 +352,8 @@
     verktøy.appendChild(nullstill);
     verktøy.appendChild(endretMerke);
     kontroller.appendChild(verktøy);
+
+    kontroller.appendChild(byggSperreBoks());
 
     var hjelp = el("p", "hjelp", "Kryss av og skru på stemmene, og alt nedenfor regnes ut på nytt med en gang. " +
       "Stemmene skaleres likt i alle " + D + " distrikter: 100 % er scenarioet, 0 % fjerner partiet. " +
@@ -358,6 +380,185 @@
     });
     kontroller.appendChild(visAlleKnapp);
     visRader();
+  }
+
+  /* ---------- Sperregrensen (kontrafaktisk § 59 tredje ledd) ---------- */
+
+  var sperre = null;  // { glider, verdi, merke, knapper, diff }
+
+  function byggSperreBoks() {
+    var boks = el("div", "lands-sperre-boks");
+    boks.id = "lands-sperre-boks";
+    boks.setAttribute("role", "group");
+    boks.setAttribute("aria-labelledby", "lands-sperre-tittel");
+
+    var hode = el("div", "lands-sperre-hode");
+    var tittel = el("label", "lands-sperre-tittel", "Sperregrense for utjevningsmandater");
+    tittel.id = "lands-sperre-tittel";
+    tittel.htmlFor = "lands-sperre-glider";
+    var verdi = el("output", "lands-sperre-verdi", sperreProsent(STANDARD_SPERRE));
+    verdi.id = "lands-sperre-verdi";
+    verdi.setAttribute("for", "lands-sperre-glider");
+    var merkeEl = el("span", "lands-sperre-merke");
+    merkeEl.id = "lands-sperre-merke";
+    hode.appendChild(tittel);
+    hode.appendChild(verdi);
+    hode.appendChild(merkeEl);
+    boks.appendChild(hode);
+
+    var glider = el("input", "lands-sperre-glider");
+    glider.type = "range";
+    glider.id = "lands-sperre-glider";
+    glider.min = String(MIN_SPERRE); glider.max = String(MAKS_SPERRE); glider.step = "1";
+    glider.value = String(STANDARD_SPERRE);
+    glider.setAttribute("list", "lands-sperre-merker");
+    glider.setAttribute("aria-describedby", "lands-sperre-note");
+    var merker = el("datalist");
+    merker.id = "lands-sperre-merker";
+    var skala = el("div", "lands-sperre-skala");
+    skala.setAttribute("aria-hidden", "true");
+    for (var v = MIN_SPERRE; v <= MAKS_SPERRE; v += 10) {
+      var opt = el("option");
+      opt.value = String(v);
+      merker.appendChild(opt);
+      var strek = el("span", v === STANDARD_SPERRE ? "lands-sperre-gjeldende" : null, (v / 10) + "\u00a0%");
+      strek.style.setProperty("--pos", String((v - MIN_SPERRE) / (MAKS_SPERRE - MIN_SPERRE)));
+      skala.appendChild(strek);
+    }
+    boks.appendChild(glider);
+    boks.appendChild(merker);
+    boks.appendChild(skala);
+
+    var knapper = el("div", "lands-sperre-knapper");
+    knapper.id = "lands-sperre-knapper";
+    knapper.setAttribute("role", "group");
+    knapper.setAttribute("aria-label", "Hurtigvalg for sperregrensen");
+    SPERRE_VALG.forEach(function (sv) {
+      var b = el("button", null, sv[1]);
+      b.type = "button";
+      b.setAttribute("data-sperre", String(sv[0]));
+      b.setAttribute("aria-pressed", sv[0] === STANDARD_SPERRE ? "true" : "false");
+      b.addEventListener("click", function () { settSperre(sv[0]); });
+      knapper.appendChild(b);
+    });
+    boks.appendChild(knapper);
+
+    var note = el("p", "hjelp lands-sperre-note");
+    note.id = "lands-sperre-note";
+    note.appendChild(document.createTextNode("Gjeldende Grunnloven §\u00a059 tredje ledd fastsetter 4,0\u00a0%. " +
+      "Valglovutvalget vurderte 3\u00a0%, 4\u00a0% og 5\u00a0% i "));
+    note.appendChild(el("i", null, "NOU 2020: 6 Frie og hemmelige valg — Ny valglov"));
+    note.appendChild(document.createTextNode(", og Dokument 12:27 (2023–2024) foreslo å heve grensen til 5\u00a0%. " +
+      "Andre verdier enn 4,0\u00a0% gir et kontrafaktisk oppgjør; direktemandatene påvirkes ikke."));
+    boks.appendChild(note);
+
+    var diff = el("div", "lands-sperre-diff");
+    diff.id = "lands-sperre-diff";
+    diff.hidden = true;
+    boks.appendChild(diff);
+
+    glider.addEventListener("input", function () {
+      var n = Number(glider.value);
+      if (Number.isInteger(n) && n >= MIN_SPERRE && n <= MAKS_SPERRE) settSperre(n);
+    });
+
+    sperre = { glider: glider, verdi: verdi, merke: merkeEl, knapper: knapper, diff: diff };
+    visSperre();
+    return boks;
+  }
+
+  function visSperre() {
+    if (!sperre) return;
+    var pm = tilstand.sperrePromille, tekst = sperreProsent(pm), kontra = erKontrafaktisk();
+    if (sperre.glider.value !== String(pm)) sperre.glider.value = String(pm);
+    sperre.glider.setAttribute("aria-valuetext", tekst + (kontra ? ", kontrafaktisk" : ", gjeldende § 59"));
+    sperre.verdi.textContent = tekst;
+    sperre.merke.textContent = kontra ? "Kontrafaktisk (avviker fra § 59)" : "Gjeldende § 59";
+    sperre.merke.classList.toggle("lands-sperre-kontra", kontra);
+    sperre.glider.closest(".lands-sperre-boks").classList.toggle("lands-sperre-aktiv", kontra);
+    var bs = sperre.knapper.querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].setAttribute("aria-pressed", Number(bs[i].getAttribute("data-sperre")) === pm ? "true" : "false");
+    }
+  }
+
+  function settSperre(promille) {
+    if (promille === tilstand.sperrePromille) return;
+    tilstand.sperrePromille = promille;
+    visSperre();
+    oppdater();
+  }
+
+  /* Sammenligner mandatene ved valgt sperregrense med gjeldende 4,0 % for de samme stemmene. */
+  function visSperreDiff(svar) {
+    if (!sperre) return;
+    var boks = sperre.diff;
+    tøm(boks);
+    if (!erKontrafaktisk() || svar.feil) { boks.hidden = true; return; }
+    var grunn = beregn(STANDARD_SPERRE);
+    if (grunn.feil) { boks.hidden = true; return; }
+    boks.hidden = false;
+    var r = svar.r, b = grunn.r, partier = tilstand.partier;
+    var nå = sperreProsent(tilstand.sperrePromille), før = sperreProsent(STANDARD_SPERRE);
+
+    boks.appendChild(el("p", "lands-sperre-diff-tittel", "Ved " + nå + " sammenlignet med " + før + " (gjeldende § 59)"));
+
+    var inn = [], ut = [];
+    partier.forEach(function (p, i) {
+      var andel = r.totaltStemmer ? r.landsStemmer[i] / r.totaltStemmer : 0;
+      var t = p.navn + " (" + prosent2.format(100 * andel) + " %)";
+      if (r.kvalifisert[i] && !b.kvalifisert[i]) inn.push(t);
+      else if (!r.kvalifisert[i] && b.kvalifisert[i]) ut.push(t);
+    });
+    var grenser = el("ul", "lands-sperre-grenser");
+    if (inn.length) {
+      var li = el("li", "lands-diff-pluss");
+      li.appendChild(el("b", null, "Inn over grensen: "));
+      li.appendChild(document.createTextNode(navnListe(inn)));
+      grenser.appendChild(li);
+    }
+    if (ut.length) {
+      var li2 = el("li", "lands-diff-minus");
+      li2.appendChild(el("b", null, "Under grensen: "));
+      li2.appendChild(document.createTextNode(navnListe(ut)));
+      grenser.appendChild(li2);
+    }
+    if (!inn.length && !ut.length) {
+      grenser.appendChild(el("li", null, "Samme partier kvalifiserer som ved " + før + "."));
+    }
+    boks.appendChild(grenser);
+
+    if (r.status === "motstrid_145" && b.status !== "motstrid_145") {
+      boks.appendChild(el("p", "lands-diff-minus lands-sperre-motstrid", "Ved " + nå + " kvalifiserer ingen parti, så de " + D +
+        " utjevningsmandatene kan ikke fordeles lovlig (funn 145)."));
+    } else if (r.status !== "motstrid_145" && b.status === "motstrid_145") {
+      boks.appendChild(el("p", "lands-diff-pluss lands-sperre-motstrid", "Ved " + før + " står de " + D +
+        " utjevningsmandatene ubesatt (funn 145); ved " + nå + " kan de fordeles."));
+    }
+
+    var endringer = [];
+    partier.forEach(function (p, i) {
+      var fra = Number(b.totaltPerParti[i]) || 0, til = Number(r.totaltPerParti[i]) || 0;
+      if (fra !== til) endringer.push({ i: i, fra: fra, til: til });
+    });
+    if (!endringer.length) {
+      boks.appendChild(el("p", "lands-sperre-ingen", "Ingen mandatendring sammenlignet med " + før + "."));
+      return;
+    }
+    endringer.sort(function (x, y) { return (y.til - y.fra) - (x.til - x.fra) || x.i - y.i; });
+    var liste = el("ul", "lands-sperre-endringer");
+    liste.setAttribute("aria-label", "Mandatendringer sammenlignet med " + før);
+    endringer.forEach(function (e) {
+      var d = e.til - e.fra;
+      var li = el("li", d > 0 ? "lands-diff-pluss" : "lands-diff-minus");
+      li.appendChild(partiNavn(e.i, partier[e.i].navn));
+      li.appendChild(document.createTextNode(" "));
+      li.appendChild(el("b", "lands-diff-tall", (d > 0 ? "+" : "−") + Math.abs(d)));
+      li.appendChild(document.createTextNode(" "));
+      li.appendChild(el("span", "lands-liten", "(" + e.fra + " → " + e.til + ")"));
+      liste.appendChild(li);
+    });
+    boks.appendChild(liste);
   }
 
   function heltallFelt(inp, maks) {
@@ -393,7 +594,8 @@
 
   /* ---------- Beregning ---------- */
 
-  function beregn() {
+  function beregn(sperrePromille) {
+    if (sperrePromille === undefined) sperrePromille = tilstand.sperrePromille;
     var partier = tilstand.partier.map(function (p) {
       return { navn: p.navn, registrert: p.registrert, alleDistrikter: p.alleDistrikter, stemmer: stemmerFor(p) };
     });
@@ -404,7 +606,10 @@
     if (!Array.isArray(lodd) || lodd.length !== partier.length) lodd = undefined;
     var r;
     try {
-      r = hentBeregning()({ distriktSeter: aktivDistriktSeter(), partier: partier, lodd: lodd ? lodd.slice() : undefined });
+      r = hentBeregning()({
+        distriktSeter: aktivDistriktSeter(), partier: partier, lodd: lodd ? lodd.slice() : undefined,
+        sperrePromille: sperrePromille
+      });
     } catch (feil) {
       return { feil: ["beregnLandsvalg avviste inndataene: " + (feil && feil.message ? feil.message : String(feil))] };
     }
@@ -426,18 +631,26 @@
   }
 
   /* Hvorfor et parti er utenfor. Bare forklaring: avgjørelsen kommer fra beregnLandsvalg. */
+  function grunnKode(p, andel) {
+    if (!p.registrert) return "registrert";
+    if (!p.alleDistrikter) return "distrikt";
+    if (andel * 1000 < tilstand.sperrePromille) return "sperre";
+    return "annet";
+  }
   function grunnUtenfor(p, andel) {
-    if (!p.registrert) return "ikke registrert";
-    if (!p.alleDistrikter) return "mangler distrikt";
-    if (andel < 0.04) return "under 4 %";
-    return "holdes utenfor";
+    return {
+      registrert: "ikke registrert",
+      distrikt: "mangler distrikt",
+      sperre: "under " + sperreTekst()
+    }[grunnKode(p, andel)] || "holdes utenfor";
   }
 
   /* ---------- Oppdatering ---------- */
 
   function oppdater() {
     var svar = beregn();
-    if (endretMerke) endretMerke.hidden = !tilstand.endret;
+    if (endretMerke) endretMerke.hidden = !(tilstand.endret || erKontrafaktisk());
+    visSperreDiff(svar);
     var R = svar.r, utj = R ? utjevningPerParti(R, tilstand.partier.length) : null;
 
     tilstand.partier.forEach(function (p, i) {
@@ -479,6 +692,19 @@
 
   /* ---------- Status ---------- */
 
+  function kontrafaktiskLinje() {
+    return "Kontrafaktisk sperregrense: " + sperreProsent(tilstand.sperrePromille) +
+      " (gjeldende Grunnloven § 59 krever 4,0 %).";
+  }
+
+  /* Hvilket Lean-spor som hører til utfallet. */
+  function bevissporId(r) {
+    if (erKontrafaktisk()) return "valg.lands.sperreKontrafaktisk";
+    if (r.status === "motstrid_145") return "valg.lands.motstrid145";
+    if (!tilstand.endret && tilstand.scenario.offisiell) return "valg.lands." + tilstand.scenario.aar;
+    return "valg.lands.ok";
+  }
+
   function lagStatus(svar) {
     var r = svar.r, partier = tilstand.partier, n = partier.length;
     var utj = utjevningPerParti(r, n);
@@ -504,21 +730,23 @@
       var grunn;
       if (!r.harKvalifisert) {
         grunn = "Intet parti oppfyller § 59 tredje ledd: registrert, liste i alle " + D +
-          " valgdistrikter og minst 4 % av de godkjente stemmene i hele riket.";
+          " valgdistrikter og minst " + sperreTekst() + " av de godkjente stemmene i hele riket" +
+          (erKontrafaktisk() ? " (kontrafaktisk sperregrense)." : ".");
         // Pek på partiet som var nærmest, så det er lett å se hvorfor.
         var best = 0;
         for (var j = 1; j < n; j++) if (r.landsStemmer[j] > r.landsStemmer[best]) best = j;
         var andel = r.totaltStemmer ? r.landsStemmer[best] / r.totaltStemmer : 0;
         var setning = {
-          "ikke registrert": "er ikke registrert",
-          "mangler distrikt": "mangler liste i minst ett distrikt",
-          "under 4 %": "er under 4 %"
-        }[grunnUtenfor(partier[best], andel)] || "holdes utenfor";
+          registrert: "er ikke registrert",
+          distrikt: "mangler liste i minst ett distrikt",
+          sperre: "er under " + sperreTekst()
+        }[grunnKode(partier[best], andel)] || "holdes utenfor";
         grunn += " Størst er " + partier[best].navn + " med " + prosent.format(100 * andel) + " %, men " + setning + ".";
       } else {
         grunn = "Ingen kvalifisert parti har færre direktemandater enn landstallet tilsier.";
       }
       a.appendChild(el("p", "forklaring", grunn));
+      if (erKontrafaktisk()) a.appendChild(el("p", "forklaring lands-kontra-linje", kontrafaktiskLinje()));
       a.appendChild(el("p", "forklaring", "Plassen i hvert distrikt må likevel fylles på en av disse måtene, og hver av dem bryter en regel:"));
 
       var liste = el("ul", "lands-brudd");
@@ -549,7 +777,7 @@
           " av " + MANDATER + " plasser står ubesatt i modellen.",
         flertallTekst
       ]));
-      if (window.Bevisspor) ut.push(window.Bevisspor.bygg("valg.lands.motstrid145"));
+      if (window.Bevisspor) ut.push(window.Bevisspor.bygg(bevissporId(r)));
       return ut;
     }
 
@@ -573,23 +801,22 @@
       linjer.push("Landsfordelingen ble regnet om " + (runder.length - 1) + " " + flertall(runder.length - 1, "gang", "ganger") +
         " fordi " + navnListe(tatt) + " var overrepresentert (valgloven § 11-7 femte ledd). Se trinnene nedenfor.");
     }
+    if (erKontrafaktisk()) linjer.push(kontrafaktiskLinje());
     if (tilstand.scenario.offisiell) {
-      if (!tilstand.endret && stemmerMedOffisielt(tilstand.scenario, r)) {
+      if (!tilstand.endret && !erKontrafaktisk() && stemmerMedOffisielt(tilstand.scenario, r)) {
         linjer.push("✓ Kontrollert mot Valgdirektoratets offisielle " + tilstand.scenario.aar +
-          "-oppgjør: alle 150 direktemandater og alle 19 utjevningsmandater stemmer distrikt for distrikt.");
-      } else if (tilstand.endret) {
+          "-oppgjør: alle " + direkte + " direktemandater og alle " + D + " utjevningsmandater stemmer distrikt for distrikt.");
+      } else if (tilstand.endret || erKontrafaktisk()) {
+        var hva = [];
+        if (tilstand.endret) hva.push("tall eller vilkår er endret");
+        if (erKontrafaktisk()) hva.push("sperregrensen er " + sperreProsent(tilstand.sperrePromille));
         linjer.push("Kontrafaktisk utgave av det offisielle " + tilstand.scenario.aar +
-          "-valget (tall eller vilkår er endret). Klikk «Tilbakestill scenarioet» for å gå tilbake.");
+          "-valget (" + hva.join(", og ") + "). Klikk «Tilbakestill scenarioet» for å gå tilbake.");
       }
     }
     ut.push(kort(helt ? "ok" : "ikke", "§§ 57 og 59", tilstand.scenario.navn,
       helt ? MANDATER + " mandater fordelt" : "Bare " + fordelt + " av " + MANDATER + " mandater fordelt", linjer));
-    if (window.Bevisspor) {
-      var sporId = !tilstand.endret && tilstand.scenario.id === "stortingsvalg-2025" ? "valg.lands.2025" :
-        !tilstand.endret && tilstand.scenario.id === "stortingsvalg-2021" ? "valg.lands.2021" :
-        "valg.lands.ok";
-      ut.push(window.Bevisspor.bygg(sporId));
-    }
+    if (window.Bevisspor) ut.push(window.Bevisspor.bygg(bevissporId(r)));
     return ut;
   }
 
@@ -659,7 +886,8 @@
     mandatBoks.appendChild(forklaring);
 
     // Tabell
-    var t = tabell("Landsstemmer er summen av alle distrikter. «Kvalifisert» betyr med i fordelingen av utjevningsmandater etter § 59 tredje ledd.", [
+    var t = tabell("Landsstemmer er summen av alle distrikter. «Kvalifisert» betyr med i fordelingen av utjevningsmandater etter § 59 tredje ledd" +
+      (erKontrafaktisk() ? ", her med kontrafaktisk sperregrense " + sperreProsent(tilstand.sperrePromille) + "." : "."), [
       ["Parti", ""], ["Landsstemmer", "lands-tall"], ["Andel", "lands-tall"], ["Kvalifisert (§ 59 tredje ledd)", ""],
       ["Direkte", "lands-tall"], ["Utjevning", "lands-tall"], ["Totalt", "lands-tall"]
     ]);
@@ -900,6 +1128,7 @@
     tilstand.partier = s.partier.map(lagParti);
     tilstand.visAlle = false;
     tilstand.endret = false;
+    tilstand.sperrePromille = STANDARD_SPERRE;
     byggKontroller();
     oppdater();
   }

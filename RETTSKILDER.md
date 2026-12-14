@@ -90,18 +90,20 @@ for [artikkelen](ARTIKKEL.md).
   krever å sette til side enten § 57 eller § 59 uten hjemmel i teksten, viser
   at funn 145 avdekker et reelt, uregulert randtilfelle i Grunnloven.
 
-### 1.4 Empirisk kontroll mot stortingsvalgene 2021 og 2025
+### 1.4 Empirisk kontroll mot stortingsvalgene 2009–2025
 
 For å sikre at funn 145 ikke hviler på en forenklet modell av det norske
 valgoppgjøret, er hele beregningskjeden i
 [Grunnloven/Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) kontrollert mot
-Valgdirektoratets offisielle, endelige oppgjør for både **stortingsvalget
-2021** (26 lister, 2 984 187 godkjente partistemmer, 3 runder i § 11-7) og
-**stortingsvalget 2025** (22 lister, 3 219 888 godkjente partistemmer, 2 runder
-i § 11-7) i [Grunnloven/Valgdata.lean](Grunnloven/Valgdata.lean) og
-[kilder/valgdata_2021_2025.json](kilder/valgdata_2021_2025.json). Modellen
+Valgdirektoratets offisielle, endelige oppgjør for alle fem stortingsvalgene
+**2009** (24 lister, 2 682 903 stemmer, 2 runder), **2013** (21 lister,
+2 836 029 stemmer, 1 runde), **2017** (24 lister, 2 926 836 stemmer, 1 runde),
+**2021** (26 lister, 2 984 187 godkjente partistemmer, 3 runder i § 11-7) og
+**2025** (22 lister, 3 219 888 godkjente partistemmer, 2 runder i § 11-7) i
+[Grunnloven/Valgdata.lean](Grunnloven/Valgdata.lean) og
+[kilder/valgdata_2009_2025.json](kilder/valgdata_2009_2025.json). Modellen
 reproduserer samtlige 150 direktemandater og samtlige 19 utjevningsmandater
-distrikt for distrikt uten ett eneste avvik i begge valg.
+distrikt for distrikt uten ett eneste avvik i samtlige fem valg.
 
 ---
 
@@ -180,5 +182,5 @@ distrikt for distrikt uten ett eneste avvik i begge valg.
 
 | Funn | Styrke i gjeldende rett | Praktisk ventil utenfor Grunnlovens ordlyd | Hva modellen har dokumentert |
 |---|---|---|---|
-| **145 (§§ 57, 59)** | **Sterkest:** uavhengig av tolkning i alle 4 096 profiler (`ingenProfilUtenMotstrid`); reproduserer 2021- og 2025-valgene eksakt (`Valgdata.lean`) | Ingen i valgloven 2023 (en reserveregel i vanlig lov bryter selv § 59); bare ulovfestet konstitusjonell nødrett eller innskrenkende tolkning under § 64-prøving | En ekte, uregulert kollisjon mellom resultatplikt (§ 57) og prosedyre-/sperrekrav (§ 59) uten reserveregel |
+| **145 (§§ 57, 59)** | **Sterkest:** uavhengig av tolkning i alle 4 096 profiler (`ingenProfilUtenMotstrid`); reproduserer stortingsvalgene 2009–2025 eksakt (`Valgdata.lean`) | Ingen i valgloven 2023 (en reserveregel i vanlig lov bryter selv § 59); bare ulovfestet konstitusjonell nødrett eller innskrenkende tolkning under § 64-prøving | En ekte, uregulert kollisjon mellom resultatplikt (§ 57) og prosedyre-/sperrekrav (§ 59) uten reserveregel |
 | **137 (§§ 90, 95)** | **Betinget:** avhenger av at konkret «rimelig tid» faktisk utløper, av at ingen sideordnet fast dommer kan hentes (§ 55 e), og av vid lesning av § 90 | Tilkalling av fast dommer (§ 55 e), begrenset konstitusjon (§ 55 f) under snever lesning av § 90, og etterfølgende kompensasjon for fristbrudd (HR-2016-225-S); men omgåelse av § 90 stenges også av *Ástráðsson*-doktrinen | Viser nøyaktig hvorfor forebyggende kapasitet (§§ 91, 95 annet ledd; *Zimmermann og Steiner*) og klar avgrensning av konstituering er avgjørende |

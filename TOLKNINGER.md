@@ -448,16 +448,17 @@ Eksemplene er oppdiktet. Samme regelversjon brukes uansett hvilket valgår som a
 Punktene over gjelder delprøvene i [Valg.lean](Grunnloven/Valg.lean). Der
 de sier at en beregning gis utenfra, gjelder det fortsatt delprøvene.
 [Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) regner i tillegg ut hele
-oppgjøret fra distriktstall og stemmer, [Valgdata.lean](Grunnloven/Valgdata.lean)
+oppgjøret fra distriktstall og stemmer (også med parametrisert sperregrense i
+promille), [Valgdata.lean](Grunnloven/Valgdata.lean)
 inneholder Valgdirektoratets offisielle, endelige stemmetall for stortingsvalgene
-2021 og 2025 ([valgdata_2021_2025.json](kilder/valgdata_2021_2025.json)), og
+2009, 2013, 2017, 2021 og 2025 ([valgdata_2009_2025.json](kilder/valgdata_2009_2025.json)), og
 [landsutforskeren](nettside/valg.html) gjør det samme i nettleseren
 (`landsvalgregler.js` og `landsvalg-data.js`). Her prøves også valgloven,
 men bare de bestemmelsene som er nevnt nedenfor. De fem øvrige partiscenarioene
 i utforskeren og de kalibrerte befolknings-/arealtallene i `VALGDISTRIKTER` er
-konstruerte eksempler; de to offisielle valgene (2021 og 2025) bruker ekte
-stemmetall og offisielle mandattall per distrikt, uten blanke stemmer (jf.
-valgloven § 11-7).
+konstruerte eksempler; de fem offisielle valgene (2009–2025) bruker ekte
+stemmetall og offisielle mandattall per distrikt for hvert valgår, uten blanke
+stemmer (jf. valgloven § 11-7).
 
 - § 57 og valgloven § 11-3. Grunnloven gir poengvektene og minstekravet,
   men overlater metoden til lov. `fordelDistrikter` fordeler 169 mandater
@@ -1735,20 +1736,45 @@ og konsistenskartet i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean).
   [lovlagregler.js](nettside/lovlagregler.js) direkte mot
   [tester/Lovlag.lean](tester/Lovlag.lean).
 
-## Rettsvitenskapelig forankring, valgdata 2021/2025 og sporbar bevisvisning
+## Rettsvitenskapelig forankring, valgdata 2009–2025 og sporbar bevisvisning
 
-- **Offisielle valgdata for 2021 og 2025.**
-  [kilder/valgdata_2021_2025.json](kilder/valgdata_2021_2025.json) og
+- **Offisielle valgdata for 2009–2025.**
+  [kilder/valgdata_2009_2025.json](kilder/valgdata_2009_2025.json) og
   [Grunnloven/Valgdata.lean](Grunnloven/Valgdata.lean) lagrer Valgdirektoratets
-  endelige oppgjør fra `valgresultat.no/api/2021/st` (26 lister, 2 984 187
-  godkjente partistemmer, 19 103 blanke stemmer utenfor, 3 omregningsrunder) og
-  `valgresultat.no/api/2025/st` (22 lister, 3 219 888 godkjente partistemmer,
-  26 430 blanke stemmer utenfor, 2 omregningsrunder). Blanke stemmer holdes
-  utenfor i samsvar med valgloven § 11-7. Uregistrerte lister (`partikategori 3`,
-  som Pasientfokus i 2021) registreres med `registrert = false`. Både
+  endelige oppgjør fra `valgresultat.no/api/{2009,2013,2017,2021,2025}/st` over
+  alle 19 valgdistrikter med hvert valgårs historiske distriktsfordeling (2009:
+  24 lister, 2 682 903 stemmer, 2 omregningsrunder; 2013: 21 lister, 2 836 029
+  stemmer, 1 runde; 2017: 24 lister, 2 926 836 stemmer, 1 runde; 2021: 26 lister,
+  2 984 187 stemmer, 3 runder; 2025: 22 lister, 3 219 888 stemmer, 2 runder).
+  Blanke stemmer holdes utenfor i samsvar med valgloven § 11-7 (for 2009 oppgir
+  Valgdirektoratets API ikke blanke stemmer separat, og lokale lister er kodet
+  under `partikategori 2`, uten betydning for oppgjøret fordi ingen stilte i alle
+  19 distrikter). For 2009–2017 anvendes gjeldende vilkår i § 59 (registrert
+  parti og liste i alle valgdistrikter) likt på samtlige fem valg; det påvirker
+  ingen partier over 2 % i noe år. Uregistrerte lister (`partikategori 3`, som Pasientfokus i
+  2021 og 2025) registreres med `registrert = false`. Både
   `tester/Valgoppgjor.lean` (`#guard`) og `tester/kontroller.cjs` bekrefter 0
   avvik over samtlige 150 direktemandater og samtlige 19 utjevningsmandater
-  distrikt for distrikt i begge valg.
+  distrikt for distrikt i alle fem valg.
+- **Kontrafaktisk sperregrense (2 %–6 %, jf. NOU 2020: 6 og Dokument 12:27).**
+  [Grunnloven/Valgoppgjor.lean](Grunnloven/Valgoppgjor.lean) generaliserer
+  utjevningsreglene til en heltallig terskel i promille (`sperrePromille`,
+  `kvalifisertMedSperre`, `komplettValgoppgjørMuligMedSperre`), beviser eksakt
+  sammenfall med § 59 ved 40 ‰ (`kvalifisertMedSperre_40`,
+  `fordelUtjevningMedSperre_40`) samt antitonisitet og at høyere sperregrense
+  aldri løser funn 145 (`høyereSperreBevarerMotstrid145`). Kontrafaktiske
+  terskler i [nettside/valg.html#panel-landsvalg](nettside/valg.html#panel-landsvalg)
+  holder velgernes avgitte stemmer fast og simulerer ikke endret strategisk
+  stemmegivning.
+- **Frakoblet Lean-bevisviser (`nettside/bevis.html`, `kilder/lag_kildeviser.py`).**
+  `tester/Dekning.lean` eksporterer eksakte linjeintervall (`DeclarationRanges`)
+  og brukte standardaksiomer (`collectAxioms`, alltid innenfor `propext`,
+  `Classical.choice` og `Quot.sound`, uten `sorry` eller egne aksiomer) for alle
+  deklarasjoner i `Grunnloven.*`. `kilder/lag_kildeviser.py` pakker samtlige
+  41 Lean-kildefiler og oppslagsindeks til `nettside/lean-kilder.js` og
+  `nettside/bevis-indeks.js`, slik at [nettside/bevisspor.js](nettside/bevisspor.js)
+  og [nettside/oversikt.js](nettside/oversikt.js) lenker direkte til eksakt
+  linjenummer uten nettforbindelse eller `fetch`.
 - **Sporbar bevisvisning (`nettside/bevisspor.js`).** Alle ti interaktive
   utforskersider viser et utvidbart bevisspor (`details.bevisspor`) koblet til
   det gjeldende svaret i utforskeren, med Lean-teorem, definisjon, aksiomstatus

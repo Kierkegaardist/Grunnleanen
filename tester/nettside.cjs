@@ -19,7 +19,7 @@ async function kontroller() {
       for (const fil of readdirSync(mappe).filter(f => f.endsWith(".html"))) {
         await åpne(fil);
         await side.evaluate(() => document.fonts.ready.then(() => true));
-        strictEqual(await side.locator("#meny a").count(), 12);
+        strictEqual(await side.locator("#meny a").count(), 13);
         strictEqual(await side.locator('.menyrad [aria-current="page"]').getAttribute("href"), fil);
         if (bredde === 360) {
           const knapp = side.getByRole("button", { name: "Meny", exact: true });
@@ -125,19 +125,58 @@ async function kontroller() {
       }
     }
 
-    // Hele valget: 169 mandater i 19 valgdistrikter (inkl. offisielle 2025 og 2021)
+    // Hele valget: 169 mandater i 19 valgdistrikter (inkl. offisielle 2009–2025 og sperregrense-glider)
     await side.locator('#eks-landsvalg button').nth(0).waitFor();
-    strictEqual(await side.locator('#eks-landsvalg button').count(), 7);
+    strictEqual(await side.locator('#eks-landsvalg button').count(), 10);
     strictEqual((await side.locator('#lands-status').textContent()).includes("169 mandater fordelt"), true);
     strictEqual((await side.locator('#lands-status').textContent()).includes("offisielle 2025-oppgjør"), true);
     strictEqual(await side.locator('#lands-distrikter tbody tr').count(), 19);
     await side.locator('#lands-status details.bevisspor > summary').click();
     strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("stortingsvalg2025_oppgjørMulig"), true);
+    // Sperregrense-glider på 2025: 3 % (Venstre inn), 5 % (MDG og KrF ut) og direkte glider-input (4,1 %)
+    await side.locator('#lands-sperre-knapper button[data-sperre="30"]').click();
+    strictEqual(await side.locator('#lands-sperre-diff').isVisible(), true);
+    strictEqual((await side.locator('#lands-sperre-diff').textContent()).includes("Venstre"), true);
+    strictEqual((await side.locator('#lands-status').textContent()).includes("offisielle 2025-oppgjør"), false);
+    strictEqual((await side.locator('#lands-status').textContent()).includes("Kontrafaktisk"), true);
+    strictEqual(await side.locator('.lands-endret').isVisible(), true);
+    strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("komplettValgoppgjørMuligMedSperre"), true);
+    await side.locator('#lands-sperre-knapper button[data-sperre="50"]').click();
+    strictEqual((await side.locator('#lands-sperre-diff').textContent()).includes("Kristelig Folkeparti"), true);
+    strictEqual((await side.locator('#lands-sperre-diff').textContent()).includes("Miljøpartiet De Grønne"), true);
+    await side.locator('#lands-sperre-glider').evaluate(el => {
+      el.value = "41";
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    strictEqual((await side.locator('#lands-sperre-verdi').textContent()).includes("4,1"), true);
+    strictEqual((await side.locator('#lands-status').textContent()).includes("Kontrafaktisk"), true);
+    await side.locator('#lands-sperre-knapper button[data-sperre="40"]').click();
+    strictEqual(await side.locator('#lands-sperre-diff').isVisible(), false);
+    strictEqual((await side.locator('#lands-status').textContent()).includes("offisielle 2025-oppgjør"), true);
 
     await side.getByRole("button", { name: "Stortingsvalget 2021 (offisielt)" }).click();
     strictEqual((await side.locator('#lands-status').textContent()).includes("offisielle 2021-oppgjør"), true);
     strictEqual((await side.locator('#lands-mandater').textContent()).includes("Pasientfokus"), true);
     strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("stortingsvalg2021_oppgjørMulig"), true);
+
+    await side.getByRole("button", { name: "Stortingsvalget 2017 (offisielt)" }).click();
+    strictEqual((await side.locator('#lands-status').textContent()).includes("offisielle 2017-oppgjør"), true);
+    strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("stortingsvalg2017_oppgjørMulig"), true);
+    await side.locator('#lands-sperre-knapper button[data-sperre="50"]').click();
+    strictEqual((await side.locator('#lands-sperre-diff').textContent()).includes("Venstre"), true);
+    strictEqual((await side.locator('#lands-sperre-diff').textContent()).includes("Kristelig Folkeparti"), true);
+
+    await side.getByRole("button", { name: "Stortingsvalget 2013 (offisielt)" }).click();
+    strictEqual((await side.locator('#lands-status').textContent()).includes("offisielle 2013-oppgjør"), true);
+    strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("stortingsvalg2013_oppgjørMulig"), true);
+    await side.locator('#lands-sperre-knapper button[data-sperre="50"]').click();
+    strictEqual((await side.locator('#lands-sperre-diff').textContent()).includes("Sosialistisk Venstreparti"), true);
+
+    await side.getByRole("button", { name: "Stortingsvalget 2009 (offisielt)" }).click();
+    strictEqual((await side.locator('#lands-status').textContent()).includes("offisielle 2009-oppgjør"), true);
+    strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("stortingsvalg2009_oppgjørMulig"), true);
+    await side.locator('#lands-sperre-knapper button[data-sperre="30"]').click();
+    strictEqual((await side.locator('#lands-sperre-diff').textContent()).includes("Venstre"), true);
 
     await side.getByRole("button", { name: "Omregning etter § 11-7 (overrepresentert parti)" }).click();
     strictEqual((await side.locator('#lands-status').textContent()).includes("169 mandater fordelt"), true);
@@ -147,6 +186,9 @@ async function kontroller() {
     strictEqual(await side.locator('#lands-status .kort.ikke').isVisible(), true);
     strictEqual(await side.locator('#lands-status a[href="funn.html#145"]').first().isVisible(), true);
     strictEqual((await side.locator('#lands-status details.bevisspor').textContent()).includes("ingenKvalifisererHeleValget"), true);
+    await side.locator('#lands-sperre-knapper button[data-sperre="30"]').click();
+    strictEqual(await side.locator('#lands-status .kort.ok').isVisible(), true);
+    strictEqual((await side.locator('#lands-status').textContent()).includes("169 mandater fordelt"), true);
 
     await side.getByRole("button", { name: "Funn 145: Stort parti mangler ett distrikt" }).click();
     strictEqual(await side.locator('#lands-status .kort.ikke').isVisible(), true);
@@ -157,6 +199,8 @@ async function kontroller() {
     await side.getByRole("button", { name: "Ett parti på nøyaktig 4 %" }).click();
     strictEqual(await side.locator('#lands-status .kort.ok').isVisible(), true);
     strictEqual((await side.locator('#lands-mandater').textContent()).includes("Tindelaget"), true);
+    await side.locator('#lands-sperre-knapper button[data-sperre="50"]').click();
+    strictEqual(await side.locator('#lands-status .kort.ikke').isVisible(), true);
     await side.getByRole("button", { name: "Konstruert valg (9 partier)" }).click();
 
     await åpne("arv.html");
@@ -430,6 +474,27 @@ async function kontroller() {
     await side.locator("#panel-dok12 details.bevisspor > summary").click();
     strictEqual((await side.locator("#panel-dok12 details.bevisspor").textContent()).includes("ingenDok12LøserFunn145"), true);
     strictEqual(await side.locator("details.bevisspor").count(), 4);
+
+    // Milepæl 9: Direkte lenke fra bevisspor.js til eksakt linje i frakoblet Lean-bevisviser (bevis.html)
+    const sporLenke = side.locator('#panel-dok12 details.bevisspor a[href^="bevis.html"]').first();
+    strictEqual((await sporLenke.getAttribute("href")).includes("ingenDok12L"), true);
+    await sporLenke.click();
+    await side.locator('#bevis-kort[data-modus="dekl"]').waitFor();
+    strictEqual((await side.locator('#bevis-kort-navn').textContent()).includes("ingenDok12LøserFunn145"), true);
+    strictEqual(await side.locator('#bevis-kode .bevis-linje.er-maal').count(), 1);
+    strictEqual(await side.locator('#bevis-kort .bevis-aks.ok').count() >= 2, true);
+    strictEqual(await side.locator('#bevis-kode .tok-kw').count() > 0, true);
+    // Søk etter teorem på tvers av alle 41 Lean-filer og hopp til eksakt linje
+    await side.locator("#bevis-sok").fill("komplettValgoppgjørMuligMedSperre");
+    await side.locator('.bevis-treff-knapp[data-navn="Grunnloven.Valgoppgjor.komplettValgoppgjørMuligMedSperre"]').click();
+    strictEqual((await side.locator("#bevis-kort-navn").textContent()).includes("komplettValgoppgjørMuligMedSperre"), true);
+    strictEqual((await side.locator("#bevis-fil-tittel").textContent()).includes("Valgoppgjor.lean"), true);
+    strictEqual(await side.locator('#bevis-kode .bevis-linje.er-maal').count(), 1);
+    await side.locator('#bevis-omriss-filter button[data-filter="t"]').click();
+    strictEqual(await side.locator('#bevis-omriss .bevis-omriss-knapp').count() > 0, true);
+    const brytFør = await side.locator("#bevis-kode.bryt").count();
+    await side.locator("#bevis-bryt").click();
+    strictEqual(await side.locator("#bevis-kode.bryt").count(), brytFør === 0 ? 1 : 0);
     deepStrictEqual(feil, []);
     console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter og selvendring er prøvd.");
   } finally {
