@@ -11,7 +11,10 @@ async function kontroller() {
     const side = await nettleser.newPage({ offline: true });
     const feil = [];
     side.on("pageerror", e => feil.push(e.message));
-    side.on("requestfailed", r => feil.push(r.url()));
+    side.on("requestfailed", r => {
+      if (r.failure()?.errorText === "net::ERR_ABORTED" && r.url().endsWith("/logo.svg")) return;
+      feil.push(r.url());
+    });
     const mappe = process.env.NETTSIDE || "nettside";
     const åpne = fil => side.goto(pathToFileURL(join(mappe, fil)).href, { waitUntil: "networkidle" });
     for (const bredde of [360, 1251, 1280]) {

@@ -32,7 +32,7 @@ structure Tolkningsprofil where
   forrang35 : Seteforrang
   /-- § 21 (funn 154): går lydighet mot konstitusjonen først, eller er pliktene sideordnet? -/
   lydighet21 : Lydighet
-  /-- §§ 84 og 100 (funn 155): går § 84 foran § 100 sjette ledd for lukkede dører? -/
+  /-- §§ 84 og 100 (funn 155): går § 84 foran § 100 femte ledd for lukkede dører? -/
   offentlighet84 : Offentlighetsforrang
   /-- §§ 86 og 90 (funn 139 og 146): gjelder «dommere» i § 90 bare faste eller også konstituerte/riksrettsvalgte? -/
   dommer90 : Dommerbegrep
@@ -83,7 +83,7 @@ def strengOrdlyd : Tolkningsprofil where
   selvendring121 := .streng
 
 /-- Rettighetsforrang: som nærliggende, men uten særregel for § 4 foran § 16
-    og uten særregel for § 84 foran § 100 sjette ledd. -/
+    og uten særregel for § 84 foran § 100 femte ledd. -/
 def rettighetsforrang : Tolkningsprofil :=
   { nærliggende with religion := .likVern, offentlighet84 := .lovkrav100 }
 

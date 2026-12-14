@@ -125,7 +125,7 @@ def normsettFor (p : Tolkningsprofil) : Situasjon → List (Norm String Sakshand
     anvendForrang "p21_grunnlov" "p21_konge" (p.lydighet21 == .konstitusjonenFørst) base
   | .s155_lukkedeDører =>
     -- Funn 155 (§§ 84, 100) med ytre plikt til å drøfte nå og skjerme innholdet:
-    -- krever lukkede dører (`primær`), mens § 100 sjette ledd forbyr lukking uten lov under `lovkrav100`.
+    -- krever lukkede dører (`primær`), mens § 100 femte ledd forbyr lukking uten lov under `lovkrav100`.
     let base :=
       [ lagNorm "p84_lukking" "§ 84" .kompetanse "Stortinget" (fun h => h == .primær) 1
       , lagNorm "ytre_plikt" "§ 84" .plikt "Stortinget" (fun h => h == .primær) 0

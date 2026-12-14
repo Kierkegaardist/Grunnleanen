@@ -328,7 +328,7 @@
         { navn: "allmentNødvendig", type: JA_NEI, alternativ: true, gruppe: "§ 95 og § 102: lukkede dører", tittel: "Nødvendig av allmenne interesser",
           hjelp: "Tungtveiende allmenne interesser gjør lukking nødvendig.",
           gjelder: function (s) { return s.tiltak === "lukkingRettsmøte"; } },
-        { navn: "emkForholdsmessig", type: JA_NEI, gruppe: "EMK (§ 92 og menneskerettsloven § 3)", tittel: "Forholdsmessig etter EMK",
+        { navn: "emkForholdsmessig", type: JA_NEI, gruppe: "EMK (§ 92 og menneskerettsloven §§ 2 og 3)", tittel: "Forholdsmessig etter EMK",
           hjelp: "Balansen mellom art. 8 og art. 10 (og art. 6 ved lukking) er rimelig etter EMDs praksis, for eksempel Axel Springer og Von Hannover." }
       ],
       deler: [
@@ -405,7 +405,7 @@
         { navn: "tiltakTilstrekkelig112", type: JA_NEI, gruppe: "§ 112 tredje ledd: tiltak", tittel: "Tiltakene er tilstrekkelige",
           hjelp: "Statens tiltak gjennomfører grunnsetningene i første og annet ledd på forsvarlig vis.",
           gjelder: function (s) { return !(s.stortingsbehandlet && s.standard === "grovTilsidesettelse"); } },
-        { navn: "emkArt8Sikret", type: JA_NEI, gruppe: "EMK (§ 92 og menneskerettsloven § 3)", tittel: "Effektiv beskyttelse etter EMK art. 8",
+        { navn: "emkArt8Sikret", type: JA_NEI, gruppe: "EMK (§ 92 og menneskerettsloven §§ 2 og 3)", tittel: "Effektiv beskyttelse etter EMK art. 8",
           hjelp: "Staten oppfyller plikten til å verne mot alvorlig miljø- og helsefare (art. 8, jf. EMD KlimaSeniorinnen 2024 og Greenpeace Nordic mot Norge 2025)." }
       ],
       deler: [
@@ -431,7 +431,7 @@
           sak: { sakReist89: true, stortingsbehandlet: true, standard: "vanligForholdsmessighet", langsiktig112: "ja", allsidig112: "ja",
                  etterslekt112: "ja", kunnskapUtredet112: "ja", ikkeGrovtTilsidesatt112: "ja", tiltakTilstrekkelig112: "nei", emkArt8Sikret: "ja" } },
         { navn: "Helsefare uten vern (EMK art. 8)",
-          tekst: "Et anlegg slipper ut stoffer som gir alvorlig helsefare for naboene. § 112 passerer under høy terskel, men staten gir ikke effektivt vern. EMK art. 8 sperrer selvstendig, via § 92 og menneskerettsloven § 3.",
+          tekst: "Et anlegg slipper ut stoffer som gir alvorlig helsefare for naboene. § 112 passerer under høy terskel, men staten gir ikke effektivt vern. EMK art. 8 sperrer selvstendig, via § 92 og menneskerettsloven §§ 2 og 3.",
           forventet: "sperretEMK",
           sak: { sakReist89: true, stortingsbehandlet: true, standard: "grovTilsidesettelse", langsiktig112: "ja", allsidig112: "ja",
                  etterslekt112: "ja", kunnskapUtredet112: "ja", ikkeGrovtTilsidesatt112: "ja", tiltakTilstrekkelig112: "ja", emkArt8Sikret: "nei" } },
@@ -477,7 +477,7 @@
           gjelder: function (s) { return s.berørerBarn; } },
         { navn: "familieliv102", type: JA_NEI, gruppe: "§ 102: familieliv", tittel: "Forholdsmessig inngrep i familielivet",
           hjelp: "Inngrepet i familie- og privatlivet er forholdsmessig." },
-        { navn: "emkSikret", type: JA_NEI, gruppe: "EMK (§ 92 og menneskerettsloven § 3)", tittel: "Konvensjonskravene er oppfylt",
+        { navn: "emkSikret", type: JA_NEI, gruppe: "EMK (§ 92 og menneskerettsloven §§ 2 og 3)", tittel: "Konvensjonskravene er oppfylt",
           hjelp: "Tiltaket oppfyller EMK art. 5 og 8 og barnekonvensjonen art. 3. Et brudd på § 93 er alltid også brudd på art. 3." }
       ],
       deler: [
@@ -542,7 +542,7 @@
         { navn: "sakligForholdsmessig98", type: JA_NEI, gruppe: "§ 98: likhet", tittel: "Saklig og forholdsmessig",
           hjelp: "Forskjellsbehandlingen er både saklig og forholdsmessig.",
           gjelder: function (s) { return s.forskjellsbehandling98; } },
-        { navn: "emkP1_1Forholdsmessig", type: JA_NEI, gruppe: "EMK (§ 92 og menneskerettsloven § 3)", tittel: "Forholdsmessig etter EMK P1-1",
+        { navn: "emkP1_1Forholdsmessig", type: JA_NEI, gruppe: "EMK (§ 92 og menneskerettsloven §§ 2 og 3)", tittel: "Forholdsmessig etter EMK P1-1",
           hjelp: "Inngrepet tjener et legitimt formål og gir en rimelig balanse mellom samfunnets og eierens interesser." }
       ],
       deler: [

@@ -3731,8 +3731,8 @@ utnevnelsen. Fristen er [en forutsetning](TOLKNINGER.md#prinsens-sak-frister-og-
 
 I en virkelig sak må vi undersøke om en annen dommer kan skaffes.
 [Domstolloven § 55 e](https://lovdata.no/lov/1915-08-13-5/§55e)
-åpner blant annet for å konstituere en fast dommer fra en sideordnet
-domstol ved inhabilitet. Det kan endre svaret i kolonnen «Annen dommer
+åpner blant annet for å krysskonstituere en fast dommer ved en sideordnet
+domstol ved inhabilitet eller midlertidig behov. Det kan endre svaret i kolonnen «Annen dommer
 tilgjengelig». Se også [§ 55 f](https://lovdata.no/lov/1915-08-13-5/§55f)
 og [spørsmål 139](#139-kan-en-konstituert-dommer-fylle-hullet-før-fristen).
 Tretti dager er et regneeksempel, ikke en generell frist i § 95.
@@ -4182,7 +4182,7 @@ alle som skal si sin mening, og kongen leder møtet.
 | Barnebarn eller annen | Kan ta sete | Kan ta sete | Kan ta sete |
 
 `arvingensSete` i [Riket.lean](Grunnloven/Riket.lean) viser at setet
-bryter § 12 nøyaktig i de to rutene nederst til høyre. `tomRett` viser at
+bryter § 12 nøyaktig i de to rutene øverst til høyre. `tomRett` viser at
 retten i § 35 da blir tom for et barn av kongen, men ikke for et barnebarn.
 [Testen](tester/Arv.lean) prøver alle radene.
 
@@ -4278,7 +4278,7 @@ plikter. `sideordnetMotstrid` viser at begge valg der bryter en plikt.
 `nektVedGrunnlovsstrid` viser at å nekte er eneste lovlige valg når
 konstitusjonen går først. [Testen](tester/Arv.lean) prøver radene.
 
-Siste rad følger av [§ 85](https://lovdata.no/lov/1814-05-17-bm/§85): Den som adlyder en befaling med hensikt å
+Siste rad følger av [§ 85](https://lovdata.no/lov/1814-05-17-bm/§85): Den som adlyder en befaling hvis hensikt er å
 forstyrre Stortingets frihet og sikkerhet, gjør seg skyldig i forræderi.
 Der går Grunnloven selv foran lydigheten mot Kongen. Som i
 [spørsmål 34](#34-er-ett-formål-nok-i--85) krever vi begge formål.
@@ -4296,7 +4296,7 @@ Grunnloven, eller om noen kan straffes. Se
 
 Det avhenger av forholdet mellom to regler. Etter [§ 84](https://lovdata.no/lov/1814-05-17-bm/§84) holdes
 Stortinget for åpne dører, «unntatt i de tilfeller hvor det motsatte
-bestemmes ved stemmeflertall». Etter [§ 100](https://lovdata.no/lov/1814-05-17-bm/§100) sjette ledd har enhver rett
+bestemmes ved stemmeflertall». Etter [§ 100](https://lovdata.no/lov/1814-05-17-bm/§100) femte ledd har enhver rett
 «til å følge forhandlingene i rettsmøter og folkevalgte organer».
 Begrensninger kan fastsettes «i lov» ut fra personvern og andre
 tungtveiende grunner. Stortinget er et folkevalgt organ, men et vedtak

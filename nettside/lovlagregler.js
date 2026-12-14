@@ -389,9 +389,10 @@
       jødeparagrafAktiv: false, religionsfrihet: true, riksrett: "seksFem", riksrettTekst: "6 valgte + 5 fra Høyesterett",
       kapittelE: true, rimeligTid95: true, prøvingsrett89: true, dommerInnstilling90: true, endringsParagraf: 121,
       endringer: [
-        "1. juni 2015: domstolenes prøvingsrett kodifisert i § 89 (utvidet i 2020).",
-        "21. mai 2024: domstolreformen i §§ 87–90 grunnlovsfester uavhengig innstillingsråd, maks 22 dommere i Høyesterett og 70-årsgrense — funn 137 oppstår.",
-        "Samsvarer eksakt med konsistenskartet i milepæl 4 for alle 4 096 tolkningsprofiler."
+        "1. juni 2015: domstolenes prøvingsrett kodifisert i § 89 (endret 14. mai 2020).",
+        "21. mai 2024: domstolreformen i §§ 86–91 grunnlovsfester uavhengig innstillingsråd, maks 22 dommere i Høyesterett og 70-årsgrense — funn 137 oppstår.",
+        "3. november 2026: grunnlovsvedtak om §§ 25, 26, 41 og 75 (kunngjort ved res. 20. november 2026 nr. 2434 og 2435).",
+        "Samsvarer eksakt med det globale konsistenskartet for alle 4 096 tolkningsprofiler."
       ]
     }
   ];

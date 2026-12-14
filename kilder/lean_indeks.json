@@ -3633,8 +3633,8 @@
     {
       "sti": "Grunnloven/Historikk.lean",
       "modul": "Grunnloven.Historikk",
-      "sha256": "b9e34d8dc7c3579f4916322f780eddc46d01a182f3048f397a5f36708d73e8a7",
-      "linjer": 474,
+      "sha256": "69c19551829991646fff8b3094770c4b534e4138dadee036032b1fc729f4c869",
+      "linjer": 475,
       "dekl": [
         {
           "navn": "Grunnloven.Historikk.Snitt",
@@ -3820,8 +3820,8 @@
           "navn": "Grunnloven.Historikk.funn145_oppsto_i_1990",
           "slag": "t",
           "start": 333,
-          "linje": 335,
-          "slutt": 342,
+          "linje": 336,
+          "slutt": 343,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3831,9 +3831,9 @@
         {
           "navn": "Grunnloven.Historikk.funn137_oppsto_etter_2014",
           "slag": "t",
-          "start": 344,
-          "linje": 347,
-          "slutt": 353,
+          "start": 345,
+          "linje": 348,
+          "slutt": 354,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3843,9 +3843,9 @@
         {
           "navn": "Grunnloven.Historikk.funn137_motstrid_2026_streng",
           "slag": "t",
-          "start": 355,
-          "linje": 356,
-          "slutt": 358,
+          "start": 356,
+          "linje": 357,
+          "slutt": 359,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3855,9 +3855,9 @@
         {
           "navn": "Grunnloven.Historikk.funn148_oppsto_mellom_1905_og_1990",
           "slag": "t",
-          "start": 360,
-          "linje": 363,
-          "slutt": 367,
+          "start": 361,
+          "linje": 364,
+          "slutt": 368,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3867,9 +3867,9 @@
         {
           "navn": "Grunnloven.Historikk.funn148_motstrid_fra_1990_streng",
           "slag": "t",
-          "start": 369,
-          "linje": 369,
-          "slutt": 373,
+          "start": 370,
+          "linje": 370,
+          "slutt": 374,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3879,9 +3879,9 @@
         {
           "navn": "Grunnloven.Historikk.riksrettSpenninger_oppsto_etter_1990",
           "slag": "t",
-          "start": 375,
-          "linje": 378,
-          "slutt": 396,
+          "start": 376,
+          "linje": 379,
+          "slutt": 397,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3891,9 +3891,9 @@
         {
           "navn": "Grunnloven.Historikk.selvendring_og_lydighet_fra_1814",
           "slag": "t",
-          "start": 398,
-          "linje": 400,
-          "slutt": 404,
+          "start": 399,
+          "linje": 401,
+          "slutt": 405,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3903,9 +3903,9 @@
         {
           "navn": "Grunnloven.Historikk.arvefølge_endret_i_1990",
           "slag": "t",
-          "start": 406,
-          "linje": 408,
-          "slutt": 415,
+          "start": 407,
+          "linje": 409,
+          "slutt": 416,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3915,9 +3915,9 @@
         {
           "navn": "Grunnloven.Historikk.prøvingsplikt89_kodifisert_etter_2014",
           "slag": "t",
-          "start": 417,
-          "linje": 419,
-          "slutt": 422,
+          "start": 418,
+          "linje": 420,
+          "slutt": 423,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3927,17 +3927,17 @@
         {
           "navn": "Grunnloven.Historikk.representanter_monotont",
           "slag": "t",
-          "start": 424,
-          "linje": 425,
-          "slutt": 431,
+          "start": 425,
+          "linje": 426,
+          "slutt": 432,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Historikk.snitt2026_samsvarer_med_konsistenskart",
           "slag": "t",
-          "start": 433,
-          "linje": 436,
-          "slutt": 445,
+          "start": 434,
+          "linje": 437,
+          "slutt": 446,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3947,9 +3947,9 @@
         {
           "navn": "Grunnloven.Historikk.antallMotstridISnitt",
           "slag": "d",
-          "start": 447,
-          "linje": 448,
-          "slutt": 449,
+          "start": 448,
+          "linje": 449,
+          "slutt": 450,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3959,9 +3959,9 @@
         {
           "navn": "Grunnloven.Historikk.motstridsutvikling_nærliggende",
           "slag": "t",
-          "start": 451,
-          "linje": 453,
-          "slutt": 460,
+          "start": 452,
+          "linje": 454,
+          "slutt": 461,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -3971,9 +3971,9 @@
         {
           "navn": "Grunnloven.Historikk.motstridsutvikling_streng",
           "slag": "t",
-          "start": 462,
-          "linje": 464,
-          "slutt": 471,
+          "start": 463,
+          "linje": 465,
+          "slutt": 472,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -5226,7 +5226,7 @@
     {
       "sti": "Grunnloven/Konsistenskart.lean",
       "modul": "Grunnloven.Konsistenskart",
-      "sha256": "11d9a0fe3a172e10fde09726680b012a7a255e10ea446b2728bdb68fad3921a0",
+      "sha256": "58ec217fcd0dbbf3b74cf73c42e89371bb8206b6b70b42dbf42c321e850ce3fc",
       "linjer": 425,
       "dekl": [
         {
@@ -5632,63 +5632,63 @@
     {
       "sti": "Grunnloven/Krise.lean",
       "modul": "Grunnloven.Krise",
-      "sha256": "04d31115a23f1d61bca9527d225d11d32c77bede519b6f94af0f60bbb763d6f5",
-      "linjer": 570,
+      "sha256": "19a0e5b1a259294ae01158d34a781b6d6dcb7e6735a174232f36de02d45e136d",
+      "linjer": 574,
       "dekl": [
         {
           "navn": "Grunnloven.Krise.KriseNivå",
           "slag": "i",
-          "start": 44,
-          "linje": 46,
-          "slutt": 55,
+          "start": 47,
+          "linje": 49,
+          "slutt": 58,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.KriseNivå.ctorElim",
           "slag": "d",
-          "start": 44,
-          "linje": 46,
-          "slutt": 55,
+          "start": 47,
+          "linje": 49,
+          "slutt": 58,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.KriseNivå.erKrigEllerAvskåret",
           "slag": "d",
-          "start": 57,
-          "linje": 58,
-          "slutt": 60,
+          "start": 60,
+          "linje": 61,
+          "slutt": 63,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.Beredskapslov",
           "slag": "c",
-          "start": 62,
-          "linje": 64,
-          "slutt": 78,
+          "start": 65,
+          "linje": 67,
+          "slutt": 81,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.BeredskapslovKrav",
           "slag": "s",
-          "start": 80,
-          "linje": 83,
-          "slutt": 88,
+          "start": 83,
+          "linje": 86,
+          "slutt": 91,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.prøvBeredskapslov",
           "slag": "d",
-          "start": 90,
-          "linje": 91,
-          "slutt": 96,
+          "start": 93,
+          "linje": 94,
+          "slutt": 99,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.prøvBeredskapslov_iff",
           "slag": "t",
-          "start": 98,
-          "linje": 98,
-          "slutt": 106,
+          "start": 101,
+          "linje": 101,
+          "slutt": 109,
           "aksiomer": [
             "propext"
           ]
@@ -5696,33 +5696,33 @@
         {
           "navn": "Grunnloven.Krise.beredskapsloven1950",
           "slag": "d",
-          "start": 108,
-          "linje": 110,
-          "slutt": 117,
+          "start": 111,
+          "linje": 113,
+          "slutt": 120,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.beredskapslovMedGrunnlovsfravik",
           "slag": "d",
-          "start": 119,
-          "linje": 121,
-          "slutt": 128,
+          "start": 122,
+          "linje": 124,
+          "slutt": 131,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.beredskapslovUtenKontroll",
           "slag": "d",
-          "start": 130,
-          "linje": 132,
-          "slutt": 139,
+          "start": 133,
+          "linje": 135,
+          "slutt": 142,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.beredskapsloven1950_gyldig",
           "slag": "t",
-          "start": 141,
-          "linje": 141,
-          "slutt": 142,
+          "start": 144,
+          "linje": 144,
+          "slutt": 145,
           "aksiomer": [
             "propext"
           ]
@@ -5730,121 +5730,121 @@
         {
           "navn": "Grunnloven.Krise.grunnlovsfravik_ugyldig",
           "slag": "t",
-          "start": 144,
-          "linje": 144,
-          "slutt": 147,
+          "start": 147,
+          "linje": 147,
+          "slutt": 150,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.utenKontroll_ugyldig",
           "slag": "t",
-          "start": 149,
-          "linje": 149,
-          "slutt": 152,
+          "start": 152,
+          "linje": 152,
+          "slutt": 155,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.Tiltakstype",
           "slag": "i",
-          "start": 156,
-          "linje": 157,
-          "slutt": 168,
+          "start": 159,
+          "linje": 160,
+          "slutt": 171,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.Tiltakstype.ctorElim",
           "slag": "d",
-          "start": 156,
-          "linje": 157,
-          "slutt": 168,
+          "start": 159,
+          "linje": 160,
+          "slutt": 171,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.KriseUtfall",
           "slag": "i",
-          "start": 170,
-          "linje": 171,
-          "slutt": 184,
+          "start": 173,
+          "linje": 174,
+          "slutt": 187,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.KriseUtfall.ctorElim",
           "slag": "d",
-          "start": 170,
-          "linje": 171,
-          "slutt": 184,
+          "start": 173,
+          "linje": 174,
+          "slutt": 187,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.KriseSak",
           "slag": "s",
-          "start": 186,
-          "linje": 188,
-          "slutt": 226,
+          "start": 189,
+          "linje": 191,
+          "slutt": 229,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.statsrådFormOk",
           "slag": "d",
-          "start": 228,
-          "linje": 232,
-          "slutt": 234,
+          "start": 231,
+          "linje": 235,
+          "slutt": 237,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.vurderProvisorisk17",
           "slag": "d",
-          "start": 236,
-          "linje": 241,
-          "slutt": 246,
+          "start": 239,
+          "linje": 244,
+          "slutt": 249,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.vurderBeredskap3",
           "slag": "d",
-          "start": 248,
-          "linje": 250,
-          "slutt": 255,
+          "start": 251,
+          "linje": 253,
+          "slutt": 258,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.vurderForsvar25",
           "slag": "d",
-          "start": 257,
-          "linje": 260,
-          "slutt": 266,
+          "start": 260,
+          "linje": 263,
+          "slutt": 269,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.vurderTraktat26",
           "slag": "d",
-          "start": 268,
-          "linje": 271,
-          "slutt": 275,
+          "start": 271,
+          "linje": 274,
+          "slutt": 278,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.vurderNødrett",
           "slag": "d",
-          "start": 277,
-          "linje": 281,
-          "slutt": 287,
+          "start": 280,
+          "linje": 284,
+          "slutt": 290,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.vurderKriseSak",
           "slag": "d",
-          "start": 289,
-          "linje": 290,
-          "slutt": 296,
+          "start": 292,
+          "linje": 293,
+          "slutt": 299,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.provisorisk_kan_ikke_fravike_lov",
           "slag": "t",
-          "start": 300,
-          "linje": 301,
-          "slutt": 305,
+          "start": 303,
+          "linje": 304,
+          "slutt": 308,
           "aksiomer": [
             "propext"
           ]
@@ -5852,9 +5852,9 @@
         {
           "navn": "Grunnloven.Krise.provisorisk_kan_ikke_fravike_grunnlov",
           "slag": "t",
-          "start": 307,
-          "linje": 308,
-          "slutt": 311,
+          "start": 310,
+          "linje": 311,
+          "slutt": 314,
           "aksiomer": [
             "propext"
           ]
@@ -5862,9 +5862,9 @@
         {
           "navn": "Grunnloven.Krise.provisorisk_bro_fullmakter",
           "slag": "t",
-          "start": 313,
-          "linje": 315,
-          "slutt": 328,
+          "start": 316,
+          "linje": 318,
+          "slutt": 331,
           "aksiomer": [
             "propext"
           ]
@@ -5872,9 +5872,9 @@
         {
           "navn": "Grunnloven.Krise.beredskap_kan_fravike_lov_ikke_grunnlov",
           "slag": "t",
-          "start": 330,
-          "linje": 331,
-          "slutt": 344,
+          "start": 333,
+          "linje": 334,
+          "slutt": 347,
           "aksiomer": [
             "propext"
           ]
@@ -5882,9 +5882,9 @@
         {
           "navn": "Grunnloven.Krise.beredskap_krever_krig_eller_fare",
           "slag": "t",
-          "start": 346,
-          "linje": 347,
-          "slutt": 353,
+          "start": 349,
+          "linje": 350,
+          "slutt": 356,
           "aksiomer": [
             "propext"
           ]
@@ -5892,9 +5892,9 @@
         {
           "navn": "Grunnloven.Krise.stortinget_kan_alltid_oppheve",
           "slag": "t",
-          "start": 355,
-          "linje": 356,
-          "slutt": 362,
+          "start": 358,
+          "linje": 359,
+          "slutt": 365,
           "aksiomer": [
             "propext"
           ]
@@ -5902,9 +5902,9 @@
         {
           "navn": "Grunnloven.Krise.militær_mot_innbyggere_krever_lov",
           "slag": "t",
-          "start": 364,
-          "linje": 365,
-          "slutt": 372,
+          "start": 367,
+          "linje": 368,
+          "slutt": 375,
           "aksiomer": [
             "propext"
           ]
@@ -5912,9 +5912,9 @@
         {
           "navn": "Grunnloven.Krise.traktat26_krever_samtykke",
           "slag": "t",
-          "start": 374,
-          "linje": 376,
-          "slutt": 383,
+          "start": 377,
+          "linje": 379,
+          "slutt": 386,
           "aksiomer": [
             "propext"
           ]
@@ -5922,9 +5922,9 @@
         {
           "navn": "Grunnloven.Krise.ulovlig_kommandooverføring_sperret",
           "slag": "t",
-          "start": 385,
-          "linje": 386,
-          "slutt": 391,
+          "start": 388,
+          "linje": 389,
+          "slutt": 394,
           "aksiomer": [
             "propext"
           ]
@@ -5932,9 +5932,9 @@
         {
           "navn": "Grunnloven.Krise.forsvar25_kommandounntak_bro",
           "slag": "t",
-          "start": 393,
-          "linje": 394,
-          "slutt": 397,
+          "start": 396,
+          "linje": 397,
+          "slutt": 400,
           "aksiomer": [
             "propext"
           ]
@@ -5942,9 +5942,9 @@
         {
           "navn": "Grunnloven.Krise.nødrett_aldri_over_93",
           "slag": "t",
-          "start": 399,
-          "linje": 401,
-          "slutt": 405,
+          "start": 402,
+          "linje": 405,
+          "slutt": 409,
           "aksiomer": [
             "propext"
           ]
@@ -5952,9 +5952,9 @@
         {
           "navn": "Grunnloven.Krise.nødrett_ikke_i_normaltid_eller_samlet",
           "slag": "t",
-          "start": 407,
-          "linje": 409,
-          "slutt": 419,
+          "start": 411,
+          "linje": 413,
+          "slutt": 423,
           "aksiomer": [
             "propext"
           ]
@@ -5962,9 +5962,9 @@
         {
           "navn": "Grunnloven.Krise.nødrett_krever_alle_skranker",
           "slag": "t",
-          "start": 421,
-          "linje": 423,
-          "slutt": 447,
+          "start": 425,
+          "linje": 427,
+          "slutt": 451,
           "aksiomer": [
             "propext"
           ]
@@ -5972,9 +5972,9 @@
         {
           "navn": "Grunnloven.Krise.statsråd_og_protokoll_kreves_i_krise",
           "slag": "t",
-          "start": 449,
-          "linje": 450,
-          "slutt": 462,
+          "start": 453,
+          "linje": 454,
+          "slutt": 466,
           "aksiomer": [
             "propext"
           ]
@@ -5982,17 +5982,17 @@
         {
           "navn": "Grunnloven.Krise.protest_og_opplysning_bro",
           "slag": "t",
-          "start": 464,
-          "linje": 466,
-          "slutt": 469,
+          "start": 468,
+          "linje": 470,
+          "slutt": 473,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås145",
           "slag": "t",
-          "start": 473,
-          "linje": 476,
-          "slutt": 484,
+          "start": 477,
+          "linje": 480,
+          "slutt": 488,
           "aksiomer": [
             "propext",
             "Quot.sound"
@@ -6001,9 +6001,9 @@
         {
           "navn": "Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås137",
           "slag": "t",
-          "start": 486,
-          "linje": 488,
-          "slutt": 500,
+          "start": 490,
+          "linje": 492,
+          "slutt": 504,
           "aksiomer": [
             "propext",
             "Quot.sound"
@@ -6012,49 +6012,49 @@
         {
           "navn": "Grunnloven.Krise.sakProvisoriskGyldig",
           "slag": "d",
-          "start": 504,
-          "linje": 505,
-          "slutt": 524,
+          "start": 508,
+          "linje": 509,
+          "slutt": 528,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.sakBeredskapLovfravik",
           "slag": "d",
-          "start": 526,
-          "linje": 527,
-          "slutt": 531,
+          "start": 530,
+          "linje": 531,
+          "slutt": 535,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.sakMilitærUtenLov",
           "slag": "d",
-          "start": 533,
-          "linje": 534,
-          "slutt": 540,
+          "start": 537,
+          "linje": 538,
+          "slutt": 544,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.sakTraktatUtenSamtykke",
           "slag": "d",
-          "start": 542,
-          "linje": 543,
-          "slutt": 549,
+          "start": 546,
+          "linje": 547,
+          "slutt": 553,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.sakNødrettAvskåret",
           "slag": "d",
-          "start": 551,
-          "linje": 552,
-          "slutt": 559,
+          "start": 555,
+          "linje": 556,
+          "slutt": 563,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Krise.eksempler_verifisert",
           "slag": "t",
-          "start": 561,
-          "linje": 561,
-          "slutt": 567,
+          "start": 565,
+          "linje": 565,
+          "slutt": 571,
           "aksiomer": []
         }
       ]
@@ -7106,8 +7106,8 @@
     {
       "sti": "Grunnloven/Lovlag.lean",
       "modul": "Grunnloven.Lovlag",
-      "sha256": "d21703d45b14a42acea6e086d6c397f7ee9d5ab53e830912284f095def6ed2fd",
-      "linjer": 832,
+      "sha256": "20d16c6fa7e8b20bce8fce1688d7d0f74a66122ffe15a47701492007279d9283",
+      "linjer": 833,
       "dekl": [
         {
           "navn": "Grunnloven.Lovlag.Valglov",
@@ -7207,8 +7207,8 @@
           "navn": "Grunnloven.Lovlag.gyldigValglovLøserIkke145",
           "slag": "t",
           "start": 168,
-          "linje": 171,
-          "slutt": 175,
+          "linje": 172,
+          "slutt": 176,
           "aksiomer": [
             "propext",
             "Classical.choice",
@@ -7218,33 +7218,33 @@
         {
           "navn": "Grunnloven.Lovlag.Domstollov",
           "slag": "c",
-          "start": 179,
-          "linje": 180,
-          "slutt": 196,
+          "start": 180,
+          "linje": 181,
+          "slutt": 197,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.DomstollovKrav",
           "slag": "s",
-          "start": 198,
-          "linje": 199,
-          "slutt": 206,
+          "start": 199,
+          "linje": 200,
+          "slutt": 207,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.prøvDomstollov",
           "slag": "d",
-          "start": 208,
-          "linje": 209,
-          "slutt": 216,
+          "start": 209,
+          "linje": 210,
+          "slutt": 217,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.prøvDomstollov_iff",
           "slag": "t",
-          "start": 218,
-          "linje": 218,
-          "slutt": 234,
+          "start": 219,
+          "linje": 219,
+          "slutt": 235,
           "aksiomer": [
             "propext"
           ]
@@ -7252,33 +7252,33 @@
         {
           "navn": "Grunnloven.Lovlag.domstollovenGjeldende",
           "slag": "d",
-          "start": 236,
-          "linje": 239,
-          "slutt": 247,
+          "start": 237,
+          "linje": 240,
+          "slutt": 248,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.domstollovStrengInnstilling",
           "slag": "d",
-          "start": 249,
-          "linje": 251,
-          "slutt": 259,
+          "start": 250,
+          "linje": 252,
+          "slutt": 260,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.domstollovLavAlder",
           "slag": "d",
-          "start": 261,
-          "linje": 263,
-          "slutt": 271,
+          "start": 262,
+          "linje": 264,
+          "slutt": 272,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.domstolloven_gyldig_faste",
           "slag": "t",
-          "start": 273,
-          "linje": 273,
-          "slutt": 274,
+          "start": 274,
+          "linje": 274,
+          "slutt": 275,
           "aksiomer": [
             "propext"
           ]
@@ -7286,17 +7286,17 @@
         {
           "navn": "Grunnloven.Lovlag.domstolloven_strider_alle",
           "slag": "t",
-          "start": 276,
-          "linje": 276,
-          "slutt": 279,
+          "start": 277,
+          "linje": 277,
+          "slutt": 280,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.domstollovLavAlder_ugyldig",
           "slag": "t",
-          "start": 281,
-          "linje": 281,
-          "slutt": 284,
+          "start": 282,
+          "linje": 282,
+          "slutt": 285,
           "aksiomer": [
             "propext",
             "Quot.sound"
@@ -7305,9 +7305,9 @@
         {
           "navn": "Grunnloven.Lovlag.domstollov_verner_under_70",
           "slag": "t",
-          "start": 286,
-          "linje": 289,
-          "slutt": 294,
+          "start": 287,
+          "linje": 290,
+          "slutt": 295,
           "aksiomer": [
             "propext",
             "Quot.sound"
@@ -7316,33 +7316,33 @@
         {
           "navn": "Grunnloven.Lovlag.Forretningsorden",
           "slag": "c",
-          "start": 298,
-          "linje": 299,
-          "slutt": 313,
+          "start": 299,
+          "linje": 300,
+          "slutt": 314,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.ForretningsordenKrav",
           "slag": "s",
-          "start": 315,
-          "linje": 316,
-          "slutt": 322,
+          "start": 316,
+          "linje": 317,
+          "slutt": 323,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.prøvForretningsorden",
           "slag": "d",
-          "start": 324,
-          "linje": 324,
-          "slutt": 330,
+          "start": 325,
+          "linje": 325,
+          "slutt": 331,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.prøvForretningsorden_iff",
           "slag": "t",
-          "start": 332,
-          "linje": 332,
-          "slutt": 340,
+          "start": 333,
+          "linje": 333,
+          "slutt": 341,
           "aksiomer": [
             "propext"
           ]
@@ -7350,33 +7350,33 @@
         {
           "navn": "Grunnloven.Lovlag.forretningsordenGjeldende",
           "slag": "d",
-          "start": 342,
-          "linje": 343,
-          "slutt": 350,
+          "start": 343,
+          "linje": 344,
+          "slutt": 351,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.forretningsordenHurtiglov",
           "slag": "d",
-          "start": 352,
-          "linje": 353,
-          "slutt": 360,
+          "start": 353,
+          "linje": 354,
+          "slutt": 361,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.forretningsordenLavtOppmøte",
           "slag": "d",
-          "start": 362,
-          "linje": 363,
-          "slutt": 370,
+          "start": 363,
+          "linje": 364,
+          "slutt": 371,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.forretningsordenGjeldende_gyldig",
           "slag": "t",
-          "start": 372,
-          "linje": 372,
-          "slutt": 373,
+          "start": 373,
+          "linje": 373,
+          "slutt": 374,
           "aksiomer": [
             "propext"
           ]
@@ -7384,9 +7384,9 @@
         {
           "navn": "Grunnloven.Lovlag.hurtiglovBryter76",
           "slag": "t",
-          "start": 375,
-          "linje": 375,
-          "slutt": 379,
+          "start": 376,
+          "linje": 376,
+          "slutt": 380,
           "aksiomer": [
             "propext",
             "Quot.sound"
@@ -7395,9 +7395,9 @@
         {
           "navn": "Grunnloven.Lovlag.lavtOppmøteBryter73",
           "slag": "t",
-          "start": 381,
-          "linje": 381,
-          "slutt": 385,
+          "start": 382,
+          "linje": 382,
+          "slutt": 386,
           "aksiomer": [
             "propext",
             "Quot.sound"
@@ -7406,9 +7406,9 @@
         {
           "navn": "Grunnloven.Lovlag.forretningsorden_sikrer_oppmøte",
           "slag": "t",
-          "start": 387,
-          "linje": 390,
-          "slutt": 398,
+          "start": 388,
+          "linje": 391,
+          "slutt": 399,
           "aksiomer": [
             "propext"
           ]
@@ -7416,33 +7416,33 @@
         {
           "navn": "Grunnloven.Lovlag.Riksrettslov",
           "slag": "c",
-          "start": 402,
-          "linje": 403,
-          "slutt": 415,
+          "start": 403,
+          "linje": 404,
+          "slutt": 416,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.RiksrettslovKrav",
           "slag": "s",
-          "start": 417,
-          "linje": 418,
-          "slutt": 423,
+          "start": 418,
+          "linje": 419,
+          "slutt": 424,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.prøvRiksrettslov",
           "slag": "d",
-          "start": 425,
-          "linje": 425,
-          "slutt": 430,
+          "start": 426,
+          "linje": 426,
+          "slutt": 431,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.prøvRiksrettslov_iff",
           "slag": "t",
-          "start": 432,
-          "linje": 432,
-          "slutt": 445,
+          "start": 433,
+          "linje": 433,
+          "slutt": 446,
           "aksiomer": [
             "propext"
           ]
@@ -7450,33 +7450,33 @@
         {
           "navn": "Grunnloven.Lovlag.riksrettergangslovenGjeldende",
           "slag": "d",
-          "start": 447,
-          "linje": 450,
-          "slutt": 456,
+          "start": 448,
+          "linje": 451,
+          "slutt": 457,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.riksrettslovUtenStedfortreder",
           "slag": "d",
-          "start": 458,
-          "linje": 460,
-          "slutt": 466,
+          "start": 459,
+          "linje": 461,
+          "slutt": 467,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.riksrettslovKortForeldelse",
           "slag": "d",
-          "start": 468,
-          "linje": 470,
-          "slutt": 476,
+          "start": 469,
+          "linje": 471,
+          "slutt": 477,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.riksrettergangsloven_gyldig_lovKanErstatte",
           "slag": "t",
-          "start": 478,
-          "linje": 478,
-          "slutt": 480,
+          "start": 479,
+          "linje": 479,
+          "slutt": 481,
           "aksiomer": [
             "propext"
           ]
@@ -7484,25 +7484,25 @@
         {
           "navn": "Grunnloven.Lovlag.riksrettergangsloven_strider_streng",
           "slag": "t",
-          "start": 482,
-          "linje": 482,
-          "slutt": 486,
+          "start": 483,
+          "linje": 483,
+          "slutt": 487,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.kortForeldelseBryter86",
           "slag": "t",
-          "start": 488,
-          "linje": 488,
-          "slutt": 492,
+          "start": 489,
+          "linje": 489,
+          "slutt": 493,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.riksrettslov_streng_gir_hull143",
           "slag": "t",
-          "start": 494,
-          "linje": 496,
-          "slutt": 498,
+          "start": 495,
+          "linje": 497,
+          "slutt": 499,
           "aksiomer": [
             "propext"
           ]
@@ -7510,33 +7510,33 @@
         {
           "navn": "Grunnloven.Lovlag.Menneskerettslov",
           "slag": "c",
-          "start": 502,
-          "linje": 503,
-          "slutt": 517,
+          "start": 503,
+          "linje": 504,
+          "slutt": 518,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.MenneskerettslovKrav",
           "slag": "s",
-          "start": 519,
-          "linje": 520,
-          "slutt": 523,
+          "start": 520,
+          "linje": 521,
+          "slutt": 524,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.prøvMenneskerettslov",
           "slag": "d",
-          "start": 525,
-          "linje": 525,
-          "slutt": 528,
+          "start": 526,
+          "linje": 526,
+          "slutt": 529,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.prøvMenneskerettslov_iff",
           "slag": "t",
-          "start": 530,
-          "linje": 530,
-          "slutt": 538,
+          "start": 531,
+          "linje": 531,
+          "slutt": 539,
           "aksiomer": [
             "propext"
           ]
@@ -7544,33 +7544,33 @@
         {
           "navn": "Grunnloven.Lovlag.menneskerettsloven1999",
           "slag": "d",
-          "start": 540,
-          "linje": 541,
-          "slutt": 548,
+          "start": 541,
+          "linje": 542,
+          "slutt": 549,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.menneskerettslovUtenSikring",
           "slag": "d",
-          "start": 550,
-          "linje": 551,
-          "slutt": 558,
+          "start": 551,
+          "linje": 552,
+          "slutt": 559,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.menneskerettslovUtenEMK",
           "slag": "d",
-          "start": 560,
-          "linje": 561,
-          "slutt": 568,
+          "start": 561,
+          "linje": 562,
+          "slutt": 569,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.menneskerettsloven1999_gyldig",
           "slag": "t",
-          "start": 570,
-          "linje": 570,
-          "slutt": 571,
+          "start": 571,
+          "linje": 571,
+          "slutt": 572,
           "aksiomer": [
             "propext"
           ]
@@ -7578,113 +7578,113 @@
         {
           "navn": "Grunnloven.Lovlag.utenSikringBryter92",
           "slag": "t",
-          "start": 573,
-          "linje": 573,
-          "slutt": 576,
+          "start": 574,
+          "linje": 574,
+          "slutt": 577,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.menneskerettslov_oppfyller_92",
           "slag": "t",
-          "start": 578,
-          "linje": 580,
-          "slutt": 583,
+          "start": 579,
+          "linje": 581,
+          "slutt": 584,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.menneskerettslovUtenSikring_bryter_myndighetsplikt",
           "slag": "t",
-          "start": 585,
-          "linje": 585,
-          "slutt": 591,
+          "start": 586,
+          "linje": 586,
+          "slutt": 592,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.Lovpakke",
           "slag": "s",
-          "start": 595,
-          "linje": 596,
-          "slutt": 602,
+          "start": 596,
+          "linje": 597,
+          "slutt": 603,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.gjeldendeLovpakke",
           "slag": "d",
-          "start": 604,
-          "linje": 605,
-          "slutt": 610,
+          "start": 605,
+          "linje": 606,
+          "slutt": 611,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.LovInstansId",
           "slag": "i",
-          "start": 612,
-          "linje": 613,
-          "slutt": 629,
+          "start": 613,
+          "linje": 614,
+          "slutt": 630,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.LovInstansId.ctorElim",
           "slag": "d",
-          "start": 612,
-          "linje": 613,
-          "slutt": 629,
+          "start": 613,
+          "linje": 614,
+          "slutt": 630,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.alleLovInstanser",
           "slag": "d",
-          "start": 631,
-          "linje": 631,
-          "slutt": 636,
+          "start": 632,
+          "linje": 632,
+          "slutt": 637,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.antallLovInstanser",
           "slag": "t",
-          "start": 638,
-          "linje": 638,
-          "slutt": 638,
+          "start": 639,
+          "linje": 639,
+          "slutt": 639,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.Grunnlovsforslag",
           "slag": "i",
-          "start": 640,
-          "linje": 641,
-          "slutt": 658,
+          "start": 641,
+          "linje": 642,
+          "slutt": 659,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.Grunnlovsforslag.ctorElim",
           "slag": "d",
-          "start": 640,
-          "linje": 641,
-          "slutt": 658,
+          "start": 641,
+          "linje": 642,
+          "slutt": 659,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.alleGrunnlovsforslag",
           "slag": "d",
-          "start": 660,
-          "linje": 660,
-          "slutt": 668,
+          "start": 661,
+          "linje": 661,
+          "slutt": 669,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.antallGrunnlovsforslag",
           "slag": "t",
-          "start": 670,
-          "linje": 670,
-          "slutt": 670,
+          "start": 671,
+          "linje": 671,
+          "slutt": 671,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.prøvInstansUnder",
           "slag": "d",
-          "start": 672,
-          "linje": 674,
-          "slutt": 736,
+          "start": 673,
+          "linje": 675,
+          "slutt": 737,
           "aksiomer": [
             "propext"
           ]
@@ -7692,25 +7692,25 @@
         {
           "navn": "Grunnloven.Lovlag.ForslagEffekt",
           "slag": "i",
-          "start": 738,
-          "linje": 739,
-          "slutt": 748,
+          "start": 739,
+          "linje": 740,
+          "slutt": 749,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.ForslagEffekt.ctorElim",
           "slag": "d",
-          "start": 738,
-          "linje": 739,
-          "slutt": 748,
+          "start": 739,
+          "linje": 740,
+          "slutt": 749,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.vurderForslagEffekt",
           "slag": "d",
-          "start": 750,
-          "linje": 750,
-          "slutt": 756,
+          "start": 751,
+          "linje": 751,
+          "slutt": 757,
           "aksiomer": [
             "propext"
           ]
@@ -7718,9 +7718,9 @@
         {
           "navn": "Grunnloven.Lovlag.ingenEndringSamsvar",
           "slag": "t",
-          "start": 758,
-          "linje": 760,
-          "slutt": 766,
+          "start": 759,
+          "linje": 761,
+          "slutt": 767,
           "aksiomer": [
             "propext"
           ]
@@ -7728,25 +7728,25 @@
         {
           "navn": "Grunnloven.Lovlag.gjeldendeLovpakkeGyldigNærliggende",
           "slag": "t",
-          "start": 768,
-          "linje": 770,
-          "slutt": 776,
+          "start": 769,
+          "linje": 771,
+          "slutt": 777,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.gjeldendeLovpakkeSpenningStreng",
           "slag": "t",
-          "start": 778,
-          "linje": 780,
-          "slutt": 783,
+          "start": 779,
+          "linje": 781,
+          "slutt": 784,
           "aksiomer": []
         },
         {
           "navn": "Grunnloven.Lovlag.stemmerett16RokkerValgloven",
           "slag": "t",
-          "start": 785,
-          "linje": 787,
-          "slutt": 790,
+          "start": 786,
+          "linje": 788,
+          "slutt": 791,
           "aksiomer": [
             "propext"
           ]
@@ -7754,9 +7754,9 @@
         {
           "navn": "Grunnloven.Lovlag.reserveregelForslagÅpner59",
           "slag": "t",
-          "start": 792,
-          "linje": 794,
-          "slutt": 797,
+          "start": 793,
+          "linje": 795,
+          "slutt": 798,
           "aksiomer": [
             "propext"
           ]
@@ -7764,9 +7764,9 @@
         {
           "navn": "Grunnloven.Lovlag.innstillingAlleRokkerDomstolloven",
           "slag": "t",
-          "start": 799,
-          "linje": 801,
-          "slutt": 804,
+          "start": 800,
+          "linje": 802,
+          "slutt": 805,
           "aksiomer": [
             "propext"
           ]
@@ -7774,9 +7774,9 @@
         {
           "navn": "Grunnloven.Lovlag.hevAlder75RokkerDomstolloven",
           "slag": "t",
-          "start": 806,
-          "linje": 808,
-          "slutt": 810,
+          "start": 807,
+          "linje": 809,
+          "slutt": 811,
           "aksiomer": [
             "propext"
           ]
@@ -7784,9 +7784,9 @@
         {
           "navn": "Grunnloven.Lovlag.femDagerRokkerForretningsorden",
           "slag": "t",
-          "start": 812,
-          "linje": 814,
-          "slutt": 816,
+          "start": 813,
+          "linje": 815,
+          "slutt": 817,
           "aksiomer": [
             "propext"
           ]
@@ -7794,9 +7794,9 @@
         {
           "navn": "Grunnloven.Lovlag.stedfortrederForslagRedderRiksrettslov",
           "slag": "t",
-          "start": 818,
-          "linje": 820,
-          "slutt": 822,
+          "start": 819,
+          "linje": 821,
+          "slutt": 823,
           "aksiomer": [
             "propext"
           ]
@@ -7804,9 +7804,9 @@
         {
           "navn": "Grunnloven.Lovlag.emkForslagRokkerUtenEMK",
           "slag": "t",
-          "start": 824,
-          "linje": 826,
-          "slutt": 829,
+          "start": 825,
+          "linje": 827,
+          "slutt": 830,
           "aksiomer": [
             "propext"
           ]
@@ -13894,7 +13894,7 @@
     {
       "sti": "Grunnloven/Storting.lean",
       "modul": "Grunnloven.Storting",
-      "sha256": "b2f2cd70dfd0719dd81caf3ca4dae8c548e87b1c094745b28daf0f026fdab9c5",
+      "sha256": "6289d06328229a31e0744070e7dba7494cc713d8ac94d0302bbfb71a72fa014f",
       "linjer": 724,
       "dekl": [
         {
@@ -15246,7 +15246,7 @@
     {
       "sti": "Grunnloven/Tolkningsprofiler.lean",
       "modul": "Grunnloven.Tolkningsprofiler",
-      "sha256": "73702a1f63b07d33ed211488362d16f3535030b90b988c65edfac37c6726f91b",
+      "sha256": "f673c6e4bda51900c57835d2a3eb518af9156ea6255db3aa623f66ba7e8dd417",
       "linjer": 146,
       "dekl": [
         {

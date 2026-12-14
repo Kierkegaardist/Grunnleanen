@@ -165,9 +165,10 @@ theorem senketAlderBryter50 : ¬ValglovKrav valglovSenketAlder := by
   have := h.alder50
   contradiction
 
-/-- Enhver grunnlovsmessig valglov må avstå fra å omgå § 59, og står derfor
-    fortsatt overfor motstriden i `Valgoppgjor.ingenKvalifisererHeleValget` når
-    intet parti kvalifiserer til utjevning. -/
+/-- Under premissen i `ValglovKrav` (`ingenGrunnlovsstridigReserve59`) kan ikke
+    en gyldig valglov omgå 4 %-kravet i § 59 tredje ledd; kombinert med
+    `Valgoppgjor.ingenKvalifisererHeleValget` består motstriden når intet parti
+    kvalifiserer til utjevning. -/
 theorem gyldigValglovLøserIkke145 (L : Valglov) (h : ValglovKrav L)
     (v : Landsvalg)
     (hIngen : ∀ i, i < v.partier.length → partiKvalifisert v i = false) :

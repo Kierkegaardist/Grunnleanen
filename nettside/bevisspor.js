@@ -46,7 +46,7 @@
       definisjon: "Grunnloven.flertall",
       teorem: "Grunnloven.stemmegrense",
       ekstraTeoremer: ["Grunnloven.minsteAntallJa"],
-      utsagn: "Kravet om to tredjedels flertall krever både at minst én stemme er avgitt, og at 3 × ja ≥ 2 × avgitte.",
+      utsagn: "Kravet om to tredjedels flertall krever både at minst ett medlem er til stede og stemmer, og at 3 × ja ≥ 2 × avgitte.",
       forutsetninger: [
         "Nevneren i flertallskravet er de avgitte stemmene, ikke samtlige 169 representanter.",
         "Uten avgitte stemmer regnes ikke noe flertall som oppnådd."
@@ -66,7 +66,7 @@
       utsagn: "Under streng tolkning bevares to tredjedels flertallskrav i hele enhver tillatt vedtaksrekke ved induksjon.",
       forutsetninger: [
         "Streng tolkning er en hypotese om at flertallskravet i § 121 hører til de vernede prinsippene.",
-        "Modellen prøver bare to vedtak på rekke; begge tolkningene er hypoteser, ikke en påstand om gjeldende rett."
+        "Beviset gjelder enhver endelig rekke av tillatte vedtak (nettstedets simulator viser to på rad); begge tolkningene er hypoteser, ikke en påstand om gjeldende rett."
       ],
       tolkning: "../TOLKNINGER.md#selvendring-av--121",
       funn: "funn.html#1"
@@ -164,6 +164,7 @@
       ],
       utsagn: "Statsrådet er beslutningsdyktig når mer enn halvparten møter (minst ⌊n/2⌋ + 1), antall nødvendige konstitueringer ved lovlig forfall er eksakt minimalt, mistillit utløser avskjedsplikt og begrenser driften til nødvendige saker, og kontrasignaturrollen er entydig bestemt.",
       forutsetninger: [
+        "Statsrådet forutsettes å ha minst åtte medlemmer (§ 12).",
         "Møteplikten (§ 27 første ledd) og beslutningsdyktigheten (§ 27 annet ledd) vurderes hver for seg.",
         "Hva som er «nødvendige forretninger» etter § 15, tas inn som en vurdering utenfra.",
         "Konstitueringstellingen i § 29 forutsetter at alle fraværende har lovlig forfall."
@@ -217,7 +218,7 @@
       ],
       utsagn: "Når Kongen ikke er i felt men er utenlands eller for syk, går regjeringen til nærmeste myndige arving, deretter dennes myndige barn hvis barnet er neste arveberettigede, ellers statsrådet; hver regent avlegger egen ed én gang.",
       forutsetninger: [
-        "Myndighetsalderen er 18 år (jf. § 8 / vergemålsloven).",
+        "Myndighetsalderen (18 år) fastsettes ved særskilt lov etter § 8; modellen tar den inn som parameter.",
         "Eden etter § 44 er personlig; forelderens tidligere ed fritar ikke barnet når barnet overtar."
       ],
       tolkning: "../TOLKNINGER.md#arv-og-regentskap",
@@ -263,7 +264,7 @@
       teorem: "Grunnloven.Valg.fyllerAtten",
       utsagn: "Norske borgere har stemmerett når de har fylt eller fyller 18 år i valgåret; for bosatte utenfor riket avgjøres omfanget av vilkårene i valgloven.",
       forutsetninger: [
-        "Manntallsregistrering (§ 51) og tap av stemmerett (§ 53) er modellert separat.",
+        "Manntallsregistrering (§ 51) er modellert separat; tidligere § 53 om tap av stemmerett er opphevet.",
         "Om lovens vilkår for utenlandsboende er oppfylt, oppgis som premiss utenfra."
       ],
       tolkning: "../TOLKNINGER.md#stortingsvalg"
@@ -396,10 +397,10 @@
       definisjon: "Grunnloven.Valgoppgjor.GyldigValgoppgjør",
       teorem: "Grunnloven.Valgoppgjor.ingenKvalifisererHeleValget",
       ekstraTeoremer: ["Grunnloven.Valgoppgjor.komplettValgoppgjørMulig", "Grunnloven.Lovlag.gyldigValglovLøserIkke145"],
-      utsagn: "Når intet parti oppfyller § 59 tredje ledd, finnes det ikke noe fullstendig og lovlig oppgjør av de 169 mandatene — og en vanlig valglov kan heller ikke innføre en reserveregel som fraviker 4 %-kravet uten å bryte Grunnloven.",
+      utsagn: "Når intet parti oppfyller § 59 tredje ledd, finnes det ikke noe fullstendig og lovlig oppgjør av de 169 mandatene — og under premissen i ValglovKrav (at vanlig lov ikke kan fravike 4 %-kravet) løser heller ingen gyldig valglov motstriden.",
       forutsetninger: [
         "Motstriden bygger direkte på ordlyden i §§ 57 og 59 uten ulovfestet konstitusjonell nødrett.",
-        "Omvalg etter § 54 forutsetter hindringer eller gjennomføringsfeil, ikke oppsplittede velgerstemmer.",
+        "Omvalg etter § 54 femte ledd forutsetter ekstraordinære hindringer for stemmegivning, og § 64 tredje ledd / valgloven kap. 16–17 forutsetter ugyldig valg ved feil — ikke oppsplittede velgerstemmer.",
         "Rettsvitenskapelig vurdering av § 64-prøving og nødrett er dokumentert i RETTSKILDER.md."
       ],
       tolkning: "../TOLKNINGER.md#stortingsvalg",
@@ -475,10 +476,16 @@
       modul: "Grunnloven.Livlighet",
       definisjon: "Grunnloven.Kjerne.KanNå",
       teorem: "Grunnloven.Livlighet.samletLivlighet",
-      ekstraTeoremer: ["Grunnloven.Vranglås.klassifiser_livlig_har_handling", "Grunnloven.Livlighet.livlighetLovTilAvslutning"],
-      utsagn: "Fra en livlig grunntilstand finnes eksplisitte, lovlige handlingsstier for valg, statsråd, lovgang, domstoler, regentskap og grunnlovsendring.",
+      ekstraTeoremer: [
+        "Grunnloven.Vranglås.klassifiser_livlig_har_handling",
+        "Grunnloven.Livlighet.livlighetLovTilAvslutning",
+        "Grunnloven.Livlighet.livlighetInnkallingVedDød",
+        "Grunnloven.Livlighet.livlighetGrunnlovsendring"
+      ],
+      utsagn: "Fra en grunntilstand som oppfyller RenForutsetning finnes eksplisitte, lovlige handlingsstier for Stortinget, regjeringen og domstolene (samletLivlighet), samt egne livlighetsbevis for lovgang, regentskap og grunnlovsendring.",
       forutsetninger: [
         "Tilstandsmaskinen modellerer 25 utvalgte grunnlovshandlinger over én felles global tilstand.",
+        "samletLivlighet forutsetter RenForutsetning (Storting gjenopprettbart, regjering gjenopprettbar, sak løsbar).",
         "Livlighet forutsetter at aktørene faktisk velger lovlige handlinger langs den konstruktive stien."
       ],
       tolkning: "../TOLKNINGER.md#felles-grunnlovskjerne-og-tilstandsmaskin"
@@ -598,7 +605,7 @@
         "Grunnloven.Lovlag.reserveregelBryterGrunnloven",
         "Grunnloven.Lovlag.gyldigValglovLøserIkke145"
       ],
-      utsagn: "Den beregnbare kontrollen samsvarer eksakt med Prop-kravet ValglovKrav: valgloven 2023 oppfyller kravene, mens en reserveregel som fraviker 4 %-kravet selv bryter Grunnloven § 59.",
+      utsagn: "Den beregnbare kontrollen samsvarer eksakt med Prop-kravet ValglovKrav: valgloven 2023 oppfyller kravene, mens en reserveregel uten 4 %-sperre bryter premissen ingenGrunnlovsstridigReserve59 i modellen.",
       forutsetninger: [
         "Grensesnittet kontrollerer de grunnlovsfestede rammene (alder, 169 mandater, 19 distrikter, 4 %-sperre), ikke detaljer i valglovens forskrifter.",
         "For å tillate en reserveregel for funn 145 kreves en grunnlovsendring etter § 121."
@@ -735,7 +742,8 @@
         "Status og voteringer er registrert per desember 2026 fra Stortingets åpne data (kilder/dokument12_2025_2029.json).",
         "Bare de grunnlovsrelevante vilkårene som er formalisert i Lovlag.lean og Konsistenskart.lean prøves; overgangsregler og følgelover er ikke modellert.",
         "For 12:41 (§ 89) og 12:17 (§ 76) markerer modellen lovtilpasningsbehov (en taus lov blir ikke automatisk ugyldig i sin helhet).",
-        "Under 12:19 modelleres Alternativ 1 (vedtatt derogasjon inntil 30 dager om gangen med 2/3 flertall); § 95 første ledd kan midlertidig fravikes i Grunnloven, men EMK art. 6 krever fortsatt egen derogasjon etter EMK art. 15.",
+        "Under 12:19 modelleres Alternativ 1 (vedtatt derogasjon inntil 30 dager om gangen med 2/3 flertall); skillet i dok12_19_derogasjonSkiller95Fra16Og145 er bevist for profiler med dommer90 = alle og religion = likVern, og EMK art. 6 krever fortsatt egen derogasjon etter EMK art. 15.",
+        "dok12_15_stengerToVedtakISammePeriode er et rent tidsaritmetisk bevis over stortingssesjonene under forutsetningene fra Valgkrav.lean.",
         "Modellen avgjør verken politiske vurderinger eller gjeldende lovtolkning."
       ],
       tolkning: "../TOLKNINGER.md#dokument-12-laboratorium-for-20252029",
@@ -771,7 +779,7 @@
         "Grunnloven.Parlamentarisme.mistillit_krever_flertall",
         "Grunnloven.Parlamentarisme.tapt_kabinettspørsmål_utløser_avgang"
       ],
-      utsagn: "Under negativ parlamentarisme kan en mindretallsregjering (under 85 av 169 mandater) styre lovlig så lenge intet flertall vedtar mistillit (§ 15) og intet kabinettspørsmål tapes.",
+      utsagn: "Under negativ parlamentarisme (vist i modellen på konkrete eksempeltilstander, bl.a. 60 av 169 mandater) kan en mindretallsregjering styre lovlig så lenge intet flertall vedtar mistillit (§ 15) og intet kabinettspørsmål tapes.",
       forutsetninger: [
         "Regjeringen trenger ikke positivt tillitsvotum ved tiltredelsen, men må søke flertall i Stortinget for budsjett- og skattevedtak (§§ 75 d og 75 a).",
         "Flertallsgrensen på 85 gjelder ved fullt oppmøte (169); ved lavere lovlig oppmøte gjelder vanlig flertall av avgitte stemmer (§ 73).",
@@ -924,7 +932,7 @@
         "Grunnloven.Rettighetssamspill.tvang94BroTilRettigheter",
         "Grunnloven.Rettighetssamspill.samspillStabil_tvang"
       ],
-      utsagn: "Et brudd på det absolutte forbudet i § 93 / EMK art. 3 sperrer alltid i begge normsett uavhengig av alle øvrige vilkår; og når et inngrep berører et barn, skjerper § 104 kravene ut over det isolerte § 94-skjemaet.",
+      utsagn: "Et brudd på den ufravikelige kjernen i § 93 (dødsstraff, tortur, umenneskelig behandling og slaveri) / EMK art. 3 sperrer alltid i begge normsett uavhengig av alle øvrige vilkår; og når et inngrep berører et barn, skjerper § 104 kravene ut over det isolerte § 94-skjemaet.",
       forutsetninger: [
         "§ 94-delen speiler eksakt `Rettigheter.frihet` (bevist i `tvang94BroTilRettigheter`).",
         "Vurderinger av barnets beste og forholdsmessighet i familieliv tas inn som premisser utenfra."

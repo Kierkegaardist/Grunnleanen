@@ -440,7 +440,7 @@ Eksemplene er oppdiktet. Samme regelversjon brukes uansett hvilket valgår som a
   fordeler. Vi forutsetter 169 minus direktemandatene til listene som
   holdes utenfor. Da får de kvalifiserte partiene til sammen 19 flere enn
   de har vunnet direkte. Hvor mange utjevningsmandater hvert parti får,
-  avgjøres ikke. Vi har ikke prøvd valgloven. Den kan etter femte ledd
+  avgjøres ikke. Vi har ikke prøvd valgloven i delprøvene i `Valg.lean`. Den kan etter femte ledd
   bestemme distriktene, men ikke fravike første ledd.
 
 ### Fullt valgoppgjør med 169 mandater
@@ -618,7 +618,7 @@ stemmer (jf. valgloven § 11-7).
   Stortinget. Taushet innebærer ingen annen uttalelse. Vi utleder ingen
   plikt til muntlig svar eller offentliggjøring av selve svaret.
 - §§ 84 og 100. I spørsmål 155 prøver vi bare lukkede dører mot retten til
-  å følge forhandlingene i § 100 sjette ledd, ikke unntak fra trykt
+  å følge forhandlingene i § 100 femte ledd, ikke unntak fra trykt
   kunngjøring. Om en lov begrenser retten for akkurat disse forhandlingene,
   og om den oppfyller vilkårene om personvern eller andre tungtveiende
   grunner, oppgis utenfra. Vi avgjør ikke om Stortingets forretningsorden
@@ -1488,7 +1488,7 @@ andre lesningen kan loven etter femte ledd sette inn en stedfortreder for
 et medlem fra Høyesterett eller la retten settes med færre. Inhabilitet
 gis utenfra. Vi forutsetter bare at et inhabilt medlem ikke kan sitte.
 
-Vi forutsetter at en dommer er «annen embetsmann» etter § 22 andre ledd,
+Vi forutsetter at en dommer omfattes av «Andre embetsmenn» i § 22 andre ledd,
 og at en lovfastsatt aldersgrense gjelder dommerembetet. Avskjed etter
 aldersgrensen og avsetting prøves samlet. En lovgrense under 70 år
 fjerner ikke vernet i § 90. Vi prøver ikke åremål eller pensjon.
@@ -1707,9 +1707,11 @@ og konsistenskartet i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean).
   `Prop`-predikat og en beregnbar `Bool`-kontroll med ekvivalensbevis (`prøv*_iff`).
 - **Avgrensning av lovinstansene.** De 15 navngitte instansene (gjeldende hovedlover og
   hypotetiske varianter) representerer ikke hele lovteksten i hver enkelt lov, bare de
-  grunnlovsrelevante vilkårene som er trukket inn i grensesnittet. `gyldigValglovLøserIkke145`
-  og `reserveregelBryterGrunnloven` viser at en vanlig valglov ikke kan omgå 4 %-kravet i
-  § 59 fjerde ledd uten grunnlovsendring. `domstolloven_gyldig_faste` og
+  grunnlovsrelevante vilkårene som er trukket inn i grensesnittet. `Lovlag.lean`
+  modellerer som et uttrykkelig premiss (`ingenGrunnlovsstridigReserve59`) at en
+  vanlig valglov ikke kan omgå 4 %-kravet i § 59 tredje ledd uten
+  grunnlovsendring; `gyldigValglovLøserIkke145` og `reserveregelBryterGrunnloven`
+  viser følgene av dette premisset. `domstolloven_gyldig_faste` og
   `domstolloven_strider_alle` (samt tilsvarende for `riksrettergangslovenGjeldende`) viser
   at gjeldende lovs grunnlovsmessighet i modellen avhenger av tolkningslesningen i §§ 90 og 86.
 - **Konsekvenskontroll av grunnlovsforslag.** `vurderForslagEffekt` prøver åtte scenarier
@@ -1722,7 +1724,8 @@ og konsistenskartet i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean).
   165 representanter med 8 utjevningsmandater fra 1988, religionsfrihet fra 1964 og
   kjønnsnøytral arvefølge), 2014 (13. mai, 169 representanter med 19 utjevningsmandater,
   ettkammer-Storting, ny Riksrett 6+5, kapittel E og § 121) og 2026 (gjeldende versjon,
-  inkludert § 89 fra 2015 og domstolreformen i §§ 87–90 fra 21. mai 2024).
+  inkludert § 89 fra 2015, domstolreformen i §§ 86–91 fra 21. mai 2024 og
+  grunnlovsvedtakene 3. november 2026).
 - **Diakron analyse og bro til milepæl 4.** `funn145_oppsto_i_1990`,
   `funn137_oppsto_etter_2014`, `funn148_oppsto_mellom_1905_og_1990` og
   `riksrettSpenninger_oppsto_etter_1990` viser når de sentrale motstridene og hullene oppsto
@@ -1746,7 +1749,8 @@ og konsistenskartet i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean).
   24 lister, 2 682 903 stemmer, 2 omregningsrunder; 2013: 21 lister, 2 836 029
   stemmer, 1 runde; 2017: 24 lister, 2 926 836 stemmer, 1 runde; 2021: 26 lister,
   2 984 187 stemmer, 3 runder; 2025: 22 lister, 3 219 888 stemmer, 2 runder).
-  Blanke stemmer holdes utenfor i samsvar med valgloven § 11-7 (for 2009 oppgir
+  Blanke stemmer holdes utenfor tilsvarende valgloven 2023 § 11-7 (valgene
+  2009–2021 ble holdt etter valgloven 2002; for 2009 oppgir
   Valgdirektoratets API ikke blanke stemmer separat, og lokale lister er kodet
   under `partikategori 2`, uten betydning for oppgjøret fordi ingen stilte i alle
   19 distrikter). For 2009–2017 anvendes gjeldende vilkår i § 59 (registrert
@@ -1953,7 +1957,7 @@ Milepæl 8 utvider kjernen og rettighetsmodellen i tre nye moduler:
     (`budsjettlås_er_løsbar_ved_regjeringsskifte`). `samleStortinget` lar et
     ikke-samlet Storting tre sammen (som bortfaller § 17-anordninger og åpner
     for å oppheve § 3-forskrifter). Forretningsregjeringens grense i § 15 tredje
-    ledd («nødvendige forretninger») prøves separat i `Statsraad.lean` og
+    ledd (de forretninger som er nødvendige) prøves separat i `Statsraad.lean` og
     `Kjerne.lean`.
   - *Opplysningsplikt (§ 82)* kobles til `Storting.bruddPåOpplysningsplikt`:
     tilbakeholdte nødvendige opplysninger sperrer budsjettvedtak inntil de

@@ -41,12 +41,13 @@ for [artikkelen](ARTIKKEL.md).
   fragmentering, men forutsatte stilltiende at minst ett parti alltid vil
   oppfylle vilkårene.
 - **Forholdet mellom vanlig lov og Grunnloven (lex superior):** I
-  [Grunnloven/Lovlag.lean](Grunnloven/Lovlag.lean) viser teoremene
-  `gyldigValglovLøserIkke145` og `reserveregelBryterGrunnloven` at selv om
-  Stortinget hadde tatt inn en reserveregel i vanlig valglov som tildelte
-  utjevningsmandatene til partier under 4 % eller som direktemandater, ville
-  en slik lovbestemmelse selv stride mot Grunnloven § 59 første eller tredje
-  ledd. En sikker reserveregel må derfor stå i Grunnloven selv (jf.
+  [Grunnloven/Lovlag.lean](Grunnloven/Lovlag.lean) er det lagt inn som et
+  uttrykkelig premiss (`ingenGrunnlovsstridigReserve59`) at en lovfestet
+  reserveregel som gir utjevningsmandater til partier under 4 %, strider mot
+  Grunnloven § 59 tredje ledd. Teoremene `gyldigValglovLøserIkke145` og
+  `reserveregelBryterGrunnloven` viser følgene av dette premisset (en variant
+  som gir plassen som direktemandat mot § 59 første ledd, er ikke modellert i
+  `Lovlag.lean`). En sikker reserveregel må derfor stå i Grunnloven selv (jf.
   `reserveregelForslagÅpner59` i [Lovlag.lean](Grunnloven/Lovlag.lean)).
 
 ### 1.2 Prøving etter § 64, Riksvalgstyret (§ 72) og omvalg (§ 54)
@@ -54,19 +55,21 @@ for [artikkelen](ARTIKKEL.md).
 - **Grunnlovsreformen i juni 2022 (§§ 64 og 72)** og ny valglov 2023 endret
   klageordningen i tråd med EMK tilleggsprotokoll 1 artikkel 3: alle som har
   stilt liste kan nå klage på Stortingets avgjørelse om godkjenning av
-  stortingsvalget til **Høyesterett** etter **§ 64**, mens Riksvalgstyret er et
-  uavhengig klageorgan etter **§ 72**.
+  stortingsvalget til **Høyesterett** etter **§ 64**, mens riksvalgstyret er
+  grunnlovsforankret i **§ 72** og er uavhengig klageorgan etter valgloven.
 - Denne reformen skjerper snarere enn fjerner spenningen i funn 145: tidligere
   avgjorde Stortinget selv gyldigheten endelig uten domstolskontroll. Etter
   2022 ville både et valgoppgjør med 19 tomme seter (§ 57) og et oppgjør som
   fraviker 4 %-grensen (§ 59 tredje ledd) kunne prøves rettslig av Høyesterett
   ved klage.
-- **Omvalg etter § 54 femte ledd** forutsetter «noe ekstraordinært som har
-  hindret en vesentlig del av velgerne fra å stemme», mens nytt valg etter
-  **§ 64 andre ledd** og valgloven kapittel 19 forutsetter at valget er kjent
-  ugyldig på grunn av feil som kan ha påvirket utfallet. Et fullstendig lovlig
-  gjennomført valg der velgerne faktisk splitter stemmene mellom mer enn 25
-  partier, oppfyller ingen av delene.
+- **Omvalg etter § 54 femte ledd** (jf. valgloven 2023 kapittel 18) forutsetter
+  «noe ekstraordinært som har hindret en vesentlig del av velgerne fra å
+  stemme», mens omvalg etter **§ 64 tredje ledd** (jf. valgloven 2023 kapittel
+  16–17) forutsetter at Stortinget, Høyesterett eller riksvalgstyret har kjent
+  valget ugyldig på grunn av feil som kan ha påvirket utfallet. Et fullstendig
+  lovlig gjennomført valg — for eksempel der 26 like store partier splitter
+  stemmene, eller der ingen registrerte partier stiller liste i alle distrikter
+  — oppfyller ingen av delene.
 
 ### 1.3 Statsrettslig litteratur og ulovfestet konstitusjonell nødrett
 
@@ -83,7 +86,7 @@ for [artikkelen](ARTIKKEL.md).
   (*Statsrett – kort forklart*, 3. utg., Universitetsforlaget, 2020) — som en snever sikkerhetsventil under et strengt
   nødvendighets- og forholdsmessighetsprinsipp når konstitusjonens egne regler
   ikke gir en lovlig vei for å opprettholde statens grunnlovsfestede organer
-  (historisk forankret bl.a. i november 1814 og 1940–1945).
+  (historisk forankret bl.a. i 1905 og 1940–1945, jf. Elverumsfullmakten).
 - **Betydning for funn 145:** Gjennomgangen bekrefter hovedresultatet i
   modellen. I praksis ville norske statsmakter neppe la 19 seter stå tomme
   eller la Stortinget bli handlingslammet; man ville måtte ty til en
@@ -100,8 +103,10 @@ valgoppgjøret, er hele beregningskjeden i
 Valgdirektoratets offisielle, endelige oppgjør for alle fem stortingsvalgene
 **2009** (24 lister, 2 682 903 stemmer, 2 runder), **2013** (21 lister,
 2 836 029 stemmer, 1 runde), **2017** (24 lister, 2 926 836 stemmer, 1 runde),
-**2021** (26 lister, 2 984 187 godkjente partistemmer, 3 runder i § 11-7) og
-**2025** (22 lister, 3 219 888 godkjente partistemmer, 2 runder i § 11-7) i
+**2021** (26 lister, 2 984 187 godkjente partistemmer, 3 omregningsrunder;
+valgene 2009–2021 ble holdt etter valgloven 2002 med tilsvarende
+omregningsregel) og **2025** (22 lister, 3 219 888 godkjente partistemmer,
+2 runder etter valgloven 2023 § 11-7) i
 [Grunnloven/Valgdata.lean](Grunnloven/Valgdata.lean) og
 [kilder/valgdata_2009_2025.json](kilder/valgdata_2009_2025.json). Modellen
 reproduserer samtlige 150 direktemandater og samtlige 19 utjevningsmandater
@@ -117,14 +122,15 @@ distrikt for distrikt uten ett eneste avvik i samtlige fem valg.
   grunnlag av **Dokument 12:39 (2019–2020)**, **Innst. 314 S (2023–2024)** og
   Domstolkommisjonens utredning **NOU 2020: 11** *Den tredje statsmakt*) slår
   fast at dommere utnevnes av Kongen etter innstilling fra et uavhengig råd,
-  og at nærmere bestemmelser om dommerutnevnelser fastsettes i lov. Samtidig
-  grunnlovfester **§ 91** og **§ 95 andre ledd** statens plikt til å sikre
-  domstolenes og dommernes uavhengighet og uavhengig domstoladministrasjon.
+  og at nærmere bestemmelser om dommerutnevnelser fastsettes ved lov. **§ 91**
+  (endret samme dag) og **§ 95 andre ledd** (vedtatt i 2014) grunnlovfester
+  statens plikt til å sikre domstolenes og dommernes uavhengighet og uavhengig
+  domstoladministrasjon.
 - **Domstolloven §§ 55 e og 55 f** gir i vanlig lov to praktiske utveier når en
   domstol mangler dommer:
-  1. Etter **§ 55 e** kan en allerede fast utnevnt dommer fra en sideordnet
-     domstol tilkalles eller overføres ved inhabilitet eller midlertidig behov.
-     Dette endrer faktum i modellens forutsetning («ingen annen dommer er
+  1. Etter **§ 55 e** kan en allerede fast utnevnt dommer konstitueres ved en
+     sideordnet domstol (krysskonstituering) ved inhabilitet eller midlertidig
+     behov. Dette endrer faktum i modellens forutsetning («ingen annen dommer er
      tilgjengelig»).
   2. Etter **§ 55 f** kan en ny dommer konstitueres midlertidig ved ledighet,
      fravær eller uventet saksmengde. Spørsmålet er om «dommere» i § 90 første
@@ -184,5 +190,5 @@ distrikt for distrikt uten ett eneste avvik i samtlige fem valg.
 
 | Funn | Styrke i gjeldende rett | Praktisk ventil utenfor Grunnlovens ordlyd | Hva modellen har dokumentert |
 |---|---|---|---|
-| **145 (§§ 57, 59)** | **Sterkest:** uavhengig av tolkning i alle 4 096 profiler (`ingenProfilUtenMotstrid`); reproduserer stortingsvalgene 2009–2025 eksakt (`Valgdata.lean`) | Ingen i valgloven 2023 (en reserveregel i vanlig lov bryter selv § 59); bare ulovfestet konstitusjonell nødrett eller innskrenkende tolkning under § 64-prøving | En ekte, uregulert kollisjon mellom resultatplikt (§ 57) og prosedyre-/sperrekrav (§ 59) uten reserveregel |
-| **137 (§§ 90, 95)** | **Betinget:** avhenger av at konkret «rimelig tid» faktisk utløper, av at ingen sideordnet fast dommer kan hentes (§ 55 e), og av vid lesning av § 90 | Tilkalling av fast dommer (§ 55 e), begrenset konstitusjon (§ 55 f) under snever lesning av § 90, og etterfølgende kompensasjon for fristbrudd (HR-2016-225-S); men omgåelse av § 90 stenges også av *Ástráðsson*-doktrinen | Viser nøyaktig hvorfor forebyggende kapasitet (§§ 91, 95 annet ledd; *Zimmermann og Steiner*) og klar avgrensning av konstituering er avgjørende |
+| **145 (§§ 57, 59)** | **Sterkest:** består i alle 4 096 profiler i konsistenskartet (`ingenProfilUtenMotstrid`), med motstriden bevist i `Valgoppgjor.ingenKvalifisererHeleValget`; reproduserer stortingsvalgene 2009–2025 eksakt (`Valgdata.lean`) | Ingen i valgloven 2023 (en lovfestet reserveregel under 4 % bryter etter modellens premiss § 59); bare ulovfestet konstitusjonell nødrett eller innskrenkende tolkning under § 64-prøving | En ekte, uregulert kollisjon mellom resultatplikt (§ 57) og prosedyre-/sperrekrav (§ 59) uten reserveregel |
+| **137 (§§ 90, 95)** | **Betinget:** avhenger av at konkret «rimelig tid» faktisk utløper, av at ingen sideordnet fast dommer kan krysskonstitueres (§ 55 e), og av vid lesning av § 90 | Krysskonstituering av fast dommer (§ 55 e), begrenset konstitusjon (§ 55 f) under snever lesning av § 90, og etterfølgende kompensasjon for fristbrudd (HR-2016-225-S); men omgåelse av § 90 stenges også av *Ástráðsson*-doktrinen | Viser nøyaktig hvorfor forebyggende kapasitet (§§ 91, 95 andre ledd; *Zimmermann og Steiner*) og klar avgrensning av konstituering er avgjørende |
