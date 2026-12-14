@@ -165,15 +165,282 @@ theorem senketAlderBryter50 : ¬ValglovKrav valglovSenketAlder := by
   have := h.alder50
   contradiction
 
-/-- Under premissen i `ValglovKrav` (`ingenGrunnlovsstridigReserve59`) kan ikke
-    en gyldig valglov omgå 4 %-kravet i § 59 tredje ledd; kombinert med
-    `Valgoppgjor.ingenKvalifisererHeleValget` består motstriden når intet parti
-    kvalifiserer til utjevning. -/
-theorem gyldigValglovLøserIkke145 (L : Valglov) (h : ValglovKrav L)
-    (v : Landsvalg)
+/-! ### 1b. Lovfestede oppgjørsregler prøvd strukturelt mot §§ 57 og 59
+
+Feltet `reserveregelUtjevningUtenSperre` i `Valglov` er bare et flagg. Her
+modelleres selve oppgjørsregelen i loven som en funksjon fra landsvalg til et
+fullstendig valgoppgjør, og grunnlovsstriden utledes direkte av
+`Valgoppgjor.GyldigValgoppgjør`, `Valgoppgjor.direkteSeter150`,
+`Valgoppgjor.partiKvalifisert` og `Valgoppgjor.ingenKvalifisererHeleValget`,
+i stedet for å følge av en antatt boolsk verdi. -/
+
+/-- En lovfestet oppgjørsregel: loven gir enten et fullstendig valgoppgjør
+    (`some f`) eller erklærer at oppgjøret ikke kan gjennomføres (`none`). -/
+abbrev LovfestetOppgjørsregel := Landsvalg → Option KomplettFordeling
+
+/-- En total reserveregel: loven gir alltid et valgoppgjør, uansett utfall. -/
+abbrev TotalReserveregel := Landsvalg → KomplettFordeling
+
+/-- En lovfestet oppgjørsregel oppfyller §§ 57 og 59 (sunnhetskrav) når hvert
+    oppgjør den faktisk gir for et gyldig landsvalg, er et gyldig valgoppgjør.
+    Merk at kravet prøver sunnhet, ikke fullstendighet (regelen `fun _ => none`
+    oppfyller det vakuumt); hovedpoenget i funn 145 er nettopp at ingen regel kan
+    være både sunn og gi et oppgjør når intet parti kvalifiserer. -/
+def OppfyllerGrunnloven59 (r : Landsvalg → Option KomplettFordeling) : Prop :=
+  ∀ v f, GyldigLandsvalg v → r v = some f → GyldigValgoppgjør v f
+
+/-- § 59 tredje ledd: et oppgjør som gir et utjevningsmandat til et parti som
+    ikke oppfyller sperregrensen og listekravene, er grunnlovsstridig. -/
+theorem reserveregelUtenSperre_bryter_59 (v : Landsvalg) (f : KomplettFordeling) (p : Nat)
+    (hp : some p ∈ f.utjevning) (hq : partiKvalifisert v p = false) :
+    ¬GyldigValgoppgjør v f := by
+  intro hf
+  have := (hf.2.2.2.1 p hp).2
+  rw [hq] at this
+  exact Bool.false_ne_true this
+
+/-- § 59 tredje ledd, første vilkår: utjevning til et uregistrert parti er
+    grunnlovsstridig. -/
+theorem uregistrertUtjevning_bryter_59 (v : Landsvalg) (f : KomplettFordeling) (p : Nat)
+    (hp : some p ∈ f.utjevning) (hr : partiRegistrert v p = false) :
+    ¬GyldigValgoppgjør v f :=
+  reserveregelUtenSperre_bryter_59 v f p hp (by simp [partiKvalifisert, kvalifisert, hr])
+
+/-- § 59 tredje ledd, andre vilkår: utjevning til et parti uten liste i alle
+    19 valgdistrikter er grunnlovsstridig. -/
+theorem ikkeAlleDistrikterUtjevning_bryter_59 (v : Landsvalg) (f : KomplettFordeling) (p : Nat)
+    (hp : some p ∈ f.utjevning) (ha : partiIAlleDistrikter v p = false) :
+    ¬GyldigValgoppgjør v f :=
+  reserveregelUtenSperre_bryter_59 v f p hp (by simp [partiKvalifisert, kvalifisert, ha])
+
+/-- § 59 tredje ledd, tredje vilkår: utjevning til et parti under 4 % av
+    stemmene i hele riket er grunnlovsstridig. -/
+theorem underSperreUtjevning_bryter_59 (v : Landsvalg) (f : KomplettFordeling) (p : Nat)
+    (hp : some p ∈ f.utjevning) (hs : 25 * landsStemmer v p < totaltStemmer v) :
+    ¬GyldigValgoppgjør v f := by
+  apply reserveregelUtenSperre_bryter_59 v f p hp
+  have : ¬(totaltStemmer v ≤ 25 * landsStemmer v p) := by omega
+  simp [partiKvalifisert, kvalifisert, this]
+
+/-- § 59 andre ledd: et gyldig landsvalg gir nøyaktig 150 direktemandater, så
+    et oppgjør med et annet antall direktemandater er grunnlovsstridig. -/
+theorem direkteUlik150_bryter_59 (v : Landsvalg) (hv : GyldigLandsvalg v) (f : KomplettFordeling)
+    (hd : (f.direkte.map List.length).sum ≠ 150) : ¬GyldigValgoppgjør v f := by
+  intro hf
+  apply hd
+  rw [hf.1]
+  exact direkteSeter150 v hv
+
+/-- § 59 første ledd: et oppgjør som ikke har nøyaktig 19 utjevningsmandater,
+    er grunnlovsstridig. -/
+theorem utjevningUlik19_bryter_59 (v : Landsvalg) (f : KomplettFordeling)
+    (hl : f.utjevning.length ≠ 19) : ¬GyldigValgoppgjør v f :=
+  fun hf => hl hf.2.1
+
+/-- §§ 57 og 59: et oppgjør som lar ett av de 19 utjevningsmandatene stå
+    ubesatt, er grunnlovsstridig. -/
+theorem ledigUtjevningsmandat_bryter_59 (v : Landsvalg) (f : KomplettFordeling)
+    (hx : ∃ x ∈ f.utjevning, x.isSome = false) : ¬GyldigValgoppgjør v f := by
+  intro hf
+  obtain ⟨x, hx, hn⟩ := hx
+  have := hf.2.2.1 x hx
+  rw [hn] at this
+  exact Bool.false_ne_true this
+
+/-- En reserveregel som gjør utjevningsmandatene om til direktemandater, eller
+    som lar noen av dem stå ubesatt, er grunnlovsstridig: § 59 andre ledd
+    låser direktemandatene til 150, og § 59 første ledd krever 19 besatte
+    utjevningsmandater. -/
+theorem omgjørUtjevningTilDirekte_bryter_59 (v : Landsvalg) (hv : GyldigLandsvalg v)
+    (f : KomplettFordeling)
+    (h : (f.direkte.map List.length).sum ≠ 150 ∨ f.utjevning.length ≠ 19 ∨
+      ∃ x ∈ f.utjevning, x.isSome = false) :
+    ¬GyldigValgoppgjør v f := by
+  rcases h with hd | hl | hx
+  · exact direkteUlik150_bryter_59 v hv f hd
+  · exact utjevningUlik19_bryter_59 v f hl
+  · exact ledigUtjevningsmandat_bryter_59 v f hx
+
+/-- Særtilfellet der alle 19 utjevningsmandatene er gjort om til direktemandater
+    (169 direktemandater i alt). -/
+theorem omgjørUtjevningTilDirekte169_bryter_59 (v : Landsvalg) (hv : GyldigLandsvalg v)
+    (f : KomplettFordeling) (hd : (f.direkte.map List.length).sum = 169) :
+    ¬GyldigValgoppgjør v f :=
+  omgjørUtjevningTilDirekte_bryter_59 v hv f (Or.inl (by omega))
+
+/-- Funn 145 for lovgiver: når ingen parti kvalifiserer i et gyldig landsvalg,
+    må enhver grunnlovsmessig oppgjørsregel svare `none`, og enhver total
+    reserveregel gir et grunnlovsstridig oppgjør. -/
+theorem ingenGrunnlovsmessigOppgjørsregelLøser145 (v : Landsvalg) (hv : GyldigLandsvalg v)
     (hIngen : ∀ i, i < v.partier.length → partiKvalifisert v i = false) :
-    L.reserveregelUtjevningUtenSperre = false ∧ ¬∃ f, GyldigValgoppgjør v f :=
-  ⟨h.ingenGrunnlovsstridigReserve59, ingenKvalifisererHeleValget v hIngen⟩
+    (∀ r : Landsvalg → Option KomplettFordeling, OppfyllerGrunnloven59 r → r v = none) ∧
+    (∀ r : Landsvalg → KomplettFordeling, ¬GyldigValgoppgjør v (r v)) := by
+  have hn := ingenKvalifisererHeleValget v hIngen
+  refine ⟨fun r hr => ?_, fun r hg => hn ⟨r v, hg⟩⟩
+  cases hrv : r v with
+  | none => rfl
+  | some f => exact absurd ⟨f, hr v f hv hrv⟩ hn
+
+/-- Oppgjørsregelen i valgloven 2023 §§ 11-7 og 11-8: direktemandatene etter
+    § 59 andre ledd og utjevningsmandatene etter § 59 femte ledd, eller `none`
+    når ingen parti kvalifiserer (funn 145). -/
+def valgloven2023Oppgjørsregel (v : Landsvalg) : Option KomplettFordeling :=
+  if startAktive v = [] then none else some ⟨direkteFordeling v, fordelUtjevning v⟩
+
+/-- Oppgjøret etter valgloven 2023 er gyldig når minst ett parti kvalifiserer. -/
+theorem valgloven2023Oppgjør_gyldig (v : Landsvalg) (hv : GyldigLandsvalg v)
+    (hne : startAktive v ≠ []) :
+    GyldigValgoppgjør v ⟨direkteFordeling v, fordelUtjevning v⟩ := by
+  have hk := (startIkkeTom hv).mp hne
+  obtain ⟨hl, hs, hc⟩ := utjevningPerDistrikt v hv hk
+  have hpos : ∀ p, some p ∈ fordelUtjevning v → 0 < utjevningskvote v p := by
+    intro p hp
+    rw [← hc p]
+    exact List.count_pos_iff.mpr hp
+  have hslutt : ∀ p, some p ∈ fordelUtjevning v → p ∈ sluttAktive v := by
+    intro p hp
+    by_cases hn : p ∈ sluttAktive v
+    · exact hn
+    have := hpos p hp
+    rw [kvoteNullUtenfor v p hn] at this
+    omega
+  refine ⟨rfl, hl, hs, ?_, ?_, hc⟩
+  · intro p hp
+    have := iSluttKvalifisert v (hslutt p hp)
+    exact ⟨(loddMem hv).mp this.2, this.1⟩
+  · intro p hp
+    exact (ingenOverrepresentertFårKvote v).1 p (hpos p hp)
+
+/-- Valgloven 2023 sin oppgjørsregel oppfyller §§ 57 og 59. -/
+theorem valgloven2023Oppgjørsregel_oppfyller_59 :
+    OppfyllerGrunnloven59 valgloven2023Oppgjørsregel := by
+  intro v f hv hr
+  unfold valgloven2023Oppgjørsregel at hr
+  split at hr
+  · cases hr
+  · rename_i hne
+    cases hr
+    exact valgloven2023Oppgjør_gyldig v hv hne
+
+/-- Valgloven 2023 gir et oppgjør nøyaktig når minst ett parti kvalifiserer. -/
+theorem valgloven2023Oppgjørsregel_lykkes_iff (v : Landsvalg) (hv : GyldigLandsvalg v) :
+    (∃ f, valgloven2023Oppgjørsregel v = some f) ↔
+      ∃ i, i < v.partier.length ∧ partiKvalifisert v i = true := by
+  rw [← startIkkeTom hv]
+  unfold valgloven2023Oppgjørsregel
+  split <;> simp_all
+
+/-- Når ingen parti kvalifiserer, svarer valgloven 2023 `none` (funn 145),
+    utledet av `ingenGrunnlovsmessigOppgjørsregelLøser145`. -/
+theorem valgloven2023Oppgjørsregel_ingen (v : Landsvalg) (hv : GyldigLandsvalg v)
+    (hIngen : ∀ i, i < v.partier.length → partiKvalifisert v i = false) :
+    valgloven2023Oppgjørsregel v = none :=
+  (ingenGrunnlovsmessigOppgjørsregelLøser145 v hv hIngen).1 _
+    valgloven2023Oppgjørsregel_oppfyller_59
+
+/-- Hypotetisk lovfestet reserveregel uten sperregrense: når ingen parti
+    kvalifiserer, får første parti i loddrekkefølgen alle 19
+    utjevningsmandatene; ellers gjelder valgloven 2023. -/
+def reserveOppgjørUtenSperre (v : Landsvalg) : Option KomplettFordeling :=
+  if startAktive v = [] then
+    match v.lodd with
+    | [] => none
+    | p :: _ => some ⟨direkteFordeling v, List.replicate distrikter (some p)⟩
+  else valgloven2023Oppgjørsregel v
+
+/-- Når ingen parti kvalifiserer, gir reserveregelen alltid et oppgjør, og det
+    oppgjøret bryter § 59 tredje ledd. -/
+theorem reserveOppgjørUtenSperre_bryter_59 (v : Landsvalg) (hv : GyldigLandsvalg v)
+    (hIngen : ∀ i, i < v.partier.length → partiKvalifisert v i = false) :
+    ∃ f, reserveOppgjørUtenSperre v = some f ∧ ¬GyldigValgoppgjør v f := by
+  have hs : startAktive v = [] := by
+    apply Classical.byContradiction
+    intro hne
+    obtain ⟨i, hi, hq⟩ := (startIkkeTom hv).mp hne
+    rw [hIngen i hi] at hq
+    exact Bool.false_ne_true hq
+  unfold reserveOppgjørUtenSperre
+  simp only [hs, ↓reduceIte]
+  split
+  · rename_i hl
+    have := hv.2.1.length_eq
+    rw [hl, List.length_range] at this
+    exact absurd (List.length_eq_zero_iff.mp this.symm) hv.2.2
+  · rename_i p ps hl
+    refine ⟨_, rfl, ?_⟩
+    have hi : p < v.partier.length := (loddMem hv).mp (by simp [hl])
+    exact reserveregelUtenSperre_bryter_59 v _ p
+      (List.mem_replicate.mpr ⟨by decide, rfl⟩) (hIngen p hi)
+
+/-- Oppgjørsregelen en `Valglov`-instans står for: reserveregelen uten sperre
+    når flagget er satt, ellers valgloven 2023. -/
+def oppgjørsregelFor (L : Valglov) : Landsvalg → Option KomplettFordeling :=
+  if L.reserveregelUtjevningUtenSperre then reserveOppgjørUtenSperre else valgloven2023Oppgjørsregel
+
+/-- Et gyldig landsvalg (distriktene fra 2025) der det eneste partiet ikke er
+    registrert, slik at ingen parti kvalifiserer til utjevning. -/
+def eksempelIngenKvalifiserer : Landsvalg :=
+  standardLandsvalg distriktSeter2025
+    [⟨"Uregistrert liste", false, true, List.replicate distrikter 1000⟩]
+
+theorem eksempelIngenKvalifiserer_gyldig : GyldigLandsvalg eksempelIngenKvalifiserer := by
+  decide
+
+theorem eksempelIngenKvalifiserer_ingen :
+    ∀ i, i < eksempelIngenKvalifiserer.partier.length →
+      partiKvalifisert eksempelIngenKvalifiserer i = false := by
+  decide
+
+/-- Knytter de to konkrete oppgjørsreglene (`valgloven2023Oppgjørsregel` og
+    `reserveOppgjørUtenSperre`) til flagget i `Valglov`: `oppgjørsregelFor L`
+    oppfyller `OppfyllerGrunnloven59` nøyaktig når flagget er `false`. Det generelle,
+    flagguavhengige resultatet for enhver mulig lovregel står i
+    `ingenGrunnlovsmessigOppgjørsregelLøser145`. -/
+theorem oppgjørsregelFor_oppfyller_59_iff (L : Valglov) :
+    OppfyllerGrunnloven59 (oppgjørsregelFor L) ↔ L.reserveregelUtjevningUtenSperre = false := by
+  unfold oppgjørsregelFor
+  cases hb : L.reserveregelUtjevningUtenSperre
+  · simpa using valgloven2023Oppgjørsregel_oppfyller_59
+  · simp only [↓reduceIte, Bool.true_eq_false, iff_false]
+    intro h
+    obtain ⟨f, hf, hn⟩ := reserveOppgjørUtenSperre_bryter_59 _ eksempelIngenKvalifiserer_gyldig
+      eksempelIngenKvalifiserer_ingen
+    exact hn (h _ f eksempelIngenKvalifiserer_gyldig hf)
+
+/-- En grunnlovsmessig valglov har en oppgjørsregel som oppfyller §§ 57 og 59. -/
+theorem valglovKrav_oppfyller_59 (L : Valglov) (h : ValglovKrav L) :
+    OppfyllerGrunnloven59 (oppgjørsregelFor L) :=
+  (oppgjørsregelFor_oppfyller_59_iff L).mpr h.ingenGrunnlovsstridigReserve59
+
+/-- Strukturell variant av `reserveregelBryterGrunnloven`: reserveregelen i
+    `valglovMedReserveregel` gir et oppgjør som bryter § 59 tredje ledd. -/
+theorem reserveregelBryterGrunnloven_strukturelt :
+    ¬OppfyllerGrunnloven59 (oppgjørsregelFor valglovMedReserveregel) := by
+  rw [oppgjørsregelFor_oppfyller_59_iff]
+  decide
+
+/-- Under `ValglovKrav` kan ikke en gyldig valglov omgå 4 %-kravet i § 59
+    tredje ledd. Når intet parti kvalifiserer i et gyldig landsvalg, finnes
+    intet gyldig valgoppgjør (`Valgoppgjor.ingenKvalifisererHeleValget`), enhver
+    grunnlovsmessig oppgjørsregel må svare `none`, og enhver total reserveregel
+    gir et grunnlovsstridig oppgjør. -/
+theorem gyldigValglovLøserIkke145 (L : Valglov) (h : ValglovKrav L)
+    (v : Landsvalg) (hv : GyldigLandsvalg v)
+    (hIngen : ∀ i, i < v.partier.length → partiKvalifisert v i = false) :
+    L.reserveregelUtjevningUtenSperre = false ∧ (¬∃ f, GyldigValgoppgjør v f) ∧
+    (∀ r : Landsvalg → Option KomplettFordeling, OppfyllerGrunnloven59 r → r v = none) ∧
+    (∀ r : Landsvalg → KomplettFordeling, ¬GyldigValgoppgjør v (r v)) :=
+  ⟨h.ingenGrunnlovsstridigReserve59, ingenKvalifisererHeleValget v hIngen,
+    (ingenGrunnlovsmessigOppgjørsregelLøser145 v hv hIngen).1,
+    (ingenGrunnlovsmessigOppgjørsregelLøser145 v hv hIngen).2⟩
+
+/-- Den gjeldende oppgjørsregelen til en grunnlovsmessig valglov svarer `none`
+    når intet parti kvalifiserer. -/
+theorem gyldigValglovGirIkkeOppgjør145 (L : Valglov) (h : ValglovKrav L)
+    (v : Landsvalg) (hv : GyldigLandsvalg v)
+    (hIngen : ∀ i, i < v.partier.length → partiKvalifisert v i = false) :
+    oppgjørsregelFor L v = none :=
+  (gyldigValglovLøserIkke145 L h v hv hIngen).2.2.1 _ (valglovKrav_oppfyller_59 L h)
 
 /-! ## 2. Domstolloven (§§ 88, 89, 90, 91) -/
 

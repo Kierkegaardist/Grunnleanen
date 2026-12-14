@@ -201,10 +201,117 @@ def antallUtfall (p : Tolkningsprofil) (u : NormativUtfall) : Nat :=
 
 /-! ## Broteoremer mot de eksisterende Lean-modulene -/
 
-/-- Funn 145: Motstriden ved manglende kvalifisert parti består under ALLE 4 096 profiler,
-    i samsvar med `Valgoppgjor.ingenKvalifisererHeleValget`. -/
+/-- Funn 145: Det profiluavhengige normsettet for §§ 57 og 59 (situasjonen der intet
+    parti oppfyller § 59 tredje ledd) gir motstrid under ALLE 4 096 profiler.
+    Normsettet er det samme for hver profil, så utfallet følger ved ren utregning.
+    Den formelle broen til et faktisk `Landsvalg` og til
+    `Valgoppgjor.ingenKvalifisererHeleValget` og `Valgoppgjor.komplettValgoppgjørMulig`
+    står rett under: `bro_s145_komplettValgoppgjør_iff` og `bro_s145_valgoppgjør`. -/
 theorem bro_s145_utjevning (p : Tolkningsprofil) :
     evaluerSituasjon p .s145_utjevning = .motstrid := rfl
+
+/-- Normsett for §§ 57 og 59 parametrisert over et faktisk `Landsvalg`:
+    § 59 tredje ledd forbyr utjevningsoppgjør nøyaktig når intet parti kvalifiserer
+    (`(startAktive v).isEmpty = true`). -/
+def normsettUtjevningForValg (v : Landsvalg) : List (Norm String Sakshandling) :=
+  let base :=
+    [ lagNorm "p57_169" "§ 57" .plikt "Riksvalgstyret" (fun h => h == .primær)
+    , lagNorm "p59_sperre" "§ 59" .forbud "Riksvalgstyret" (fun h => h == .primær) ]
+  if (startAktive v).isEmpty then base else base.filter (·.id != "p59_sperre")
+
+/-- Evaluering av §§ 57 og 59 i normrammeverket for et konkret `Landsvalg`. -/
+def evaluerUtjevningForValg (v : Landsvalg) : NormativUtfall :=
+  klassifiserNormsett (normsettUtjevningForValg v) alleSakshandlinger true
+
+/-- Utfallet for et konkret landsvalg avhenger bare av om noe parti står i
+    startlisten etter § 59 tredje ledd: motstrid uten, konsistent med. -/
+theorem evaluerUtjevningForValg_eq (v : Landsvalg) :
+    evaluerUtjevningForValg v =
+      if (startAktive v).isEmpty then .motstrid else .konsistent := by
+  cases h : (startAktive v).isEmpty <;>
+    simp only [evaluerUtjevningForValg, normsettUtjevningForValg, h,
+      Bool.false_eq_true, ite_true, ite_false] <;> rfl
+
+/-- Et parti utenfor partilisten oppfyller aldri § 59 tredje ledd
+    (det er verken registrert eller stiller liste). -/
+theorem partiKvalifisert_utenfor (v : Landsvalg) (i : Nat) (hi : v.partier.length ≤ i) :
+    partiKvalifisert v i = false := by
+  have hn : v.partier[i]? = none := List.getElem?_eq_none hi
+  simp [partiKvalifisert, partiRegistrert, hn, Valg.kvalifisert]
+
+/-- Når intet parti i partilisten kvalifiserer, er startlisten tom, også uten
+    `GyldigLandsvalg` (indekser utenfor listen kvalifiserer aldri). -/
+theorem startAktive_tom (v : Landsvalg)
+    (hIngen : ∀ i, i < v.partier.length → partiKvalifisert v i = false) :
+    (startAktive v).isEmpty = true := by
+  rw [List.isEmpty_iff, startAktive, List.filter_eq_nil_iff]
+  intro i _
+  by_cases hi : i < v.partier.length
+  · simp [hIngen i hi]
+  · simp [partiKvalifisert_utenfor v i (Nat.le_of_not_lt hi)]
+
+/-- Når intet parti i partilisten kvalifiserer, faller selve normsettet for det
+    konkrete landsvalget identisk sammen med det profiluavhengige normsettet for
+    `s145_utjevning` under enhver av de 4 096 tolkningsprofilene. -/
+theorem normsettUtjevningForValg_eq_s145 (p : Tolkningsprofil) (v : Landsvalg)
+    (hIngen : ∀ i, i < v.partier.length → partiKvalifisert v i = false) :
+    normsettUtjevningForValg v = normsettFor p .s145_utjevning := by
+  simp [normsettUtjevningForValg, normsettFor, startAktive_tom v hIngen]
+
+/-- Funn 145, formell bro: for ethvert gyldig landsvalg er normrammeverkets utfall for
+    §§ 57 og 59 konsistent nøyaktig når et fullstendig og lovlig valgoppgjør finnes
+    (`Valgoppgjor.komplettValgoppgjørMulig`), og motstrid nøyaktig når intet finnes.
+    Når intet parti kvalifiserer, faller det konkrete utfallet sammen med det
+    profiluavhengige kartutfallet `bro_s145_utjevning`, i samsvar med
+    `Valgoppgjor.ingenKvalifisererHeleValget`. -/
+theorem bro_s145_komplettValgoppgjør_iff (p : Tolkningsprofil) (v : Landsvalg)
+    (h : GyldigLandsvalg v) :
+    (evaluerUtjevningForValg v = .konsistent ↔ ∃ f, GyldigValgoppgjør v f) ∧
+    (evaluerUtjevningForValg v = .motstrid ↔ ¬∃ f, GyldigValgoppgjør v f) ∧
+    ((∀ i, i < v.partier.length → partiKvalifisert v i = false) →
+      evaluerUtjevningForValg v = evaluerSituasjon p .s145_utjevning ∧
+      evaluerSituasjon p .s145_utjevning = .motstrid ∧
+      ¬∃ f, GyldigValgoppgjør v f) := by
+  have hMulig := komplettValgoppgjørMulig v h
+  have hStart := startIkkeTom h
+  have hKons : evaluerUtjevningForValg v = .konsistent ↔ startAktive v ≠ [] := by
+    rw [evaluerUtjevningForValg_eq]
+    cases he : (startAktive v).isEmpty
+    · simp only [Bool.false_eq_true, ite_false, true_iff]
+      intro hnil
+      simp [hnil] at he
+    · simp only [ite_true, reduceCtorEq, false_iff, Classical.not_not]
+      exact List.isEmpty_iff.mp he
+  have hMot : evaluerUtjevningForValg v = .motstrid ↔ startAktive v = [] := by
+    rw [evaluerUtjevningForValg_eq]
+    cases he : (startAktive v).isEmpty
+    · simp only [Bool.false_eq_true, ite_false, reduceCtorEq, false_iff]
+      intro hnil
+      simp [hnil] at he
+    · simp only [ite_true, true_iff]
+      exact List.isEmpty_iff.mp he
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hKons, hMulig, hStart]
+  · rw [hMot, hMulig, ← hStart, Classical.not_not]
+  · intro hIngen
+    have hTom : evaluerUtjevningForValg v = .motstrid := by
+      rw [evaluerUtjevningForValg_eq, startAktive_tom v hIngen]
+      rfl
+    exact ⟨by rw [hTom, bro_s145_utjevning p], bro_s145_utjevning p,
+      ingenKvalifisererHeleValget v hIngen⟩
+
+/-- Funn 145, direkte korollar: når intet parti i et landsvalg oppfyller § 59 tredje
+    ledd, gir både kartet (under enhver profil) og det konkrete normsettet motstrid,
+    og intet fullstendig valgoppgjør finnes. Krever ikke `GyldigLandsvalg`, fordi
+    indekser utenfor partilisten aldri kvalifiserer (`partiKvalifisert_utenfor`). -/
+theorem bro_s145_valgoppgjør (p : Tolkningsprofil) (v : Landsvalg)
+    (hIngen : ∀ i, i < v.partier.length → partiKvalifisert v i = false) :
+    evaluerSituasjon p .s145_utjevning = .motstrid ∧
+    evaluerUtjevningForValg v = .motstrid ∧
+    ¬∃ f, GyldigValgoppgjør v f := by
+  refine ⟨bro_s145_utjevning p, ?_, ingenKvalifisererHeleValget v hIngen⟩
+  rw [evaluerUtjevningForValg_eq, startAktive_tom v hIngen]
+  rfl
 
 /-- Funn 137 og 139: Konstituert dommer med lovvern løser fristen nøyaktig når
     `p.dommer90 = .faste`, i samsvar med `Prins.konstitusjonFyllerHullet`. -/

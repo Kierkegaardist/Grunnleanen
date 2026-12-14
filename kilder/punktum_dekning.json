@@ -533,7 +533,7 @@
   "beskrivelse": "Alle statsrådsmedlemmer har personlig møteplikt med mindre de har lovlig forfall.",
   "modul": "Statsraad",
   "definisjon": "Grunnloven.Statsråd.møtepliktOppfylt",
-  "teorem": "Grunnloven.Statsråd.enesteRådsvalg"
+  "teorem": "Grunnloven.Statsråd.møteplikt_iff"
  },
  "27:1:2": {
   "status": "modellert",

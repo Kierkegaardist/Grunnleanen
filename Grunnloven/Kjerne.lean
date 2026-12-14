@@ -13,6 +13,12 @@ Samler grunnbegrepene som går igjen på tvers av modulene i Grunnleanen:
 - `Tilstand`, `Handling`, `utførSteg`, `lovligSteg`, `Sti`, `Nåbar` — én global
   overgangsrelasjon over de fem statsorganene for systematiske livlighets- og
   vranglåsbevis på tvers av paragrafer.
+- `KriseTilstand` og de tre krisehandlingene `utstedProvisorisk17`,
+  `utstedBeredskapsforskrift3` og `opphevKrisetiltak` — § 17 og beredskapsloven
+  § 3 er bygd direkte inn i den globale maskinen (28 handlinger), slik at
+  vranglåsbevisene også dekker disse skrevne krisefullmaktene (overgangene
+  endrer bare `krise`, i tråd med *lex superior* og `Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145`).
+  Ulovfestet konstitusjonell nødrett er bevisst holdt utenfor `Handling` (se `Krise.lean`).
 
 Modellen bygger på den registrerte grunnlovsteksten i `kilder/grunnloven_inventar.json`
 uten eksterne avhengigheter eller egne aksiomer.
@@ -324,6 +330,16 @@ structure DomstolTilstand where
 def DomstolTilstand.gyldigHøyesterett (d : DomstolTilstand) : Bool :=
   decide (5 ≤ d.høyesterettAntall ∧ d.høyesterettAntall ≤ 22)
 
+/-- § 17 og beredskapsloven § 3. Beredskaps- og krisetilstand i kjernen. -/
+structure KriseTilstand where
+  /-- Foreligger krig, krigsfare eller truet selvstendighet (beredskapsloven § 3)? -/
+  krigEllerKrigsfare : Bool
+  /-- Er en provisorisk anordning (§ 17) i kraft nå? -/
+  provisorisk17Aktiv : Bool
+  /-- Er en forskrift etter beredskapsloven § 3 i kraft nå? -/
+  beredskap3Aktiv : Bool
+  deriving DecidableEq, Repr
+
 /-- Samlet konstitusjonell tilstand på tvers av alle fem statsorganer. -/
 structure Tilstand where
   tid : Tid
@@ -332,6 +348,7 @@ structure Tilstand where
   storting : StortingTilstand
   lov : LovStatus
   domstol : DomstolTilstand
+  krise : KriseTilstand
   deriving DecidableEq, Repr
 
 /-- Hjelpepredikat: kan klokken flyttes frem én dag uten å bryte en aktiv § 95-frist? -/
@@ -342,7 +359,13 @@ def kanGåTilNesteDag (s : Tilstand) : Bool :=
 
 /-! ## 6. Handlinger og global overgangsrelasjon -/
 
-/-- Alle grunnlovshandlinger som kan endre `Tilstand`. -/
+/-- Alle 28 grunnlovshandlinger som kan endre `Tilstand`.
+
+    De skrevne krisefullmaktene — provisoriske anordninger etter § 17 og forskrifter
+    etter beredskapsloven § 3 — er egne handlinger, slik at hvert globalt vranglåsbevis
+    også omfatter dem. Påberopt ulovfestet konstitusjonell nødrett er derimot bevisst
+    *ikke* en `Handling`: den har ingen skreven hjemmel og vurderes bare utenfor
+    tilstandsmaskinen (`Krise.vurderNødrett`). -/
 inductive Handling where
   -- Valg og konstituering (§§ 54, 57, 59, 67, 68)
   | avholdValg (kvalifisertePartier : Nat)
@@ -373,6 +396,10 @@ inductive Handling where
   -- Grunnlovsendring (§§ 73, 121)
   | fremGrunnlovsforslag
   | vedtaGrunnlovsendring (tilStede ja : Nat) (eksterneVilkår : Bool)
+  -- Krisefullmakter (§ 17 og beredskapsloven § 3); nødrett er holdt utenfor
+  | utstedProvisorisk17 (innenfor17 : Bool) (striderMotLov : Bool) (striderMotGrunnlov : Bool)
+  | utstedBeredskapsforskrift3 (striderMotGrunnlov : Bool)
+  | opphevKrisetiltak
   -- Tidsfremgang
   | gåTilNesteDag
   | gåTilNesteStorting
@@ -404,6 +431,9 @@ def Handling.organ : Handling → Organ
   | .innkallStortingetVedDød false => .statsrådet
   | .fremGrunnlovsforslag => .stortinget
   | .vedtaGrunnlovsendring _ _ _ => .stortinget
+  | .utstedProvisorisk17 _ _ _ => .kongen
+  | .utstedBeredskapsforskrift3 _ => .kongen
+  | .opphevKrisetiltak => .stortinget
   | .gåTilNesteDag => .stortinget
   | .gåTilNesteStorting => .stortinget
 
@@ -432,6 +462,8 @@ def utførSteg (s : Tilstand) (h : Handling) : Option Tilstand :=
 
   | .konstituerStortinget =>
     -- §§ 57, 67 og 68: 169 valgte representanter konstituerer seg som Storting.
+    -- § 17: en provisorisk anordning gjelder bare til neste storting og faller bort nå;
+    -- en beredskapsforskrift (§ 3) står til Stortinget opphever den.
     match s.storting.valg with
     | .oppgjort 169 =>
       some { s with
@@ -439,7 +471,8 @@ def utførSteg (s : Tilstand) (h : Handling) : Option Tilstand :=
           valg := .konstituert
           samlet := true
           sesjonAvsluttet := false
-          tilStede := 169 } }
+          tilStede := 169 }
+        krise := { s.krise with provisorisk17Aktiv := false } }
     | _ => none
 
   | .konstituerStatsråder tillegg =>
@@ -622,6 +655,32 @@ def utførSteg (s : Tilstand) (h : Handling) : Option Tilstand :=
       else none
     | none => none
 
+  | .utstedProvisorisk17 innenfor17 striderMotLov striderMotGrunnlov =>
+    -- § 17 (og fast konstitusjonell praksis om ikke-samlet Storting): Kongen kan gi
+    -- provisoriske anordninger innenfor handel, toll, næringsveier og offentlig regulering,
+    -- aldri i strid med Grunnloven eller gjeldende lov. Krever fungerende statsråd (§§ 12, 15, 27, 28).
+    if !s.storting.samlet && s.regjering.fungerende && !s.krise.provisorisk17Aktiv &&
+        innenfor17 && !striderMotLov && !striderMotGrunnlov then
+      some { s with krise := { s.krise with provisorisk17Aktiv := true } }
+    else none
+
+  | .utstedBeredskapsforskrift3 striderMotGrunnlov =>
+    -- Beredskapsloven § 3: under krig, krigsfare eller truet selvstendighet kan Kongen
+    -- i statsråd gi forskrifter som utfyller eller fraviker vanlig lov — aldri Grunnloven.
+    if s.krise.krigEllerKrigsfare && s.regjering.fungerende && !s.krise.beredskap3Aktiv &&
+        !striderMotGrunnlov then
+      some { s with krise := { s.krise with beredskap3Aktiv := true } }
+    else none
+
+  | .opphevKrisetiltak =>
+    -- Beredskapsloven § 3 andre ledd (Stortingets opphevelsesrett) og stortingsoppheving/lovendring
+    -- av § 17-anordninger (som uansett faller bort ved neste storting). Kongens egen
+    -- opphevelsesadgang (§ 17 / § 3 andre ledd) er modellert separat i `Fullmakter.kanOppheve`.
+    if s.storting.erKonstituert && !s.storting.sesjonAvsluttet &&
+        (s.krise.provisorisk17Aktiv || s.krise.beredskap3Aktiv) then
+      some { s with krise := { s.krise with provisorisk17Aktiv := false, beredskap3Aktiv := false } }
+    else none
+
   | .gåTilNesteDag =>
     -- § 95: klokken kan ikke passere fristen for en uavgjort sak.
     if kanGåTilNesteDag s then
@@ -634,12 +693,15 @@ def utførSteg (s : Tilstand) (h : Handling) : Option Tilstand :=
 
   | .gåTilNesteStorting =>
     -- Nytt storting åpnes etter avsluttet sesjon når Stortinget er konstituert.
+    -- § 17: provisoriske anordninger gjelder bare «til neste storting» og faller bort;
+    -- beredskapsforskrifter (§ 3) står til Stortinget opphever dem (`opphevKrisetiltak`).
     if s.storting.valg == .konstituert && s.storting.sesjonAvsluttet then
       let nyLov := if s.lov.erAvsluttet then .ingenSak else s.lov
       some { s with
         tid := s.tid.nesteStorting
         storting := { s.storting with samlet := true, sesjonAvsluttet := false }
-        lov := nyLov }
+        lov := nyLov
+        krise := { s.krise with provisorisk17Aktiv := false } }
     else none
 
 /-- Global overgangsrelasjon: `Tilstand → Handling → Tilstand → Prop`. -/
@@ -811,6 +873,10 @@ def standardTilstand : Tilstand :=
       aktivSak := .ingenSak
       riksrettAnlagt := false
       riksrettTiltaltBlantFem := false
-      riksrettStreng := true } }
+      riksrettStreng := true }
+    krise := {
+      krigEllerKrigsfare := false
+      provisorisk17Aktiv := false
+      beredskap3Aktiv := false } }
 
 end Grunnloven.Kjerne

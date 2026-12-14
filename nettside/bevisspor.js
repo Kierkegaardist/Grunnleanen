@@ -504,7 +504,7 @@
       utsagn: "Én konkret handling (som lovsanksjon) er sperret i gjeldende tilstand, men en endelig sekvens av lovlige handlinger (avskjed, nytt statsråd, konstituering eller ed) gjenoppretter handlefriheten.",
       forutsetninger: [
         "Klassifiseringen skiller mellom midlertidige sperrer med lovlig omvei og uløselige vranglåser.",
-        "Overgangsreglene i kjerneregler.js er kryssjekket i 903 overganger mot tester/Kjerne.lean."
+        "Overgangsreglene i kjerneregler.js er kryssjekket i 1 500 overganger mot tester/Kjerne.lean."
       ],
       tolkning: "../TOLKNINGER.md#felles-grunnlovskjerne-og-tilstandsmaskin"
     },
@@ -514,10 +514,15 @@
       modul: "Grunnloven.Vranglaas",
       definisjon: "Grunnloven.Kjerne.VranglåsFor",
       teorem: "Grunnloven.Vranglås.vranglåsValg145",
-      ekstraTeoremer: ["Grunnloven.Vranglås.valgKanFullføres_iff", "Grunnloven.Vranglås.klassifiser_valg145_gir_vranglås"],
-      utsagn: "Når stemmene er avgitt med 0 kvalifiserte partier, er mangelen på kvalifiserte partier en global invariant over alle 25 handlinger: ingen lovlig sti kan noen gang fullføre valgoppgjøret eller konstituere Stortinget.",
+      ekstraTeoremer: [
+        "Grunnloven.Vranglås.valgKanFullføres_iff",
+        "Grunnloven.Vranglås.klassifiser_valg145_gir_vranglås",
+        "Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås145",
+        "Grunnloven.Krise.krisefullmakter_kan_utstedes_i_vranglås145"
+      ],
+      utsagn: "Når stemmene er avgitt med 0 kvalifiserte partier, er mangelen på kvalifiserte partier en global invariant over alle 28 handlinger — inkludert provisorisk anordning (§ 17) og forskrift etter beredskapsloven § 3: ingen lovlig sti kan noen gang fullføre valgoppgjøret eller konstituere Stortinget.",
       forutsetninger: [
-        "Ingen av de 25 modellerte handlingene kan omfordele avgitte stemmer eller fravike § 59 tredje ledd.",
+        "Overgangsreglene i Kjerne.utførSteg gir ingen av de 28 handlingene (inkludert § 17 og beredskapsloven § 3) adgang til å omfordele stemmer eller fravike § 59 tredje ledd (rettslig underbygget av Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145).",
         "Ulovfestet konstitusjonell nødrett inngår ikke som lovlig handling i tilstandsmaskinen."
       ],
       tolkning: "../TOLKNINGER.md#felles-grunnlovskjerne-og-tilstandsmaskin",
@@ -530,11 +535,16 @@
       modul: "Grunnloven.Vranglaas",
       definisjon: "Grunnloven.Kjerne.VranglåsFor",
       teorem: "Grunnloven.Vranglås.vranglåsDommer137",
-      ekstraTeoremer: ["Grunnloven.Vranglås.sakKanAvgjøresITide_iff", "Grunnloven.Vranglås.klassifiser_dommer137_gir_vranglås"],
-      utsagn: "Når en sak verserer uten ledig dommer og uten innstilling før fristen, kan ingen lovlig handlingsrekke avgjøre saken innen fristen uten å bryte enten § 90 eller § 95.",
+      ekstraTeoremer: [
+        "Grunnloven.Vranglås.sakKanAvgjøresITide_iff",
+        "Grunnloven.Vranglås.klassifiser_dommer137_gir_vranglås",
+        "Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås137",
+        "Grunnloven.Krise.krisefullmakter_kan_utstedes_i_vranglås137"
+      ],
+      utsagn: "Under den vide lesningen av § 90 og med fast dommertall i kjernen kan ingen lovlig handlingsrekke over noen av de 28 handlingene — heller ikke de innebygde overgangene for § 17 og beredskapsloven § 3 — avgjøre saken innen fristen uten å bryte enten § 90 eller § 95.",
       forutsetninger: [
         "Fristen representerer en konkret overskridelse av «rimelig tid» (§ 95).",
-        "Modellen forutsetter at ingen sideordnet fast dommer (domstolloven § 55 e) eller konstituert dommer uten innstilling er tilgjengelig."
+        "Modellen forutsetter den vide lesningen av § 90 (dommer90 = alle) og fast dommertall uten tilgjengelig sideordnet eller konstituert dommer (under den snevre lesningen kan beredskapsloven § 3 fravike vanlig lov som domstolloven §§ 55 e–f), og ulovfestet konstitusjonell nødrett inngår ikke i tilstandsmaskinen."
       ],
       tolkning: "../TOLKNINGER.md#felles-grunnlovskjerne-og-tilstandsmaskin",
       funn: "funn.html#137",
@@ -549,7 +559,7 @@
       ekstraTeoremer: ["Grunnloven.Vranglås.klassifiser_fristBrutt_gir_vranglås"],
       utsagn: "Fordi klokken bare går fremover i tilstandsmaskinen, kan en sak hvis frist allerede er overskredet, ikke lenger bringes tilbake innenfor fristen av noen lovlig handling.",
       forutsetninger: [
-        "Tidsklokken er monotont voksende i alle 25 handlinger.",
+        "Tidsklokken er monotont voksende i alle 28 handlinger.",
         "I praksis møtes et inntrådt fristbrudd med kompensasjon i etterkant (jf. HR-2016-225-S i RETTSKILDER.md)."
       ],
       tolkning: "../TOLKNINGER.md#felles-grunnlovskjerne-og-tilstandsmaskin",
@@ -564,7 +574,12 @@
       modul: "Grunnloven.Konsistenskart",
       definisjon: "Grunnloven.Konsistenskart.evaluerSituasjon",
       teorem: "Grunnloven.Konsistenskart.nærliggendeErMinimal",
-      ekstraTeoremer: ["Grunnloven.Konsistenskart.ingenProfilUtenMotstrid", "Grunnloven.Konsistenskart.kartSumFjorten"],
+      ekstraTeoremer: [
+        "Grunnloven.Konsistenskart.ingenProfilUtenMotstrid",
+        "Grunnloven.Konsistenskart.bro_s145_komplettValgoppgjør_iff",
+        "Grunnloven.Konsistenskart.bro_s145_valgoppgjør",
+        "Grunnloven.Konsistenskart.kartSumFjorten"
+      ],
       utsagn: "Den nærliggende profilen gir nøyaktig 1 motstrid (funn 145), 0 hull og 0 tomme regler — og ingen av de 4 096 tolkningsprofilene fjerner funn 145.",
       forutsetninger: [
         "Alle 4 096 profiler er evaluert over de 14 dokumenterte grunnlovssituasjonene (57 344 vurderinger kryssjekket mot Lean).",
@@ -580,6 +595,7 @@
       definisjon: "Grunnloven.Konsistenskart.evaluerSituasjon",
       teorem: "Grunnloven.Konsistenskart.ingenProfilUtenMotstrid",
       ekstraTeoremer: [
+        "Grunnloven.Konsistenskart.bro_s145_komplettValgoppgjør_iff",
         "Grunnloven.Konsistenskart.kartSumFjorten",
         "Grunnloven.Konsistenskart.pliktSkillerMotstridFraTomRegel",
         "Grunnloven.Konsistenskart.strengOrdlydProfil"
@@ -603,9 +619,13 @@
       ekstraTeoremer: [
         "Grunnloven.Lovlag.valgloven2023_gyldig",
         "Grunnloven.Lovlag.reserveregelBryterGrunnloven",
-        "Grunnloven.Lovlag.gyldigValglovLøserIkke145"
+        "Grunnloven.Lovlag.gyldigValglovLøserIkke145",
+        "Grunnloven.Lovlag.reserveregelUtenSperre_bryter_59",
+        "Grunnloven.Lovlag.omgjørUtjevningTilDirekte_bryter_59",
+        "Grunnloven.Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145",
+        "Grunnloven.Lovlag.oppgjørsregelFor_oppfyller_59_iff"
       ],
-      utsagn: "Den beregnbare kontrollen samsvarer eksakt med Prop-kravet ValglovKrav: valgloven 2023 oppfyller kravene, mens en reserveregel uten 4 %-sperre bryter premissen ingenGrunnlovsstridigReserve59 i modellen.",
+      utsagn: "Den beregnbare kontrollen samsvarer eksakt med Prop-kravet ValglovKrav. I tillegg beviser ingenGrunnlovsmessigOppgjørsregelLøser145 generelt og uten boolsk flagg — direkte fra Valgoppgjor.GyldigValgoppgjør og § 59 — at ingen lovfestet oppgjørsregel kan gi et gyldig oppgjør når intet parti kvalifiserer (verken ved utjevning under § 59 tredje ledd eller ved omgjøring av de 19 utjevningsmandatene til direktemandater).",
       forutsetninger: [
         "Grensesnittet kontrollerer de grunnlovsfestede rammene (alder, 169 mandater, 19 distrikter, 4 %-sperre), ikke detaljer i valglovens forskrifter.",
         "For å tillate en reserveregel for funn 145 kreves en grunnlovsendring etter § 121."
@@ -869,9 +889,13 @@
         "Grunnloven.Krise.traktat26_krever_samtykke",
         "Grunnloven.Krise.nødrett_aldri_over_93",
         "Grunnloven.Krise.nødrett_krever_alle_skranker",
-        "Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås137"
+        "Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås137",
+        "Grunnloven.Krise.krisefullmakter_kan_utstedes_i_vranglås145",
+        "Grunnloven.Krise.krisefullmakter_kan_utstedes_i_vranglås137",
+        "Grunnloven.Krise.kjerneProvisorisk17_bro_krise",
+        "Grunnloven.Krise.kjerneBeredskap3_bro_krise"
       ],
-      utsagn: "§ 17 kan aldri fravike lov eller Grunnloven; beredskapsloven § 3 kan bare fravike vanlig lov ved krig/krigsfare, aldri Grunnloven; militær makt mot innbyggere krever lov (§ 25/§ 113); viktige traktater krever stortingssamtykke (§ 26); nødrett krever avskåret Storting og kan aldri overstyre § 93; og under premissen om at omgåelse av funn 145 eller 137 innebærer grunnlovsfravik, kan verken § 17 eller beredskapsloven § 3 være gyldig hjemmel (utenom ekstraordinær nødrett).",
+      utsagn: "§ 17 kan aldri fravike lov eller Grunnloven; beredskapsloven § 3 kan bare fravike vanlig lov ved krig/krigsfare, aldri Grunnloven; begge er bygget inn som egne handlinger i kjernemaskinen (Kjerne.Handling, der overgangene ikke kan endre valg- eller domstolstilstanden), og ikke-vakuum-vitner viser at begge kan utstedes i krigstid mens vranglåsene består (for funn 137 under den vide lesningen av § 90 og fast dommertall). Militær makt mot innbyggere krever lov (§ 25/§ 113); viktige traktater krever stortingssamtykke (§ 26); ulovfestet nødrett ligger utenfor Kjerne.Handling, krever avskåret Storting og kan aldri overstyre § 93.",
       forutsetninger: [
         "Åpne standarder («krigsfare», «særlig stor viktighet», nødrettens nødvendighet og forholdsmessighet) tas inn som eksplisitte boolske premisser.",
         "Formkontrollen samler gyldighetsvilkår (§§ 27–28) og ansvarsplikter (§§ 30, 82); i gjeldende rett utløser §§ 30 og 82 primært politisk/konstitusjonelt ansvar.",

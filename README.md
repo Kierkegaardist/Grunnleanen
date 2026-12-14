@@ -47,7 +47,7 @@ Skriftene [Cormorant Garamond](nettside/Cormorant-LICENSE.txt) og
 **Grunnleanen** is a formal partial model of the Constitution of the Kingdom of
 Norway (*Kongeriket Norges Grunnlov*) written in **Lean 4.36.0** (`Std` only,
 zero Mathlib dependency, **0 `sorry`**, **0 custom axioms**). Across **41 Lean
-files** (**2,135 declarations**, including **942 theorems**), it tracks all
+files** (**2,186 declarations**, including **981 theorems**), it tracks all
 **110 in-force articles** and **323 clauses** (*punktum*: 250 formally modeled,
 28 delegated to statutory law, and 45 open legal standards represented as typed
 premises). Headline machine-checked results include the §§ 57 & 59 electoral
@@ -394,7 +394,7 @@ Valgtesten prøver 20 624 kombinasjoner for stemmerett og utjevning
 og sammenligner 1 248 mandatfordelinger runde for runde med Lean.
 På rettighetssiden prøves alle 1 056 kombinasjoner av ja, nei og ukjent.
 For selvendring prøves 4 224 kombinasjoner av regel, tolkning, stemmetall,
-tidspunkter og eksterne premisser. For tilstandsmaskinen prøves 903 overganger
+tidspunkter og eksterne premisser. For tilstandsmaskinen prøves 1 500 overganger
 og klassifiseringer over de åtte scenariene og grensetilfellene mot Lean.
 For tolkningsprofilene prøves alle 4 096 profiler over alle 14 situasjoner
 (57 344 vurderinger) mot Lean. For lovlaget og de seks historiske snittene

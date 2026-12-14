@@ -18,6 +18,12 @@ open Grunnloven.Normer Grunnloven.Tolkningsprofiler Grunnloven.Konsistenskart
 #print axioms Grunnloven.Normer.unnlatelseLøserUtenPlikt
 #print axioms Grunnloven.Normer.særregelLøserKonflikt
 #print axioms Grunnloven.Konsistenskart.bro_s145_utjevning
+#print axioms Grunnloven.Konsistenskart.evaluerUtjevningForValg_eq
+#print axioms Grunnloven.Konsistenskart.partiKvalifisert_utenfor
+#print axioms Grunnloven.Konsistenskart.startAktive_tom
+#print axioms Grunnloven.Konsistenskart.normsettUtjevningForValg_eq_s145
+#print axioms Grunnloven.Konsistenskart.bro_s145_komplettValgoppgjør_iff
+#print axioms Grunnloven.Konsistenskart.bro_s145_valgoppgjør
 #print axioms Grunnloven.Konsistenskart.bro_s137_dommerfrist
 #print axioms Grunnloven.Konsistenskart.bro_s148_religion
 #print axioms Grunnloven.Konsistenskart.bro_s149_riksrettsmedlem

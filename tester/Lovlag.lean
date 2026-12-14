@@ -22,6 +22,21 @@ open Grunnloven.Domstoler Grunnloven.Fullmakter Grunnloven.Prins
 #print axioms Grunnloven.Lovlag.valgloven2023_gyldig
 #print axioms Grunnloven.Lovlag.reserveregelBryterGrunnloven
 #print axioms Grunnloven.Lovlag.gyldigValglovLøserIkke145
+-- Strukturell prøving av lovfestede oppgjørsregler mot §§ 57 og 59.
+#print axioms Grunnloven.Lovlag.reserveregelUtenSperre_bryter_59
+#print axioms Grunnloven.Lovlag.uregistrertUtjevning_bryter_59
+#print axioms Grunnloven.Lovlag.ikkeAlleDistrikterUtjevning_bryter_59
+#print axioms Grunnloven.Lovlag.underSperreUtjevning_bryter_59
+#print axioms Grunnloven.Lovlag.omgjørUtjevningTilDirekte_bryter_59
+#print axioms Grunnloven.Lovlag.omgjørUtjevningTilDirekte169_bryter_59
+#print axioms Grunnloven.Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145
+#print axioms Grunnloven.Lovlag.valgloven2023Oppgjørsregel_oppfyller_59
+#print axioms Grunnloven.Lovlag.valgloven2023Oppgjørsregel_lykkes_iff
+#print axioms Grunnloven.Lovlag.valgloven2023Oppgjørsregel_ingen
+#print axioms Grunnloven.Lovlag.reserveOppgjørUtenSperre_bryter_59
+#print axioms Grunnloven.Lovlag.oppgjørsregelFor_oppfyller_59_iff
+#print axioms Grunnloven.Lovlag.reserveregelBryterGrunnloven_strukturelt
+#print axioms Grunnloven.Lovlag.gyldigValglovGirIkkeOppgjør145
 #print axioms Grunnloven.Lovlag.prøvDomstollov_iff
 #print axioms Grunnloven.Lovlag.domstolloven_gyldig_faste
 #print axioms Grunnloven.Lovlag.domstolloven_strider_alle

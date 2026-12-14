@@ -63,7 +63,8 @@ theorem steg_konstituerStortinget {s : Tilstand} (hv : s.storting.valg = .oppgjo
     lovligSteg s .konstituerStortinget
       { s with
         storting := { s.storting with
-          valg := .konstituert, samlet := true, sesjonAvsluttet := false, tilStede := 169 } } := by
+          valg := .konstituert, samlet := true, sesjonAvsluttet := false, tilStede := 169 }
+        krise := { s.krise with provisorisk17Aktiv := false } } := by
   simp only [lovligSteg, utførSteg, hv]
 
 theorem steg_gåTilNesteStorting {s : Tilstand} (hv : s.storting.valg = .konstituert)
@@ -72,7 +73,8 @@ theorem steg_gåTilNesteStorting {s : Tilstand} (hv : s.storting.valg = .konstit
       { s with
         tid := s.tid.nesteStorting
         storting := { s.storting with samlet := true, sesjonAvsluttet := false }
-        lov := if s.lov.erAvsluttet then .ingenSak else s.lov } := by
+        lov := if s.lov.erAvsluttet then .ingenSak else s.lov
+        krise := { s.krise with provisorisk17Aktiv := false } } := by
   simp [lovligSteg, utførSteg, hv, ha]
 
 theorem steg_innkallVedDød {s : Tilstand} (avHøyesterett : Bool)
@@ -87,11 +89,13 @@ theorem steg_innkallVedDød {s : Tilstand} (avHøyesterett : Bool)
     simp [lovligSteg, utførSteg, hM, hI]
   · simp [lovligSteg, utførSteg, hM, hI, hF]
 
-/-- Tilstanden etter at 169 valgte representanter har konstituert seg (§§ 57, 67, 68). -/
+/-- Tilstanden etter at 169 valgte representanter har konstituert seg (§§ 57, 67, 68).
+    En provisorisk anordning etter § 17 faller samtidig bort («til neste storting»). -/
 def konstituertStorting (s : Tilstand) : Tilstand :=
   { s with
     storting := { s.storting with
-      valg := .konstituert, samlet := true, sesjonAvsluttet := false, tilStede := 169 } }
+      valg := .konstituert, samlet := true, sesjonAvsluttet := false, tilStede := 169 }
+    krise := { s.krise with provisorisk17Aktiv := false } }
 
 /-- §§ 54, 57, 59, 67, 68: valg, oppgjør og konstituering fra før valget. -/
 theorem sti_fraFørValg {s : Tilstand} (k : Nat) (hk : 0 < k)
@@ -814,7 +818,8 @@ theorem sti_sesjonsskifter (m : Nat) : ∀ (t : Tilstand),
       { t1 with
         tid := t1.tid.nesteStorting
         storting := { t1.storting with samlet := true, sesjonAvsluttet := false }
-        lov := if t1.lov.erAvsluttet then .ingenSak else t1.lov } hv1 rfl rfl
+        lov := if t1.lov.erAvsluttet then .ingenSak else t1.lov
+        krise := { t1.krise with provisorisk17Aktiv := false } } hv1 rfl rfl
     refine ⟨t', Sti.steg h1 (Sti.steg h2 h3), hv', hs', ha', ?_, ?_⟩
     · rw [hg']
       show t1.storting.grunnlovsforslagPeriode = _

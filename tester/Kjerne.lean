@@ -11,12 +11,13 @@ Kjøres med `lake env lean --run tester/Kjerne.lean` og leser linjer fra stdin:
 - `TILSTAND|<handling>` skriver `NONE` når `utførSteg` gir `none`, ellers
   `OK|<ny TILSTAND>`.
 
-`TILSTAND` er 39 kommaseparerte felt i denne rekkefølgen:
+`TILSTAND` er 42 kommaseparerte felt i denne rekkefølgen:
 `dag,periode,stortingNr,år,mnd,datoDag,myndig,utenlands,iFelt,syk,nærmesteKan,
 nærmesteMyndig,barnErNeste,barnKan,barnMyndig,edAvlagt,innkaltStorting,dagerSidenDød,
 ordinære,statsministre,møtt,lovligForfall,statsministerTilStede,mistillit,avskjedSøkt,
 fratrådt,valg,samlet,sesjonAvsluttet,tilStede,grunnlovPeriode,lov,hrAntall,ledigeDommere,
-innstillingKlar,aktivSak,riksrettAnlagt,riksrettBlantFem,riksrettStreng`.
+innstillingKlar,aktivSak,riksrettAnlagt,riksrettBlantFem,riksrettStreng,
+krigEllerKrigsfare,provisorisk17Aktiv,beredskap3Aktiv`.
 
 Under elaboreringen prøves også broteoremene i `Grunnloven.KjerneBro`: de skal være
 fri for `sorry` og egne aksiomer, og klassifiseringen skal samsvare med dem.
@@ -81,12 +82,13 @@ def kodSak : SakStatus → String
   | .pågående f => s!"pågående:{f}"
   | .avgjortITide => "avgjortITide"
 
-/-- Alle 39 felt i fast rekkefølge. -/
+/-- Alle 42 felt i fast rekkefølge. -/
 def kodTilstand (s : Tilstand) : String :=
   let k := s.konge
   let r := s.regjering
   let st := s.storting
   let d := s.domstol
+  let kr := s.krise
   String.intercalate "," [
     toString s.tid.dag, toString s.tid.valgperiode.periode,
     toString s.tid.valgperiode.storting, toString s.tid.dato.år,
@@ -103,7 +105,8 @@ def kodTilstand (s : Tilstand) : String :=
     kodLov s.lov,
     toString d.høyesterettAntall, toString d.ledigeDommere, kodValgfri d.innstillingKlar,
     kodSak d.aktivSak, kodBool d.riksrettAnlagt, kodBool d.riksrettTiltaltBlantFem,
-    kodBool d.riksrettStreng]
+    kodBool d.riksrettStreng,
+    kodBool kr.krigEllerKrigsfare, kodBool kr.provisorisk17Aktiv, kodBool kr.beredskap3Aktiv]
 
 def kodHandling : Handling → String
   | .avholdValg k => s!"avholdValg:{k}"
@@ -129,6 +132,9 @@ def kodHandling : Handling → String
   | .innkallStortingetVedDød b => s!"innkallStortingetVedDød:{kodBool b}"
   | .fremGrunnlovsforslag => "fremGrunnlovsforslag"
   | .vedtaGrunnlovsendring t j e => s!"vedtaGrunnlovsendring:{t}:{j}:{kodBool e}"
+  | .utstedProvisorisk17 i l g => s!"utstedProvisorisk17:{kodBool i}:{kodBool l}:{kodBool g}"
+  | .utstedBeredskapsforskrift3 g => s!"utstedBeredskapsforskrift3:{kodBool g}"
+  | .opphevKrisetiltak => "opphevKrisetiltak"
   | .gåTilNesteDag => "gåTilNesteDag"
   | .gåTilNesteStorting => "gåTilNesteStorting"
 
@@ -182,8 +188,8 @@ def lesSak (t : String) : Except String SakStatus :=
 
 def lesTilstand (t : String) : Except String Tilstand := do
   let a := (t.splitOn ",").toArray
-  unless a.size == 39 do
-    throw s!"tilstanden må ha 39 felt, fikk {a.size}"
+  unless a.size == 42 do
+    throw s!"tilstanden må ha 42 felt, fikk {a.size}"
   let n (i : Nat) := lesNat a[i]!
   let b (i : Nat) := lesBool a[i]!
   pure {
@@ -227,7 +233,11 @@ def lesTilstand (t : String) : Except String Tilstand := do
       aktivSak := ← lesSak a[35]!
       riksrettAnlagt := ← b 36
       riksrettTiltaltBlantFem := ← b 37
-      riksrettStreng := ← b 38 } }
+      riksrettStreng := ← b 38 }
+    krise := {
+      krigEllerKrigsfare := ← b 39
+      provisorisk17Aktiv := ← b 40
+      beredskap3Aktiv := ← b 41 } }
 
 def lesHandling (t : String) : Except String Handling :=
   match t.splitOn ":" with
@@ -255,6 +265,10 @@ def lesHandling (t : String) : Except String Handling :=
   | ["fremGrunnlovsforslag"] => .ok .fremGrunnlovsforslag
   | ["vedtaGrunnlovsendring", t, j, e] => do
     pure (.vedtaGrunnlovsendring (← lesNat t) (← lesNat j) (← lesBool e))
+  | ["utstedProvisorisk17", i, l, g] => do
+    pure (.utstedProvisorisk17 (← lesBool i) (← lesBool l) (← lesBool g))
+  | ["utstedBeredskapsforskrift3", g] => .utstedBeredskapsforskrift3 <$> lesBool g
+  | ["opphevKrisetiltak"] => .ok .opphevKrisetiltak
   | ["gåTilNesteDag"] => .ok .gåTilNesteDag
   | ["gåTilNesteStorting"] => .ok .gåTilNesteStorting
   | _ => .error s!"ukjent handling: «{t}»"
@@ -293,10 +307,18 @@ def alleHandlinger : List Handling := [
   .sanksjonerLov true false, .returnerLov, .avsluttSesjon, .reisRettssak 10, .utnevnDommer,
   .avgjørSak, .anleggRiksrett true true, .avsluttRiksrett, .avleggEd,
   .innkallStortingetVedDød true, .fremGrunnlovsforslag, .vedtaGrunnlovsendring 169 113 true,
+  .utstedProvisorisk17 true false false, .utstedBeredskapsforskrift3 false, .opphevKrisetiltak,
   .gåTilNesteDag, .gåTilNesteStorting]
+
+-- Alle 28 konstruktører, med `vedtaMistillit` i begge varianter.
+#guard alleHandlinger.length == 29
 
 -- Koding og lesing er inverse.
 #guard (lesTilstand (kodTilstand standardTilstand)).toOption == some standardTilstand
+#guard (lesTilstand (kodTilstand { standardTilstand with
+  krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := false, beredskap3Aktiv := true } })).toOption
+  == some { standardTilstand with
+    krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := false, beredskap3Aktiv := true } }
 #guard alleHandlinger.all fun h => (lesHandling (kodHandling h)).toOption == some h
 
 /-- Pågående sak med frist dag 10, ingen ledig dommer, innstilling klar dag 12. -/
@@ -333,6 +355,14 @@ example : KanNå sakLøsbar (fun s' => s'.domstol.aktivSak = .avgjortITide) :=
 -- Funn 145: ingen kvalifiserte partier sperrer valgoppgjøret.
 #guard !kanUtføre { standardTilstand with
   storting := { standardTilstand.storting with valg := .stemmerAvgitt 0 } } .gjennomførValgoppgjør
+
+-- § 17: provisorisk anordning når Stortinget ikke er samlet; faller bort ved neste storting.
+#guard (utførSti { standardTilstand with storting := { standardTilstand.storting with samlet := false } }
+  [.utstedProvisorisk17 true false false]).map (·.krise.provisorisk17Aktiv) == some true
+#guard (utførSti { standardTilstand with
+    krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := true, beredskap3Aktiv := true } }
+  [.avsluttSesjon, .gåTilNesteStorting]).map (fun s => (s.krise.provisorisk17Aktiv, s.krise.beredskap3Aktiv))
+  == some (false, true)
 
 -- §§ 73 og 121: 76 ja-stemmer er nedre grense i den globale maskinen.
 example : grunnlovsTallkrav 113 76 = true := Grunnloven.KjerneBro.korollar_minsteAntallJa.2.1

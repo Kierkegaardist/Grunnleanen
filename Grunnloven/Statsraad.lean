@@ -59,6 +59,18 @@ end
 def møtepliktOppfylt (n møtt : Nat) (alleHarLovligForfall : Bool) : Bool :=
   møtt == n || alleHarLovligForfall
 
+/-- § 27 første ledd første punktum: møteplikten er oppfylt nøyaktig når alle
+    medlemmene møter, eller samtlige fraværende har lovlig forfall. -/
+theorem møteplikt_iff (n møtt : Nat) (alleHarLovligForfall : Bool) :
+    møtepliktOppfylt n møtt alleHarLovligForfall = true ↔
+      møtt = n ∨ alleHarLovligForfall = true := by
+  simp [møtepliktOppfylt]
+
+/-- § 27 første ledd første punktum: fravær uten lovlig forfall bryter møteplikten. -/
+theorem fraværUtenForfallBryterMøteplikt (n møtt : Nat) (h : møtt ≠ n) :
+    møtepliktOppfylt n møtt false = false := by
+  simp [møtepliktOppfylt, h]
+
 /-- § 27 andre punktum. Fast antall plasser. Oppmøte før konstituering. -/
 def beslutningsdyktig (n møtt : Nat) : Bool := decide (n < 2 * møtt)
 

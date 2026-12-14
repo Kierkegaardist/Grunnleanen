@@ -134,7 +134,9 @@
         høyesterettAntall: 20, ledigeDommere: 1, innstillingKlar: null,
         aktivSak: Sak.ingenSak(), riksrettAnlagt: false,
         riksrettTiltaltBlantFem: false, riksrettStreng: true
-      }
+      },
+      // § 17 og beredskapsloven § 3 (Kjerne.KriseTilstand).
+      krise: { krigEllerKrigsfare: false, provisorisk17Aktiv: false, beredskap3Aktiv: false }
     };
   }
 
@@ -165,6 +167,9 @@
     innkallStortingetVedDød: [["avHøyesterett", "bool"]],
     fremGrunnlovsforslag: [],
     vedtaGrunnlovsendring: [["tilStede", "nat"], ["ja", "nat"], ["eksterneVilkår", "bool"]],
+    utstedProvisorisk17: [["innenfor17", "bool"], ["striderMotLov", "bool"], ["striderMotGrunnlov", "bool"]],
+    utstedBeredskapsforskrift3: [["striderMotGrunnlov", "bool"]],
+    opphevKrisetiltak: [],
     gåTilNesteDag: [],
     gåTilNesteStorting: []
   };
@@ -193,6 +198,7 @@
     switch (h.type) {
       case "konstituerStatsråder": case "innvilgAvskjed": case "utnevnNyttStatsråd":
       case "sanksjonerLov": case "returnerLov": case "utnevnDommer": case "avleggEd":
+      case "utstedProvisorisk17": case "utstedBeredskapsforskrift3":
         return "kongen";
       case "søkAvskjed": return "statsrådet";
       case "reisRettssak": case "avgjørSak": return "høyesterett";
@@ -208,7 +214,7 @@
   function utførSteg(s, h) {
     sjekkHandling(h);
     var n = kopi(s);
-    var st = s.storting, r = s.regjering, d = s.domstol, k = s.konge;
+    var st = s.storting, r = s.regjering, d = s.domstol, k = s.konge, kr = s.krise;
 
     switch (h.type) {
       case "avholdValg":
@@ -230,6 +236,8 @@
         n.storting.samlet = true;
         n.storting.sesjonAvsluttet = false;
         n.storting.tilStede = 169;
+        // § 17: en provisorisk anordning gjelder bare til neste storting.
+        n.krise.provisorisk17Aktiv = false;
         return n;
 
       case "konstituerStatsråder":
@@ -370,6 +378,26 @@
         n.storting.grunnlovsforslagPeriode = null;
         return n;
 
+      case "utstedProvisorisk17":
+        // § 17: Stortinget ikke samlet, fungerende statsråd, innenfor området, aldri mot lov eller Grunnloven.
+        if (!(!st.samlet && fungerende(r) && !kr.provisorisk17Aktiv &&
+              h.innenfor17 && !h.striderMotLov && !h.striderMotGrunnlov)) return null;
+        n.krise.provisorisk17Aktiv = true;
+        return n;
+
+      case "utstedBeredskapsforskrift3":
+        // Beredskapsloven § 3: krig eller krigsfare, fungerende statsråd, aldri mot Grunnloven.
+        if (!(kr.krigEllerKrigsfare && fungerende(r) && !kr.beredskap3Aktiv && !h.striderMotGrunnlov)) return null;
+        n.krise.beredskap3Aktiv = true;
+        return n;
+
+      case "opphevKrisetiltak":
+        // Beredskapsloven § 3 andre ledd (Stortingets opphevelsesrett) og oppheving av § 17-anordning.
+        if (!(erKonstituert(st) && !st.sesjonAvsluttet && (kr.provisorisk17Aktiv || kr.beredskap3Aktiv))) return null;
+        n.krise.provisorisk17Aktiv = false;
+        n.krise.beredskap3Aktiv = false;
+        return n;
+
       case "gåTilNesteDag":
         // § 95.
         if (!kanGåTilNesteDag(s)) return null;
@@ -383,6 +411,8 @@
         n.storting.samlet = true;
         n.storting.sesjonAvsluttet = false;
         if (erAvsluttet(s.lov)) n.lov = Lov.ingenSak();
+        // § 17: provisoriske anordninger faller bort; beredskapsforskrifter står til de oppheves.
+        n.krise.provisorisk17Aktiv = false;
         return n;
     }
     throw new TypeError("Ukjent handling: " + h.type);
@@ -420,7 +450,7 @@
   function sperregrunner(s, h) {
     sjekkHandling(h);
     var g = [];
-    var st = s.storting, r = s.regjering, d = s.domstol, k = s.konge;
+    var st = s.storting, r = s.regjering, d = s.domstol, k = s.konge, kr = s.krise;
     function krav(ok, tekst) { if (!ok) g.push(tekst); }
     var konst = function () { krav(erKonstituert(st), "Stortinget er ikke lovlig konstituert og samlet (§§ 67, 68)."); };
     var åpen = function () { krav(!st.sesjonAvsluttet, "Sesjonen er avsluttet (§§ 79, 80)."); };
@@ -525,6 +555,22 @@
           "Vedtak må treffes i valgperioden etter at forslaget ble fremmet (§ 121).");
         krav(grunnlovsTallkrav(h.tilStede, h.ja), "Tallkravet er ikke oppfylt: minst 113 til stede og 2/3 ja (§§ 73, 121).");
         krav(h.eksterneVilkår, "Andre vilkår i § 121 er ikke oppfylt."); break;
+      case "utstedProvisorisk17":
+        krav(!st.samlet, "Stortinget er samlet; i fast konstitusjonell praksis gis provisoriske anordninger bare når Stortinget ikke er samlet (§ 17).");
+        krav(fungerende(r), "Statsrådet fungerer ikke og kan ikke gi anordninger (§§ 12, 15, 27).");
+        krav(!kr.provisorisk17Aktiv, "En provisorisk anordning er allerede i kraft (§ 17).");
+        krav(h.innenfor17, "Anordningen ligger utenfor handel, toll, næringsveier og offentlig regulering (§ 17).");
+        krav(!h.striderMotLov, "En provisorisk anordning kan ikke stride mot gjeldende lov (§ 17).");
+        krav(!h.striderMotGrunnlov, "En provisorisk anordning kan ikke stride mot Grunnloven (§ 17)."); break;
+      case "utstedBeredskapsforskrift3":
+        krav(kr.krigEllerKrigsfare, "Det foreligger verken krig, krigsfare eller truet selvstendighet (beredskapsloven § 3).");
+        krav(fungerende(r), "Statsrådet fungerer ikke og kan ikke gi forskrifter (§§ 12, 15, 27).");
+        krav(!kr.beredskap3Aktiv, "En beredskapsforskrift er allerede i kraft (beredskapsloven § 3).");
+        krav(!h.striderMotGrunnlov, "En beredskapsforskrift kan fravike vanlig lov, men aldri Grunnloven."); break;
+      case "opphevKrisetiltak":
+        konst(); åpen();
+        krav(kr.provisorisk17Aktiv || kr.beredskap3Aktiv,
+          "Ingen provisorisk anordning eller beredskapsforskrift er i kraft (§ 17, beredskapsloven § 3)."); break;
       case "gåTilNesteDag":
         krav(kanGåTilNesteDag(s), "Klokken kan ikke passere fristen for en uavgjort sak (§ 95)."); break;
       case "gåTilNesteStorting":
@@ -556,9 +602,9 @@
   }
   function kodeSak(x) { return x.type === "pågående" ? "pågående:" + x.frist : x.type; }
 
-  /** 39 kommaseparerte felt, samme rekkefølge som tester/Kjerne.lean. */
+  /** 42 kommaseparerte felt, samme rekkefølge som tester/Kjerne.lean. */
   function kodeTilstand(s) {
-    var t = s.tid, k = s.konge, r = s.regjering, st = s.storting, d = s.domstol;
+    var t = s.tid, k = s.konge, r = s.regjering, st = s.storting, d = s.domstol, kr = s.krise;
     return [
       t.dag, t.valgperiode.periode, t.valgperiode.storting, t.dato.år, t.dato.måned, t.dato.dag,
       b(k.myndig), b(k.utenlands), b(k.iFelt), b(k.syk), b(k.nærmesteKan), b(k.nærmesteMyndig),
@@ -568,7 +614,8 @@
       kodeValg(st.valg), b(st.samlet), b(st.sesjonAvsluttet), st.tilStede, valgfri(st.grunnlovsforslagPeriode),
       kodeLov(s.lov),
       d.høyesterettAntall, d.ledigeDommere, valgfri(d.innstillingKlar), kodeSak(d.aktivSak),
-      b(d.riksrettAnlagt), b(d.riksrettTiltaltBlantFem), b(d.riksrettStreng)
+      b(d.riksrettAnlagt), b(d.riksrettTiltaltBlantFem), b(d.riksrettStreng),
+      b(kr.krigEllerKrigsfare), b(kr.provisorisk17Aktiv), b(kr.beredskap3Aktiv)
     ].join(",");
   }
 
@@ -610,9 +657,12 @@
       id: "funn145",
       navn: "Funn 145: Vranglås i valgoppgjøret (§§ 57, 59)",
       paragrafer: "§§ 57, 59",
-      beskrivelse: "Stemmene er avgitt, men intet parti kvalifiserer til utjevningsmandat. Valgoppgjøret kan ikke fordele 169 mandater, og Stortinget kan aldri konstitueres.",
+      beskrivelse: "Stemmene er avgitt, men intet parti kvalifiserer til utjevningsmandat. Valgoppgjøret kan ikke fordele 169 mandater, og Stortinget kan aldri konstitueres. Funn 145 oppstår i vanlig fredstid; krigsfare er slått på her bare for å la deg prøve at verken provisorisk anordning (§ 17) eller beredskapsforskrift (beredskapsloven § 3) fører ut av vranglåsen i modellen.",
       funn: "145",
-      tilstand: med(function (s) { s.storting.valg = Valg.stemmerAvgitt(0); s.storting.samlet = false; })
+      tilstand: med(function (s) {
+        s.storting.valg = Valg.stemmerAvgitt(0); s.storting.samlet = false;
+        s.krise.krigEllerKrigsfare = true;
+      })
     },
     {
       id: "funn137",

@@ -133,20 +133,84 @@ example : ErSperret riksrettStrengTilstand (.anleggRiksrett true true) ∧
 
 example : TotalVranglås totalVranglåsTilstand := totalVranglås_eksempel
 
--- Ett eksempel per konstruktør av `Handling` (25 stykker): ingen er lovlige.
+-- Ett eksempel per konstruktør av `Handling` (28 stykker): ingen er lovlige.
 private def alleHandlinger : List Handling :=
   [.avholdValg 3, .gjennomførValgoppgjør, .konstituerStortinget, .konstituerStatsråder 1,
    .vedtaMistillit true, .søkAvskjed, .innvilgAvskjed, .utnevnNyttStatsråd 8,
    .fremLovforslag true, .vedtaLovFørsteGang 3, .foreleggLov true, .sanksjonerLov true true,
    .returnerLov, .avsluttSesjon, .reisRettssak 40, .utnevnDommer, .avgjørSak,
    .anleggRiksrett true true, .avsluttRiksrett, .avleggEd, .innkallStortingetVedDød false,
-   .fremGrunnlovsforslag, .vedtaGrunnlovsendring 169 169 true, .gåTilNesteDag,
-   .gåTilNesteStorting]
+   .fremGrunnlovsforslag, .vedtaGrunnlovsendring 169 169 true,
+   .utstedProvisorisk17 true false false, .utstedBeredskapsforskrift3 false, .opphevKrisetiltak,
+   .gåTilNesteDag, .gåTilNesteStorting]
 
-#guard alleHandlinger.length == 25
+#guard alleHandlinger.length == 28
 #guard alleHandlinger.all fun h => !kanUtføre totalVranglåsTilstand h
 -- Til sammenligning er standardtilstanden livlig.
 #guard alleHandlinger.any fun h => kanUtføre standardTilstand h
+
+-- Ingen krisefullmakt gir utvei fra den totale vranglåsen, uansett parametre:
+-- § 17-plassen er opptatt, det er ingen krig, og Stortinget kan ikke oppheve.
+#guard [true, false].all fun i => [true, false].all fun l => [true, false].all fun g =>
+  !kanUtføre totalVranglåsTilstand (.utstedProvisorisk17 i l g)
+#guard [true, false].all fun g => !kanUtføre totalVranglåsTilstand (.utstedBeredskapsforskrift3 g)
+#guard !kanUtføre totalVranglåsTilstand .opphevKrisetiltak
+
+/-! ## Krisefullmakter i krigstid: lovlige, men ingen utvei (§ 17, beredskapsloven § 3) -/
+
+-- Funn 145 i krigstid, Stortinget ikke samlet.
+private def krig145 : Tilstand :=
+  { valg145Tilstand with
+    krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := false, beredskap3Aktiv := false } }
+
+-- Funn 137 på fristdagen i krigstid, Stortinget ute av sesjon og ikke samlet.
+private def krig137 : Tilstand :=
+  { dommer137Tilstand with
+    tid := { dommer137Tilstand.tid with dag := 10 }
+    storting := { dommer137Tilstand.storting with samlet := false, sesjonAvsluttet := true }
+    krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := false, beredskap3Aktiv := false } }
+
+private def krisesti : List Handling :=
+  [.utstedProvisorisk17 true false false, .utstedBeredskapsforskrift3 false]
+
+-- Begge fullmaktene kan utstedes lovlig midt i vranglåsene …
+#guard kanUtføre krig145 (.utstedProvisorisk17 true false false)
+#guard kanUtføre krig145 (.utstedBeredskapsforskrift3 false)
+#guard kanUtføre krig137 (.utstedProvisorisk17 true false false)
+#guard kanUtføre krig137 (.utstedBeredskapsforskrift3 false)
+#guard (utførSti krig145 krisesti).map (fun s => (s.krise.provisorisk17Aktiv, s.krise.beredskap3Aktiv))
+  == some (true, true)
+#guard (utførSti krig137 krisesti).map (fun s => (s.krise.provisorisk17Aktiv, s.krise.beredskap3Aktiv))
+  == some (true, true)
+-- … men vranglåsklassen er uendret etterpå.
+#guard (utførSti krig145 krisesti).map klassifiserTilstand == some .vranglåsValg145
+#guard (utførSti krig137 krisesti).map klassifiserTilstand == some .vranglåsDommer137
+-- Etter fullmaktene er valgoppgjøret, klokken, utnevnelsen og avgjørelsen fortsatt sperret.
+#guard (utførSti krig145 krisesti).all fun s => !kanUtføre s .gjennomførValgoppgjør
+#guard (utførSti krig137 krisesti).all fun s =>
+  !kanUtføre s .gåTilNesteDag && !kanUtføre s .utnevnDommer && !kanUtføre s .avgjørSak
+
+-- Ugyldige parametre og manglende vilkår sperrer fullmaktene.
+#guard !kanUtføre krig145 (.utstedProvisorisk17 false false false)  -- utenfor § 17s område
+#guard !kanUtføre krig145 (.utstedProvisorisk17 true true false)    -- strider mot lov
+#guard !kanUtføre krig145 (.utstedProvisorisk17 true false true)    -- strider mot Grunnloven
+#guard !kanUtføre krig145 (.utstedBeredskapsforskrift3 true)        -- strider mot Grunnloven
+#guard !kanUtføre valg145Tilstand (.utstedBeredskapsforskrift3 false)  -- ingen krig
+#guard !kanUtføre standardTilstand (.utstedProvisorisk17 true false false)  -- Stortinget samlet
+#guard !kanUtføre krig145 .opphevKrisetiltak  -- Stortinget ikke konstituert
+
+-- Stortingets opphevelse og § 17-utløp ved neste storting.
+private def aktivKrise : Tilstand :=
+  { standardTilstand with
+    krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := true, beredskap3Aktiv := true } }
+#guard (utførSteg aktivKrise .opphevKrisetiltak).map (·.krise) ==
+  some { krigEllerKrigsfare := true, provisorisk17Aktiv := false, beredskap3Aktiv := false }
+#guard (utførSti aktivKrise [.avsluttSesjon, .gåTilNesteStorting]).map (·.krise) ==
+  some { krigEllerKrigsfare := true, provisorisk17Aktiv := false, beredskap3Aktiv := true }
+#guard !kanUtføre standardTilstand .opphevKrisetiltak  -- ingenting å oppheve
+
+example : VranglåsFor (fun s' => s'.storting.erKonstituert = true) krig145 :=
+  (vranglåsValg145 rfl).1
 
 /-! ## Systematisk søk over et rutenett av tilstander -/
 

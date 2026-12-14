@@ -644,6 +644,13 @@ const kjerneHandlinger = [
   Kjerne.handling("vedtaGrunnlovsendring", 113, 75, true),
   Kjerne.handling("vedtaGrunnlovsendring", 113, 76, false),
   Kjerne.handling("vedtaGrunnlovsendring", 113, 76, true),
+  Kjerne.handling("utstedProvisorisk17", true, false, false),
+  Kjerne.handling("utstedProvisorisk17", false, false, false),
+  Kjerne.handling("utstedProvisorisk17", true, true, false),
+  Kjerne.handling("utstedProvisorisk17", true, false, true),
+  Kjerne.handling("utstedBeredskapsforskrift3", false),
+  Kjerne.handling("utstedBeredskapsforskrift3", true),
+  Kjerne.handling("opphevKrisetiltak"),
   Kjerne.handling("gåTilNesteDag"),
   Kjerne.handling("gåTilNesteStorting"),
 ];
@@ -660,6 +667,15 @@ const kjerneTilstander = [
   (() => { const s = Kjerne.standardTilstand(); s.konge.edAvlagt = false; return s; })(),
   (() => { const s = Kjerne.standardTilstand(); s.lov = Kjerne.Lov.returnert(true); return s; })(),
   (() => { const s = Kjerne.standardTilstand(); s.storting.sesjonAvsluttet = true; s.lov = Kjerne.Lov.lovMedSanksjon(); return s; })(),
+  // Krisetilstander (§ 17, beredskapsloven § 3): krigstid mellom sesjoner, aktive tiltak,
+  // utløp ved neste storting/konstituering og statsråd som ikke fungerer.
+  (() => { const s = Kjerne.standardTilstand(); s.storting.samlet = false; s.storting.sesjonAvsluttet = true; s.krise.krigEllerKrigsfare = true; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.krise = { krigEllerKrigsfare: true, provisorisk17Aktiv: true, beredskap3Aktiv: true }; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.storting.sesjonAvsluttet = true; s.krise = { krigEllerKrigsfare: true, provisorisk17Aktiv: true, beredskap3Aktiv: true }; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.storting.valg = Kjerne.Valg.oppgjort(169); s.storting.samlet = false; s.krise.provisorisk17Aktiv = true; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.storting.samlet = false; s.regjering.mistillit = "samlet"; s.krise.krigEllerKrigsfare = true; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.storting.samlet = false; s.krise = { krigEllerKrigsfare: false, provisorisk17Aktiv: false, beredskap3Aktiv: true }; return s; })(),
+  (() => { const s = Kjerne.standardTilstand(); s.tid.dag = 30; s.storting.samlet = false; s.storting.sesjonAvsluttet = true; s.domstol.aktivSak = Kjerne.Sak.pågående(30); s.domstol.ledigeDommere = 0; s.krise.krigEllerKrigsfare = true; return s; })(),
 ];
 
 // Legg også til mellomtilstander langs fler-stegs stier
@@ -672,6 +688,16 @@ for (const sti of [
 ]) {
   const neste = Kjerne.utførSti(mistillitStart, sti);
   if (neste) kjerneTilstander.push(neste);
+}
+// Krisefullmakter midt i funn 145 (krigsfare): etter § 17 og etter både § 17 og § 3.
+const funn145Start = Kjerne.SCENARIOER.find(s => s.id === "funn145").tilstand;
+for (const sti of [
+  [Kjerne.handling("utstedProvisorisk17", true, false, false)],
+  [Kjerne.handling("utstedProvisorisk17", true, false, false), Kjerne.handling("utstedBeredskapsforskrift3", false)],
+]) {
+  const neste = Kjerne.utførSti(funn145Start, sti);
+  if (!neste) throw new Error("Krisefullmaktene skal være lovlige i funn 145-scenarioet");
+  kjerneTilstander.push(neste);
 }
 
 const kjerneSpørringer = [];

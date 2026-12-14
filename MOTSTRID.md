@@ -230,5 +230,9 @@ oppgjør for alle fem stortingsvalgene 2009–2025 i
 [Valgdata.lean](Grunnloven/Valgdata.lean). Oversiktsartikkelen er publisert på
 nettsiden (`nettside/artikkel.html`); eventuell ekstern innsending av
 [ARTIKKEL.md](ARTIKKEL.md) krever eget klarsignal. I
-[Lovlag.lean](Grunnloven/Lovlag.lean) modelleres det som premiss at en vanlig
-valglov ikke kan omgå § 59 tredje ledd (`reserveregelBryterGrunnloven`).
+[Lovlag.lean](Grunnloven/Lovlag.lean) utleder strukturelt direkte fra
+`Valgoppgjor.GyldigValgoppgjør` og § 59 at ingen lovfestet oppgjørsregel kan
+omgå § 59 første eller tredje ledd for å løse funn 145
+(`ingenGrunnlovsmessigOppgjørsregelLøser145`,
+`reserveregelUtenSperre_bryter_59`, `omgjørUtjevningTilDirekte_bryter_59`,
+`reserveregelBryterGrunnloven_strukturelt`).
