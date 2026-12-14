@@ -23,7 +23,7 @@ a:hover { text-decoration-thickness:2px }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
 h1,h2,h3,legend { font-family:var(--serif) }
 main,.fot { width:var(--bredde); margin:auto }
-.menyrad { width:min(1240px,94%); margin:auto }
+.menyrad { width:min(1260px,96%); margin:auto }
 main { margin-top:32px; display:grid; gap:24px }
 main > * { min-width:0 }
 .topp { background:#fffefa; color:#102945; border-top:4px solid #ae1632; border-bottom:1px solid #c3a162 }
@@ -31,9 +31,9 @@ main > * { min-width:0 }
 .menyrad { min-height:76px; justify-content:space-between; gap:16px }
 .menyrad a { color:inherit; text-decoration:none }
 .merkevare { gap:11px; font: 600 32px var(--serif); letter-spacing:-.7px }
-#meny { gap:clamp(8px,.75vw,12px); align-self:stretch }
-#meny a { display:grid; align-items:center; height:100%; font:600 14px var(--sans); position:relative; white-space:nowrap }
-#meny a.sprak-lenke { padding-left:9px; border-left:1px solid #c3a16280; letter-spacing:.06em }
+#meny { gap:clamp(7px,.65vw,11px); align-self:stretch }
+#meny a { display:grid; align-items:center; height:100%; font:600 13.5px var(--sans); position:relative; white-space:nowrap }
+#meny a.sprak-lenke { padding-left:8px; border-left:1px solid #c3a16280; letter-spacing:.06em }
 #meny a:hover,#meny [aria-current] { color:#a41432 }
 #meny [aria-current]::after { content:""; position:absolute; inset:auto 0 0; height:4px; background:#b01c38 }
 .menyrad button { display:none }
@@ -145,7 +145,7 @@ label { font:600 15px var(--sans) }
 .samlet { margin:14px 0 0; text-align:center; font-weight:600; color:var(--nei) }
 .samlet.oppfylt { color:var(--ja) }
 
-@media(max-width:1240px) {
+@media(max-width:1250px) {
   .menyrad { width:var(--bredde); flex-wrap:wrap; padding:14px 0; min-height:66px }
   .menyrad button { display:flex; align-items:center; gap:10px; color:#102945; border-color:#10294540; background:transparent }
   #meny { width:100%; display:grid; grid-template-columns:1fr 1fr; gap:0 18px }

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kan Grunnloven gjøre ethvert handlingsvalg ulovlig? – Grunnleanen</title>
+<meta name="description" content="En maskinkontrollert undersøkelse av motstrid, vranglås og hull i Norges Grunnlov i Lean 4: stortingsvalg 2009–2025, dommerutnevnelser, Dokument 12-forslag og krisefullmakter.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="artikkel.css">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="artikkel">
+<header class="hode">
+  <p class="overlinje">Oversiktsartikkel · Grunnloven i Lean 4</p>
+  <h1>Kan Grunnloven gjøre ethvert handlingsvalg ulovlig?</h1>
+  <p class="ingress">Vi har prøvd Norges Grunnlov i bevisassistenten Lean 4 — fra valgoppgjørene 2009–2025 og dommerutnevnelser til Dokument 12-forslag og krisefullmakter. Her er hovedfunnene.</p>
+</header>
+
+<main class="artikkel">
+  <nav aria-label="Innhold i artikkelen">
+    <ul class="art-innhold">
+      <li><a href="#bevisassistent">Hvorfor bevisassistent?</a></li>
+      <li><a href="#motstrid">Hva er motstrid?</a></li>
+      <li><a href="#funn145">Hovedfunnet (§§ 57 og 59)</a></li>
+      <li><a href="#funn137">Frist og innstilling (§§ 90 og 95)</a></li>
+      <li><a href="#dok12-krise">Dokument 12 og krise</a></li>
+      <li><a href="#lesninger">Fire lesninger og Riksretten</a></li>
+      <li><a href="#monstre">Mønstre og grenser</a></li>
+      <li><a href="#etterprov">Etterprøv selv</a></li>
+    </ul>
+  </nav>
+
+  <article class="art-kropp">
+    <p class="art-ingress">En grunnlov skal kunne følges. Men kan selve ordlyden sette statsmaktene i en situasjon der hvert handlingsvalg — også det å la være å handle — bryter en grunnlovsregel? Svaret er ja — etter ordlyden og i modellen — i to tilfeller under faste fakta.</p>
+
+    <p>Vi har prøvd spørsmålet på Grunnloven med en maskinkontrollert modell i bevisassistenten Lean 4 (<a href="index.html">Grunnleanen</a>). Modellen omfatter 41 Lean-filer, 942 teoremer og samtlige 110 gjeldende paragrafer (323 punktum) uten et eneste ubevist steg (<code>sorry</code>) eller egne aksiomer.</p>
+
+    <p>Det sterkeste funnet gjelder utjevningsmandatene ved stortingsvalg, står fast under alle 4 096 tolkningskombinasjoner vi har prøvd, og løses ikke av noen av ti utvalgte grunnlovsforslag fra sesjonen 2023–2024 (slik de er kodet i modellen). I fire andre tilfeller oppstår motstrid bare under en lesning vi mener er lite nærliggende, og i elleve tilfeller finner vi ingen motstrid, men regler som kan bli tomme eller oppgaver ingen kan utføre.</p>
+
+    <h2 id="bevisassistent">Hvorfor prøve Grunnloven i en bevisassistent?</h2>
+
+    <p>Motstrid i en grunnlov oppstår sjelden i én enkelt paragraf. Den oppstår når to eller tre bestemmelser møtes i en bestemt situasjon — for eksempel når et valgresultat, en dommerutnevnelse eller en krisesituasjon krysser flere kapitler samtidig. Ved vanlig lesning er det lett å miste oversikten over tidspunkt, faktum eller tolkningsforutsetninger underveis.</p>
+
+    <p>En bevisassistent tvinger frem disiplin. Hver regel skrives som en presis definisjon, og for hver situasjon bevises et utsagn av formen «det finnes et lovlig valg nøyaktig når …». Et slikt bevis viser både når motstrid oppstår og nøyaktig hva som løser den.</p>
+
+    <p>Målet er ikke å gjøre juss til regnestykker. Åpne rettslige standarder som «rimelig tid» (§ 95), «denne Grunnlovs prinsipper» og «denne konstitusjons ånd» (§ 121) og «særlig stor viktighet» (§ 26 andre ledd) blir ikke formler i modellen. De tas inn som eksplisitte forutsetninger med fast type i teoremene (typede premisser) — 45 i alt på tvers av de 323 punktumene, ved siden av 250 formelt modellerte punktum og 28 som er delegert til vanlig lov. Dermed viser hvert teorem nøyaktig hvor skjønnet kommer inn, hva som følger når skjønnet er gitt, og hva som følger uansett hvordan skjønnet faller ut.</p>
+
+    <h2 id="motstrid">Hva vi regner som motstrid</h2>
+
+    <p>Vi kaller en situasjon motstrid bare når <em>hvert</em> tilgjengelig valg bryter en regel. Det kan skje på tre måter: samme aktør både plikter og er forbudt å gjøre det samme, to plikter kan ikke oppfylles samtidig, eller alle mulige utfall bryter hver sin bestemmelse.</p>
+
+    <p>Før en konflikt regnes som uløst, prøver vi tre utveier: et unntak i teksten, en forrangsregel (særregel foran generell regel) og det å la være å handle. Den siste utveien fjerner flertallet av tilsynelatende konflikter: der én regel bare gir en rett, tillatelse eller kompetanse — ikke en plikt — kan aktøren lovlig la være å bruke den.</p>
+
+    <p>Utgangspunktet er ordlyden i Grunnloven hos Lovdata, slik den lyder etter grunnlovsvedtak 3. november 2026 (kunngjort ved res. 20. november 2026 nr. 2435). Vi skiller mellom:</p>
+
+    <ol>
+      <li><strong>Motstrid under faste fakta:</strong> Lesningen holdes fast, og konflikten oppstår når faktiske forhold slår inn.</li>
+      <li><strong>Motstrid under én lesning:</strong> Konflikten finnes bare hvis teksten leses strengt på en bestemt måte; under den nærliggende lesningen finnes en lovlig vei.</li>
+      <li><strong>Hull og tomme regler:</strong> Ingen tvinges til regelbrudd, men en regel mister virkning eller en oppgave kan ikke gjennomføres.</li>
+    </ol>
+
+    <p>Et funn i modellen sier at det ikke finnes noe lovlig valg under de valgte forutsetningene. Det sier ikke i seg selv at norsk gjeldende rett er selvmotsigende. For de to funnene under faste fakta er derfor lover, forarbeider, praksis fra Høyesterett og EMD samt sentral statsrettslig litteratur gjennomgått i <a href="grunnlag/RETTSKILDER.md">RETTSKILDER.md</a>.</p>
+
+    <h2 id="funn145">Hovedfunnet: når intet parti kvalifiserer (§§ 57 og 59)</h2>
+
+    <p>Etter Grunnloven § 57 første ledd har Stortinget 169 representanter. Etter § 59 første ledd skal én representant i hvert av de 19 valgdistriktene velges som utjevningsmandat. Men etter § 59 tredje ledd er det bare registrerte partier som har stilt liste i <em>alle</em> valgdistriktene og fått minst 4 prosent av de godkjente stemmene i hele riket, som kan delta i fordelingen av utjevningsmandatene.</p>
+
+    <p>Tenk deg 26 like store partier med landsdekkende lister. Hvert parti får om lag 3,85 prosent av stemmene. Eller tenk deg at ett stort parti får 40 prosent, men mangler liste i ett eneste distrikt, mens alle øvrige partier ender under 4 prosent. Intet parti kvalifiserer. Hva skal skje med de 19 utjevningsmandatene?</p>
+
+    <div class="art-tabell-rull">
+      <table class="art-tabell">
+        <thead>
+          <tr><th scope="col">Valg for utjevningsmandatet</th><th scope="col">Regelen som brytes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>La plassen stå tom</td><td>§ 57: Stortinget skal ha 169 representanter</td></tr>
+          <tr><td>Gi plassen som direktemandat</td><td>§ 59 første ledd: plassen skal være et utjevningsmandat</td></tr>
+          <tr><td>Gi den til et parti som ikke kvalifiserer</td><td>§ 59 tredje ledd: krav om 4 % og liste i alle distrikter</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>I <a href="bevis.html?symbol=Grunnloven.Valgoppgjor.komplettValgoppgj%C3%B8rMulig"><code>Valgoppgjor.lean</code></a> er hele det norske valgoppgjøret modellert fullt ut, fra stemmetall til kåring, over alle 19 valgdistrikter og 169 mandater: 150 direktemandater etter modifisert Sainte-Laguë, landsberegning og omregning etter valgloven § 11-7 femte ledd, og plassering av de 19 utjevningsmandatene etter § 11-8. Teoremene <a href="bevis.html?symbol=Grunnloven.Valgoppgjor.komplettValgoppgj%C3%B8rMulig"><code>komplettValgoppgjørMulig</code></a> og <a href="bevis.html?symbol=Grunnloven.Valgoppgjor.ingenKvalifisererHeleValget"><code>ingenKvalifisererHeleValget</code></a> viser at et lovlig 169-mandaters oppgjør finnes <em>nøyaktig når</em> minst ett parti oppfyller § 59 tredje ledd. I den samlede oversikten over alle tolkningskombinasjoner — konsistenskartet (<a href="profiler.html">profiler.html</a>) — viser <a href="bevis.html?symbol=Grunnloven.Konsistenskart.ingenProfilUtenMotstrid"><code>ingenProfilUtenMotstrid</code></a> at denne motstriden står fast under samtlige 4 096 kombinasjoner av tolv tolkningsvalg.</p>
+
+    <p>At modellen ikke er en forenklet skisse, er kontrollert direkte mot virkelige valg: i <a href="valg.html#panel-landsvalg">valglaboratoriet</a> og <a href="bevis.html?symbol=Grunnloven.Valgdata.stortingsvalg2025_oppgj%C3%B8rMulig"><code>Valgdata.lean</code></a> reproduserer modellen Valgdirektoratets offisielle oppgjør for samtlige fem stortingsvalg i <strong>2009, 2013, 2017, 2021 og 2025</strong> — med riktige historiske distriktstall og alle omregningsrunder — uten ett eneste avvik over de 845 mandatene som er fordelt til sammen.</p>
+
+    <p>Løser valgloven problemet? Nei. <a href="https://lovdata.no/lov/2023-06-16-62/%C2%A711-7">Valgloven av 2023 §§ 11-7 og 11-8</a> håndterer overrepresenterte kvalifiserte partier, men verken loven, <a href="https://www.regjeringen.no/no/dokumenter/prop.-45-l-20222023/id2964473/?ch=6">Prop. 45 L (2022–2023)</a> eller <a href="https://www.regjeringen.no/contentassets/0516829ddd434b86880c80e9ceec0281/no/pdfs/nou202020200006000dddpdfs.pdf#page=114">Valglovutvalget (NOU 2020: 6, punkt 5.6.7.2)</a> gir en reserveregel når ingen når 4 prosent. I modellen er det et vilkår for gyldig valglov at den ikke omgår § 59 tredje ledd (<em>lex superior</em>); teoremet <a href="bevis.html?symbol=Grunnloven.Lovlag.gyldigValglovL%C3%B8serIkke145"><code>gyldigValglovLøserIkke145</code></a> viser at motstriden da består uansett hvordan vanlig valglov utformes innenfor Grunnlovens rammer.</p>
+
+    <p>Etter grunnlovsreformen i juni 2022 (§§ 64 og 72) kan alle som har stilt liste dessuten klage på Stortingets godkjenning av valget til Høyesterett etter § 64. Verken omvalg etter § 54 femte ledd — som gjelder «noe ekstraordinært som har hindret en vesentlig del av velgerne fra å stemme» — eller nytt valg etter § 64 andre ledd og valgloven kapittel 19 etter gjennomføringsfeil dekker et lovlig gjennomført valg med oppsplittede velgerstemmer. I norsk statsrettslig litteratur — Andenæs og Fliflet (<em>Statsforfatningen i Norge</em>, 11. utg., 2017), Eivind Smith (<em>Konstitusjonelt demokrati</em>, 6. utg., 2024) og Benedikte Moltumyr Høgberg (<em>Statsrett – kort forklart</em>, 3. utg., 2020) — behandles sperregrensen som en fast grunnlovsskranke. I en faktisk systemkrise ville man derfor måtte ty til en ulovfestet løsning: innskrenkende tolkning under § 64-prøving eller konstitusjonell nødrett. Det er nettopp mangelen på en uttrykkelig reserveregel i Grunnloven selv som gjør <a href="funn.html#145">funn 145</a> til et reelt randtilfelle.</p>
+
+    <h2 id="funn137">Det andre funnet: rimelig tid mot innstillingskravet (§§ 90 og 95)</h2>
+
+    <p>Etter Grunnloven § 95 første ledd har enhver rett til å få saken sin avgjort innen rimelig tid. Etter <a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=81237">grunnlovsendringen 21. mai 2024</a> slår § 90 første ledd fast at dommere utnevnes av Kongen etter innstilling fra et uavhengig råd (Dokument 12:39 (2019–2020) og Innst. 314 S (2023–2024), bygget på <a href="https://www.regjeringen.no/contentassets/367acaf16a2941bfaf5e3b1ae7bfe95f/no/pdfs/nou202020200011000dddpdfs.pdf#page=133">NOU 2020: 11</a>).</p>
+
+    <p>Tenk deg en sak der ingen allerede utnevnt dommer er tilgjengelig, og der rådet ikke gir innstilling før «rimelig tid» løper ut. Å utnevne uten innstilling bryter § 90. Å vente bryter § 95. I den samlede overgangsmodellen av statsorganene — tilstandsmaskinen (<a href="tilstand.html">tilstand.html</a>) — viser <a href="bevis.html?symbol=Grunnloven.Vrangl%C3%A5s.vrangl%C3%A5sDommer137"><code>vranglåsDommer137</code></a> at situasjonen da ikke bare er en forsinkelse, men en ekte vranglås uten noen lovlig handlingsrekke.</p>
+
+    <p>Dette funnet (<a href="funn.html#137">funn 137</a>) er mer betinget enn valgfunnet. For det første er «rimelig tid» en konkret skjønnsmessig standard — i modellen representert ved en antatt fristoverskridelse. For det andre gir <a href="https://lovdata.no/lov/1915-08-13-5/%C2%A755e">domstolloven §§ 55 e og 55 f</a> to praktiske ventiler: tilkalling av fast dommer fra en sideordnet domstol (§ 55 e, som endrer faktum) og midlertidig konstituering (§ 55 f). Leses «dommere» i § 90 bare om faste dommerembeter — slik NOU 1999: 19, NOU 2020: 11 og Innst. 314 S forutsetter for snever konstituering — løser en konstituert dommer med stillingsvern konflikten. Under en vid ordlydslesning av § 90 består motstriden.</p>
+
+    <p>Rettspraksis klargjør samtidig hvorfor konflikten ikke kan «løses» ved å se bort fra innstillingskravet. I storkammerdommen <strong>HR-2016-225-S</strong> (jf. også Rt. 2005 s. 1210 om langvarig liggetid) la Høyesterett til grunn at § 95 første ledd svarer til EMK artikkel 6 nr. 1, og at fristbrudd møtes med etterfølgende kompensasjon. EMDs praksis i <em>Zimmermann og Steiner mot Sveits</em> (1983) og <em>Frydlender mot Frankrike</em> (storkammer, 2000) understreker statens forebyggende plikt til å sikre domstolskapasiteten (jf. § 92 og EMK artikkel 6), mens storkammerdommen <em>Guðmundur Andri Ástráðsson mot Island</em> (2020) viser at utnevnelse i strid med nasjonale prosedyrekrav selv kan krenke retten til en lovlig opprettet domstol etter EMK artikkel 6 nr. 1.</p>
+
+    <h2 id="dok12-krise">Grunnlovsforslagene for 2025–2029 og krisefullmaktene</h2>
+
+    <p>Et nærliggende spørsmål er om aktuelle grunnlovsforslag — eller gjeldende krisefullmakter — lukker disse spenningene. Vi har testet begge deler formelt i Lean.</p>
+
+    <p>I <a href="lovlag.html#panel-dok12">Dokument 12-laboratoriet</a> er <strong>ti utvalgte grunnlovsforslag</strong> fremsatt i sesjonen 2023–2024 (seks ligger til behandling i stortingsperioden 2025–2029, tre er ikke bifalt, og ett — Dokument 12:16 om § 41 — ble enstemmig vedtatt 3. november 2026 og er endringen bak den registrerte lovteksten) prøvd mot de fem modellerte lovområdene og samtlige 4 096 tolkningskombinasjoner:</p>
+
+    <ul>
+      <li><strong>Ingen av de ti forslagene løser funn 145.</strong> Slik forslagene er kodet i modellen, viser <a href="bevis.html?symbol=Grunnloven.Dokument12.ingenDok12L%C3%B8serFunn145"><code>ingenDok12LøserFunn145</code></a> at valgmotstriden består under hvert av dem. Tvert imot viser <a href="bevis.html?symbol=Grunnloven.Dokument12.dok12_27_skjerper145Grense"><code>dok12_27_skjerper145Grense</code></a> og <a href="bevis.html?symbol=Grunnloven.Valgoppgjor.h%C3%B8yereSperreBevarerMotstrid145"><code>høyereSperreBevarerMotstrid145</code></a> at forslaget om 5 prosent sperregrense (Dokument 12:27) senker terskelen for motstrid fra 26 til 21 like store partier. I valglaboratoriet ville en 5-prosentsperre ha utelukket MDG og KrF fra utjevning i 2025, Rødt og Venstre i 2021, Venstre og KrF i 2017 og SV i 2013.</li>
+      <li><strong>Derogasjonsforslaget (ny § 113 b) skiller skarpt mellom rettigheter og strukturregler.</strong> Dokument 12:19 Alternativ 1 åpner for at Stortinget med to tredjedels flertall kan fravike visse rettigheter i inntil 30 dager om gangen ved krig eller grunnleggende nødtilstand. Under den vide lesningen av § 90 viser <a href="bevis.html?symbol=Grunnloven.Dokument12.dok12_19_derogasjonSkiller95Fra16Og145"><code>dok12_19_derogasjonSkiller95Fra16Og145</code></a> at § 113 b ikke løser noen motstrid i normalsituasjon; ved vedtatt derogasjon — og bare i en nødtilstand som uansett må foreligge — kan § 95 første ledd (funn 137) midlertidig fravikes (selv om EMK artikkel 6 krever egen derogasjon etter artikkel 15), mens trosfriheten i § 16 første punktum er uttrykkelig ufravikelig og §§ 57 og 59 faller helt utenfor rettighetsderogasjonen.</li>
+      <li><strong>Konfesjonskravet i § 4.</strong> Både Dokument 12:34 (oppheving av kongens bekjennelsesplikt) og Dokument 12:13 (republikk) ville ha løst den tolkningsavhengige spenningen mot § 16 (<a href="funn.html#148">funn 148</a>) i alle 2 048 profilene som gir monarken fullt religionsfrihetsvern; begge ble forkastet av Stortinget i 2026.</li>
+    </ul>
+
+    <p>Heller ikke regjeringens lovfestede og grunnlovfestede krisefullmakter — provisoriske anordninger etter § 17 og forskrifter etter <em>beredskapsloven</em> av 1950 § 3 — løser funn 145 under forutsetning av at en omgåelse av §§ 57 og 59 strider mot Grunnloven. I <a href="tilstand.html#panel-parl-krise">tilstandsmaskinen for parlamentarisme og krise</a> viser <a href="bevis.html?symbol=Grunnloven.Krise.krisefullmakter_l%C3%B8ser_ikke_kjerneVrangl%C3%A5s145"><code>krisefullmakter_løser_ikke_kjerneVranglås145</code></a> nettopp dette (ulovfestet konstitusjonell nødrett holdes utenfor dette beviset), samtidig som <a href="bevis.html?symbol=Grunnloven.Krise.n%C3%B8drett_aldri_over_93"><code>nødrett_aldri_over_93</code></a> fastslår at den ufravikelige kjernen i § 93 — forbudene mot dødsstraff, tortur og umenneskelig behandling — står fast i modellen. Kontrasten til vanlig parlamentarisme er tydelig: en budsjettlås etter § 75 d under en mindretallsregjering er ingen vranglås, men en generelt løsbar sperre (<a href="bevis.html?symbol=Grunnloven.Parlamentarisme.budsjettl%C3%A5s_l%C3%B8sbar_generell"><code>budsjettlås_løsbar_generell</code></a>) som kan brytes ved budsjettforlik, midlertidig bevilgning eller regjeringsskifte.</p>
+
+    <p>Tilsvarende skiller modellen mellom åpne prøvingsterskler og konvensjonsgulv i fire kryssende menneskerettighetskonflikter mellom Grunnloven kapittel E og EMK (<a href="rettigheter.html#panel-samspill">rettighetssamspill</a>) — blant annet klimaprøving etter § 112 (jf. HR-2020-2472-P) sett sammen med EMK artikkel 8 (<a href="bevis.html?symbol=Grunnloven.Rettighetssamspill.milj%C3%B8Pr%C3%B8vingAvhengerAvStandard"><code>miljøPrøvingAvhengerAvStandard</code></a>, <a href="bevis.html?symbol=Grunnloven.Rettighetssamspill.milj%C3%B8EMK8KanFelleSelvOm112Passerer"><code>miljøEMK8KanFelleSelvOm112Passerer</code></a>).</p>
+
+    <h2 id="lesninger">Fire lesninger som ville gi motstrid — og hullene i Riksretten</h2>
+
+    <p>I fire andre tilfeller oppstår motstrid bare under én bestemt lesning. I samtlige fire mener vi den andre lesningen er den nærliggende:</p>
+
+    <ul>
+      <li><strong>Kongens bekjennelse (§§ 4, 6 og 16):</strong> Gjelder religionsfriheten i § 16 fullt ut for monarken samtidig som § 4 krever evangelisk-luthersk tro og Grunnloven mangler en abdikasjonshjemmel, har en arving uten denne troen ingen lovlig vei. Leses § 4 som en særregel for monarken, forsvinner motstriden.</li>
+      <li><strong>Riksrettsmedlem valgt til Stortinget (§§ 63 og 86):</strong> Den valgte plikter å motta stortingsvalget (§ 63), mens stortingsmedlemmer ikke kan «velges» til Riksretten og et valgt riksrettsmedlem ikke trer ut midt i en sak (§ 86). Ordlyden taler mot den doble strenge lesningen, men under den nærliggende lesningen kan et medlem av organet som reiser saken bli sittende som dommer i en pågående riksrettssak.</li>
+      <li><strong>Lydighet mot grunnlovsstridig befaling (§§ 21, 30 og 31):</strong> En embetsmann har lydighetsplikt mot «konstitusjonen og kongen». Fordi en statsråd kan både protestere og kontrasignere, kan en formelt gyldig befaling stride mot Grunnloven. Bare hvis pliktene leses som sideordnede oppstår motstrid; §§ 1, 21 og 85 taler for at konstitusjonen går først.</li>
+      <li><strong>Lukkede dører i Stortinget (§§ 84 og 100):</strong> Stortinget kan lukke dørene ved flertallsvedtak (§ 84), mens begrensninger i innsynsretten krever lov (§ 100 sjette ledd). Leses § 84 som særregel, er flertallsvedtak nok.</li>
+    </ul>
+
+    <p>I tillegg gjelder sju spørsmål <strong>Riksretten</strong> (§ 86). Ingen gir motstrid, fordi Stortinget har adgang — ikke plikt — til å reise sak. Men flere avdekker hull: leses sammensetningen i § 86 tredje ledd («de 5 etter embetsalder eldste, fast utnevnte medlemmer av Høyesterett, deriblant Høyesteretts justitiarius») som ufravikelig uten stedfortredere for høyesterettsdommerne, kan justitiarius aldri stilles for Riksretten, og én inhabil dommer kan stanse enhver sak. Og hvis personkretsen i første ledd bestemmes ved saksanlegget i stedet for ved handlingen, ville fratreden stenge for tiltale uansett den grunnlovfestede minstefristen på 15 år for foreldelse.</p>
+
+    <h2 id="monstre">Tre mønstre — og modellens grenser</h2>
+
+    <p>På tvers av spørsmålene i motstridssøket går tre strukturelle mønstre igjen:</p>
+
+    <ol>
+      <li><strong>Adganger kolliderer sjelden.</strong> Tronarvingens rett til sete i statsrådet, Kongens adgang til å slutte fred og Stortingets adgang til å reise riksrettssak skaper ikke motstrid fordi aktøren kan la være å handle.</li>
+      <li><strong>Særregler rydder opp i tolkningskonfliktene.</strong> Hver gang den spesielle bestemmelsen går foran den generelle, forsvinner motstriden i modellen — og det er også den nærliggende juridiske lesningen.</li>
+      <li><strong>De to faste konfliktene har identisk struktur.</strong> En resultatplikt møter et prosedyre- eller terskelkrav uten reserveregel: § 57 krever 169 representanter mens § 59 krever et kvalifisert parti; § 95 krever avgjørelse innen rimelig tid mens § 90 krever innstilling. Ingen av bestemmelsene sier hva som skjer når vilkåret ikke lar seg oppfylle.</li>
+    </ol>
+
+    <p class="forbehold"><strong>Modellens grenser:</strong> Modellen avgjør ikke hva som er gjeldende norsk rett, og erstatter verken forarbeider, rettspraksis eller konstitusjonell sedvane. At grunnlovsteksten mangler en uttrykkelig reserveregel, betyr ikke at statsmaktene i praksis ville blitt handlingslammet. Verdien av en formell modell ligger et annet sted: den gjør det synlig <em>hvor</em> teksten selv slutter å gi svar, og <em>hvilke</em> forutsetninger som bærer konklusjonen.</p>
+  </article>
+
+  <aside class="art-faktaboks" id="etterprov" aria-labelledby="etterprov-tittel">
+    <h2 id="etterprov-tittel">Faktaboks: Etterprøv selv</h2>
+    <p>Hele modellen, alle bevisene og de interaktive utforskerne er fritt tilgjengelige uten innlogging på Grunnleanen, og virker også frakoblet lokalt:</p>
+    <ul>
+      <li><strong>Lean-bevisviser:</strong> Les alle 41 Lean-filer med syntaksfarging, eksakte linjenumre og aksiomstatus i <a href="bevis.html">bevisviseren</a>.</li>
+      <li><strong>Valglaboratorium:</strong> Prøv stortingsvalgene 2009–2025 og en skyveknapp for sperregrensen (2–6 %) i <a href="valg.html#panel-landsvalg">valglaboratoriet</a>.</li>
+      <li><strong>Flere utforskere:</strong> <a href="lovlag.html#panel-dok12">Dokument 12-laboratoriet</a>, <a href="profiler.html">tolkningsprofilene (4 096 profiler)</a>, <a href="tilstand.html">tilstandsmaskinen med krise og parlamentarisme</a>, <a href="funn.html">katalogen med 156 spørsmål og funn</a> og <a href="en.html" hreflang="en">den engelske innføringssiden (<span lang="en">English overview</span>)</a>.</li>
+      <li><strong>Kildegrunnlag og etterprøving:</strong> <a href="grunnlag/MOTSTRID.md">MOTSTRID.md</a>, <a href="grunnlag/RETTSKILDER.md">RETTSKILDER.md</a>, <a href="grunnlag/FUNN.md">FUNN.md</a> og <a href="grunnlag/TOLKNINGER.md">TOLKNINGER.md</a> samt <a href="https://github.com/Kierkegaardist/Grunnleanen">kildekoden på GitHub</a> (MIT for kode, CC BY 4.0 for tekst). En ren klone bygger i Lean 4.36.0 (<code>Std</code>, ingen Mathlib) og kjører over 352 000 automatiske sammenligninger mellom nettsidens beregninger og Lean-modellen med <code>lake build</code> og <code>node tester/kontroller.cjs</code>.</li>
+    </ul>
+  </aside>
+</main>
+
+<footer class="fot">Grunnleanen · Uavhengig prosjekt. Ingen juridisk rådgivning. <a href="grunnlag/README.md">Kilder og lisenser</a></footer>
+</body>
+</html>

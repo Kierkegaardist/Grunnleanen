@@ -3,7 +3,7 @@
   const side = document.body.dataset.side;
   const erEn = side === "en";
   const sider = {
-    oversikt: "Grunnloven", funn: "Funn", votering: "Votering", selvendring: "Selvendring",
+    oversikt: "Grunnloven", funn: "Funn", artikkel: "Artikkel", votering: "Votering", selvendring: "Selvendring",
     lovgang: "Lovgang", statsrad: "Statsråd", arv: "Arvefølge",
     valg: "Valg", rettigheter: "Rettigheter", tilstand: "Tilstandsmaskin", profiler: "Profiler", lovlag: "Lovlag", bevis: "Bevisviser", en: "EN"
   };

@@ -13,13 +13,13 @@ async function kontroller() {
     side.on("pageerror", e => feil.push(e.message));
     side.on("requestfailed", r => feil.push(r.url()));
     const mappe = process.env.NETTSIDE || "nettside";
-    const åpne = fil => side.goto(pathToFileURL(join(mappe, fil)).href);
-    for (const bredde of [360, 1241, 1280]) {
+    const åpne = fil => side.goto(pathToFileURL(join(mappe, fil)).href, { waitUntil: "networkidle" });
+    for (const bredde of [360, 1251, 1280]) {
       await side.setViewportSize({ width: bredde, height: 900 });
       for (const fil of readdirSync(mappe).filter(f => f.endsWith(".html"))) {
         await åpne(fil);
         await side.evaluate(() => document.fonts.ready.then(() => true));
-        strictEqual(await side.locator("#meny a").count(), 14);
+        strictEqual(await side.locator("#meny a").count(), 15);
         strictEqual(await side.locator('.menyrad [aria-current="page"]').getAttribute("href"), fil);
         if (bredde === 360) {
           const knapp = side.getByRole("button", { name: /^(Meny|Menu)$/ });
@@ -515,8 +515,19 @@ async function kontroller() {
     await enBevisLenke.click();
     await side.locator('#bevis-kort[data-modus="dekl"]').waitFor();
     strictEqual(await side.locator('#bevis-kode .bevis-linje.er-maal').count(), 1);
+    // Oversiktsartikkel (artikkel.html) – innhold, tabell og direkte hopp til bevisviser
+    await åpne("artikkel.html");
+    await side.waitForLoadState("networkidle");
+    strictEqual(await side.locator("html").getAttribute("lang"), "nb");
+    strictEqual(await side.locator(".art-tabell tbody tr").count(), 3);
+    const artBevisLenke = side.locator('a[href^="bevis.html?symbol="]').first();
+    strictEqual(await artBevisLenke.isVisible(), true);
+    await artBevisLenke.click();
+    await side.locator('#bevis-kort[data-modus="dekl"]').waitFor();
+    await side.waitForLoadState("networkidle");
+    strictEqual(await side.locator('#bevis-kode .bevis-linje.er-maal').count(), 1);
     deepStrictEqual(feil, []);
-    console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter, bevisviser, selvendring og engelsk side er prøvd.");
+    console.log("Nettsidene virker frakoblet ved 360, 1251 og 1280 piksler. Søk, filter, bevisviser, selvendring, engelsk side og artikkel er prøvd.");
   } finally {
     await nettleser.close();
   }
