@@ -1,0 +1,253 @@
+/* Lean-bevisviseren (bevis.html). Bygger på stil.css (farger, skrift, .ark, .hode, .hjemmel). */
+:root {
+  --mono:ui-monospace,"Cascadia Mono","JetBrains Mono",SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Math",monospace;
+  --kode-bg:#fbfaf6; --kode-tekst:#17283c; --kode-lnr:#6b7685;
+  --blokk-bg:#fbf1d8; --blokk-kant:#b8872c; --maal-bg:#f4dc9c;
+  --tok-kw:#9b1535; --tok-tak:#663a9c; --tok-type:#095672; --tok-str:#1b6635;
+  --tok-num:#934300; --tok-kom:#545e6c; --tok-dok:#6d5112; --tok-op:#22509a; --tok-navn:#0d2240;
+  --merke-t:#16674f; --merke-t-bg:#e4f2ec; --merke-d:#1a4f8a; --merke-d-bg:#e8eff9;
+  --merke-s:#7f4f00; --merke-s-bg:#faf0da; --merke-m:#fffaf0; --merke-m-bg:#102945;
+  --aks-ok-kant:#c5dfd3;
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --kode-bg:#0a1a2c; --kode-tekst:#e6edf5; --kode-lnr:#8496ab;
+    --blokk-bg:#172c44; --blokk-kant:#d8b36a; --maal-bg:#3b3421;
+    --tok-kw:#ff92a8; --tok-tak:#cfb2ff; --tok-type:#7dd3f0; --tok-str:#a3e2a2;
+    --tok-num:#ffc27c; --tok-kom:#9cadc0; --tok-dok:#e6ca8a; --tok-op:#91c3ff; --tok-navn:#ffffff;
+    --merke-t:#8fdcbd; --merke-t-bg:#143a33; --merke-d:#9cc6f5; --merke-d-bg:#18304d;
+    --merke-s:#f1cb81; --merke-s-bg:#3b2d14; --merke-m:#f1d299; --merke-m-bg:#1c3a57;
+    --aks-ok-kant:#2c5a4c;
+  }
+}
+
+.hopp { position:absolute; left:8px; top:-48px; padding:8px 12px; background:var(--ark); color:var(--blekk); font:600 14px var(--sans); z-index:3 }
+.hopp:focus { top:8px }
+
+main.bevis { display:grid; gap:22px; margin-top:26px }
+main.bevis [hidden] { display:none !important }
+main.bevis code { font-family:var(--mono); font-size:.92em }
+main.bevis.uten-data :is(.bevis-tall,.bevis-verktoy,.bevis-flate,.bevis-melding) { display:none }
+
+/* Tall */
+.bevis-tall { display:grid; gap:12px; justify-items:center }
+.bevis-telling { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:100%; margin:0; row-gap:16px }
+.bevis-telling div { display:flex; flex-direction:column-reverse; text-align:center; border-left:1px solid var(--linje); padding:0 6px; min-width:0 }
+.bevis-telling div:first-child { border:0 }
+.bevis-telling dt { font:600 13px/1.25 var(--sans); color:var(--dempet) }
+.bevis-telling dd { margin:0; font:600 34px/1.1 var(--serif); font-variant-numeric:lining-nums tabular-nums }
+.bevis-garanti {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:2px 8px; margin:0; max-width:100%;
+  padding:6px 16px; border:1px solid var(--aks-ok-kant); border-radius:999px; background:var(--ok-bg); color:var(--ja);
+  font:700 14px/1.5 var(--sans); text-align:center; overflow-wrap:anywhere;
+}
+.bevis-garanti-kilde { font-weight:500; color:var(--dempet) }
+
+.bevis-mangler { padding:18px 22px; border:1px solid #ebc8c8; border-left:4px solid var(--rod); border-radius:7px; background:var(--feil-bg); overflow-wrap:anywhere }
+.bevis-mangler h2 { margin:0 0 6px; font:600 26px var(--serif) }
+.bevis-mangler p { margin:6px 0 }
+
+/* Søk og modulvalg */
+.bevis-verktoy {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:10px 20px; align-items:end;
+  padding:20px; background:var(--ark); border:1px solid var(--linje); border-radius:7px; box-shadow:var(--skygge);
+}
+.bevis-verktoy > * { min-width:0 }
+.bevis-verktoy label { display:block; margin-bottom:6px; font:600 16px var(--sans) }
+.bevis-sokefelt { position:relative }
+.bevis-sokefelt::before,.bevis-sokefelt::after { content:""; position:absolute; pointer-events:none; color:var(--dempet) }
+.bevis-sokefelt::before { width:12px; height:12px; bottom:16px; left:14px; border:1.75px solid; border-radius:50% }
+.bevis-sokefelt::after { width:7px; height:2px; left:26px; bottom:14px; transform:rotate(45deg); background:currentColor }
+#bevis-sok { width:100%; min-height:44px; padding-left:38px; font:16px var(--sans) }
+#bevis-modul-velger { display:block; width:100%; min-width:0; max-width:100%; min-height:44px; font:500 15px var(--sans); text-overflow:ellipsis }
+.bevis-treff-antall { grid-column:1/-1; margin:0; font-size:14px; color:var(--dempet) }
+.bevis-treff-antall:empty { display:none }
+.bevis-treff {
+  grid-column:1/-1; list-style:none; margin:0; padding:0; max-height:min(440px,60vh); overflow:auto;
+  border:1px solid var(--linje); border-radius:6px; overscroll-behavior:contain;
+}
+.bevis-treff li + li { border-top:1px solid var(--linje) }
+.bevis-treff-knapp {
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:1px 10px; align-items:baseline; width:100%;
+  min-height:0; padding:9px 12px; border:0; border-radius:0; background:transparent; color:var(--blekk);
+  text-align:left; font:500 15px/1.4 var(--sans);
+}
+.bevis-treff-knapp:is(:hover,:focus-visible) { background:var(--papir); color:var(--blekk) }
+.bevis-treff-knapp:focus-visible { outline-offset:-3px }
+.bevis-treff-knapp > .bevis-merke { grid-row:1 / span 3; align-self:start; margin-top:2px }
+.bevis-treff-navn { font:600 14.5px/1.4 var(--mono); overflow-wrap:anywhere; min-width:0 }
+.bevis-treff-sted { font-size:13px; color:var(--dempet); overflow-wrap:anywhere; min-width:0 }
+.bevis-treff-lnr { font-variant-numeric:tabular-nums }
+.bevis-treff-dok { font-size:13px; color:var(--dempet); overflow-wrap:anywhere; min-width:0 }
+
+.bevis-melding { margin:0; padding:10px 16px; border-left:3px solid var(--rod); background:var(--feil-bg); border-radius:0 6px 6px 0; overflow-wrap:anywhere }
+
+/* Merker */
+.bevis-merke {
+  display:inline-block; padding:1px 9px; border-radius:999px; white-space:nowrap;
+  font:700 11px/1.6 var(--sans); letter-spacing:.07em; text-transform:uppercase;
+  background:var(--merke-d-bg); color:var(--merke-d);
+}
+:is(.bevis-merke,.bevis-bokstav)[data-slag="t"] { background:var(--merke-t-bg); color:var(--merke-t) }
+:is(.bevis-merke,.bevis-bokstav):is([data-slag="s"],[data-slag="i"],[data-slag="c"]) { background:var(--merke-s-bg); color:var(--merke-s) }
+.bevis-merke[data-slag="m"] { background:var(--merke-m-bg); color:var(--merke-m) }
+
+/* Flate: sidefelt + innhold */
+.bevis-flate { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:start }
+.bevis-flate > *,.bevis-innhold > * { min-width:0 }
+.bevis-innhold { display:grid; gap:18px }
+.bevis-side { display:grid; gap:14px; align-content:start; min-width:0 }
+@media(min-width:960px) {
+  .bevis-flate { grid-template-columns:minmax(230px,292px) minmax(0,1fr) }
+  .bevis-side { position:sticky; top:14px; max-height:calc(100vh - 28px); overflow:auto; overscroll-behavior:contain; padding:1px }
+}
+
+.bevis-skuff { min-width:0; background:var(--ark); border:1px solid var(--linje); border-radius:7px; box-shadow:var(--skygge) }
+.bevis-skuff > summary { cursor:pointer; padding:11px 14px; font:600 20px/1.2 var(--serif); color:var(--blekk) }
+.bevis-skuff-tall { font:600 13px var(--sans); color:var(--dempet) }
+.bevis-filter { display:flex; flex-wrap:wrap; gap:6px; padding:0 12px 10px }
+.bevis-filter button { min-height:32px; padding:4px 10px; font-size:13px }
+
+.bevis-omriss,.bevis-moduler { list-style:none; margin:0; padding:0 6px 8px }
+.bevis-omriss-knapp,.bevis-modul-knapp {
+  display:grid; align-items:center; width:100%; min-height:0; border:0; border-radius:5px;
+  background:transparent; color:var(--blekk); text-align:left;
+}
+.bevis-omriss-knapp { grid-template-columns:auto minmax(0,1fr) auto; gap:8px; padding:5px 8px; font:500 13.5px/1.35 var(--mono) }
+.bevis-modul-knapp { grid-template-columns:minmax(0,1fr) auto; gap:0 8px; padding:6px 8px; font:500 14px/1.35 var(--sans) }
+:is(.bevis-omriss-knapp,.bevis-modul-knapp):is(:hover,:focus-visible) { background:var(--papir); color:var(--blekk) }
+:is(.bevis-omriss-knapp,.bevis-modul-knapp):focus-visible { outline-offset:-3px }
+:is(.bevis-omriss-knapp,.bevis-modul-knapp)[aria-current="true"] { background:var(--blokk-bg); box-shadow:inset 3px 0 var(--blokk-kant) }
+.bevis-omriss-navn { overflow-wrap:anywhere; min-width:0 }
+.bevis-omriss-lnr,.bevis-modul-tall { font:500 12px var(--sans); color:var(--dempet); font-variant-numeric:tabular-nums; white-space:nowrap }
+.bevis-omriss-tom { padding:6px 8px 4px; font-size:14px; color:var(--dempet) }
+.bevis-bokstav {
+  display:inline-grid; place-items:center; width:20px; height:20px; border-radius:4px;
+  font:700 11px/1 var(--sans); background:var(--merke-d-bg); color:var(--merke-d);
+}
+.bevis-modul-knapp b { font:600 13.5px var(--mono); overflow-wrap:anywhere; min-width:0 }
+.bevis-modul-knapp small { grid-column:1/-1; font-size:12.5px; color:var(--dempet); overflow-wrap:anywhere }
+
+/* Kortet */
+.bevis-kort {
+  min-width:0; padding:clamp(16px,2.2vw,26px); background:var(--ark); border:1px solid var(--linje);
+  border-left:4px solid #b69861; border-radius:7px; box-shadow:var(--skygge); overflow-wrap:anywhere;
+  scroll-margin-top:12px;
+}
+.bevis-kort[data-slag="t"] { border-left-color:var(--ja) }
+.bevis-kort-topp { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; font-size:14px; color:var(--dempet) }
+.bevis-kort-modul { font-family:var(--mono); font-size:13px; overflow-wrap:anywhere; min-width:0 }
+.bevis-kort-navn { margin:10px 0 4px; font:600 clamp(16px,1.9vw,20px)/1.4 var(--mono); letter-spacing:0; overflow-wrap:anywhere }
+main.bevis .bevis-kort-navn code { font-size:inherit }
+.bevis-kort-sted { margin:0; font-size:15px; color:var(--dempet); overflow-wrap:anywhere }
+.bevis-dok { margin:14px 0 0; padding:10px 16px; border-radius:6px; background:var(--papir); font-size:16px; overflow-wrap:anywhere }
+.bevis-dok p { margin:6px 0; max-width:80ch }
+.bevis-dok code { padding:0 4px; border-radius:3px; background:var(--ark) }
+.bevis-aksiomer { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; padding:0; list-style:none }
+.bevis-aks { padding:3px 11px; border:1px solid var(--linje); border-radius:999px; font:600 13px/1.5 var(--sans); overflow-wrap:anywhere }
+.bevis-aks:is(.ok,.ren) { background:var(--ok-bg); border-color:var(--aks-ok-kant); color:var(--ja) }
+.bevis-aks.std { background:var(--papir); color:var(--blekk); cursor:help }
+.bevis-aks.std code { font-weight:600 }
+.bevis-aks.ukjent { background:var(--feil-bg); color:var(--nei) }
+.bevis-aks-forklaring { margin-top:10px; font-size:14px }
+.bevis-aks-forklaring summary { cursor:pointer; color:var(--dempet); font-weight:600 }
+.bevis-aks-forklaring dl { margin:8px 0 0; display:grid; gap:6px }
+.bevis-aks-forklaring dt { font-weight:700 }
+.bevis-aks-forklaring dd { margin:0 0 0 14px; color:var(--dempet) }
+.bevis-handlinger { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px }
+.bevis-handlinger button:disabled { opacity:.45; cursor:default; background:var(--ark); color:var(--blekk); border-color:#c6cdd5 }
+.bevis-knapp {
+  display:inline-flex; align-items:center; min-height:39px; padding:8px 14px; border:1px solid #c6cdd5; border-radius:6px;
+  background:var(--ark); color:var(--blekk); font:600 14px var(--sans); text-decoration:none;
+}
+.bevis-knapp:hover { background:var(--blekk); color:#fff; border-color:var(--blekk) }
+.bevis-kopiert { flex-basis:100%; font-size:13px; color:var(--dempet); overflow-wrap:anywhere }
+.bevis-kopiert:empty { display:none }
+.bevis-kopifelt { position:fixed; top:0; left:0; width:1px; height:1px; opacity:0 }
+
+/* Kodevisning */
+.bevis-kodeflate { min-width:0; overflow:hidden; background:var(--ark); border:1px solid var(--linje); border-radius:7px; box-shadow:var(--skygge) }
+.bevis-kodehode { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:12px 16px }
+.bevis-filinfo { flex:1 1 240px; min-width:0 }
+#bevis-fil-tittel { margin:0; font:600 15px/1.4 var(--mono); overflow-wrap:anywhere }
+#bevis-fil-meta { margin:2px 0 0; font-size:14px; color:var(--dempet); overflow-wrap:anywhere }
+#bevis-bryt { min-height:34px; padding:5px 12px; font-size:13px }
+
+.bevis-kode-rull {
+  position:relative; max-height:min(78vh,1000px); overflow:auto; overscroll-behavior:contain;
+  background:var(--kode-bg); border-top:1px solid var(--linje); scroll-margin-top:12px;
+}
+.bevis-kode-rull:focus-visible { outline-offset:-3px }
+.bevis-kode {
+  --siffer:4; display:block; width:max-content; min-width:100%; padding:8px 0 14px;
+  font:13.5px/1.6 var(--mono); color:var(--kode-tekst); tab-size:2;
+  font-variant-ligatures:none;
+}
+.bevis-linje { display:flex; align-items:baseline }
+.bevis-lnr {
+  position:sticky; left:0; z-index:1; flex:none; width:calc(var(--siffer) * 1ch + 24px); padding:0 12px 0 8px;
+  background:var(--kode-bg); border-right:1px solid var(--linje); color:var(--kode-lnr); text-align:right;
+  text-decoration:none; font-variant-numeric:tabular-nums; user-select:none; -webkit-user-select:none;
+}
+.bevis-lnr:hover { color:var(--rod); text-decoration:underline }
+.bevis-tekst { flex:1 0 auto; padding:0 20px 0 14px; white-space:pre }
+.bevis-linje.er-blokk,.bevis-linje.er-blokk .bevis-lnr { background:var(--blokk-bg) }
+.bevis-linje.er-blokk .bevis-lnr { box-shadow:inset 3px 0 var(--blokk-kant); color:var(--kode-tekst) }
+.bevis-linje.er-maal,.bevis-linje.er-maal .bevis-lnr { background:var(--maal-bg) }
+.bevis-linje.er-maal .bevis-lnr { box-shadow:inset 4px 0 var(--rod); color:var(--kode-tekst); font-weight:700 }
+.bevis-kode.bryt { width:auto }
+.bevis-kode.bryt .bevis-tekst { flex:1 1 0; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere }
+
+.tok-kw { color:var(--tok-kw); font-weight:600 }
+.tok-tak { color:var(--tok-tak) }
+.tok-type { color:var(--tok-type) }
+.tok-str { color:var(--tok-str) }
+.tok-num { color:var(--tok-num) }
+.tok-kom { color:var(--tok-kom); font-style:italic }
+.tok-dok { color:var(--tok-dok) }
+.tok-op { color:var(--tok-op) }
+.tok-navn { color:var(--tok-navn); font-weight:700 }
+
+@media(max-width:900px) {
+  .bevis-telling { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .bevis-telling div:nth-child(3) { border:0 }
+}
+@media(max-width:700px) {
+  main.bevis { gap:16px; margin-top:18px }
+  .bevis-verktoy { grid-template-columns:minmax(0,1fr); padding:14px }
+  .bevis-telling dd { font-size:28px }
+  .bevis-telling dt { font-size:12px }
+  .bevis-garanti { border-radius:10px; font-size:13px; padding:6px 12px }
+  .bevis-kodehode { padding:10px 12px }
+  .bevis-kode { font-size:12.5px }
+  .bevis-lnr { padding:0 8px 0 4px; width:calc(var(--siffer) * 1ch + 14px) }
+  .bevis-tekst { padding:0 12px 0 8px }
+  .bevis-kode-rull { max-height:72vh }
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) .bevis-mangler { border-color:#5a3440 }
+  :root:not([data-theme="light"]) .bevis-knapp:hover { color:var(--ark) }
+  :root:not([data-theme="light"]) .bevis-handlinger button:disabled { color:var(--blekk) }
+}
+
+@media print {
+  :root,:root:not([data-theme="light"]) {
+    --kode-bg:#fff; --kode-tekst:#000; --kode-lnr:#555; --blokk-bg:#fff; --maal-bg:#f3f3f3; --blokk-kant:#999;
+    --tok-kw:#7a0f29; --tok-tak:#4c2a78; --tok-type:#06465d; --tok-str:#14522a; --tok-num:#6e3200;
+    --tok-kom:#444; --tok-dok:#4f3a0b; --tok-op:#173b73; --tok-navn:#000;
+  }
+  .hopp,.bevis-side,.bevis-verktoy,.bevis-melding,.bevis-handlinger,.bevis-aks-forklaring,#bevis-bryt { display:none !important }
+  .bevis-flate { display:block }
+  .bevis-kort,.bevis-kodeflate,.bevis-skuff,.bevis-verktoy { box-shadow:none }
+  .bevis-kort { break-inside:avoid; margin-bottom:14px }
+  .bevis-kode-rull { max-height:none; overflow:visible }
+  .bevis-kode { width:auto }
+  .bevis-tekst { flex:1 1 0; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere }
+  .bevis-lnr { position:static }
+  .bevis-linje { break-inside:avoid }
+  /* Med et valgt navn skrives bare den deklarasjonen ut. */
+  .bevis-kode.har-blokk .bevis-linje:not(.er-blokk) { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bevis-kode-rull,.bevis-side { scroll-behavior:auto }
+}

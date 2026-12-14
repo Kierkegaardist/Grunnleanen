@@ -32,7 +32,8 @@ run_cmd do
     if let .axiomInfo _ := info then
       throwError "Eget aksiom: {navn}"
     if info.isTheorem || info.isDefinition then
-      for a in ← collectAxioms navn do
+      let aksiomer ← collectAxioms navn
+      for a in aksiomer do
         unless [`propext, `Classical.choice, `Quot.sound].contains a do
           throwError "{navn} avhenger av {a}"
       if (`Grunnloven).isPrefixOf navn then
@@ -40,6 +41,17 @@ run_cmd do
         let brukt := uttrykk.getUsedConstants.filter fun n => env.getModuleIdxFor? n == some indeks
         let navnListe := String.intercalate "," (brukt.toList.map toString)
         IO.println s!"{modul}\t{navn}\t{if info.isTheorem then "bevis" else "def"}\t{navnListe}"
+        if let some r ← findDeclarationRanges? navn then
+          let slag := if info.isTheorem then "t" else "d"
+          let axStr := String.intercalate "," (aksiomer.toList.map toString)
+          IO.println s!"dekl\t{modul}\t{navn}\t{slag}\t{r.range.pos.line}\t{r.selectionRange.pos.line}\t{r.range.endPos.line}\t{axStr}"
+    else if info.isInductive && (`Grunnloven).isPrefixOf navn then
+      if let some r ← findDeclarationRanges? navn then
+        let slag :=
+          if isClass env navn then "c"
+          else if isStructure env navn then "s"
+          else "i"
+        IO.println s!"dekl\t{modul}\t{navn}\t{slag}\t{r.range.pos.line}\t{r.selectionRange.pos.line}\t{r.range.endPos.line}\t"
 
 namespace Dekning
 open Lean

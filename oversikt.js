@@ -34,6 +34,26 @@
   // Kort Lean-navn: «Grunnloven.Riket.statsformkrav» blir «statsformkrav».
   function kortNavn(navn) { var d = navn.split("."); return d.length > 2 ? d.slice(2).join(".") : navn; }
   function filnavn(sti) { return sti.split("/").pop().split("#")[0]; }
+  function bevisSymbolLenke(fullt, standardFil) {
+    var idx = window.BEVIS_INDEKS && window.BEVIS_INDEKS.symboler;
+    var r = idx && fullt ? idx[fullt] : null;
+    var oppslag = fullt;
+    if (!r && idx && fullt && fullt.indexOf(".") >= 0) {
+      var forelder = fullt.replace(/\.[^.]+$/, "");
+      if (idx[forelder]) { r = idx[forelder]; oppslag = forelder; }
+    }
+    var fil = r ? r[0] : (standardFil ? String(standardFil).replace(/^\.\.\//, "").replace(/^grunnlag\//, "") : "");
+    var params = [];
+    if (fil) params.push("fil=" + encodeURIComponent(fil));
+    if (oppslag) params.push("symbol=" + encodeURIComponent(oppslag));
+    return "bevis.html" + (params.length ? "?" + params.join("&") : "") + (r && r[1] ? "#L" + r[1] : "");
+  }
+  function modulRomFraFil(fil) {
+    var base = filnavn(fil).replace(/\.lean$/, "");
+    if (base === "Grunnlovsendring") return "Grunnloven";
+    if (base === "Statsraad") return "Grunnloven.Statsråd";
+    return "Grunnloven." + base;
+  }
 
   // Ett punktum fra data.js: [nr, bokstav, kode, beskrivelse, ...felt etter kode].
   function lesPunktum(r) {
@@ -145,9 +165,18 @@
       }
       li.appendChild(m);
       var kilde = lag("p", "par-kode");
-      kilde.appendChild(lenke(fil, fil.split("/").pop()));
-      kilde.appendChild(lag("span", null, "Definisjon · " + regel));
-      if (bevis) kilde.appendChild(lag("span", null, "Bevis · " + bevis));
+      var rom = modulRomFraFil(fil);
+      var fullRegel = rom + "." + regel;
+      var fullBevis = bevis ? rom + "." + bevis : "";
+      kilde.appendChild(lenke(bevisSymbolLenke(fullBevis || fullRegel, fil), fil.split("/").pop()));
+      var defSpan = lag("span", null, "Definisjon · ");
+      defSpan.appendChild(lenke(bevisSymbolLenke(fullRegel, fil), regel));
+      kilde.appendChild(defSpan);
+      if (bevis) {
+        var bevSpan = lag("span", null, "Bevis · ");
+        bevSpan.appendChild(lenke(bevisSymbolLenke(fullBevis, fil), bevis));
+        kilde.appendChild(bevSpan);
+      }
       li.appendChild(kilde);
     }
     if (p.pktTotalt) li.appendChild(lagPunktumliste(p));
@@ -199,12 +228,18 @@
     return det;
   }
 
-  function navn(klasse, etikett, fullt) {
+  function navn(klasse, etikett, fullt, fil) {
     var e = lag("span", "pkt-navn " + klasse);
     e.appendChild(lag("span", "pkt-etikett", etikett + " · "));
     var c = lag("code", null, kortNavn(fullt));
     c.title = fullt;
-    e.appendChild(c);
+    if (fil) {
+      var a = lenke(bevisSymbolLenke(fullt, fil), "");
+      a.appendChild(c);
+      e.appendChild(a);
+    } else {
+      e.appendChild(c);
+    }
     return e;
   }
 
@@ -217,12 +252,12 @@
     li.appendChild(hode);
     li.appendChild(lag("p", "pkt-tekst", q.tekst));
     var ref = lag("p", "pkt-ref");
-    if (q.kode === "l") ref.appendChild(navn("lov", "Lovgrunnlag", q.lov)).lastChild.textContent = q.lov;
-    if (q.kode === "s") ref.appendChild(navn("premiss", "Premiss", q.premiss));
-    if (q.def) ref.appendChild(navn("def", "Definisjon", q.def));
-    if (q.thm) ref.appendChild(navn("thm", "Teorem", q.thm));
+    if (q.kode === "l") ref.appendChild(navn("lov", "Lovgrunnlag", q.lov, "")).lastChild.textContent = q.lov;
+    if (q.kode === "s") ref.appendChild(navn("premiss", "Premiss", q.premiss, q.fil));
+    if (q.def) ref.appendChild(navn("def", "Definisjon", q.def, q.fil));
+    if (q.thm) ref.appendChild(navn("thm", "Teorem", q.thm, q.fil));
     var lenker = lag("span", "pkt-lenker");
-    if (q.fil) lenker.appendChild(lenke(q.fil, filnavn(q.fil)));
+    if (q.fil) lenker.appendChild(lenke(bevisSymbolLenke(q.thm || q.def || q.premiss || "", q.fil), filnavn(q.fil)));
     if (q.henv) {
       var a = lenke(q.henv, "Les forutsetninger");
       a.setAttribute("aria-label", "Les forutsetninger for § " + p.id + " " + leddNr + ". ledd " + punktumEtikett(q));

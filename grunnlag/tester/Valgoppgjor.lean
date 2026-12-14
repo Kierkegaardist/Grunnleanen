@@ -109,6 +109,46 @@ example : ∃ f, GyldigValgoppgjør stortingsvalg2021 f := stortingsvalg2021_opp
 
 example : ∃ f, GyldigValgoppgjør stortingsvalg2025 f := stortingsvalg2025_oppgjørMulig
 
+-- Offisielle valgdata for stortingsvalget 2017 (Valgdirektoratet, 24 lister, 1 omregningsrunde).
+#guard direkteTabell stortingsvalg2017 == offisielleDirekte2017
+#guard beregnUtjevningskvoter stortingsvalg2017 == some offisielleUtjevningKvoter2017
+#guard fordelUtjevning stortingsvalg2017 == offisielleUtjevningDistrikt2017
+#guard (utjevningsRunder stortingsvalg2017).length == 1
+
+example : ∃ f, GyldigValgoppgjør stortingsvalg2017 f := stortingsvalg2017_oppgjørMulig
+
+-- Offisielle valgdata for stortingsvalget 2013 (Valgdirektoratet, 21 lister, 1 omregningsrunde).
+#guard direkteTabell stortingsvalg2013 == offisielleDirekte2013
+#guard beregnUtjevningskvoter stortingsvalg2013 == some offisielleUtjevningKvoter2013
+#guard fordelUtjevning stortingsvalg2013 == offisielleUtjevningDistrikt2013
+#guard (utjevningsRunder stortingsvalg2013).length == 1
+
+example : ∃ f, GyldigValgoppgjør stortingsvalg2013 f := stortingsvalg2013_oppgjørMulig
+
+-- Offisielle valgdata for stortingsvalget 2009 (Valgdirektoratet, 24 lister, 2 omregningsrunder).
+#guard direkteTabell stortingsvalg2009 == offisielleDirekte2009
+#guard beregnUtjevningskvoter stortingsvalg2009 == some offisielleUtjevningKvoter2009
+#guard fordelUtjevning stortingsvalg2009 == offisielleUtjevningDistrikt2009
+#guard (utjevningsRunder stortingsvalg2009).length == 2
+
+example : ∃ f, GyldigValgoppgjør stortingsvalg2009 f := stortingsvalg2009_oppgjørMulig
+
+-- Kontrafaktiske sperregrenser (3 %, 4 %, 5 %, jf. NOU 2020: 6) på ekte valgdata.
+#guard beregnUtjevningskvoterMedSperre 40 stortingsvalg2025 == some offisielleUtjevningKvoter2025
+#guard beregnUtjevningskvoterMedSperre 30 stortingsvalg2025 != some offisielleUtjevningKvoter2025
+#guard beregnUtjevningskvoterMedSperre 50 stortingsvalg2017 != some offisielleUtjevningKvoter2017
+#guard beregnUtjevningskvoterMedSperre 30 stortingsvalg2009 != some offisielleUtjevningKvoter2009
+
+example : ¬∃ f, GyldigValgoppgjørMedSperre 50 like26Valg f :=
+  høyereSperreBevarerMotstrid145 (s1 := 40) (by decide) like26Valg (by decide) (by
+    intro ⟨f, hf⟩
+    have hf40 : GyldigValgoppgjør like26Valg f := (gyldigValgoppgjørMedSperre_40 _ _).mp hf
+    exact (ingenKvalifisererHeleValget like26Valg (by
+      intro i hi
+      have : i < 26 := by simpa [like26Valg, standardLandsvalg] using hi
+      revert i
+      decide)) ⟨f, hf40⟩)
+
 -- Kjører for eksakt sammenligning med landsvalgregler.js i tester/kontroller.cjs.
 private def rens (s : String) : String :=
   String.ofList (s.toList.filter fun c => c != '\r' && c != ' ' && c != '\t')
@@ -161,6 +201,26 @@ private def kjørLinje (linje : String) : IO String := do
     let utjStr := String.intercalate "," (utj.map fun o =>
       match o with | none => "-" | some p => toString p)
     pure s!"V|{status}|{String.intercalate "," (direkte.map toString)}|{runderStr}|{String.intercalate "," (kvoter.map toString)}|{utjStr}"
+  | ["S", sperreStr, seterStr, loddStr, partierStr] =>
+    let sp := parseNat sperreStr
+    let seter := parseCsvNats seterStr
+    let lodd := parseCsvNats loddStr
+    let partierRaw := partierStr.splitOn ";"
+    let partier := (List.range partierRaw.length).map fun i =>
+      parseParti i (partierRaw.getD i "")
+    let v : Landsvalg := ⟨seter, partier, lodd⟩
+    let direkte := direkteTabell v
+    let kvOpt := beregnUtjevningskvoterMedSperre sp v
+    let utj := fordelUtjevningMedSperre sp v
+    let status := if kvOpt.isSome then "ok" else "motstrid_145"
+    let runderStr := match kvOpt with
+      | none => ""
+      | some _ => String.intercalate ";" ((utjevningsRunderMedSperre sp v).map fun (r : List Nat) =>
+          String.intercalate "," (r.map toString))
+    let kvoter := kvOpt.getD (List.replicate v.partier.length 0)
+    let utjStr := String.intercalate "," (utj.map fun o =>
+      match o with | none => "-" | some p => toString p)
+    pure s!"S|{sp}|{status}|{String.intercalate "," (direkte.map toString)}|{runderStr}|{String.intercalate "," (kvoter.map toString)}|{utjStr}"
   | _ => throw (IO.userError s!"Ukjent testlinje: {linje}")
 
 def main : IO Unit := do

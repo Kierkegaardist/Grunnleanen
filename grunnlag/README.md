@@ -6,8 +6,9 @@ lokalt i en nettleser. [Paragrafoversikten](nettside/oversikt.html), [lovgangen]
 [arvefølgen](nettside/arv.html), [stortingsvalget](nettside/valg.html),
 [rettighetssiden](nettside/rettigheter.html), [selvendring](nettside/selvendring.html),
 [tilstandsmaskinen](nettside/tilstand.html),
-[tolkningsprofilene](nettside/profiler.html) og
-[lovlaget, Dokument 12-laboratoriet og historikken](nettside/lovlag.html)
+[tolkningsprofilene](nettside/profiler.html),
+[lovlaget, Dokument 12-laboratoriet og historikken](nettside/lovlag.html) og
+[Lean-bevisviseren](nettside/bevis.html)
 virker uten nettforbindelse.
 
 [Katalogen over funn](FUNN.md) viser hvordan 76, 57 og 43 ja kan være nok
@@ -87,11 +88,13 @@ oppgjøret med 169 mandater i alle 19 valgdistrikter (150 direktemandater,
 omregning etter § 11-7 og plassering av de 19 utjevningsmandatene etter
 § 11-8), og i [Valgdata.lean](Grunnloven/Valgdata.lean) og
 [landsutforskeren](nettside/valg.html#panel-landsvalg) er modellen kontrollert
-mot Valgdirektoratets offisielle oppgjør for både stortingsvalget 2021 og
-stortingsvalget 2025 (0 avvik over alle 169 mandater i begge valg). Alle ti
-interaktive utforskersider har nå også sporbar bevisvisning
-([bevisspor.js](nettside/bevisspor.js)) fra hvert svar til Lean-teoremet og
-forutsetningene, og [RETTSKILDER.md](RETTSKILDER.md) samler den
+mot Valgdirektoratets offisielle oppgjør for alle fem stortingsvalgene 2009,
+2013, 2017, 2021 og 2025 (0 avvik over alle 169 mandater i samtlige valg), med
+en interaktiv sperregrense-glider (2–6 %, jf. NOU 2020: 6). Alle ti
+interaktive utforskersider har sporbar bevisvisning
+([bevisspor.js](nettside/bevisspor.js)) koblet rett til eksakt linjenummer i den
+frakoblede, syntaksfargede [Lean-bevisviseren](nettside/bevis.html) med
+aksiommerker fra `Dekning.lean`, og [RETTSKILDER.md](RETTSKILDER.md) samler den
 rettsvitenskapelige gjennomgangen av rettspraksis og litteratur for funn 137
 og 145.
 Se også [Stortinget](Grunnloven/Storting.lean), [domstolene](Grunnloven/Domstoler.lean),
@@ -380,7 +383,11 @@ prøves 35 beredskapslovprøver, 1 507 krisevurderinger, 720
 parlamentarisme-overganger/klassifiseringer og 9 737 flerrettighetsprøver mot
 [tester/Krise.lean](tester/Krise.lean) og
 [tester/Rettighetssamspill.lean](tester/Rettighetssamspill.lean). I tillegg kontrolleres Valgdirektoratets offisielle valgdata for
-2021 og 2025 ([valgdata_2021_2025.json](kilder/valgdata_2021_2025.json)) og
+2009, 2013, 2017, 2021 og 2025 ([valgdata_2009_2025.json](kilder/valgdata_2009_2025.json)),
+parametriserte sperregrenseprøver (2–6 %) mot [tester/Valgoppgjor.lean](tester/Valgoppgjor.lean),
+den frakoblede Lean-bevisviseren ([lean_indeks.json](kilder/lean_indeks.json),
+[lean-kilder.js](nettside/lean-kilder.js), [bevis-indeks.js](nettside/bevis-indeks.js))
+mot direkte `DeclarationRanges` og `collectAxioms` fra Lean, og
 samtlige sporbare bevisvisninger i [bevisspor.js](nettside/bevisspor.js) mot
 Lean-miljøet. Testen kontrollerer også inventaret hvis
 den lokale HTML-kopien finnes. Du trenger Node.js og Python 3.9 eller nyere.
@@ -415,7 +422,7 @@ node tester/nettside.cjs
 Remove-Item -Recurse -Force $mappe
 ~~~
 
-Testen åpner alle tretten sider uten nett ved 360 og 1280 pikslers bredde.
+Testen åpner alle fjorten sider uten nett ved 360 og 1280 pikslers bredde.
 Den ser etter skriptfeil, mislykkede ressurskall og horisontal rulling.
 Den prøver også søk, filtrering, oppmøte i statsrådet, mistillit, fratreden,
 kontrasignatur med og uten statsministeren,

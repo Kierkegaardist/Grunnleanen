@@ -297,7 +297,7 @@
       ekstraTeoremer: ["Grunnloven.Valgdata.stortingsvalg2025_gyldig", "Grunnloven.Valgoppgjor.komplettValgoppgjørMulig"],
       utsagn: "Med Valgdirektoratets endelige 2025-tall (22 lister, 3 219 888 godkjente partistemmer) gir Lean-modellen eksakt alle 150 direktemandater, 2 omregningsrunder og alle 19 utjevningsmandater distrikt for distrikt uten ett eneste avvik.",
       forutsetninger: [
-        "Tallgrunnlaget er Valgdirektoratets endelige oppgjør fra valgresultat.no/api/2025/st (lagret i kilder/valgdata_2021_2025.json).",
+        "Tallgrunnlaget er Valgdirektoratets endelige oppgjør fra valgresultat.no/api/2025/st (lagret i kilder/valgdata_2009_2025.json).",
         "26 430 blanke stemmer holdes utenfor partistemmene i tråd med valgloven § 11-7.",
         "Distriktsmandatene følger 2025-fordelingen (bl.a. Akershus 20, Finnmark 4)."
       ],
@@ -313,9 +313,78 @@
       ekstraTeoremer: ["Grunnloven.Valgdata.distriktSeter2021_krav", "Grunnloven.Valgdata.stortingsvalg2021_gyldig"],
       utsagn: "Med Valgdirektoratets endelige 2021-tall (26 lister inkl. uregistrerte Pasientfokus i Finnmark, 2 984 187 godkjente partistemmer) gir Lean-modellen eksakt alle 150 direktemandater, 3 omregningsrunder og alle 19 utjevningsmandater distrikt for distrikt.",
       forutsetninger: [
-        "Tallgrunnlaget er Valgdirektoratets endelige oppgjør fra valgresultat.no/api/2021/st (lagret i kilder/valgdata_2021_2025.json).",
+        "Tallgrunnlaget er Valgdirektoratets endelige oppgjør fra valgresultat.no/api/2021/st (lagret i kilder/valgdata_2009_2025.json).",
         "19 103 blanke stemmer holdes utenfor partistemmene i tråd med valgloven § 11-7.",
         "Distriktsmandatene følger 2021-fordelingen (Akershus 19, Finnmark 5)."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#stortingsvalg",
+      funn: "funn.html#145"
+    },
+    "valg.lands.2017": {
+      tittel: "Stortingsvalget 2017 kontrollert mot offisielt oppgjør",
+      fil: "grunnlag/Grunnloven/Valgdata.lean",
+      modul: "Grunnloven.Valgdata",
+      definisjon: "Grunnloven.Valgdata.stortingsvalg2017",
+      teorem: "Grunnloven.Valgdata.stortingsvalg2017_oppgjørMulig",
+      ekstraTeoremer: ["Grunnloven.Valgdata.distriktSeter2013_2017_krav", "Grunnloven.Valgdata.stortingsvalg2017_gyldig", "Grunnloven.Valgdata.valg2017_sperre5_utelukkerKrFOgVenstre"],
+      utsagn: "Med Valgdirektoratets endelige 2017-tall (24 lister, 2 926 836 godkjente partistemmer) gir Lean-modellen eksakt alle 150 direktemandater, 1 omregningsrunde og alle 19 utjevningsmandater distrikt for distrikt uten ett eneste avvik.",
+      forutsetninger: [
+        "Tallgrunnlaget er Valgdirektoratets endelige oppgjør fra valgresultat.no/api/2017/st (lagret i kilder/valgdata_2009_2025.json).",
+        "18 516 blanke stemmer holdes utenfor partistemmene i tråd med valgloven § 11-7.",
+        "Distriktsmandatene følger 2013–2017-fordelingen (bl.a. Akershus 17, Oslo 19, Finnmark 5)."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#stortingsvalg",
+      funn: "funn.html#145"
+    },
+    "valg.lands.2013": {
+      tittel: "Stortingsvalget 2013 kontrollert mot offisielt oppgjør",
+      fil: "grunnlag/Grunnloven/Valgdata.lean",
+      modul: "Grunnloven.Valgdata",
+      definisjon: "Grunnloven.Valgdata.stortingsvalg2013",
+      teorem: "Grunnloven.Valgdata.stortingsvalg2013_oppgjørMulig",
+      ekstraTeoremer: ["Grunnloven.Valgdata.distriktSeter2013_2017_krav", "Grunnloven.Valgdata.stortingsvalg2013_gyldig", "Grunnloven.Valgdata.valg2013_sperre5_utelukkerSV"],
+      utsagn: "Med Valgdirektoratets endelige 2013-tall (21 lister, 2 836 029 godkjente partistemmer) gir Lean-modellen eksakt alle 150 direktemandater, 1 omregningsrunde og alle 19 utjevningsmandater distrikt for distrikt uten ett eneste avvik.",
+      forutsetninger: [
+        "Tallgrunnlaget er Valgdirektoratets endelige oppgjør fra valgresultat.no/api/2013/st (lagret i kilder/valgdata_2009_2025.json).",
+        "12 874 blanke stemmer holdes utenfor partistemmene i tråd med valgloven § 11-7.",
+        "Distriktsmandatene følger 2013–2017-fordelingen (19 tradisjonelle valgdistrikter)."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#stortingsvalg",
+      funn: "funn.html#145"
+    },
+    "valg.lands.2009": {
+      tittel: "Stortingsvalget 2009 kontrollert mot offisielt oppgjør",
+      fil: "grunnlag/Grunnloven/Valgdata.lean",
+      modul: "Grunnloven.Valgdata",
+      definisjon: "Grunnloven.Valgdata.stortingsvalg2009",
+      teorem: "Grunnloven.Valgdata.stortingsvalg2009_oppgjørMulig",
+      ekstraTeoremer: ["Grunnloven.Valgdata.distriktSeter2009_krav", "Grunnloven.Valgdata.stortingsvalg2009_gyldig", "Grunnloven.Valgdata.valg2009_sperre3_kvalifisererVenstre"],
+      utsagn: "Med Valgdirektoratets endelige 2009-tall (24 lister, 2 682 903 godkjente partistemmer) gir Lean-modellen eksakt alle 150 direktemandater, 2 omregningsrunder (Ap overrepresentert i runde 1) og alle 19 utjevningsmandater distrikt for distrikt.",
+      forutsetninger: [
+        "Tallgrunnlaget er Valgdirektoratets endelige oppgjør fra valgresultat.no/api/2009/st (lagret i kilder/valgdata_2009_2025.json).",
+        "Valgdirektoratets 2009-API oppgir bare godkjente partistemmer (blanke stemmer føres ikke separat).",
+        "Distriktsmandatene følger 2005–2009-fordelingen (bl.a. Akershus 16, Oslo 17, Nordland 10, Troms 7)."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#stortingsvalg",
+      funn: "funn.html#145"
+    },
+    "valg.lands.sperreKontrafaktisk": {
+      tittel: "Kontrafaktisk sperregrense (parametrisert promillemodell, jf. NOU 2020: 6)",
+      fil: "grunnlag/Grunnloven/Valgoppgjor.lean",
+      modul: "Grunnloven.Valgoppgjor",
+      definisjon: "Grunnloven.Valgoppgjor.GyldigValgoppgjørMedSperre",
+      teorem: "Grunnloven.Valgoppgjor.komplettValgoppgjørMuligMedSperre",
+      ekstraTeoremer: [
+        "Grunnloven.Valgoppgjor.kvalifisertMedSperre_40",
+        "Grunnloven.Valgoppgjor.kvalifisertMedSperre_antiton",
+        "Grunnloven.Valgoppgjor.totalt169MandaterMedSperre",
+        "Grunnloven.Valgoppgjor.høyereSperreBevarerMotstrid145"
+      ],
+      utsagn: "For enhver heltallig sperregrense i promille (glideren dekker 20–60 ‰, tilsvarende 2,0 %–6,0 %) finnes et fullstendig 169-mandaters oppgjør nøyaktig når minst ett parti kvalifiserer. Ved 40 ‰ (4,0 %) faller modellen eksakt sammen med § 59 tredje ledd; heving av sperregrensen (f.eks. 5,0 % som i Dokument 12:27) kan aldri kvalifisere nye partier eller løse funn 145.",
+      forutsetninger: [
+        "Gjeldende Grunnloven § 59 tredje ledd fastsetter 4,0 %; andre terskler (som 3 % eller 5 % i NOU 2020: 6 og Dokument 12:27) er kontrafaktiske og krever grunnlovsendring etter § 121.",
+        "Kontrafaktiske beregninger holder velgernes stemmegivning fast og sier ikke hvordan velgerne ville stemt strategisk under en annen sperregrense.",
+        "Kvalifikasjonen prøves eksakt med heltallsaritmetikk (sperrePromille × totalt ≤ 1000 × partiStemmer) i både Lean og JavaScript."
       ],
       tolkning: "grunnlag/TOLKNINGER.md#stortingsvalg",
       funn: "funn.html#145"
@@ -883,9 +952,44 @@
     }
   };
 
+  var STANDARD_AKSIOMER = ["propext", "Classical.choice", "Quot.sound"];
+
   function kortNavn(fullt) {
     var i = String(fullt).lastIndexOf(".");
     return i >= 0 ? fullt.slice(i + 1) : String(fullt);
+  }
+
+  function hentIndeks() {
+    if (rot && rot.BEVIS_INDEKS && rot.BEVIS_INDEKS.symboler) return rot.BEVIS_INDEKS.symboler;
+    return null;
+  }
+
+  function slåOppSymbol(fullt) {
+    var idx = hentIndeks();
+    if (!idx || !fullt) return null;
+    var r = idx[fullt];
+    if (!r) return null;
+    return { fil: r[0], linje: r[1], slutt: r[2], slag: r[3], aksiomMaske: r[4] };
+  }
+
+  function bevisLenke(fullt, standardFil) {
+    var info = slåOppSymbol(fullt);
+    var fil = info ? info.fil : (standardFil ? String(standardFil).replace(/^\.\.\//, "").replace(/^grunnlag\//, "") : "");
+    var params = [];
+    if (fil) params.push("fil=" + encodeURIComponent(fil));
+    if (fullt) params.push("symbol=" + encodeURIComponent(fullt));
+    var hash = info && info.linje ? "#L" + info.linje : "";
+    return "bevis.html" + (params.length ? "?" + params.join("&") : "") + hash;
+  }
+
+  function aksiomTekst(maske) {
+    if (maske == null) return "Verifisert i Lean uten egne aksiomer eller sorry (Dekning.lean)";
+    var liste = [];
+    for (var b = 0; b < STANDARD_AKSIOMER.length; b++) {
+      if (maske & (1 << b)) liste.push(STANDARD_AKSIOMER[b]);
+    }
+    if (!liste.length) return "✓ 0 egne aksiomer · 0 sorry · ingen standardaksiomer";
+    return "✓ 0 egne aksiomer · 0 sorry · standardaksiomer: " + liste.join(", ");
   }
 
   function el(tag, klasse, tekst) {
@@ -900,6 +1004,9 @@
     if (!s) return null;
     opts = opts || {};
 
+    var teoremInfo = slåOppSymbol(s.teorem);
+    var defInfo = slåOppSymbol(s.definisjon);
+
     var det = el("details", "bevisspor");
     det.setAttribute("data-spor", sporId);
     if (opts.åpen) det.open = true;
@@ -907,6 +1014,9 @@
     var sum = el("summary", "bevisspor-hode");
     sum.appendChild(el("span", "bevisspor-merke", "Lean-bevis"));
     sum.appendChild(el("code", "bevisspor-kode", kortNavn(s.teorem)));
+    if (teoremInfo && teoremInfo.linje) {
+      sum.appendChild(el("span", "bevisspor-linje", "linje " + teoremInfo.linje));
+    }
     sum.appendChild(el("span", "bevisspor-hint", " · spor og forutsetninger"));
     det.appendChild(sum);
 
@@ -925,19 +1035,32 @@
     }
 
     var teoremLenke = el("a", null, s.teorem);
-    teoremLenke.href = s.fil;
+    teoremLenke.href = bevisLenke(s.teorem, s.fil);
     var teoremNoder = [teoremLenke];
+    if (teoremInfo && teoremInfo.linje) {
+      teoremNoder.push(" (linje " + teoremInfo.linje + ")");
+    }
     if (Array.isArray(s.ekstraTeoremer) && s.ekstraTeoremer.length) {
-      teoremNoder.push(" (se også ");
+      teoremNoder.push(" · se også ");
       s.ekstraTeoremer.forEach(function (t, idx) {
         if (idx > 0) teoremNoder.push(", ");
-        teoremNoder.push(el("code", null, kortNavn(t)));
+        var ea = el("a", null);
+        ea.href = bevisLenke(t, s.fil);
+        ea.appendChild(el("code", null, kortNavn(t)));
+        teoremNoder.push(ea);
       });
-      teoremNoder.push(")");
     }
     rad("Teorem", teoremNoder);
-    rad("Definisjon", [el("code", null, s.definisjon)]);
-    rad("Kontroll", [document.createTextNode("Verifisert i Lean uten egne aksiomer eller sorry (Dekning.lean)")]);
+
+    var defLenke = el("a", null);
+    defLenke.href = bevisLenke(s.definisjon, s.fil);
+    defLenke.appendChild(el("code", null, s.definisjon));
+    var defNoder = [defLenke];
+    if (defInfo && defInfo.linje) {
+      defNoder.push(" (linje " + defInfo.linje + ")");
+    }
+    rad("Definisjon", defNoder);
+    rad("Kontroll", [el("span", "bevisspor-aksiom", aksiomTekst(teoremInfo ? teoremInfo.aksiomMaske : null))]);
     kropp.appendChild(meta);
 
     if (Array.isArray(s.forutsetninger) && s.forutsetninger.length) {
@@ -948,7 +1071,11 @@
     }
 
     var lenker = el("p", "bevisspor-lenker");
-    var kildeA = el("a", null, s.fil.split("/").pop());
+    var viserA = el("a", null, "Åpne i bevisviser" + (teoremInfo && teoremInfo.linje ? " (linje " + teoremInfo.linje + ")" : ""));
+    viserA.href = bevisLenke(s.teorem, s.fil);
+    lenker.appendChild(viserA);
+    lenker.appendChild(document.createTextNode(" · "));
+    var kildeA = el("a", null, s.fil.split("/").pop() + " (råfil)");
     kildeA.href = s.fil;
     lenker.appendChild(kildeA);
     if (s.tolkning) {
@@ -990,7 +1117,7 @@
     return ny;
   }
 
-  var api = { BEVISSPOR: BEVISSPOR, bygg: bygg, oppdater: oppdater };
+  var api = { BEVISSPOR: BEVISSPOR, bygg: bygg, oppdater: oppdater, bevisLenke: bevisLenke };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (rot) rot.Bevisspor = api;
 })(typeof window !== "undefined" ? window : null);

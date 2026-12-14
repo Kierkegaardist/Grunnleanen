@@ -30,8 +30,8 @@ main > * { min-width:0 }
 .menyrad { min-height:76px; justify-content:space-between; gap:16px }
 .menyrad a { color:inherit; text-decoration:none }
 .merkevare { gap:11px; font: 600 32px var(--serif); letter-spacing:-.7px }
-#meny { gap:clamp(14px,1.5vw,25px); align-self:stretch }
-#meny a { display:grid; align-items:center; height:100%; font:600 16px var(--sans); position:relative }
+#meny { gap:clamp(10px,1.2vw,20px); align-self:stretch }
+#meny a { display:grid; align-items:center; height:100%; font:600 15px var(--sans); position:relative; white-space:nowrap }
 #meny a:hover,#meny [aria-current] { color:#a41432 }
 #meny [aria-current]::after { content:""; position:absolute; inset:auto 0 0; height:4px; background:#b01c38 }
 .menyrad button { display:none }
@@ -230,6 +230,8 @@ label { font:600 15px var(--sans) }
   font:600 13px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;
   padding:1px 6px; border-radius:4px; background:#ece7dc; color:var(--blekk);
 }
+.bevisspor-linje { font:600 12px/1.3 var(--sans); color:var(--dempet); font-variant-numeric:tabular-nums }
+.bevisspor-aksiom { font-weight:600; color:var(--ja) }
 .bevisspor-hint { color:var(--dempet); font-weight:400; font-size:13px }
 .bevisspor-kropp { padding:4px 14px 13px; border-top:1px solid var(--linje) }
 .bevisspor-tittel { margin:8px 0 4px; font-weight:700; color:var(--blekk) }

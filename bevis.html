@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean-bevisviser – Grunnleanen</title>
+<meta name="description" content="Les hele Lean-modellen bak Grunnleanen med fargekoding. Søk etter teoremer og definisjoner, se hvilke standardaksiomer hvert bevis bruker, og del lenker rett til linjen. Virker uten nett.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="bevis.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="bevis">
+<a class="hopp" href="#bevis-kode-rull">Hopp til kildekoden</a>
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje" id="bevis-overlinje">Formell modell · Lean 4.36.0</p>
+    <h1>Lean-bevisviser</h1>
+    <p class="ingress">Les koden bak hvert funn. Søk etter et teorem eller en definisjon, se hvilke aksiomer beviset hviler på, og del en lenke rett til linjen.</p>
+  </header>
+
+  <main class="bevis" id="bevis">
+    <section class="bevis-tall" aria-labelledby="bevis-tall-tittel">
+      <h2 id="bevis-tall-tittel" class="sr">Tall for Lean-modellen</h2>
+      <dl id="bevis-telling" class="bevis-telling"></dl>
+      <p id="bevis-garanti" class="bevis-garanti"><span aria-hidden="true">✓</span> 0 egne aksiomer · 0 sorry <span class="bevis-garanti-kilde">kontrollert av <code>tester/Dekning.lean</code></span></p>
+    </section>
+
+    <div id="bevis-mangler" class="bevis-mangler" role="alert" hidden></div>
+
+    <section class="bevis-verktoy" aria-labelledby="bevis-verktoy-tittel">
+      <h2 id="bevis-verktoy-tittel" class="sr">Søk og velg modul</h2>
+      <div class="bevis-sokefelt">
+        <label for="bevis-sok">Søk i alle teoremer og definisjoner</label>
+        <input id="bevis-sok" type="search" placeholder="Prøv «minsteAntallJa», «§ 59» eller «Funn 145»" autocomplete="off" spellcheck="false" aria-controls="bevis-treff" aria-describedby="bevis-treff-antall">
+      </div>
+      <div class="bevis-modulfelt">
+        <label for="bevis-modul-velger">Lean-modul</label>
+        <select id="bevis-modul-velger"></select>
+      </div>
+      <p id="bevis-treff-antall" class="bevis-treff-antall" aria-live="polite"></p>
+      <ol id="bevis-treff" class="bevis-treff" aria-label="Søketreff" hidden></ol>
+    </section>
+
+    <p id="bevis-melding" class="bevis-melding" role="status" hidden></p>
+
+    <div class="bevis-flate">
+      <aside class="bevis-side" id="bevis-side" aria-label="Omriss og moduler">
+        <details id="bevis-omriss-skuff" class="bevis-skuff" open>
+          <summary>Omriss <span id="bevis-omriss-antall" class="bevis-skuff-tall"></span></summary>
+          <div id="bevis-omriss-filter" class="bevis-filter" role="group" aria-label="Vis i omrisset">
+            <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+            <button type="button" data-filter="t" aria-pressed="false">Teoremer</button>
+            <button type="button" data-filter="d" aria-pressed="false">Definisjoner</button>
+          </div>
+          <ol id="bevis-omriss" class="bevis-omriss"></ol>
+        </details>
+        <details id="bevis-modul-skuff" class="bevis-skuff" open>
+          <summary>Alle moduler <span id="bevis-modul-antall" class="bevis-skuff-tall"></span></summary>
+          <ul id="bevis-moduler" class="bevis-moduler"></ul>
+        </details>
+      </aside>
+
+      <div class="bevis-innhold">
+        <article id="bevis-kort" class="bevis-kort" aria-labelledby="bevis-kort-navn"></article>
+
+        <section class="bevis-kodeflate" aria-labelledby="bevis-fil-tittel">
+          <header class="bevis-kodehode">
+            <div class="bevis-filinfo">
+              <h2 id="bevis-fil-tittel">Lean-kilde</h2>
+              <p id="bevis-fil-meta"></p>
+            </div>
+            <button type="button" id="bevis-bryt" aria-pressed="false">Bryt lange linjer</button>
+          </header>
+          <div id="bevis-kode-rull" class="bevis-kode-rull" tabindex="0" role="region" aria-label="Lean-kildekode">
+            <div id="bevis-kode" class="bevis-kode"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="hjemmel" aria-labelledby="bevis-om-tittel">
+      <h2 id="bevis-om-tittel">Om bevisviseren</h2>
+      <p>Bevisviseren viser den samme Lean-koden som prosjektet kompilerer. Hele modellen starter i <a id="bevis-rot-lenke" href="grunnlag/Grunnloven.lean">Grunnloven.lean</a>, som importerer alle modulene. Klikk på et linjenummer for å merke linjen, og hold Shift for å merke flere linjer. Adressen oppdateres, så lenken kan deles.</p>
+      <p>Lenker kan peke på et navn, <code>bevis.html?symbol=Grunnloven.minsteAntallJa</code>, eller på en fil og en linje, <code>bevis.html?fil=Grunnloven/Grunnlovsendring.lean#L38</code>. Flere linjer skrives <code>#L38-L45</code>.</p>
+      <h3>Aksiomer</h3>
+      <p>Testen <code>tester/Dekning.lean</code> skriver ut aksiomene bak hvert navn og feiler hvis modellen bruker et eget aksiom eller <code>sorry</code>. Et bevis kan likevel bruke Leans tre standardaksiomer:</p>
+      <ul>
+        <li><b><code>propext</code></b>: To utsagn som medfører hverandre, er like.</li>
+        <li><b><code>Classical.choice</code></b>: Valgaksiomet. Det gir klassiske eksistensbevis (uten å konstruere et eksplisitt eksempel) og klassisk logikk der ethvert utsagn er sant eller usant.</li>
+        <li><b><code>Quot.sound</code></b>: Verdier som er likeverdige etter en relasjon, blir like i en kvotient. Herfra følger blant annet at funksjoner med like verdier er like.</li>
+      </ul>
+      <p>Et navn merket <b>ingen standardaksiomer</b> bygger utelukkende på Leans kjerne uten noen av disse tre aksiomene.</p>
+      <p>Fargene kommer fra en enkel tekstanalyse i nettleseren, ikke fra Lean. I sjeldne tilfeller kan de avvike fra hvordan Lean leser koden.</p>
+      <p class="forbehold"><b>Forbehold:</b> Et teorem viser at en regel følger av modellen. Det viser ikke at modellen tolker Grunnloven riktig. Forutsetningene står i <a href="grunnlag/TOLKNINGER.md">tolkningsnotatene</a>.</p>
+      <p class="kilder" id="bevis-kilde"></p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Ikke juridisk rådgivning.</footer>
+</div>
+<script src="lean-kilder.js"></script>
+<script src="bevis.js"></script>
+</body>
+</html>

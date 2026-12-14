@@ -57,6 +57,55 @@
 .lands-visalle { margin-top: 2px; }
 .lands-visalle[hidden] { display: none; }
 
+/* Sperregrensen: glider, hurtigvalg og sammenligning med 4,0 % */
+.lands-sperre-boks {
+  min-width: 0; margin: 10px 0 12px; padding: 10px 12px 12px; background: var(--ark);
+  border: 1px solid var(--linje); border-left: 4px solid var(--blekk); border-radius: 5px;
+}
+.lands-sperre-boks.lands-sperre-aktiv { border-left-color: var(--rod); }
+.lands-sperre-hode { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.lands-sperre-tittel { font: 700 15px var(--sans); }
+.lands-sperre-verdi {
+  font: 700 22px/1.1 var(--sans); font-variant-numeric: tabular-nums; color: var(--blekk); min-width: 3.4em;
+}
+.lands-sperre-merke {
+  display: inline-block; max-width: 100%; padding: 1px 9px; border: 1px solid currentColor; border-radius: 999px;
+  font: 600 12px/1.6 var(--sans); color: var(--ja); background: var(--ok-bg); overflow-wrap: anywhere;
+}
+.lands-sperre-merke.lands-sperre-kontra { color: var(--nei); background: var(--feil-bg); }
+.lands-sperre-boks input[type="range"] { display: block; width: 100%; min-width: 0; margin: 8px 0 0; }
+/* Merkene står under tommelens midtpunkt: halv tommel (8px) + andel av resten av sporet. */
+.lands-sperre-skala {
+  position: relative; height: 1.5em; margin: 0;
+  font: 12px/1.5 var(--sans); color: var(--dempet); font-variant-numeric: tabular-nums;
+}
+.lands-sperre-skala span {
+  position: absolute; top: 0; left: calc(8px + var(--pos, 0) * (100% - 16px));
+  transform: translateX(-50%); white-space: nowrap;
+}
+.lands-sperre-skala .lands-sperre-gjeldende { font-weight: 700; color: var(--blekk); }
+.lands-sperre-knapper { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.lands-sperre-knapper button { min-height: 34px; padding: 5px 10px; font-size: 13px; max-width: 100%; white-space: normal; }
+.lands-sperre-note { margin: 6px 0 0; font-size: 13px; }
+.lands-sperre-diff {
+  min-width: 0; margin-top: 10px; padding: 8px 10px 10px; background: var(--papir);
+  border: 1px dashed var(--linje); border-radius: 5px; font: 14px/1.45 var(--sans);
+}
+.lands-sperre-diff[hidden] { display: none; }
+.lands-sperre-diff p { margin: 4px 0; }
+.lands-sperre-diff-tittel { font-weight: 700; }
+.lands-sperre-grenser, .lands-sperre-endringer { list-style: none; margin: 4px 0; padding: 0; }
+.lands-sperre-grenser li { margin: 2px 0; overflow-wrap: anywhere; }
+.lands-sperre-endringer { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.lands-sperre-endringer li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; }
+.lands-sperre-endringer .lands-partinavn { color: var(--blekk); }
+.lands-diff-tall { font-variant-numeric: tabular-nums; }
+.lands-diff-pluss { color: var(--ja); }
+.lands-diff-minus { color: var(--nei); }
+.lands-sperre-grenser .lands-diff-pluss b, .lands-sperre-grenser .lands-diff-minus b { color: inherit; }
+.lands-sperre-ingen { color: var(--dempet); font-style: italic; }
+.lands-kontra-linje { font-weight: 600; }
+
 /* Fargemerke og partinavn */
 .lands-merke {
   display: inline-block; width: 12px; height: 12px; flex: none; border-radius: 2px;
@@ -136,10 +185,13 @@ table.lands-tabell { width: 100%; border-collapse: collapse; font: 14px var(--sa
   .lands-bjelke { height: 28px; }
   .lands-del { font-size: 11px; }
   .lands-forklaring { font-size: 13px; gap: 4px 12px; }
+  .lands-sperre-boks { padding: 8px 10px 10px; }
+  .lands-sperre-verdi { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .lands-del { transition: none; } }
 @media print {
-  .lands-verktoy, .lands-visalle, .lands-skala input[type="range"] { display: none; }
+  .lands-verktoy, .lands-visalle, .lands-skala input[type="range"],
+  .lands-sperre-boks input[type="range"], .lands-sperre-skala, .lands-sperre-knapper { display: none; }
   .lands-parti[hidden] { display: block; }
   .lands-status { position: static; max-height: none; overflow: visible; }
   .lands-rull { max-height: none; overflow: visible; }

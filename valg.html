@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grunnleanen – stortingsvalg</title>
-<meta name="description" content="Simulator for stortingsvalg etter Grunnloven §§ 50, 57 og 59: direktemandater, hele oppgjøret med 169 mandater i 19 valgdistrikter, sperregrense og stemmerett.">
+<meta name="description" content="Simulator for stortingsvalg etter Grunnloven §§ 50, 57 og 59: direktemandater, hele oppgjøret med 169 mandater i 19 valgdistrikter for de offisielle valgene 2009–2025, sperregrense fra 2 til 6 % og stemmerett.">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="valg.css">
 <link rel="stylesheet" href="landsvalg.css">
@@ -113,7 +113,7 @@
       <header class="panel-hode">
         <p class="paragraf">§§ 57 og 59 · valgloven §§ 11-7 og 11-8</p>
         <h2 id="landsvalg-tittel">Hele valget: 169 mandater</h2>
-        <p class="hjelp">Utforsk de offisielle stortingsvalgene i 2025 og 2021 fra Valgdirektoratet eller prøv fem konstruerte scenarioer over alle 19 valgdistrikter. Se 150 direktemandater og 19 utjevningsmandater bli fordelt, skru på partienes stemmer og vilkår, og se hva som skjer når ingen kvalifiserer.</p>
+        <p class="hjelp">Utforsk de fem offisielle stortingsvalgene 2009, 2013, 2017, 2021 og 2025 fra Valgdirektoratet, eller prøv fem konstruerte scenarioer over alle 19 valgdistrikter. Se 150 direktemandater og 19 utjevningsmandater bli fordelt, skru på partienes stemmer og vilkår, flytt sperregrensen mellom 2 % og 6 % (jf. NOU 2020: 6), og se hva som skjer når ingen kvalifiserer.</p>
       </header>
       <div class="snarveier" id="eks-landsvalg" role="group" aria-label="Scenarioer for hele valget"></div>
       <div class="lands-kropp">
@@ -164,16 +164,18 @@
         <li><b>Likhet:</b> Grunnloven sier ikke hva som skjer når to kvotienter er like. Simulatoren følger valglovens ordning: Da går mandatet til listen med flest stemmer, og er også stemmetallet likt, avgjøres det ved loddtrekning. Siden kan ikke trekke lodd, så du velger en <em>antatt</em> rekkefølge. Det er ikke en virkelig trekning. I tabellen står hvilken regel som avgjorde hvert mandat.</li>
         <li><b>Ingen sperregrense for direktemandater:</b> Fireprosentsgrensen i hele riket gjelder bare utjevningsmandatene. En liste kan vinne direktemandat i et distrikt uansett oppslutning i landet.</li>
         <li><b>§ 59 tredje ledd, utjevningsmandater:</b> Bare registrerte politiske partier som har stilt liste i alle valgdistriktene, og som har fått minst fire prosent av de godkjente stemmene i hele riket, er med i fordelingen. Å klare grensen gir ingen garanti for mandat: Utjevningsmandatene går bare til partier som har fått færre direktemandater enn en landsomfattende beregning etter samme metode tilsier. Hvilket distrikt mandatet kommer fra, fastsettes ved lov. Listeforbund er ikke tillatt.</li>
-        <li><b>§§ 57 og 59, hele oppgjøret med 169 mandater:</b> Landsutforskeren følger hele oppgjøret i 19 valgdistrikter: 150 direktemandater per distrikt, landsberegning etter valgloven § 11-7 med utelukkelse av overrepresenterte partier og omregning, og plassering av de 19 utjevningsmandatene etter vektede restkvotienter i valgloven § 11-8. Dersom intet parti oppfyller § 59 tredje ledd, finnes ingen lovlig løsning for de 19 utjevningsmandatene (<a href="funn.html#145">funn 145</a>).</li>
+        <li><b>§§ 57 og 59, hele oppgjøret med 169 mandater:</b> Landsutforskeren følger hele oppgjøret i 19 valgdistrikter: 150 direktemandater per distrikt, landsberegning etter valgloven § 11-7 med utelukkelse av overrepresenterte partier og omregning, og plassering av de 19 utjevningsmandatene etter vektede restkvotienter i valgloven § 11-8. Dersom intet parti oppfyller § 59 tredje ledd, finnes ingen lovlig løsning for de 19 utjevningsmandatene (<a href="funn.html#145">funn 145</a>). Alle fem offisielle stortingsvalg 2009–2025 gir nøyaktig Valgdirektoratets oppgjør, distrikt for distrikt.</li>
+        <li><b>Kontrafaktisk sperregrense:</b> Gjeldende § 59 tredje ledd fastsetter 4 %. Glideren i landsutforskeren lar deg prøve alt fra 2 % til 6 % i steg på 0,1 prosentpoeng. Valglovutvalget vurderte 3 %, 4 % og 5 % i NOU 2020: 6 <i>Frie og hemmelige valg — Ny valglov</i>, og Dokument 12:27 (2023–2024) foreslo å heve grensen til 5 %. Simulatoren viser hvilke partier som kommer inn over eller faller under grensen, og hvordan mandatene flytter seg sammenlignet med 4 %. Direktemandatene påvirkes ikke av sperregrensen. Andre verdier enn 4 % er ikke gjeldende rett.</li>
         <li><b>§ 50, stemmerett:</b> Norske borgere har stemmerett hvis de har fylt 18 år eller fyller 18 år i valgåret. For dem som bor utenfor riket på valgdagen, avgjør loven i hvilken utstrekning de har stemmerett. Siden lar deg bare si om lovens vilkår er oppfylt. Den vurderer ikke vilkårene selv. Manntallet (§ 51) og tap av stemmerett er ikke modellert.</li>
       </ol>
-      <p class="forbehold"><b>Forbehold:</b> Simulatoren er en forenklet modell av ordlyden, ikke en juridisk vurdering. Scenarioene for stortingsvalget 2025 og 2021 bruker offisielle, endelige stemmetall fra Valgdirektoratet (<a href="grunnlag/kilder/valgdata_2021_2025.json">valgdata_2021_2025.json</a>), kontrollert distrikt for distrikt i <a href="grunnlag/Grunnloven/Valgdata.lean">Valgdata.lean</a>; de øvrige listene, partiene og velgerne på siden er oppdiktet. Alle avgjørelser gjøres av <code>valgregler.js</code> og <code>landsvalgregler.js</code>; denne siden viser bare resultatet.</p>
-      <p class="kilder"><a href="grunnlag/Grunnloven/Valg.lean">Regler og bevis i Lean</a> · <a href="grunnlag/Grunnloven/Valgoppgjor.lean">Fullt valgoppgjør i Lean</a> · <a href="grunnlag/Grunnloven/Valgdata.lean">Offisielle valgdata 2021 og 2025 i Lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17">Grunnloven på Lovdata</a> · <a href="https://valgresultat.no/" rel="noopener">Valgresultat.no (Valgdirektoratet)</a></p>
+      <p class="forbehold"><b>Forbehold:</b> Simulatoren er en forenklet modell av ordlyden, ikke en juridisk vurdering. Scenarioene for stortingsvalgene 2009, 2013, 2017, 2021 og 2025 bruker offisielle, endelige stemmetall fra Valgdirektoratet (<a href="grunnlag/kilder/valgdata_2009_2025.json">valgdata_2009_2025.json</a>; 2009-API-et oppgir ikke blanke stemmer separat), kontrollert distrikt for distrikt i <a href="grunnlag/Grunnloven/Valgdata.lean">Valgdata.lean</a>; de øvrige listene, partiene og velgerne på siden er oppdiktet. Alle avgjørelser gjøres av <code>valgregler.js</code> og <code>landsvalgregler.js</code>; denne siden viser bare resultatet.</p>
+      <p class="kilder"><a href="grunnlag/Grunnloven/Valg.lean">Regler og bevis i Lean</a> · <a href="grunnlag/Grunnloven/Valgoppgjor.lean">Fullt valgoppgjør i Lean</a> · <a href="grunnlag/Grunnloven/Valgdata.lean">Offisielle valgdata 2009–2025 i Lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17">Grunnloven på Lovdata</a> · <a href="https://valgresultat.no/" rel="noopener">Valgresultat.no (Valgdirektoratet)</a></p>
     </section>
   </main>
 
   <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Forenklet modell, ikke juridisk rådgivning.</footer>
 </div>
+<script src="bevis-indeks.js"></script>
 <script src="bevisspor.js"></script>
 <script src="valgregler.js"></script>
 <script src="valg.js"></script>
