@@ -1,0 +1,85 @@
+/* Artikkelside (artikkel.html). Bygger på stil.css. */
+:root {
+  --art-gull:#b69861;
+  --art-kode-bg:#f1ece2;
+  --art-mono:ui-monospace,"Cascadia Mono","JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --art-kode-bg:#183049;
+  }
+}
+
+main.artikkel {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:28px;
+  margin-top:34px;
+}
+.art-innhold {
+  display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none;
+}
+.art-innhold a {
+  display:inline-block; padding:6px 13px; border:1px solid var(--linje); border-radius:999px;
+  background:var(--ark); color:var(--blekk); text-decoration:none; font:600 14px/1.4 var(--sans);
+}
+.art-innhold a:hover { border-color:var(--rod); color:var(--rod) }
+
+.art-kropp {
+  background:var(--ark); border:1px solid var(--linje); border-top:3px solid var(--art-gull);
+  border-radius:7px; padding:clamp(22px,4vw,48px) clamp(20px,5vw,60px); box-shadow:var(--skygge);
+  min-width:0; overflow-wrap:anywhere;
+}
+.art-kropp > * { max-width:70ch; margin-left:auto; margin-right:auto }
+.art-ingress {
+  font-size:19px; line-height:1.6; color:var(--blekk); margin-top:0;
+  padding-bottom:18px; border-bottom:1px solid var(--linje);
+}
+.art-kropp h2 {
+  margin:34px 0 12px; font-size:clamp(26px,2.8vw,34px); line-height:1.18; font-weight:600;
+  scroll-margin-top:16px;
+}
+.art-kropp p { margin:14px 0; font-size:17px; line-height:1.7 }
+.art-kropp ul,.art-kropp ol { margin:14px auto; padding-left:1.35em; font-size:17px; line-height:1.68 }
+.art-kropp li { margin:8px 0 }
+.art-kropp code {
+  font-family:var(--art-mono); font-size:.86em; padding:1px 5px; border-radius:4px;
+  background:var(--art-kode-bg); overflow-wrap:anywhere;
+}
+.art-kropp a code { color:inherit }
+
+.art-tabell-rull { overflow-x:auto; margin:20px auto }
+.art-tabell {
+  width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.5;
+  border:1px solid var(--linje); background:var(--papir);
+}
+.art-tabell th,.art-tabell td { text-align:left; padding:10px 14px; border:1px solid var(--linje); vertical-align:top }
+.art-tabell thead th {
+  font:700 12px/1.4 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--dempet);
+  background:var(--ark);
+}
+
+.art-faktaboks {
+  background:var(--ark); border:1px solid var(--linje); border-left:4px solid var(--art-gull);
+  border-radius:7px; padding:clamp(20px,3vw,34px); box-shadow:var(--skygge);
+  min-width:0; overflow-wrap:anywhere;
+}
+.art-faktaboks h2 { margin:0 0 10px; font-size:clamp(24px,2.5vw,31px); line-height:1.2 }
+.art-faktaboks p,.art-faktaboks li { max-width:74ch; font-size:16px; line-height:1.6 }
+.art-faktaboks ul { margin:12px 0 0; padding-left:1.35em }
+.art-faktaboks li { margin:7px 0 }
+.art-faktaboks code {
+  font-family:var(--art-mono); font-size:.86em; padding:1px 5px; border-radius:4px;
+  background:var(--art-kode-bg); overflow-wrap:anywhere;
+}
+
+@media(max-width:700px) {
+  main.artikkel { margin-top:20px; gap:20px }
+  .art-ingress { font-size:17.5px }
+  .art-kropp p,.art-kropp ul,.art-kropp ol { font-size:16px }
+  .art-tabell th,.art-tabell td { padding:8px 10px; font-size:14.5px }
+}
+@media print {
+  .art-innhold { display:none }
+  .art-kropp,.art-faktaboks { border:none; box-shadow:none; padding:0 }
+}

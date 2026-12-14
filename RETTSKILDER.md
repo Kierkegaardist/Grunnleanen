@@ -52,19 +52,21 @@ for [artikkelen](ARTIKKEL.md).
 ### 1.2 Prøving etter § 64, Riksvalgstyret (§ 72) og omvalg (§ 54)
 
 - **Grunnlovsreformen i juni 2022 (§§ 64 og 72)** og ny valglov 2023 endret
-  klageordningen i tråd med EMK tilleggsprotokoll 1 artikkel 3: Stortingets
-  vedtak om godkjenning av stortingsvalget kan nå bringes inn for
-  **Høyesterett** ved søksmål etter **§ 64**, mens Riksvalgstyret er et
+  klageordningen i tråd med EMK tilleggsprotokoll 1 artikkel 3: alle som har
+  stilt liste kan nå klage på Stortingets avgjørelse om godkjenning av
+  stortingsvalget til **Høyesterett** etter **§ 64**, mens Riksvalgstyret er et
   uavhengig klageorgan etter **§ 72**.
 - Denne reformen skjerper snarere enn fjerner spenningen i funn 145: tidligere
   avgjorde Stortinget selv gyldigheten endelig uten domstolskontroll. Etter
   2022 ville både et valgoppgjør med 19 tomme seter (§ 57) og et oppgjør som
-  fraviker 4 %-grensen (§ 59 tredje ledd) kunne prøves rettslig av Høyesterett.
-- **Omvalg etter § 54** (og valgloven) forutsetter at det har inntruffet noe
-  ekstraordinært som har hindret velgere i å stemme, eller feil ved valgets
-  gjennomføring som kan ha påvirket utfallet. Et fullstendig lovlig gjennomført
-  valg der velgerne faktisk splitter stemmene mellom mer enn 25 partier, er
-  ingen gjennomføringsfeil og utløser ikke omvalg etter ordlyden i § 54.
+  fraviker 4 %-grensen (§ 59 tredje ledd) kunne prøves rettslig av Høyesterett
+  ved klage.
+- **Omvalg etter § 54 femte ledd** forutsetter «noe ekstraordinært som har
+  hindret en vesentlig del av velgerne fra å stemme», mens nytt valg etter
+  **§ 64 andre ledd** og valgloven kapittel 19 forutsetter at valget er kjent
+  ugyldig på grunn av feil som kan ha påvirket utfallet. Et fullstendig lovlig
+  gjennomført valg der velgerne faktisk splitter stemmene mellom mer enn 25
+  partier, oppfyller ingen av delene.
 
 ### 1.3 Statsrettslig litteratur og ulovfestet konstitusjonell nødrett
 
@@ -78,7 +80,7 @@ for [artikkelen](ARTIKKEL.md).
 - **Ulovfestet konstitusjonell nødrett** er derimot anerkjent i norsk
   statsrettslig teori — hos Andenæs og Fliflet (*Statsforfatningen i Norge*),
   Smith (*Konstitusjonelt demokrati*) og **Benedikte Moltumyr Høgberg**
-  (*Statsrett – kort fortalt*) — som en snever sikkerhetsventil under et strengt
+  (*Statsrett – kort forklart*, 3. utg., Universitetsforlaget, 2020) — som en snever sikkerhetsventil under et strengt
   nødvendighets- og forholdsmessighetsprinsipp når konstitusjonens egne regler
   ikke gir en lovlig vei for å opprettholde statens grunnlovsfestede organer
   (historisk forankret bl.a. i november 1814 og 1940–1945).
@@ -145,7 +147,7 @@ distrikt for distrikt uten ett eneste avvik i samtlige fem valg.
   samme materielle innhold som **EMK artikkel 6 nr. 1**. Vurderingen er konkret
   og sammensatt (sakens kompleksitet, partenes opptreden, myndighetenes
   saksbehandling og perioder med ugrunnet liggetid), slik også **Rt. 2005 s.
-  1210**, **Rt. 2014 s. 1292** og forarbeidene om saksstyring i **Prop. 146 L
+  1210** (om ett års ren liggetid) og forarbeidene om saksstyring i **Prop. 146 L
   (2020–2021)** illustrerer. Modellens faste 30-dagersfrist i
   [Dommervalg.lean](Grunnloven/Dommervalg.lean) er altså en ren abstraksjon av
   et tidspunkt der grensen faktisk er nådd.

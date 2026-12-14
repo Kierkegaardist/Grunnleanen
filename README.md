@@ -10,7 +10,8 @@ lokalt i en nettleser. [Paragrafoversikten](nettside/oversikt.html), [lovgangen]
 [tilstandsmaskinen](nettside/tilstand.html),
 [tolkningsprofilene](nettside/profiler.html),
 [lovlaget, Dokument 12-laboratoriet og historikken](nettside/lovlag.html),
-[Lean-bevisviseren](nettside/bevis.html) og
+[Lean-bevisviseren](nettside/bevis.html),
+[oversiktsartikkelen](nettside/artikkel.html) og
 [den engelske innføringssiden](nettside/en.html)
 virker uten nettforbindelse.
 
@@ -455,7 +456,7 @@ node tester/nettside.cjs
 Remove-Item -Recurse -Force $mappe
 ~~~
 
-Testen åpner alle femten sider uten nett ved 360 og 1280 pikslers bredde.
+Testen åpner alle seksten sider uten nett ved 360, 1251 og 1280 pikslers bredde.
 Den ser etter skriptfeil, mislykkede ressurskall og horisontal rulling.
 Den prøver også søk, filtrering, oppmøte i statsrådet, mistillit, fratreden,
 kontrasignatur med og uten statsministeren,
