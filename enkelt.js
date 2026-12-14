@@ -209,12 +209,12 @@
   let fjernetMakt = "ingen";
 
   function tegnMakt() {
-    document.querySelectorAll(".makt-node").forEach(n => {
+    document.querySelectorAll("[data-node]").forEach(n => {
       const id = n.dataset.node;
       n.classList.toggle("fjernet", fjernetMakt === id);
       n.classList.toggle("aktiv", fjernetMakt === "ingen" && valgtMakt === id);
     });
-    document.querySelectorAll(".makt-pil-gruppe").forEach(p => {
+    document.querySelectorAll("[data-krever]").forEach(p => {
       const krever = (p.dataset.krever || "").split(" ");
       const brutt = fjernetMakt !== "ingen" && krever.includes(fjernetMakt);
       p.classList.toggle("brutt", brutt);

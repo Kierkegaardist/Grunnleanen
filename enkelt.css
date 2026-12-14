@@ -233,13 +233,14 @@
 #e-sal-under { font: 700 10.5px var(--sans); fill: var(--dempet); letter-spacing: .12em; text-transform: uppercase; }
 
 /* Visuelle terskelmålere */
-.e-malere { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linje); }
-.e-maler-rad { display: grid; gap: 5px; }
-.e-maler-topp { display: flex; justify-content: space-between; font: 600 13.5px/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+.e-malere { display: grid; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linje); }
+.e-maler-rad { display: grid; gap: 6px; padding-bottom: 16px; }
+.e-maler-topp { display: flex; justify-content: space-between; gap: 8px; font: 600 13.5px/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.e-maler-status { white-space: nowrap; }
 .e-maler-status.ok { color: var(--ja); }
 .e-maler-status.ikke { color: var(--nei); }
 .e-maler-spor {
-  position: relative; height: 12px; border-radius: 999px;
+  position: relative; height: 11px; border-radius: 999px;
   background: #dde3ea; overflow: visible;
 }
 .e-maler-fyll {
@@ -253,8 +254,8 @@
   border-radius: 2px; transition: left .16s ease;
 }
 .e-maler-strek::after {
-  content: attr(data-label); position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
-  font: 700 10.5px/1 var(--sans); color: var(--blekk); white-space: nowrap;
+  content: attr(data-label); position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+  font: 700 10.5px/1 var(--sans); color: var(--dempet); white-space: nowrap;
 }
 
 .e-spak { padding: 12px 0; border-bottom: 1px solid var(--linje); }
@@ -392,11 +393,13 @@
 .fylke-kart {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
 }
+.e-seksjon > * { min-width: 0; }
 .fylke-knapp {
   text-align: left; padding: 8px 9px; min-height: 52px; border-radius: 6px;
   border: 1.5px solid var(--e-ramme); background: var(--ark); color: var(--blekk);
   display: flex; flex-direction: column; justify-content: space-between; gap: 2px;
   font: 600 12px/1.15 var(--sans); position: relative; overflow: hidden;
+  min-width: 0; overflow-wrap: anywhere;
 }
 .fylke-knapp::before {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
@@ -618,21 +621,144 @@ body.storskjerm .rett-historie { font-size: 19.5px; }
 body.storskjerm .e-dom-tittel { font-size: 32px; }
 body.storskjerm button { font-size: 15.5px; min-height: 44px; }
 
+/* Mobilvennlig maktfordelingskart (vises under 720px der 640px SVG blir for liten) */
+.makt-mobil { display: none; gap: 10px; }
+.makt-mob-kort {
+  width: 100%; text-align: left; padding: 12px 14px; border-radius: 8px;
+  border: 1.5px solid var(--e-ramme); background: var(--ark); color: var(--blekk);
+  display: flex; flex-direction: column; gap: 2px; min-height: 0;
+}
+.makt-mob-kort .m-merke { font: 700 10px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--rod); }
+.makt-mob-kort strong { font: 700 19px/1.15 var(--serif); }
+.makt-mob-kort .m-under { font: 400 13px/1.35 var(--sans); color: var(--dempet); }
+.makt-mob-kort.aktiv { background: var(--e-marine); color: #fffaf0; border-color: var(--e-gull); }
+.makt-mob-kort.aktiv .m-merke { color: #f2d59b; }
+.makt-mob-kort.aktiv .m-under { color: #d5e0ec; }
+.makt-mob-kort.fjernet { opacity: .32; border-color: var(--nei); border-style: dashed; }
+.makt-mob-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.makt-mob-grid .makt-mob-kort:last-child { grid-column: 1 / -1; }
+.makt-mob-piler { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+.makt-mob-pil {
+  border-radius: 999px; padding: 6px 11px; min-height: 34px; font-size: 12.5px;
+  border: 1px solid var(--e-ramme); background: var(--ark); color: var(--blekk);
+}
+.makt-mob-pil.aktiv { background: #b42336; border-color: #b42336; color: #fffaf0; }
+.makt-mob-pil.brutt { opacity: .28; text-decoration: line-through; }
+
 /* ---------- Responsivitet ---------- */
+@media (max-width: 1250px) {
+  .e-sprak-knapp { display: none; }
+}
 @media (max-width: 980px) {
   .makt-layout, .e-to-kol, .valg-styring-grid, .valg-vis-grid,
   .e-mini-grid, .lov-kontroller, .quiz-grid, .laerer-innhold { grid-template-columns: 1fr; }
   .lov-loype { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 720px) {
+  .makt-svg { display: none; }
+  .makt-mobil { display: grid; }
+}
 @media (max-width: 640px) {
-  .e-verktoy { position: static; }
+  :root { --bredde: 95%; }
+  .e-verktoy { position: sticky; top: 0; }
+  .e-verktoy-rad {
+    width: 100%; padding: 8px 10px; flex-wrap: nowrap; gap: 8px;
+  }
+  .e-stasjoner {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; flex: 1 1 auto; min-width: 0; padding-bottom: 1px;
+  }
+  .e-stasjoner::-webkit-scrollbar { display: none; }
+  .e-stasjoner a { flex-shrink: 0; font-size: 12.5px; padding: 6px 10px; }
   .e-fremdrift-tekst { display: none; }
-  .lov-loype, .sosken-rad, .quiz-valg, .lov-79-linje { grid-template-columns: 1fr; }
-  .fylke-kart { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .e-storskjerm-knapp { padding: 6px 10px; font-size: 12.5px; min-height: 34px; }
+  .e-storskjerm-knapp #storskjerm-etikett { display: none; }
+
+  .e-hoved { gap: 22px; margin-top: 16px; }
+  .e-seksjon { padding: 18px 14px; border-radius: 9px; scroll-margin-top: 56px; }
+  .e-seksjon-hode { margin-bottom: 14px; padding-bottom: 12px; gap: 8px; }
+  .e-seksjon-hode h2 { font-size: clamp(25px, 7.2vw, 32px); }
+  .e-seksjon-ingress { font-size: 15px; }
+
+  /* Stasjon 1 mobil */
+  .makt-scene { padding: 12px; }
+  .makt-stress .snarveier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .makt-stress .snarveier button { width: 100%; padding: 8px 8px; font-size: 13px; }
+  .e-fokusboks { padding: 15px 14px; }
+  .e-fokusboks h3 { font-size: 23px; }
+  .e-fokusboks .e-hopp { width: 100%; text-align: center; }
+
+  /* Stasjon 2 mobil */
+  .e-modusrad { gap: 8px; margin-bottom: 14px; }
+  .e-segment { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .e-segment:has(button:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .e-segment button { width: 100%; padding: 7px 6px; font-size: 12.5px; line-height: 1.2; text-align: center; }
+  .e-sal-boks { padding: 13px 12px; }
+  .e-maler-topp { font-size: 12.5px; }
+  .e-spak-topp label { font-size: 14.5px; }
+  .e-tallmerke { font-size: 19px; min-width: 72px; }
+
+  /* Stasjon 3 mobil: kompakt 5-stegs horisontal fremdriftslinje i stedet for 5 høye bokser */
+  .lov-saker { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+  .lov-saker::-webkit-scrollbar { display: none; }
+  .lov-saker button { flex-shrink: 0; font-size: 13px; padding: 7px 12px; }
+  .lov-sak-banner { padding: 13px 14px; }
+  .lov-sak-banner .snarveier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 6px; }
+  .lov-sak-banner .snarveier button { width: 100%; font-size: 12.5px; padding: 7px 8px; }
+  .lov-loype {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    gap: 8px; scroll-snap-type: x proximity; padding-bottom: 4px;
+  }
+  .lov-loype::-webkit-scrollbar { display: none; }
+  .lov-steg { flex: 0 0 148px; scroll-snap-align: start; padding: 10px; }
+  .lov-kort { padding: 13px 12px; }
+  .lov-79-linje { grid-template-columns: 1fr; }
+
+  /* Stasjon 4 mobil: 2-kol partikort, 3-kol fylkeskart, rullende årsknapper */
+  .valg-topp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .valg-topp button { width: 100%; padding: 8px 6px; font-size: 12.5px; }
+  .valg-topp button.krasj-knapp { grid-column: 1 / -1; font-size: 13.5px; padding: 9px 12px; }
+  .valg-sperre, .valg-panel { padding: 13px 12px; min-width: 0; }
+  .valg-sperre-tall { font-size: 24px; }
+  .fylke-kart { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .fylke-knapp { padding: 7px 5px; min-height: 46px; font-size: 10.5px; }
+  .fylke-knapp .f-seter { font-size: 10px; }
+  .valg-kortgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .valg-kort { padding: 10px; min-width: 0; overflow-wrap: anywhere; }
+  .valg-kort-mandat { font-size: 22px; }
+  .valg-kort-detalj { font-size: 12px; }
+
+  /* Stasjon 5 mobil: søsken side om side, kompakt bordkontroll */
+  .e-mini-kort { padding: 14px 12px; min-width: 0; }
+  .sosken-rad { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .sosken-kort { padding: 9px 7px; min-width: 0; }
+  .sosken-aar-linje { gap: 3px; }
+  .sosken-navn { font-size: 17px; }
+  .sosken-plass { font-size: 12px; }
   .vikar-kjede { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .e-stasjoner a { font-size: 12.5px; padding: 5px 9px; }
-  body.storskjerm { font-size: 16.5px; }
-  body.storskjerm button { font-size: 14.5px; min-height: 40px; padding: 8px 11px; }
+
+  /* Stasjon 6 mobil: 2x2 saksfaner og 3-kol Ja/Nei/Vet ikke */
+  .rett-faner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 6px; }
+  .rett-faner button { width: 100%; padding: 8px 8px; font-size: 12.5px; line-height: 1.25; text-align: left; }
+  .rett-topp .snarveier { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .rett-rad { padding: 11px 12px; gap: 8px; }
+  .rett-knapper { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rett-knapper button { width: 100%; padding: 7px 6px; }
+
+  /* Stasjon 7 mobil */
+  .quiz-valg { grid-template-columns: 1fr; }
+  .quiz-kort { padding: 15px 14px; }
+  .quiz-kort h3 { font-size: 21px; }
+  .quiz-nav { gap: 6px; flex-wrap: wrap; }
+  .quiz-nav button { padding: 7px 9px; font-size: 12.5px; }
+  #quiz-teller { font-size: 12.5px; text-align: center; }
+
+  /* Storskjerm på mobil */
+  body.storskjerm { font-size: 16.5px; padding-bottom: 92px; }
+  body.storskjerm .e-seksjon { padding: 16px 12px; }
+  body.storskjerm button { font-size: 13.5px; min-height: 38px; padding: 7px 10px; }
+  .pres-linje { padding: 8px 10px; gap: 6px; }
+  .pres-tittel { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
@@ -686,6 +812,10 @@ body.storskjerm button { font-size: 15.5px; min-height: 44px; }
   :root:not([data-theme="light"]) .fylke-knapp:hover .f-seter { color: #f2d59b; }
   :root:not([data-theme="light"]) .fylke-knapp[aria-pressed="true"] { background: #f2d59b; color: #0b223f; border-color: #f2d59b; }
   :root:not([data-theme="light"]) .fylke-knapp[aria-pressed="true"] .f-seter { color: #16375e; }
+  :root:not([data-theme="light"]) .makt-mob-kort.aktiv { background: #f2d59b; color: #0b223f; border-color: #fffaf0; }
+  :root:not([data-theme="light"]) .makt-mob-kort.aktiv .m-merke,
+  :root:not([data-theme="light"]) .makt-mob-kort.aktiv .m-under { color: #0b223f; }
+  :root:not([data-theme="light"]) .makt-mob-pil.aktiv { background: #f2d59b; border-color: #f2d59b; color: #0b223f; }
   :root:not([data-theme="light"]) .bord-scene { --borte: #4f6074; }
   :root:not([data-theme="light"]) .vikar-ledd.aktiv { background: #f2d59b; color: #0b223f; }
   :root:not([data-theme="light"]) .sosken-kort.forst { background: #1f2f3f; border-color: #c69f59; }

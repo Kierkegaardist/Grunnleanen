@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grunnleanen – Grunnloven enkelt forklart</title>
 <meta name="description" content="Utforsk hvordan Norge styres gjennom interaktive modeller uten juss-sjargong: maktfordelingskart, klikkbar stortingssal, lovgang, 19 valgdistrikter 2009–2025, statsrådsbord, rettigheter og presentasjonsmodus.">
+<link rel="canonical" href="https://grunnleanen.no/enkelt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grunnleanen">
+<meta property="og:title" content="Grunnleanen – Grunnloven enkelt forklart">
+<meta property="og:description" content="Interaktiv undervisnings- og lekfolksguide til Norges Grunnlov for samfunnsfag og nysgjerrige.">
+<meta property="og:url" content="https://grunnleanen.no/enkelt.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Grunnloven enkelt forklart – Grunnleanen","url":"https://grunnleanen.no/enkelt.html","inLanguage":"nb","educationalUse":"Samfunnsfag og grunnlovsforståelse","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="enkelt.css">
@@ -30,7 +39,7 @@
     </ul>
     <div class="e-verktoy-hoyre">
       <span class="e-fremdrift-tekst" id="e-fremdrift">0 / 7 utforsket</span>
-      <a class="e-storskjerm-knapp" href="explore.html" lang="en" hreflang="en" style="text-decoration:none" title="Switch to English interactive guide">
+      <a class="e-storskjerm-knapp e-sprak-knapp" href="explore.html" lang="en" hreflang="en" style="text-decoration:none" title="Switch to English interactive guide">
         <svg class="flagg-ikon" viewBox="0 0 60 36" width="19" height="13" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7.2"/><path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" stroke-width="3.2"/><path d="M30 0V36M0 18H60" stroke="#fff" stroke-width="11"/><path d="M30 0V36M0 18H60" stroke="#c8102e" stroke-width="6.4"/></svg>
         <span>English</span>
       </a>
@@ -128,6 +137,39 @@
             <text class="node-under" x="320" y="363" text-anchor="middle">Uavhengige dommere &amp; Høyesterett</text>
           </g>
         </svg>
+
+        <!-- Mobilversjon av maktfordelingskartet (stor, klikkbar uten mikroskopisk tekst) -->
+        <div class="makt-mobil" aria-label="Maktfordelingen i Norge (mobilvisning)">
+          <button type="button" class="makt-mob-kort aktiv" data-makt="folket" data-node="folket">
+            <span class="m-merke">Kilden til all makt</span>
+            <strong>Folket (velgerne)</strong>
+            <span class="m-under">Stemmer ved stortingsvalg hvert 4. år</span>
+          </button>
+          <div class="makt-mob-grid">
+            <button type="button" class="makt-mob-kort" data-makt="stortinget" data-node="stortinget">
+              <span class="m-merke">Lovgivende</span>
+              <strong>Stortinget</strong>
+              <span class="m-under">169 valgte · lover &amp; budsjett</span>
+            </button>
+            <button type="button" class="makt-mob-kort" data-makt="regjeringen" data-node="regjeringen">
+              <span class="m-merke">Utøvende</span>
+              <strong>Regjering &amp; Konge</strong>
+              <span class="m-under">Styrer landet til daglig</span>
+            </button>
+            <button type="button" class="makt-mob-kort" data-makt="domstolene" data-node="domstolene">
+              <span class="m-merke">Dømmende</span>
+              <strong>Domstolene</strong>
+              <span class="m-under">Uavhengige dommere &amp; Høyesterett</span>
+            </button>
+          </div>
+          <div class="makt-mob-piler" role="group" aria-label="Kontrollpiler mellom statsmaktene">
+            <button type="button" class="makt-mob-pil" data-makt="valg" data-krever="folket stortinget">Valg hvert 4. år</button>
+            <button type="button" class="makt-mob-pil" data-makt="kaste" data-krever="stortinget regjeringen">Mistillit &amp; budsjett</button>
+            <button type="button" class="makt-mob-pil" data-makt="veto" data-krever="stortinget regjeringen">Lovforslag &amp; veto</button>
+            <button type="button" class="makt-mob-pil" data-makt="grunnlov" data-krever="domstolene stortinget">Grunnlovskontroll § 89</button>
+            <button type="button" class="makt-mob-pil" data-makt="utnevning" data-krever="domstolene regjeringen">Kontroll av forvaltning</button>
+          </div>
+        </div>
 
         <div class="makt-stress">
           <p class="makt-stress-label">Stresstest demokratiet: Hva skjer hvis vi fjerner én brikke?</p>
