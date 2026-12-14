@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – a Lean 4 model of the Constitution of Norway</title>
+<meta name="description" content="English overview of Grunnleanen: a machine-checked partial model of the Constitution of the Kingdom of Norway in Lean 4, with 0 sorry, 0 custom axioms, 942 theorems and an offline proof viewer.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="en.css">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="en">
+<header class="hode">
+  <p class="overlinje">Constitution of Norway · Lean 4.36.0</p>
+  <h1>Grunnleanen</h1>
+  <p class="ingress">A machine-checked partial model of the Constitution of the Kingdom of Norway (1814) in the Lean 4 proof assistant, with no <code>sorry</code>, no custom axioms, and every result traceable to its source line.</p>
+  <div class="en-veier"><a href="bevis.html">Open the proof viewer →</a><a href="#results">Headline results</a><a href="https://github.com/Kierkegaardist/Grunnleanen">Source on GitHub</a></div>
+</header>
+
+<main class="en">
+  <nav aria-label="On this page">
+    <ul class="en-innhold">
+      <li><a href="#summary">At a glance</a></li>
+      <li><a href="#claims">Claims &amp; non-claims</a></li>
+      <li><a href="#coverage">Coverage</a></li>
+      <li><a href="#results">Headline results</a></li>
+      <li><a href="#verification">Verification</a></li>
+      <li><a href="#explorers">Explorers</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+      <li><a href="#reproduce">Reproduce</a></li>
+    </ul>
+  </nav>
+
+  <p class="en-sprak"><span class="en-merke">Language</span> This page is the English entry point. The interactive explorers, the findings catalogue and the Lean identifiers are in Norwegian (Bokmål). A <a href="#glossary">glossary of identifiers</a> is given below.</p>
+
+  <section id="summary" aria-labelledby="summary-title">
+    <h2 id="summary-title">At a glance</h2>
+    <p class="en-under">Grunnleanen states selected provisions of the Norwegian Constitution as definitions in Lean 4 and proves what follows from them. Where a provision depends on legal judgement, the judgement is an explicit hypothesis rather than a hidden assumption.</p>
+    <dl class="en-tall">
+      <div class="en-ok"><dt><code>sorry</code> in the codebase</dt><dd>0</dd></div>
+      <div class="en-ok"><dt>Custom axioms</dt><dd>0</dd></div>
+      <div><dt>Lean files</dt><dd>41</dd></div>
+      <div><dt>Declarations</dt><dd>2,135</dd></div>
+      <div><dt>Theorems</dt><dd>942</dd></div>
+      <div><dt>Definitions</dt><dd>914</dd></div>
+      <div><dt>Documented questions &amp; findings</dt><dd>156</dd></div>
+      <div><dt>Browser–Lean parity checks</dt><dd>352k+</dd></div>
+    </dl>
+    <p class="en-tillit">Lean 4.36.0 (<code>leanprover/lean4:v4.36.0</code>), <code>Std</code> only, no Mathlib dependency. Every declaration uses at most Lean's three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). This is audited mechanically by <a href="grunnlag/tester/Dekning.lean"><code>tester/Dekning.lean</code></a>, which fails the check run on any custom axiom or <code>sorry</code>. The remaining declarations are structures, inductive types, instances and classes.</p>
+  </section>
+
+  <section id="claims" aria-labelledby="claims-title">
+    <h2 id="claims-title">What the model proves, and what it does not claim</h2>
+    <p class="en-under">A theorem here is a statement about a <em>formal reading</em> of the text. It is not a statement about Norwegian positive law.</p>
+    <div class="en-to">
+      <div class="en-boks ja">
+        <h3>It proves</h3>
+        <ul>
+          <li>That stated consequences follow from an explicit formal reading of the constitutional text, checked by Lean's kernel.</li>
+          <li>Where readings of different articles conflict, leave gaps or can deadlock, and whether a conflict survives every combination of interpretive choices.</li>
+          <li>Which judgement-dependent standards a result depends on, because each one appears as a named, typed premise.</li>
+          <li>That the browser simulators compute the same outcomes as the executable Lean definitions on the tested inputs.</li>
+        </ul>
+      </div>
+      <div class="en-boks nei">
+        <h3>It does not claim</h3>
+        <ul>
+          <li>To decide what Norwegian law <em>is</em>. Courts, the Storting and legal scholarship do that, drawing on preparatory works, practice and principles the model does not contain.</li>
+          <li>To formalize open legal standards as formulas. Terms such as <q>reasonable time</q> are left as premises.</li>
+          <li>To be complete. Coverage is reported clause by clause, and a modeled clause may be simplified.</li>
+          <li>To be legal advice of any kind.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="coverage" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">Constitutional source and coverage</h2>
+    <p class="en-under">Source text: <i>Kongeriket Norges Grunnlov</i> (Constitution of the Kingdom of Norway), Bokmål text from Lovdata, <code>FOR-2026-11-20-2435</code>, as amended up to the Storting resolution of 3 November 2026.</p>
+    <div class="en-dekning">
+      <div class="en-boks">
+        <h3>Articles</h3>
+        <div class="en-tabell">
+          <table>
+            <thead><tr><th scope="col">Status</th><th scope="col">Articles</th></tr></thead>
+            <tbody>
+              <tr><td>In force</td><td>110</td></tr>
+              <tr><td>Repealed</td><td>10</td></tr>
+              <tr><td>Empty or relocated</td><td>2</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total, across 6 chapters</th><td>122</td></tr></tfoot>
+          </table>
+        </div>
+        <p>All 110 in-force articles are tracked at the level of the paragraph (<i lang="nb">ledd</i>) and the sentence or lettered item (<i lang="nb">punktum</i>).</p>
+      </div>
+      <div class="en-boks">
+        <h3>323 clauses across 209 paragraphs</h3>
+        <div class="en-stolpe" aria-hidden="true"><span class="m" style="flex:250"></span><span class="l" style="flex:28"></span><span class="a" style="flex:45"></span></div>
+        <ul class="en-forklaring">
+          <li class="m"><b>250 formally modeled</b>: a Lean definition plus at least one theorem that refers to it.</li>
+          <li class="l"><b>28 delegated to ordinary statute</b>: the Constitution leaves the rule to an act of parliament. These are modeled as statutory interfaces in <a href="grunnlag/Grunnloven/Lovlag.lean"><code>Lovlag.lean</code></a> and <a href="grunnlag/Grunnloven/Krise.lean"><code>Krise.lean</code></a>.</li>
+          <li class="a"><b>45 open legal standards</b>: explicit typed premises, for example <q>the spirit and principles of this Constitution</q> (Art. 121), <q>reasonable time</q> (Art. 95) and <q>matters of special importance</q> (Art. 26).</li>
+        </ul>
+        <p class="kilder">The per-clause status lives in <a href="grunnlag/kilder/grunnloven_inventar.json"><code>kilder/grunnloven_inventar.json</code></a> and in the <a href="oversikt.html">article overview</a>. These counts measure tracking, not the share of the text that is “proved”.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Headline formal results</h2>
+    <p class="en-under">Each theorem link opens the exact declaration in the offline proof viewer. Names are given without the <code>Grunnloven.</code> namespace prefix.</p>
+    <div class="en-resultater">
+
+      <article class="en-resultat" aria-labelledby="r145">
+        <header><p class="overlinje">Finding 145 · Arts. 57 &amp; 59</p></header>
+        <h3 id="r145">Electoral threshold: a structural conflict</h3>
+        <p>The Constitution fixes 169 seats: 150 constituency seats and 19 levelling seats, one per constituency (Art. 57). Art. 59 gives levelling seats only to parties that qualify. In the model's reading, a party qualifies if it is registered, stands lists in all 19 constituencies and wins at least 4% of the national vote. A complete, lawful allocation exists <em>exactly when</em> at least one party qualifies. If none does, the 19 levelling seats cannot lawfully be allocated.</p>
+        <ul class="en-bevis">
+          <li><a href="bevis.html?symbol=Grunnloven.Valgoppgjor.komplettValgoppgjørMulig"><code>Valgoppgjor.komplettValgoppgjørMulig</code></a><span>A full 169-seat allocation exists iff some party qualifies under Art. 59.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Valgoppgjor.ingenKvalifisererHeleValget"><code>Valgoppgjor.ingenKvalifisererHeleValget</code></a><span>If no party qualifies, no valid allocation exists.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Konsistenskart.ingenProfilUtenMotstrid"><code>Konsistenskart.ingenProfilUtenMotstrid</code></a><span>The conflict persists in all 4,096 interpretation profiles (12 binary axes).</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Lovlag.gyldigValglovLøserIkke145"><code>Lovlag.gyldigValglovLøserIkke145</code></a><span>No valid ordinary election statute can cure it.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Valgdata.stortingsvalg2025_oppgjørMulig"><code>Valgdata.stortingsvalg2025_oppgjørMulig</code></a><span>The official 2025 result admits a complete allocation.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Valgdata.stortingsvalg2009_oppgjørMulig"><code>Valgdata.stortingsvalg2009_oppgjørMulig</code></a><span>Likewise for 2009. The model reproduces all 169 seats in 2009, 2013, 2017, 2021 and 2025 with 0 discrepancies.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Valgoppgjor.komplettValgoppgjørMuligMedSperre"><code>Valgoppgjor.komplettValgoppgjørMuligMedSperre</code></a><span>Parameterized version for counterfactual thresholds (2–6%).</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Valgoppgjor.høyereSperreBevarerMotstrid145"><code>Valgoppgjor.høyereSperreBevarerMotstrid145</code></a><span>Raising the threshold preserves the conflict.</span></li>
+        </ul>
+        <p class="en-prov"><b>Explore</b><a href="valg.html#panel-landsvalg">Electoral lab</a><a href="profiler.html">Interpretation profiles</a><a href="funn.html#145">Finding 145</a></p>
+      </article>
+
+      <article class="en-resultat" aria-labelledby="r137">
+        <header><p class="overlinje">Finding 137 · Arts. 90 &amp; 95</p></header>
+        <h3 id="r137">Judicial appointments and “reasonable time”</h3>
+        <p>Under the wide reading of Art. 90 (as reformed in 2024), a judge cannot be appointed without a nomination from the Judicial Appointments Board. If no judge is free and the nomination arrives after the deadline implied by Art. 95's <q>reasonable time</q>, the model proves that no lawful sequence of actions decides the case in time: a genuine deadlock, not just a delay.</p>
+        <ul class="en-bevis">
+          <li><a href="bevis.html?symbol=Grunnloven.Vranglås.vranglåsDommer137"><code>Vranglås.vranglåsDommer137</code></a><span>Invariant-based proof that the case can never be decided in time.</span></li>
+        </ul>
+        <p class="en-prov"><b>Explore</b><a href="funn.html#137">Finding 137</a><a href="tilstand.html">State machine</a></p>
+      </article>
+
+      <article class="en-resultat" aria-labelledby="r121">
+        <header><p class="overlinje">Finding 1 · Art. 121</p></header>
+        <h3 id="r121">Constitutional self-amendment</h3>
+        <p>Art. 121 requires a two-thirds majority with at least two-thirds of the 169 members present, so at least <b>76 of 113</b> votes. The model compares two readings. Under an <em>open</em> reading, an amendment may lower the voting requirements that govern later amendments. Together with the quorum in Art. 73, a sequence of amendments can then pass with <b>57</b> votes and eventually <b>43 of 85</b>. Under <em>strict entrenchment</em>, induction over every sequence of amendments shows that the original requirements stay in force.</p>
+        <ul class="en-bevis">
+          <li><a href="bevis.html?symbol=Grunnloven.minsteAntallJa"><code>minsteAntallJa</code></a><span>The minimum number of yes votes under Art. 121: 76.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Selvendring.åpenStart"><code>Selvendring.åpenStart</code></a><span>Under the open reading, the first amendment is judged by the original requirements only.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Selvendring.strengtVern"><code>Selvendring.strengtVern</code></a><span>Under strict entrenchment, every amendment in any sequence meets the original requirements.</span></li>
+        </ul>
+        <p class="en-prov"><b>Explore</b><a href="votering.html">Voting</a><a href="selvendring.html">Self-amendment</a><a href="funn.html#1">Finding 1</a></p>
+      </article>
+
+      <article class="en-resultat" aria-labelledby="rstate">
+        <header><p class="overlinje">Kjerne.lean · global model</p></header>
+        <h3 id="rstate">A constitutional state machine: liveness and deadlocks</h3>
+        <p>A unified state covers 5 state organs and 25 constitutional actions. On it the model proves constructive liveness, and it separates <em>resolvable</em> cross-article blocks (some lawful action sequence escapes) from <em>true</em> deadlocks (an invariant rules out every escape).</p>
+        <ul class="en-bevis">
+          <li><a href="bevis.html?symbol=Grunnloven.Livlighet.samletLivlighet"><code>Livlighet.samletLivlighet</code></a><span>Combined constructive liveness of the state machine.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Vranglås.vranglåsValg145"><code>Vranglås.vranglåsValg145</code></a><span>Finding 145 as a deadlock in the global state.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Vranglås.totalVranglås_eksempel"><code>Vranglås.totalVranglås_eksempel</code></a><span>A concrete total deadlock.</span></li>
+        </ul>
+        <p class="en-prov"><b>Explore</b><a href="tilstand.html">State machine</a></p>
+      </article>
+
+      <article class="en-resultat" aria-labelledby="rstat">
+        <header><p class="overlinje">Lovlag.lean · Historikk.lean · Dokument12.lean</p></header>
+        <h3 id="rstat">Statutory interfaces, 1814–2026 snapshots and pending amendments</h3>
+        <p>Five statutory interface layers (type classes) model what the Constitution leaves to ordinary law. Six diachronic snapshots (1814, 1884, 1905, 1990, 2014, 2026) trace how the text changed. Ten real constitutional amendment bills (<i lang="nb">Dokument 12</i>) pending or decided in the 2025–2029 term are formalized. None of them resolves Finding 145. One analysis covers the proposed Art. 113 b derogation clause.</p>
+        <ul class="en-bevis">
+          <li><a href="bevis.html?symbol=Grunnloven.Dokument12.ingenDok12LøserFunn145"><code>Dokument12.ingenDok12LøserFunn145</code></a><span>None of the ten bills resolves Finding 145.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Dokument12.dok12_19_derogasjonSkiller95Fra16Og145"><code>Dokument12.dok12_19_derogasjonSkiller95Fra16Og145</code></a><span>The derogation clause separates Art. 95 from Art. 16 and Finding 145.</span></li>
+        </ul>
+        <p class="en-prov"><b>Explore</b><a href="lovlag.html#panel-dok12">Dokument 12 lab</a><a href="lovlag.html#panel-historikk">1814–2026 timeline</a><a href="lovlag.html">Statutory layer</a></p>
+      </article>
+
+      <article class="en-resultat" aria-labelledby="rkrise">
+        <header><p class="overlinje">Krise.lean · Parlamentarisme.lean · Rettighetssamspill.lean</p></header>
+        <h3 id="rkrise">Emergency powers, negative parliamentarism and ECHR interplay</h3>
+        <p>The model covers the Emergency Act 1950 (<i lang="nb">beredskapsloven</i>), provisional decrees under Art. 17 and constitutional necessity. All three are bounded unconditionally by Art. 93 (right to life, prohibition of torture), and none of them can cure a structural deadlock. Budget deadlock under negative parliamentarism is a resolvable block in general. Four multi-right conflicts combine Chapter E of the Constitution with the European Convention on Human Rights.</p>
+        <ul class="en-bevis">
+          <li><a href="bevis.html?symbol=Grunnloven.Krise.nødrett_aldri_over_93"><code>Krise.nødrett_aldri_over_93</code></a><span>Constitutional necessity never overrides Art. 93.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås145"><code>Krise.krisefullmakter_løser_ikke_kjerneVranglås145</code></a><span>Emergency powers do not resolve the Finding 145 deadlock.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Parlamentarisme.budsjettlås_løsbar_generell"><code>Parlamentarisme.budsjettlås_løsbar_generell</code></a><span>Budget deadlock is resolvable in general.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Rettighetssamspill.miljøPrøvingAvhengerAvStandard"><code>Rettighetssamspill.miljøPrøvingAvhengerAvStandard</code></a><span>Environmental review (Art. 112) turns on an open standard.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Rettighetssamspill.miljøEMK8KanFelleSelvOm112Passerer"><code>Rettighetssamspill.miljøEMK8KanFelleSelvOm112Passerer</code></a><span>ECHR Art. 8 can be decisive even when Art. 112 is satisfied.</span></li>
+        </ul>
+        <p class="en-prov"><b>Explore</b><a href="tilstand.html#panel-parl-krise">Parliamentarism &amp; crisis</a><a href="rettigheter.html#panel-samspill">Rights interplay</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="verification" aria-labelledby="verification-title">
+    <h2 id="verification-title">Verification pipeline</h2>
+    <p class="en-under">Four independent checks connect the formal model, the public web interface and the source text.</p>
+    <ol class="en-kjede">
+      <li class="en-boks"><h3>Kernel-checked proofs</h3><p><code>lake build</code> type-checks all 41 files. <a href="grunnlag/tester/Dekning.lean"><code>tester/Dekning.lean</code></a> prints the axioms behind every declaration and fails on any custom axiom or <code>sorry</code>.</p></li>
+      <li class="en-boks"><h3>Browser–Lean parity</h3><p><code>tester/kontroller.cjs</code> runs over 352,000 automated comparisons between the JavaScript simulators and executable Lean oracles, so the outcomes shown in the browser match the definitions the theorems are about.</p></li>
+      <li class="en-boks"><h3>Traceable proof cards</h3><p>54 proof cards in the simulators link each live outcome to the declaration and exact source lines that justify it, opened in the offline <a href="bevis.html">proof viewer</a>.</p></li>
+      <li class="en-boks"><h3>Lovdata drift monitoring</h3><p><code>kilder/sjekk_lovdata.py</code> (Python standard library only), run weekly by GitHub Actions, compares SHA-256 hashes per article and per clause against Lovdata. It stores no copy of Lovdata's consolidated text.</p></li>
+    </ol>
+  </section>
+
+  <section id="explorers" aria-labelledby="explorers-title">
+    <h2 id="explorers-title">Interactive explorers</h2>
+    <p class="en-under">All explorers run offline in the browser. <span class="en-merke">UI in Norwegian Bokmål</span></p>
+    <div class="en-katalog">
+      <a href="bevis.html"><strong>Lean proof viewer</strong><small>bevis.html</small><span>All 41 files and 2,135 declarations, with syntax highlighting, line links and axiom status.</span></a>
+      <a href="valg.html#panel-landsvalg"><strong>Electoral lab</strong><small>valg.html</small><span>Official results 2009–2025, the full 169-seat allocation and a 2–6% threshold slider.</span></a>
+      <a href="tilstand.html"><strong>Constitutional state machine</strong><small>tilstand.html</small><span>State organs, deadlocks, parliamentarism, budget lock and emergency powers.</span></a>
+      <a href="profiler.html"><strong>Interpretation profiles</strong><small>profiler.html</small><span>All 4,096 profiles over 12 interpretive axes, with the consistency map.</span></a>
+      <a href="lovlag.html"><strong>Statutory layer</strong><small>lovlag.html</small><span>Five statutory interfaces, the Dokument 12 lab for 2025–2029 and the 1814–2026 timeline.</span></a>
+      <a href="oversikt.html"><strong>Article &amp; clause coverage</strong><small>oversikt.html</small><span>All 110 in-force articles and 323 clauses, with status, definitions and chosen proofs.</span></a>
+      <a href="funn.html"><strong>Questions &amp; findings</strong><small>funn.html</small><span>156 documented questions and findings, searchable and linkable by number.</span></a>
+      <a href="rettigheter.html"><strong>Human rights &amp; ECHR</strong><small>rettigheter.html</small><span>Individual conditions in Chapter E and multi-right interplay with the ECHR.</span></a>
+      <a href="votering.html"><strong>Art. 121 voting</strong><small>votering.html</small><span>Vary attendance and yes votes in a 169-seat chamber.</span></a>
+      <a href="selvendring.html"><strong>Self-amendment</strong><small>selvendring.html</small><span>Two amendments in sequence under open vs. strict readings.</span></a>
+      <a href="lovgang.html"><strong>Legislative procedure</strong><small>lovgang.html</small><span>Follow a bill from passage to royal assent or veto.</span></a>
+      <a href="statsrad.html"><strong>Council of State</strong><small>statsrad.html</small><span>Quorum, attendance duty and votes of no confidence.</span></a>
+      <a href="arv.html"><strong>Royal succession</strong><small>arv.html</small><span>Who may succeed to the throne under Art. 6.</span></a>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="method-title">
+    <h2 id="method-title">Methodology, scope and limitations</h2>
+    <div class="en-to">
+      <div class="en-boks">
+        <h3>Method</h3>
+        <ul>
+          <li><b>Readings, not rulings.</b> Each provision is encoded as one chosen formal reading. Alternative readings are separate, named interpretation axes, and results are checked across all their combinations.</li>
+          <li><b>Open standards as typed premises.</b> Judgement-dependent terms are hypotheses of the relevant theorems, never definitions. A result that depends on <q>reasonable time</q> says so in its type.</li>
+          <li><b>Normative typing.</b> Norms are classified as duty, prohibition, permission, competence or protection. A set of norms is classified as consistent, in conflict, gapped or empty, which keeps conflicts apart from gaps.</li>
+          <li><b>Executable definitions.</b> Decidable definitions double as oracles for the browser simulators and for real election data.</li>
+        </ul>
+      </div>
+      <div class="en-boks">
+        <h3>Limitations</h3>
+        <ul>
+          <li>The model covers the text of the Constitution, not preparatory works, case law, constitutional custom or the Storting's own practice, all of which shape Norwegian constitutional law.</li>
+          <li>A conflict in the model shows that the chosen readings cannot all be satisfied. It does not show that Norwegian law is inconsistent, since practice may resolve the tension in ways the text does not state.</li>
+          <li>Simplifications and external premises are documented in <a href="grunnlag/TOLKNINGER.md"><code>TOLKNINGER.md</code></a> (interpretation notes), <a href="grunnlag/GJENNOMGANG.md"><code>GJENNOMGANG.md</code></a> (premise review) and <a href="grunnlag/RETTSKILDER.md"><code>RETTSKILDER.md</code></a> (legal sources), all in Norwegian.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="forbehold"><b>Not legal advice.</b> Grunnleanen is an independent research and teaching project. It has no affiliation with the Storting, the Government, the courts or Lovdata.</p>
+  </section>
+
+  <section id="glossary" aria-labelledby="glossary-title">
+    <h2 id="glossary-title">Reading Norwegian identifiers</h2>
+    <p class="en-under">Module and theorem names are Norwegian. These terms cover most of them.</p>
+    <dl class="en-ordliste">
+      <div><dt><code lang="nb">Grunnloven</code></dt><dd>the Constitution (root namespace)</dd></div>
+      <div><dt><code lang="nb">Valgoppgjor</code></dt><dd>election settlement, seat allocation</dd></div>
+      <div><dt><code lang="nb">Valgdata</code></dt><dd>official election data</dd></div>
+      <div><dt><code lang="nb">Vranglås</code></dt><dd>deadlock</dd></div>
+      <div><dt><code lang="nb">Livlighet</code></dt><dd>liveness</dd></div>
+      <div><dt><code lang="nb">Kjerne</code></dt><dd>core (global state machine)</dd></div>
+      <div><dt><code lang="nb">Selvendring</code></dt><dd>self-amendment</dd></div>
+      <div><dt><code lang="nb">Konsistenskart</code></dt><dd>consistency map</dd></div>
+      <div><dt><code lang="nb">Tolkningsprofiler</code></dt><dd>interpretation profiles</dd></div>
+      <div><dt><code lang="nb">Lovlag</code></dt><dd>statutory layer</dd></div>
+      <div><dt><code lang="nb">Krise</code>, <code lang="nb">nødrett</code></dt><dd>crisis; constitutional necessity</dd></div>
+      <div><dt><code lang="nb">Rettighetssamspill</code></dt><dd>interplay of rights</dd></div>
+      <div><dt><code lang="nb">motstrid</code>, <code lang="nb">hull</code></dt><dd>conflict; gap</dd></div>
+      <div><dt><code lang="nb">sperre</code></dt><dd>electoral threshold</dd></div>
+      <div><dt><code lang="nb">funn</code></dt><dd>finding</dd></div>
+      <div><dt><code lang="nb">ledd</code>, <code lang="nb">punktum</code></dt><dd>paragraph; sentence or clause</dd></div>
+      <div><dt><code lang="nb">løser ikke</code></dt><dd>does not resolve</dd></div>
+      <div><dt><code lang="nb">mulig</code></dt><dd>possible</dd></div>
+    </dl>
+  </section>
+
+  <section id="reproduce" aria-labelledby="reproduce-title">
+    <h2 id="reproduce-title">Reproduce locally</h2>
+    <p class="en-under">No external dependencies: Lean's standard library, Node.js built-ins and the Python standard library.</p>
+<pre class="en-kode" tabindex="0" aria-label="Reproduction commands"><code><span class="k"># Lean 4.36.0 is selected automatically by elan from lean-toolchain</span>
+git clone https://github.com/Kierkegaardist/Grunnleanen.git
+cd Grunnleanen
+lake build                          <span class="k"># kernel-check all 41 files</span>
+node tester/kontroller.cjs          <span class="k"># axiom audit + browser–Lean parity</span>
+python3 -I kilder/sjekk_lovdata.py  <span class="k"># Lovdata drift check (network)</span></code></pre>
+    <ul class="en-krav" aria-label="Requirements">
+      <li>Lean 4.36.0 via elan</li>
+      <li>Node.js</li>
+      <li>Python 3.9+</li>
+      <li>No Mathlib</li>
+    </ul>
+    <p>The web pages work offline: open <code>nettside/index.html</code> directly from disk. Further documentation (Norwegian): <a href="grunnlag/README.md"><code>README.md</code></a>, <a href="grunnlag/FUNN.md"><code>FUNN.md</code></a> (all findings), <a href="grunnlag/kilder/LESMEG.md"><code>kilder/LESMEG.md</code></a> (source pipeline), and the model's root module <a href="grunnlag/Grunnloven.lean"><code>Grunnloven.lean</code></a>. The election data and Lean index are in <a href="grunnlag/kilder/valgdata_2009_2025.json"><code>valgdata_2009_2025.json</code></a> and <a href="grunnlag/kilder/lean_indeks.json"><code>lean_indeks.json</code></a>.</p>
+  </section>
+
+  <section class="hjemmel" aria-labelledby="license-title">
+    <h2 id="license-title">Licensing and citation</h2>
+    <p>Code is released under the <a href="grunnlag/LICENSE">MIT licence</a>, and documentation and text under <a href="grunnlag/CC-BY-4.0.txt">CC BY 4.0</a>. The constitutional text itself is not redistributed. Drift monitoring compares hashes only.</p>
+    <p class="en-sitat">Kierkegaardist. <i>Grunnleanen: a formal partial model of the Constitution of Norway in Lean 4</i> (Lean 4.36.0). <a href="https://github.com/Kierkegaardist/Grunnleanen">github.com/Kierkegaardist/Grunnleanen</a></p>
+    <p>Norwegian readers can start at the <a href="index.html">Norwegian front page</a>.</p>
+  </section>
+</main>
+
+<footer class="fot">Grunnleanen · Independent formalization project. Not legal advice. <a href="grunnlag/README.md">Sources &amp; licenses</a> · <a href="grunnlag/LICENSE">MIT</a> / <a href="grunnlag/CC-BY-4.0.txt">CC BY 4.0</a></footer>
+</body>
+</html>
