@@ -22,7 +22,7 @@ async function kontroller() {
       for (const fil of readdirSync(mappe).filter(f => f.endsWith(".html"))) {
         await åpne(fil);
         await side.evaluate(() => document.fonts.ready.then(() => true));
-        strictEqual(await side.locator("#meny a").count(), 15);
+        strictEqual(await side.locator("#meny a").count(), 16);
         strictEqual(await side.locator('.menyrad [aria-current="page"]').getAttribute("href"), fil);
         if (bredde === 360) {
           const knapp = side.getByRole("button", { name: /^(Meny|Menu)$/ });
@@ -528,9 +528,46 @@ async function kontroller() {
     await artBevisLenke.click();
     await side.locator('#bevis-kort[data-modus="dekl"]').waitFor();
     await side.waitForLoadState("networkidle");
+    await side.locator('#bevis-kode .bevis-linje.er-maal').count();
     strictEqual(await side.locator('#bevis-kode .bevis-linje.er-maal').count(), 1);
+
+    // Tilgjengelighet og klasseromsside (enkelt.html)
+    await åpne("enkelt.html");
+    strictEqual(await side.locator("#e-sal-seter circle").count(), 169);
+    await side.locator("#storskjerm-knapp").click();
+    strictEqual(await side.locator("body.storskjerm").count(), 1);
+    strictEqual(await side.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    await side.locator("#storskjerm-knapp").click();
+    strictEqual(await side.locator("body.storskjerm").count(), 0);
+    await side.locator('[data-makt="veto"]').click();
+    strictEqual((await side.locator("#makt-forklaring").textContent()).includes("utsette"), true);
+    await side.locator("#modus-vanlig").click();
+    strictEqual((await side.locator("#e-sal-dom").textContent()).includes("vanlige loven"), true);
+    await side.locator('[data-sal-eks="nesten"]').click();
+    strictEqual((await side.locator("#e-sal-dom").textContent()).includes("én eneste stemme"), true);
+    await side.locator('[data-lov-eks="fort"]').click();
+    strictEqual((await side.locator("#e-lov-dom").textContent()).includes("3 dager"), true);
+    await side.locator('[data-lov-eks="to-valg"]').click();
+    strictEqual((await side.locator("#e-lov-dom").textContent()).includes("SELV OM Kongen sier nei"), true);
+    await side.locator('[data-sperre="30"]').click();
+    strictEqual((await side.locator("#e-valg-dom").textContent()).includes("Venstre"), true);
+    await side.locator('[data-valg="motstrid-26"]').click();
+    strictEqual((await side.locator("#e-valg-dom").textContent()).includes("19 plasser blir stående tomme"), true);
+    await side.locator('[data-sperre="30"]').click();
+    strictEqual((await side.locator("#e-valg-dom").textContent()).includes("Alle 169 plassene er fordelt"), true);
+    await side.locator('[data-arv-eks="1969"]').click();
+    strictEqual((await side.locator("#e-sosken-forklaring").textContent()).includes("Før 1971"), true);
+    await side.locator("#mis-nodvendig").check();
+    strictEqual((await side.locator("#e-mistillit-svar").textContent()).includes("helt nødvendig"), true);
+    await side.locator('[data-rett="ytring"]').click();
+    strictEqual((await side.locator("#e-rett-dom").textContent()).includes("FORBUDT"), true);
+    await side.locator(".quiz-valg button").first().click();
+    strictEqual((await side.locator("#e-quiz-poeng").textContent()).includes("1 riktige av 1"), true);
+    await side.locator("#e-quiz-nullstill").click();
+    strictEqual(await side.locator("#e-quiz-poeng").textContent(), "0 av 6 besvart");
+
     deepStrictEqual(feil, []);
-    console.log("Nettsidene virker frakoblet ved 360, 1251 og 1280 piksler. Søk, filter, bevisviser, selvendring, engelsk side og artikkel er prøvd.");
+    console.log("Nettsidene virker frakoblet ved 360, 1251 og 1280 piksler. Søk, filter, bevisviser, selvendring, engelsk side, artikkel og enkelt.html er prøvd.");
   } finally {
     await nettleser.close();
   }
