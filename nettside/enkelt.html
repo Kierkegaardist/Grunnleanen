@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grunnleanen – Grunnloven enkelt forklart</title>
-<meta name="description" content="Utforsk hvordan Norge styres uten vanskelige ord: klikk på maktfordelingen, stem i Stortingssalen, lag en lov, lek med stortingsvalg 2009–2025 og prøv klassequizen.">
+<meta name="description" content="Utforsk hvordan Norge styres gjennom interaktive modeller uten juss-sjargong: maktfordelingskart, klikkbar stortingssal, lovgang, 19 valgdistrikter 2009–2025, statsrådsbord, rettigheter og presentasjonsmodus.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="enkelt.css">
@@ -12,112 +12,176 @@
 </head>
 <body data-side="enkelt">
 <header class="hode">
-  <p class="overlinje">Enkelt forklart · Samfunnsfag og alle nysgjerrige</p>
+  <p class="overlinje">Enkelt forklart · Interaktiv grunnlovsutforsker</p>
   <h1>Slik fungerer Grunnloven</h1>
-  <p class="ingress">Klikk, dra i spakene og se hva som skjer i Norge – helt uten juss-språk. Laget for å brukes rett på storskjerm i klasserommet og av alle som bare er nysgjerrige.</p>
+  <p class="ingress">Klikk direkte på setene i Stortinget, test maktfordelingen, skru på ekte valgresultater i alle 19 fylker og prøv grensetilfellene selv – uten vanskelige fagord.</p>
 </header>
 
 <div class="e-verktoy" role="region" aria-label="Hopp til stasjon og visning">
   <div class="e-verktoy-rad">
-    <ul class="e-stasjoner">
-      <li><a href="#makt"><span class="nr">1</span>Maktfordeling</a></li>
-      <li><a href="#sal-stasjon"><span class="nr">2</span>Stortingssalen</a></li>
-      <li><a href="#lov-stasjon"><span class="nr">3</span>Lag en lov</a></li>
-      <li><a href="#valg-stasjon"><span class="nr">4</span>Valg &amp; 4 %</a></li>
-      <li><a href="#konge-regjering"><span class="nr">5</span>Konge &amp; regjering</a></li>
-      <li><a href="#rett-stasjon"><span class="nr">6</span>Rettigheter</a></li>
-      <li><a href="#quiz-stasjon"><span class="nr">7</span>Klassequiz</a></li>
+    <ul class="e-stasjoner" id="e-stasjonsliste">
+      <li><a href="#makt" data-stasjon="0"><span class="nr">1</span>Maktfordeling</a></li>
+      <li><a href="#sal-stasjon" data-stasjon="1"><span class="nr">2</span>Stortingssalen</a></li>
+      <li><a href="#lov-stasjon" data-stasjon="2"><span class="nr">3</span>Lovgangen</a></li>
+      <li><a href="#valg-stasjon" data-stasjon="3"><span class="nr">4</span>Valg &amp; 4 %</a></li>
+      <li><a href="#konge-regjering" data-stasjon="4"><span class="nr">5</span>Konge &amp; regjering</a></li>
+      <li><a href="#rett-stasjon" data-stasjon="5"><span class="nr">6</span>Rettigheter</a></li>
+      <li><a href="#quiz-stasjon" data-stasjon="6"><span class="nr">7</span>Utfordringer</a></li>
     </ul>
-    <button type="button" class="e-storskjerm-knapp" id="storskjerm-knapp" aria-pressed="false">
-      Storskjerm: Av
-    </button>
+    <div class="e-verktoy-hoyre">
+      <span class="e-fremdrift-tekst" id="e-fremdrift">0 / 7 utforsket</span>
+      <a class="e-storskjerm-knapp" href="explore.html" lang="en" hreflang="en" style="text-decoration:none" title="Switch to English interactive guide">
+        <svg class="flagg-ikon" viewBox="0 0 60 36" width="19" height="13" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7.2"/><path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" stroke-width="3.2"/><path d="M30 0V36M0 18H60" stroke="#fff" stroke-width="11"/><path d="M30 0V36M0 18H60" stroke="#c8102e" stroke-width="6.4"/></svg>
+        <span>English</span>
+      </a>
+      <button type="button" class="e-storskjerm-knapp" id="storskjerm-knapp" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span id="storskjerm-etikett">Storskjerm</span>
+      </button>
+    </div>
   </div>
 </div>
 
 <main class="e-hoved">
 
-  <!-- STASJON 1: MAKTFORTELINGEN -->
-  <section class="e-seksjon" id="makt" aria-labelledby="makt-tittel">
+  <!-- =====================================================================
+       STASJON 1: MAKTFORTELINGEN (Interaktivt SVG-diagram + "Fjern en makt")
+       ===================================================================== -->
+  <section class="e-seksjon pres-aktiv" id="makt" data-stasjon-nr="0" data-stasjon-tittel="1 · Maktfordelingen i Norge" aria-labelledby="makt-tittel">
     <div class="e-seksjon-hode">
       <div>
-        <span class="e-merke">1 · Oversikt</span>
-        <h2 id="makt-tittel">Hvem bestemmer i Norge?</h2>
-        <p class="e-seksjon-ingress">I Norge er makten delt i tre, så ingen kan bestemme alt alene. Klikk på en boks eller et spørsmål under for å se hvordan de passer på hverandre.</p>
+        <span class="e-merke">Stasjon 01 · Maktfordeling</span>
+        <h2 id="makt-tittel">Hvem passer på hvem i Norge?</h2>
+        <p class="e-seksjon-ingress">Klikk på en av statsmaktene – eller på kontrollpilene mellom dem – for å se hvordan systemet balanserer seg selv. Prøv også å fjerne én brikke for å se hva som bryter sammen.</p>
       </div>
+      <span class="e-paragraf-brikke">§§ 1, 3, 49, 75, 88, 89</span>
     </div>
 
-    <button type="button" class="makt-folket" data-makt="folket" aria-pressed="true">
-      <span class="makt-ikon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      </span>
-      <span>
-        <strong>Folket (velgerne)</strong><br>
-        Hvert fjerde år velger alle stemmeberettigede hvem som skal sitte på Stortinget.
-      </span>
-    </button>
+    <div class="makt-layout">
+      <div class="makt-scene">
+        <svg class="makt-svg" viewBox="0 0 640 390" role="img" aria-label="Interaktivt kart over maktfordelingen i Norge">
+          <defs>
+            <marker id="pil-spiss" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-stroke"/>
+            </marker>
+          </defs>
 
-    <p class="makt-pil" aria-hidden="true">↓ Velger Stortinget ↓</p>
+          <!-- Piler mellom statsmaktene (klikkbare!) -->
+          <g class="makt-pil-gruppe" data-makt="valg" data-krever="folket stortinget" tabindex="0" role="button" aria-label="Velgerne velger Stortinget hvert fjerde år">
+            <path class="makt-pil-linje" d="M 320 82 L 155 154" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="174" y="102" width="112" height="22"/>
+            <text class="makt-pil-tekst" x="230" y="113">Valg hvert 4. år</text>
+          </g>
 
-    <div class="makt-soyler" role="group" aria-label="De tre statsmaktene">
-      <button type="button" class="makt-kort" data-makt="stortinget" aria-pressed="false">
-        <span class="makt-ikon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-        </span>
-        <strong>Stortinget</strong>
-        <span>169 folkevalgte. Lager lover, bestemmer skatt og budsjett – og kan endre Grunnloven.</span>
-      </button>
+          <g class="makt-pil-gruppe" data-makt="kaste" data-krever="stortinget regjeringen" tabindex="0" role="button" aria-label="Stortinget kontrollerer og kan felle regjeringen med mistillit">
+            <path class="makt-pil-linje" d="M 218 184 L 418 184" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="255" y="160" width="130" height="22"/>
+            <text class="makt-pil-tekst" x="320" y="171">Mistillit &amp; budsjett</text>
+          </g>
 
-      <button type="button" class="makt-kort" data-makt="regjeringen" aria-pressed="false">
-        <span class="makt-ikon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
-        </span>
-        <strong>Regjeringen og Kongen</strong>
-        <span>Styrer landet fra dag til dag, foreslår lover og passer på at vedtakene gjennomføres.</span>
-      </button>
+          <g class="makt-pil-gruppe" data-makt="veto" data-krever="stortinget regjeringen" tabindex="0" role="button" aria-label="Regjeringen foreslår lover og Kongen kan utsette dem">
+            <path class="makt-pil-linje" d="M 418 220 L 218 220" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="252" y="222" width="136" height="22"/>
+            <text class="makt-pil-tekst" x="320" y="233">Lovforslag &amp; veto</text>
+          </g>
 
-      <button type="button" class="makt-kort" data-makt="domstolene" aria-pressed="false">
-        <span class="makt-ikon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 6h4z"/><path d="M19 7l-2 6h4z"/><path d="M8 21h8"/></svg>
-        </span>
-        <strong>Domstolene</strong>
-        <span>Uavhengige dommere. Avgjørelser i rettssaker – og stopper lover som bryter Grunnloven.</span>
-      </button>
+          <g class="makt-pil-gruppe" data-makt="grunnlov" data-krever="domstolene stortinget" tabindex="0" role="button" aria-label="Domstolene prøver om lover bryter Grunnloven">
+            <path class="makt-pil-linje" d="M 244 316 L 145 250" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="108" y="274" width="144" height="22"/>
+            <text class="makt-pil-tekst" x="180" y="285">Grunnlovskontroll § 89</text>
+          </g>
+
+          <g class="makt-pil-gruppe" data-makt="utnevning" data-krever="domstolene regjeringen" tabindex="0" role="button" aria-label="Domstolene kontrollerer vedtak fra regjering og forvaltning">
+            <path class="makt-pil-linje" d="M 396 316 L 495 250" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="388" y="274" width="144" height="22"/>
+            <text class="makt-pil-tekst" x="460" y="285">Kontroll av forvaltning</text>
+          </g>
+
+          <!-- Noder -->
+          <g class="makt-node aktiv" data-makt="folket" data-node="folket" tabindex="0" role="button" aria-label="Folket og velgerne">
+            <rect x="170" y="12" width="300" height="70"/>
+            <text class="node-merke" x="320" y="31" text-anchor="middle">Kilden til all makt</text>
+            <text class="node-tittel" x="320" y="53" text-anchor="middle">Folket (velgerne)</text>
+            <text class="node-under" x="320" y="70" text-anchor="middle">Stemmer ved stortingsvalg hvert fjerde år</text>
+          </g>
+
+          <g class="makt-node" data-makt="stortinget" data-node="stortinget" tabindex="0" role="button" aria-label="Stortinget – lovgivende makt">
+            <rect x="18" y="156" width="198" height="90"/>
+            <text class="node-merke" x="117" y="176" text-anchor="middle">Lovgivende makt</text>
+            <text class="node-tittel" x="117" y="200" text-anchor="middle">Stortinget</text>
+            <text class="node-under" x="117" y="218" text-anchor="middle">169 valgte representanter</text>
+            <text class="node-under" x="117" y="234" text-anchor="middle">Lover, skatt og budsjett</text>
+          </g>
+
+          <g class="makt-node" data-makt="regjeringen" data-node="regjeringen" tabindex="0" role="button" aria-label="Regjeringen og Kongen – utøvende makt">
+            <rect x="424" y="156" width="198" height="90"/>
+            <text class="node-merke" x="523" y="176" text-anchor="middle">Utøvende makt</text>
+            <text class="node-tittel" x="523" y="200" text-anchor="middle">Regjering &amp; Konge</text>
+            <text class="node-under" x="523" y="218" text-anchor="middle">Styrer landet til daglig</text>
+            <text class="node-under" x="523" y="234" text-anchor="middle">Gjennomfører lovene</text>
+          </g>
+
+          <g class="makt-node" data-makt="domstolene" data-node="domstolene" tabindex="0" role="button" aria-label="Domstolene – dømmende makt">
+            <rect x="210" y="302" width="220" height="78"/>
+            <text class="node-merke" x="320" y="322" text-anchor="middle">Dømmende makt</text>
+            <text class="node-tittel" x="320" y="345" text-anchor="middle">Domstolene</text>
+            <text class="node-under" x="320" y="363" text-anchor="middle">Uavhengige dommere &amp; Høyesterett</text>
+          </g>
+        </svg>
+
+        <div class="makt-stress">
+          <p class="makt-stress-label">Stresstest demokratiet: Hva skjer hvis vi fjerner én brikke?</p>
+          <div class="snarveier" role="group" aria-label="Fjern en statsmakt for å se konsekvensen">
+            <button type="button" data-fjern="ingen" aria-pressed="true">Fullt demokrati</button>
+            <button type="button" data-fjern="domstolene" aria-pressed="false">Fjern domstolene</button>
+            <button type="button" data-fjern="folket" aria-pressed="false">Fjern frie valg</button>
+            <button type="button" data-fjern="stortinget" aria-pressed="false">Fjern Stortinget</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="e-fokusboks" id="makt-forklaring" aria-live="polite"></div>
     </div>
-
-    <div class="makt-sporsmal" role="group" aria-label="Hva skjer hvis">
-      <button type="button" data-makt="kaste" aria-pressed="false">Kan Stortinget kaste regjeringen?</button>
-      <button type="button" data-makt="veto" aria-pressed="false">Kan Kongen stoppe en lov?</button>
-      <button type="button" data-makt="grunnlov" aria-pressed="false">Hva om en lov bryter Grunnloven?</button>
-      <button type="button" data-makt="endre" aria-pressed="false">Hvorfor er Grunnloven så vanskelig å endre?</button>
-    </div>
-
-    <div class="e-fokusboks" id="makt-forklaring" aria-live="polite"></div>
 
     <p class="e-dybde">
       <span>Bygger på Grunnloven §§ 1, 3, 49, 75, 88 og 89.</span>
-      <a href="oversikt.html">Se alle 110 paragrafene i Grunnloven →</a>
+      <a href="oversikt.html">Utforsk alle 110 paragrafene i detalj →</a>
     </p>
   </section>
 
-  <!-- STASJON 2: STORTINGSSALEN LIVE -->
-  <section class="e-seksjon" id="sal-stasjon" aria-labelledby="sal-stasjon-tittel">
+  <!-- =====================================================================
+       STASJON 2: STORTINGSSALEN LIVE (Klikkbare 169 seter + målere + utfordring)
+       ===================================================================== -->
+  <section class="e-seksjon" id="sal-stasjon" data-stasjon-nr="1" data-stasjon-tittel="2 · Avstemning i Stortingssalen" aria-labelledby="sal-stasjon-tittel">
     <div class="e-seksjon-hode">
       <div>
-        <span class="e-merke">2 · Stortinget</span>
-        <h2 id="sal-stasjon-tittel">Stem selv i Stortingssalen!</h2>
-        <p class="e-seksjon-ingress">På Stortinget sitter 169 representanter. Bytt mellom <b>vanlig lov</b> og <b>grunnlovsendring</b> og se hvor mye vanskeligere det er å endre Grunnloven.</p>
+        <span class="e-merke">Stasjon 02 · Stortinget</span>
+        <h2 id="sal-stasjon-tittel">Stem direkte i Stortingssalen</h2>
+        <p class="e-seksjon-ingress">Klikk eller dra direkte på de 169 setene i salen, eller bruk spakene. Sammenlign hvor lett det er å vedta en <b>vanlig lov</b> mot å endre <b>Grunnloven</b>.</p>
       </div>
+      <span class="e-paragraf-brikke">§§ 57, 73 og 121</span>
     </div>
 
-    <div class="e-modusrad" role="group" aria-label="Velg type avstemning">
-      <button type="button" id="modus-grunnlov" aria-pressed="true">Endre Grunnloven (strenge regler)</button>
-      <button type="button" id="modus-vanlig" aria-pressed="false">Vanlig lov (vanlig flertall)</button>
+    <div class="e-modusrad">
+      <div class="e-segment" role="group" aria-label="Velg type avstemning">
+        <button type="button" id="modus-grunnlov" aria-pressed="true">Endre Grunnloven (2/3 oppmøte &amp; 2/3 ja)</button>
+        <button type="button" id="modus-vanlig" aria-pressed="false">Vanlig lov (1/2 oppmøte &amp; vanlig flertall)</button>
+      </div>
+      <div class="e-segment" role="group" aria-label="Hva som skjer når du klikker på et sete">
+        <button type="button" data-pensel="ja" aria-pressed="true">Klikk-modus: Sett til Ja</button>
+        <button type="button" data-pensel="nei" aria-pressed="false">Sett til Nei</button>
+        <button type="button" data-pensel="borte" aria-pressed="false">Sett til Fraværende</button>
+      </div>
     </div>
 
     <div class="e-to-kol">
       <div class="e-sal-boks">
-        <svg id="e-sal-svg" viewBox="0 0 400 210" role="img" aria-labelledby="e-sal-beskr">
-          <title id="e-sal-beskr">Stortingssalen med 169 seter</title>
+        <div class="e-sal-hint">
+          <span>Klikk eller dra over setene for å endre stemmer</span>
+          <span id="e-sal-prosent">67,3 % ja</span>
+        </div>
+        <svg id="e-sal-svg" viewBox="0 0 400 212" role="img" aria-labelledby="e-sal-beskr">
+          <title id="e-sal-beskr">Stortingssalen med 169 klikkbare seter</title>
           <g id="e-sal-seter"></g>
           <text id="e-sal-tall" x="200" y="180" text-anchor="middle">76 – 37</text>
           <text id="e-sal-under" x="200" y="198" text-anchor="middle">ja – nei</text>
@@ -125,15 +189,43 @@
         <ul class="tegnforklaring" aria-hidden="true">
           <li><span class="prikk ja"></span>Ja <b id="e-tf-ja">76</b></li>
           <li><span class="prikk nei"></span>Nei <b id="e-tf-nei">37</b></li>
-          <li><span class="prikk borte"></span>Ikke i salen <b id="e-tf-borte">56</b></li>
+          <li><span class="prikk borte"></span>Fraværende <b id="e-tf-borte">56</b></li>
         </ul>
+
+        <!-- Visuelle terskelmålere -->
+        <div class="e-malere">
+          <div class="e-maler-rad">
+            <div class="e-maler-topp">
+              <span>Oppmøte i salen</span>
+              <span class="e-maler-status ok" id="e-maler-mott-tekst">113 / 113 kreves</span>
+            </div>
+            <div class="e-maler-spor">
+              <div class="e-maler-fyll ok" id="e-maler-mott-fyll" style="width:66.9%"></div>
+              <div class="e-maler-strek" id="e-maler-mott-strek" style="left:66.9%" data-label="113"></div>
+            </div>
+          </div>
+          <div class="e-maler-rad">
+            <div class="e-maler-topp">
+              <span>Ja-stemmer blant de fremmøtte</span>
+              <span class="e-maler-status ok" id="e-maler-ja-tekst">76 / 76 kreves</span>
+            </div>
+            <div class="e-maler-spor">
+              <div class="e-maler-fyll ok" id="e-maler-ja-fyll" style="width:67.3%"></div>
+              <div class="e-maler-strek" id="e-maler-ja-strek" style="left:66.7%" data-label="2/3"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div>
         <div class="e-spak">
           <div class="e-spak-topp">
-            <label for="e-tilstede">Hvor mange er i salen?</label>
-            <span class="e-tallmerke" id="e-tilstede-tall">113 av 169</span>
+            <label for="e-tilstede">Representanter i salen</label>
+            <div class="e-stepper">
+              <button type="button" data-steg="tilstede:-1" aria-label="Én færre i salen">−</button>
+              <span class="e-tallmerke" id="e-tilstede-tall">113 av 169</span>
+              <button type="button" data-steg="tilstede:1" aria-label="Én flere i salen">+</button>
+            </div>
           </div>
           <input id="e-tilstede" type="range" min="0" max="169" step="1" value="113">
           <p class="e-spak-hjelp" id="e-tilstede-hjelp"></p>
@@ -141,78 +233,119 @@
 
         <div class="e-spak">
           <div class="e-spak-topp">
-            <label for="e-ja">Hvor mange stemmer JA?</label>
-            <span class="e-tallmerke" id="e-ja-tall">76 av 113</span>
+            <label for="e-ja">Ja-stemmer</label>
+            <div class="e-stepper">
+              <button type="button" data-steg="ja:-1" aria-label="Én færre ja-stemme">−</button>
+              <span class="e-tallmerke" id="e-ja-tall">76 av 113</span>
+              <button type="button" data-steg="ja:1" aria-label="Én flere ja-stemme">+</button>
+            </div>
           </div>
           <input id="e-ja" type="range" min="0" max="113" step="1" value="76">
           <p class="e-spak-hjelp" id="e-ja-hjelp"></p>
         </div>
 
         <div class="snarveier" role="group" aria-label="Hurtigvalg for salen">
-          <button type="button" data-sal-eks="minst">Minst mulig (76 ja)</button>
-          <button type="button" data-sal-eks="nesten">Én stemme for lite (75 ja)</button>
-          <button type="button" data-sal-eks="full">Full sal (169 møter)</button>
+          <button type="button" data-sal-eks="minst">Minst mulig (76 av 113)</button>
+          <button type="button" data-sal-eks="nesten">Én stemme for lite (75)</button>
+          <button type="button" data-sal-eks="full">Full sal (169)</button>
+          <button type="button" data-sal-eks="gap">Vanlig lov ja, Grunnlov nei</button>
           <button type="button" data-sal-eks="for-faa">For få i salen (112)</button>
         </div>
+
+        <div class="e-sammenlign" id="e-sal-sammenlign" aria-live="polite"></div>
 
         <div class="e-dom-boks ok" id="e-sal-dom" aria-live="polite">
           <p class="e-dom-tittel" id="e-sal-dom-tittel"></p>
           <p class="e-dom-tekst" id="e-sal-dom-tekst"></p>
           <p class="e-aha" id="e-sal-aha"></p>
         </div>
+
+        <div class="e-utfordring" id="e-sal-utfordring" aria-live="polite"></div>
       </div>
     </div>
 
     <p class="e-dybde">
-      <span>Reglene her er de nøyaktig samme som i Grunnloven §§ 73 og 121 (kontrollert i Lean).</span>
+      <span>Beregnes med de nøyaktig samme reglene som i Grunnloven §§ 73 og 121 (maskinelt kontrollert i Lean).</span>
       <a href="votering.html">Se regnestykket og Lean-beviset →</a>
     </p>
   </section>
 
-  <!-- STASJON 3: LAG EN LOV -->
-  <section class="e-seksjon" id="lov-stasjon" aria-labelledby="lov-stasjon-tittel">
+  <!-- =====================================================================
+       STASJON 3: LOVGANGEN (Velg lovsak + 5-stegs løype + dagteller + § 79)
+       ===================================================================== -->
+  <section class="e-seksjon" id="lov-stasjon" data-stasjon-nr="2" data-stasjon-tittel="3 · Slik blir en lov til" aria-labelledby="lov-stasjon-tittel">
     <div class="e-seksjon-hode">
       <div>
-        <span class="e-merke">3 · Lovgang</span>
-        <h2 id="lov-stasjon-tittel">Lag en lov – kan Kongen stoppe den?</h2>
-        <p class="e-seksjon-ingress">Følg en lov fra første idé til den gjelder i Norge. Prøv hva som skjer hvis Stortinget har det for travelt – eller hvis Kongen sier nei!</p>
+        <span class="e-merke">Stasjon 03 · Lovgivning</span>
+        <h2 id="lov-stasjon-tittel">Følg et lovforslag fra idé til gyldig lov</h2>
+        <p class="e-seksjon-ingress">Velg et eksempel på et lovforslag, juster pausen mellom avstemningene og test hva som skjer når Kongen sier nei.</p>
       </div>
+      <span class="e-paragraf-brikke">§§ 76–79</span>
     </div>
 
-    <div class="snarveier" role="group" aria-label="Prøv en historie">
-      <button type="button" data-lov-eks="vanlig">Alt går glatt</button>
-      <button type="button" data-lov-eks="fort">Glemte å vente 3 dager!</button>
-      <button type="button" data-lov-eks="nei">Kongen sier NEI!</button>
-      <button type="button" data-lov-eks="to-valg">Vedtatt igjen etter to valg</button>
+    <div class="lov-saker" role="group" aria-label="Velg lovforslag å følge">
+      <button type="button" data-lov-sak="mobil" aria-pressed="true">Lov om mobilfri skoledag</button>
+      <button type="button" data-lov-sak="sparkesykkel" aria-pressed="false">16-årsgrense for elsparkesykkel</button>
+      <button type="button" data-lov-sak="klima" aria-pressed="false">Strengere klimalov for industrien</button>
+    </div>
+
+    <div class="lov-sak-banner">
+      <div>
+        <span>Aktivt lovforslag</span><br>
+        <strong id="lov-sak-navn">Lov om mobilfri skoledag</strong>
+      </div>
+      <div class="snarveier" style="margin-top:0" role="group" aria-label="Hurtigvalg for lovgang">
+        <button type="button" data-lov-eks="vanlig">Alt går glatt</button>
+        <button type="button" data-lov-eks="fort">For raskt (1 dag)</button>
+        <button type="button" data-lov-eks="nei">Kongen sier nei</button>
+        <button type="button" data-lov-eks="to-valg">Vedtatt etter to valg (§ 79)</button>
+      </div>
     </div>
 
     <ol class="lov-loype" id="lov-loype" aria-label="Stegene for en ny lov"></ol>
 
-    <div class="e-brytere">
-      <label class="e-bryter">
-        <input type="checkbox" id="lov-rett" checked>
-        <span><strong>Riktig person foreslår loven</strong><span>Regjeringen eller en stortingsrepresentant legger fram forslaget.</span></span>
-      </label>
-      <label class="e-bryter">
-        <input type="checkbox" id="lov-stemme1" checked>
-        <span><strong>Flertall i 1. avstemning</strong><span>Stortinget sier ja til forslaget første gang.</span></span>
-      </label>
-      <label class="e-bryter">
-        <input type="checkbox" id="lov-tre-dager" checked>
-        <span><strong>Ventet minst 3 dager</strong><span>Grunnloven krever en tenkepause før 2. avstemning!</span></span>
-      </label>
-      <label class="e-bryter">
-        <input type="checkbox" id="lov-to-valg">
-        <span><strong>Vedtatt likt etter to stortingsvalg</strong><span>Stortinget har vedtatt samme lov igjen i to nye valgperioder.</span></span>
-      </label>
-    </div>
+    <div class="lov-kontroller">
+      <div class="lov-kort">
+        <h3>I Stortinget</h3>
+        <label class="e-bryter">
+          <input type="checkbox" id="lov-rett" checked>
+          <span><strong>Riktig forslagsstiller</strong><span>Regjeringen eller en stortingsrepresentant legger fram lovforslaget.</span></span>
+        </label>
+        <label class="e-bryter">
+          <input type="checkbox" id="lov-stemme1" checked>
+          <span><strong>Flertall i 1. avstemning</strong><span>Stortinget vedtar forslaget ved første gangs behandling.</span></span>
+        </label>
+        <div class="lov-dager-boks">
+          <div class="lov-dager-topp">
+            <label for="lov-dager">Tenkepause mellom 1. og 2. avstemning</label>
+            <span class="lov-dager-merke ok" id="lov-dager-tall">3 dager</span>
+          </div>
+          <input id="lov-dager" type="range" min="0" max="7" step="1" value="3">
+          <p class="e-spak-hjelp" id="lov-dager-hjelp">Grunnloven § 76 krever minst 3 dager mellom de to avstemningene.</p>
+        </div>
+        <label class="e-bryter">
+          <input type="checkbox" id="lov-merknader">
+          <span><strong>Uenighet i 2. avstemning (merknader)</strong><span>Stortinget endrer forslaget og må ha en 3. avstemning etter nye 3 dager.</span></span>
+        </label>
+      </div>
 
-    <div class="e-valgfelt">
-      <p>Hva gjør Kongen når loven kommer på bordet?</p>
-      <div class="snarveier" role="group" aria-label="Kongens svar">
-        <button type="button" data-lov-svar="ja" aria-pressed="true">Skriver under (Ja)</button>
-        <button type="button" data-lov-svar="nei" aria-pressed="false">Sender tilbake (Nei)</button>
-        <button type="button" data-lov-svar="ingen" aria-pressed="false">Svarer ikke før stortinget slutter</button>
+      <div class="lov-kort">
+        <h3>Hos Kongen i statsråd</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--dempet)">Når Stortinget har vedtatt loven to ganger, sendes den til Kongen for underskrift (sanksjon).</p>
+        <div class="snarveier" style="margin-top:0" role="group" aria-label="Kongens svar">
+          <button type="button" data-lov-svar="ja" aria-pressed="true">Skriver under (Ja)</button>
+          <button type="button" data-lov-svar="nei" aria-pressed="false">Sender tilbake (Nei)</button>
+          <button type="button" data-lov-svar="ingen" aria-pressed="false">Svarer ikke før sesjonsslutt</button>
+        </div>
+        <label class="e-bryter">
+          <input type="checkbox" id="lov-to-valg">
+          <span><strong>Vedtatt likt etter to stortingsvalg (§ 79)</strong><span>To nye storting etter hverandre har vedtatt nøyaktig samme lovtekst.</span></span>
+        </label>
+        <div class="lov-79-linje" id="lov-79-linje" aria-hidden="true">
+          <div class="lov-79-steg" id="lov-79-1">1. Vedtak &amp; nytt valg</div>
+          <div class="lov-79-steg" id="lov-79-2">Minst to storting imellom</div>
+          <div class="lov-79-steg" id="lov-79-3">Nytt valg &amp; likt vedtak → Lov!</div>
+        </div>
       </div>
     </div>
 
@@ -222,19 +355,22 @@
     </div>
 
     <p class="e-dybde">
-      <span>Bygger på Grunnloven §§ 76–79. I dag sier Kongen i praksis alltid ja, men reglene står fortsatt i Grunnloven.</span>
-      <a href="lovgang.html">Se alle detaljer og bevis for lovgangen →</a>
+      <span>I praksis sanksjonerer Kongen alltid lover i dag, men § 79 sikrer at Stortinget alltid har siste ord i Grunnloven.</span>
+      <a href="lovgang.html">Åpne hele lovgangs-simulatoren og Lean-beviset →</a>
     </p>
   </section>
 
-  <!-- STASJON 4: VALG OG SPERREGRENSEN -->
-  <section class="e-seksjon" id="valg-stasjon" aria-labelledby="valg-stasjon-tittel">
+  <!-- =====================================================================
+       STASJON 4: VALG, 169-SAL, 19 FYLKER & STEMMEJUSTERING (2009–2025)
+       ===================================================================== -->
+  <section class="e-seksjon" id="valg-stasjon" data-stasjon-nr="3" data-stasjon-tittel="4 · Stortingsvalg og 4 %-grensen" aria-labelledby="valg-stasjon-tittel">
     <div class="e-seksjon-hode">
       <div>
-        <span class="e-merke">4 · Ekte stortingsvalg</span>
-        <h2 id="valg-stasjon-tittel">Valg og 4 %-grensen (2009–2025)</h2>
-        <p class="e-seksjon-ingress">150 av 169 plasser vinnes direkte i fylkene. De siste 19 er <b>utjevningsplasser</b> som bare partier over <b>4 %</b> i hele landet får være med å dele. Velg et ekte valg og dra i grensen!</p>
+        <span class="e-merke">Stasjon 04 · Ekte valgdata 2009–2025</span>
+        <h2 id="valg-stasjon-tittel">Stortingsvalg, 19 fylker og 4 %-grensen</h2>
+        <p class="e-seksjon-ingress">150 plasser vinnes i de 19 valgdistriktene; de siste 19 er utjevningsplasser for partier over <b>4 %</b>. Dra i sperregrensen, gi et parti ekstra stemmer, eller klikk på ditt eget fylke.</p>
       </div>
+      <span class="e-paragraf-brikke">§§ 57 og 59 · Funn #145</span>
     </div>
 
     <div class="valg-topp" id="e-valg-aar" role="group" aria-label="Velg stortingsvalg">
@@ -246,17 +382,32 @@
       <button type="button" class="krasj-knapp" data-valg="motstrid-26" aria-pressed="false">Hva om alle er under 4 %?</button>
     </div>
 
-    <div class="valg-sperre">
-      <div class="valg-sperre-hode">
-        <label for="e-sperre">Sperregrense for de 19 utjevningsplassene:</label>
-        <span class="valg-sperre-tall" id="e-sperre-tall">4,0 %</span>
+    <div class="valg-styring-grid">
+      <div class="valg-sperre">
+        <div class="valg-sperre-hode">
+          <label for="e-sperre">Sperregrense (utjevningsplasser)</label>
+          <span class="valg-sperre-tall" id="e-sperre-tall">4,0 %</span>
+        </div>
+        <input id="e-sperre" type="range" min="20" max="60" step="1" value="40" aria-label="Sperregrense i prosent">
+        <div class="snarveier" style="margin-top:4px" role="group" aria-label="Hurtigvalg for sperregrense">
+          <button type="button" data-sperre="30">3 %</button>
+          <button type="button" data-sperre="35">3,5 %</button>
+          <button type="button" data-sperre="40" aria-pressed="true">4 % (i dag)</button>
+          <button type="button" data-sperre="50">5 %</button>
+        </div>
       </div>
-      <input id="e-sperre" type="range" min="20" max="60" step="1" value="40" aria-label="Sperregrense i prosent">
-      <div class="snarveier" role="group" aria-label="Hurtigvalg for sperregrense">
-        <button type="button" data-sperre="30">3 %</button>
-        <button type="button" data-sperre="35">3,5 %</button>
-        <button type="button" data-sperre="40" aria-pressed="true">4 % (i dag)</button>
-        <button type="button" data-sperre="50">5 %</button>
+
+      <div class="valg-sperre">
+        <div class="valg-sperre-hode">
+          <label for="e-boost-parti">Hva hvis ett parti fikk flere eller færre stemmer?</label>
+          <span class="valg-sperre-tall" id="e-boost-tall">100 %</span>
+        </div>
+        <div class="valg-booster-rad">
+          <select id="e-boost-parti" aria-label="Velg parti å justere stemmene til"></select>
+          <button type="button" id="e-boost-reset" style="min-height:36px;padding:6px 12px">Nullstill</button>
+        </div>
+        <input id="e-boost" type="range" min="50" max="150" step="1" value="100" aria-label="Juster stemmetallet til valgt parti i prosent">
+        <p class="e-spak-hjelp" id="e-boost-hjelp">Prøv å skru Venstre i 2025 opp til 108 % og se 4 %-grensen slå inn.</p>
       </div>
     </div>
 
@@ -265,54 +416,77 @@
       <p class="e-dom-tekst" id="e-valg-dom-tekst"></p>
     </div>
 
-    <div class="valg-stang" id="e-valg-stang" role="img" aria-label="Fordeling av de 169 plassene på Stortinget"></div>
-    <p class="valg-stang-tekst" id="e-valg-stang-tekst"></p>
+    <div class="valg-vis-grid">
+      <div class="valg-panel">
+        <h3>Stortinget: alle 169 plasser</h3>
+        <p class="valg-panel-sub" id="e-valg-sal-sub">Farget etter parti – inkludert de 19 utjevningsplassene.</p>
+        <svg id="e-valg-sal" viewBox="0 0 400 205" role="img" aria-label="Stortingssalen farget etter partifordelingen"></svg>
+        <div class="valg-stang" id="e-valg-stang" role="img" aria-label="Fordeling av de 169 plassene på Stortinget"></div>
+        <p class="valg-stang-tekst" id="e-valg-stang-tekst"></p>
+      </div>
+
+      <div class="valg-panel">
+        <h3>Klikk på et valgdistrikt (19 fylker)</h3>
+        <p class="valg-panel-sub">Toppfargen viser største parti. Klikk på ditt fylke for å se hvem som vant direktemandatene og utjevningsplassen.</p>
+        <div class="fylke-kart" id="e-fylke-kart" role="group" aria-label="De 19 valgdistriktene i Norge"></div>
+        <div class="fylke-detalj" id="e-fylke-detalj" aria-live="polite"></div>
+      </div>
+    </div>
 
     <div class="valg-kortgrid" id="e-valg-kort"></div>
 
     <p class="e-dybde">
-      <span>Offisielle stemmetall fra Valgdirektoratet (2009–2025), beregnet med nøyaktig samme regler som i Grunnloven §§ 57 og 59.</span>
-      <a href="valg.html#panel-landsvalg">Utforsk alle 19 fylker og se funn #145 →</a>
+      <span>Offisielle stemmetall fra Valgdirektoratet (2009–2025), beregnet med eksakt heltallsmatematikk kontrollert mot Lean.</span>
+      <a href="valg.html#panel-landsvalg">Se fullstendig fylkestabell, § 11-7-omregning og funn #145 →</a>
     </p>
   </section>
 
-  <!-- STASJON 5: KONGE OG REGJERING -->
-  <section class="e-seksjon" id="konge-regjering" aria-labelledby="kr-tittel">
+  <!-- =====================================================================
+       STASJON 5: KONGE & REGJERING (Arvelinje + vikarstafett + statsrådsbord)
+       ===================================================================== -->
+  <section class="e-seksjon" id="konge-regjering" data-stasjon-nr="4" data-stasjon-tittel="5 · Konge og regjering" aria-labelledby="kr-tittel">
     <div class="e-seksjon-hode">
       <div>
-        <span class="e-merke">5 · Konge og regjering</span>
-        <h2 id="kr-tittel">Arverett til tronen og mistillit mot regjeringen</h2>
-        <p class="e-seksjon-ingress">To ting mange lurer på: Hvordan ble arveretten likestilt for jenter og gutter – og hva skjer egentlig når Stortinget «kaster» en regjering?</p>
+        <span class="e-merke">Stasjon 05 · Kongehuset og regjeringen</span>
+        <h2 id="kr-tittel">Arverett, vikar for Kongen og statsrådsbordet</h2>
+        <p class="e-seksjon-ingress">Test hvordan arveretten ble likestilt i 1990, hvem som overtar hvis Kongen er syk, og klikk på stolene rundt statsrådsbordet for å se når regjeringen kan fatte vedtak.</p>
       </div>
+      <span class="e-paragraf-brikke">§§ 6, 15, 27, 36 og 41</span>
     </div>
 
     <div class="e-mini-grid">
-      <!-- 5A: Arvefølge og syk konge -->
+      <!-- 5A: Arvefølge og vikar -->
       <article class="e-mini-kort" aria-labelledby="arv-mini-tittel">
         <h3 id="arv-mini-tittel">Hvem arver tronen?</h3>
-        <p>Tenk deg en <b>storesøster</b> og en <b>lillebror</b> i kongefamilien. Klikk på en tidsperiode og se hvem som kommer først i køen til tronen!</p>
+        <p>Juster fødselsårene til en <b>storesøster</b> og en <b>lillebror</b>, eller velg en tidsepoke for å se skiftene i 1971 og 1990.</p>
 
-        <div class="snarveier" role="group" aria-label="Velg fødselsår for søsken">
-          <button type="button" data-arv-eks="1969" aria-pressed="false">Før 1971 (1969 &amp; 1970)</button>
-          <button type="button" data-arv-eks="1988" aria-pressed="false">1971–1989 (1988 &amp; 1989)</button>
-          <button type="button" data-arv-eks="1989" aria-pressed="true">Overgangen (1989 &amp; 1990)</button>
-          <button type="button" data-arv-eks="2004" aria-pressed="false">I dag (2004 &amp; 2005)</button>
+        <div class="snarveier" style="margin-top:0" role="group" aria-label="Velg tidsepoke">
+          <button type="button" data-arv-eks="1969" aria-pressed="false">Før 1971</button>
+          <button type="button" data-arv-eks="1988" aria-pressed="false">1971–1989</button>
+          <button type="button" data-arv-eks="1989" aria-pressed="true">Overgangen 1989/1990</button>
+          <button type="button" data-arv-eks="2004" aria-pressed="false">Etter 1990</button>
         </div>
 
         <div class="sosken-rad" id="e-sosken-rad" aria-live="polite"></div>
-        <p id="e-sosken-forklaring"></p>
+        <p id="e-sosken-forklaring" style="margin:0;font-size:14.5px;line-height:1.48"></p>
+
+        <label class="e-bryter">
+          <input type="checkbox" id="arv-gift-uten">
+          <span><strong>Tronarvingen gifter seg uten Kongens tillatelse (§ 36)</strong><span>Test om arveretten går tapt for vedkommende og etterkommerne.</span></span>
+        </label>
 
         <hr class="e-skille">
 
-        <h3 style="font-size:21px">Hvem styrer hvis Kongen er syk?</h3>
+        <h3 style="font-size:21px">Vikarstafetten: Hvem styrer hvis Kongen er syk?</h3>
+        <div class="vikar-kjede" id="e-vikar-kjede" aria-live="polite"></div>
         <div class="e-brytere" style="grid-template-columns:1fr;margin-top:0">
           <label class="e-bryter">
             <input type="checkbox" id="vikar-syk" checked>
-            <span><strong>Kongen er syk eller på reise</strong><span>Kan ikke styre selv akkurat nå.</span></span>
+            <span><strong>Kongen er syk eller på reise</strong></span>
           </label>
           <label class="e-bryter">
             <input type="checkbox" id="vikar-kronprins" checked>
-            <span><strong>Kronprinsen / kronprinsessen er frisk og over 18 år</strong></span>
+            <span><strong>Nærmeste tronarving er frisk og over 18 år</strong></span>
           </label>
           <label class="e-bryter">
             <input type="checkbox" id="vikar-barn">
@@ -322,23 +496,34 @@
         <div class="e-status-pille ok" id="e-vikar-svar" aria-live="polite"></div>
       </article>
 
-      <!-- 5B: Mistillit mot regjeringen -->
+      <!-- 5B: Statsrådsbordet & mistillit -->
       <article class="e-mini-kort" aria-labelledby="mistillit-mini-tittel">
-        <h3 id="mistillit-mini-tittel">Kan Stortinget kaste regjeringen?</h3>
-        <p>I Norge har vi <b>parlamentarisme</b>: En regjering kan ikke bli sittende hvis flertallet på Stortinget sier at de ikke stoler på den (<i>mistillit</i>).</p>
+        <h3 id="mistillit-mini-tittel">Statsrådsbordet og mistillit</h3>
+        <p>Klikk på stolene rundt bordet for å endre hvor mange av <b>10 statsråder</b> som møter (§ 27 krever over halvparten), og test hva et <b>mistillitsvedtak</b> (§ 15) betyr.</p>
+
+        <div class="bord-scene">
+          <svg class="bord-svg" id="e-bord-svg" viewBox="0 0 340 164" role="img" aria-label="Statsrådsbordet med 10 klikkbare plasser"></svg>
+          <div class="e-spak-topp" style="margin-top:6px">
+            <span style="font-size:14px;font-weight:600">Statsråder rundt bordet: <b id="e-bord-tall">6 av 10</b></span>
+            <div class="e-stepper">
+              <button type="button" id="e-bord-minus" aria-label="Én færre i statsrådet">−</button>
+              <button type="button" id="e-bord-pluss" aria-label="Én flere i statsrådet">+</button>
+            </div>
+          </div>
+        </div>
 
         <div class="e-brytere" style="grid-template-columns:1fr;margin-top:0">
           <label class="e-bryter">
             <input type="checkbox" id="mis-vedtatt" checked>
-            <span><strong>Stortinget vedtar mistillit</strong><span>Flertallet på Stortinget sier: «Vi vil ikke ha denne regjeringen lenger.»</span></span>
+            <span><strong>Stortinget vedtar mistillit (§ 15)</strong><span>Flertallet på Stortinget har ikke lenger tillit til regjeringen.</span></span>
           </label>
           <label class="e-bryter">
             <input type="checkbox" id="mis-sokt">
-            <span><strong>Regjeringen har levert oppsigelse</strong><span>De har bedt Kongen om å få gå av.</span></span>
+            <span><strong>Regjeringen har søkt avskjed</strong><span>Statsministeren har levert avskjedssøknad til Kongen.</span></span>
           </label>
           <label class="e-bryter">
             <input type="checkbox" id="mis-nodvendig">
-            <span><strong>Saken er helt nødvendig akkurat nå</strong><span>For eksempel å betale lønn eller holde sykehus i gang – ikke nye store planer.</span></span>
+            <span><strong>Saken er helt nødvendig for løpende drift</strong><span>Eksempelvis nødvendig drift – ikke nye politiske reformer.</span></span>
           </label>
         </div>
 
@@ -347,29 +532,43 @@
     </div>
 
     <p class="e-dybde">
-      <span>Bygger på Grunnloven §§ 6, 15 og 41.</span>
-      <span><a href="arv.html">Mer om arvefølgen →</a> · <a href="statsrad.html">Mer om statsrådet →</a></span>
+      <span>Bygger på Grunnloven §§ 6, 15, 27, 36 og 41.</span>
+      <span><a href="arv.html">Hele arvefølge-simulatoren →</a> · <a href="statsrad.html">Hele statsråds-simulatoren →</a></span>
     </p>
   </section>
 
-  <!-- STASJON 6: DINE RETTIGHETER -->
-  <section class="e-seksjon" id="rett-stasjon" aria-labelledby="rett-stasjon-tittel">
+  <!-- =====================================================================
+       STASJON 6: DINE RETTIGHETER ("Du er dommeren")
+       ===================================================================== -->
+  <section class="e-seksjon" id="rett-stasjon" data-stasjon-nr="5" data-stasjon-tittel="6 · Menneskerettigheter i Grunnloven" aria-labelledby="rett-stasjon-tittel">
     <div class="e-seksjon-hode">
       <div>
-        <span class="e-merke">6 · Menneskerettigheter</span>
-        <h2 id="rett-stasjon-tittel">Dine rettigheter – test 4 dilemmaer!</h2>
-        <p class="e-seksjon-ingress">Grunnloven beskytter alle som bor i Norge – også barn og unge. Velg et dilemma og svar <b>Ja</b>, <b>Nei</b> eller <b>Vet ikke</b> sammen med klassen!</p>
+        <span class="e-merke">Stasjon 06 · Rettigheter</span>
+        <h2 id="rett-stasjon-tittel">Du er dommeren: 4 grunnlovsdilemmaer</h2>
+        <p class="e-seksjon-ingress">Grunnloven setter harde grenser for hva staten har lov til å gjøre mot enkeltmennesker. Svar <b>Ja</b>, <b>Nei</b> eller <b>Vet ikke</b> på hvert vilkår og se hvordan kjennelsen endrer seg.</p>
+      </div>
+      <span class="e-paragraf-brikke">§§ 94, 95, 97 og 100</span>
+    </div>
+
+    <div class="rett-topp">
+      <div class="rett-faner" id="e-rett-faner" role="group" aria-label="Velg sak">
+        <button type="button" data-rett="tilbakevirkning" aria-pressed="true">Sak 1 · Straff i ettertid (§ 97)</button>
+        <button type="button" data-rett="frihet" aria-pressed="false">Sak 2 · Frihetsberøvelse (§ 94)</button>
+        <button type="button" data-rett="lukking" aria-pressed="false">Sak 3 · Lukkede dører (§ 95)</button>
+        <button type="button" data-rett="ytring" aria-pressed="false">Sak 4 · Forhåndssensur (§ 100)</button>
+      </div>
+      <div class="snarveier" style="margin-top:0">
+        <button type="button" id="e-rett-alle-ja">Sett alle på Ja</button>
+        <button type="button" id="e-rett-nullstill">Tilbakestill sak</button>
       </div>
     </div>
 
-    <div class="rett-faner" id="e-rett-faner" role="group" aria-label="Velg dilemma">
-      <button type="button" data-rett="tilbakevirkning" aria-pressed="true">1. Straffet i ettertid? (§ 97)</button>
-      <button type="button" data-rett="frihet" aria-pressed="false">2. Fengslet uten lov? (§ 94)</button>
-      <button type="button" data-rett="lukking" aria-pressed="false">3. Hemmelig rettssak? (§ 95)</button>
-      <button type="button" data-rett="ytring" aria-pressed="false">4. Stoppe en avis før trykk? (§ 100)</button>
+    <div class="rett-sak-kort">
+      <p class="rett-sak-meta" id="e-rett-meta"></p>
+      <p class="rett-historie" id="e-rett-historie"></p>
     </div>
 
-    <p class="rett-historie" id="e-rett-historie"></p>
+    <div class="rett-krav-linje" id="e-rett-krav" aria-label="Oversikt over vilkårene"></div>
     <div class="rett-sporsmal-liste" id="e-rett-liste"></div>
 
     <div class="e-dom-boks ok" id="e-rett-dom" aria-live="polite">
@@ -378,57 +577,72 @@
     </div>
 
     <p class="e-dybde">
-      <span>Bygger på Grunnloven §§ 94, 95, 97 og 100. Merk at domstolene alltid må vurdere virkelige saker konkret.</span>
-      <a href="rettigheter.html">Se hele rettighets-simulatoren →</a>
+      <span>Bygger på Grunnloven §§ 94, 95, 97 og 100. Virkelige rettssaker vurderes alltid konkret av domstolene.</span>
+      <a href="rettigheter.html">Åpne hele rettighetsutforskeren og EMK-samspill →</a>
     </p>
   </section>
 
-  <!-- STASJON 7: KLASSEQUIZ -->
-  <section class="e-seksjon" id="quiz-stasjon" aria-labelledby="quiz-stasjon-tittel">
+  <!-- =====================================================================
+       STASJON 7: KLASSEQUIZ / UTFORDRINGER
+       ===================================================================== -->
+  <section class="e-seksjon" id="quiz-stasjon" data-stasjon-nr="6" data-stasjon-tittel="7 · Seks grunnlovsutfordringer" aria-labelledby="quiz-stasjon-tittel">
     <div class="e-seksjon-hode">
       <div>
-        <span class="e-merke">7 · Utfordring</span>
-        <h2 id="quiz-stasjon-tittel">Klassequiz: Hva tror dere?</h2>
-        <p class="e-seksjon-ingress">La klassen rekke opp hånda og gjette først – klikk så på svaret og test det direkte i spakene over!</p>
+        <span class="e-merke">Stasjon 07 · Test intuisjonen</span>
+        <h2 id="quiz-stasjon-tittel">Seks overraskende spørsmål om Grunnloven</h2>
+        <p class="e-seksjon-ingress">Gjett svaret før fasiten avsløres – og klikk deg rett tilbake til modellen for å se beviset med egne øyne.</p>
       </div>
+      <span class="e-paragraf-brikke">6 spørsmål</span>
     </div>
 
     <div class="quiz-hode">
       <span class="quiz-poeng" id="e-quiz-poeng">0 av 6 besvart</span>
-      <button type="button" id="e-quiz-nullstill">Start quizen på nytt</button>
+      <div class="snarveier" style="margin-top:0">
+        <div class="e-segment" role="group" aria-label="Visning for spørsmålene">
+          <button type="button" id="quiz-modus-ett" aria-pressed="true">Én og én (storskjerm)</button>
+          <button type="button" id="quiz-modus-alle" aria-pressed="false">Vis alle seks</button>
+        </div>
+        <button type="button" id="e-quiz-nullstill">Start på nytt</button>
+      </div>
     </div>
 
-    <div class="quiz-grid" id="e-quiz-grid"></div>
+    <div class="quiz-framgang" id="e-quiz-framgang" role="group" aria-label="Hopp til spørsmål"></div>
+    <div class="quiz-grid enkelt" id="e-quiz-grid"></div>
+    <div class="quiz-nav" id="e-quiz-nav">
+      <button type="button" id="quiz-forrige">← Forrige spørsmål</button>
+      <span id="quiz-teller" style="font-weight:600;color:var(--dempet)">Spørsmål 1 av 6</span>
+      <button type="button" id="quiz-neste">Neste spørsmål →</button>
+    </div>
   </section>
 
   <!-- FOR LÆREREN -->
   <details class="laerer-boks" id="laerer">
-    <summary>For læreren: Slik bruker du siden i samfunnsfag (7. trinn og ungdomstrinnet)</summary>
+    <summary>For læreren: Opplegg til samfunnsfag på storskjerm (7. trinn og ungdomstrinnet)</summary>
     <div class="laerer-innhold">
       <div>
-        <h3>Raskt opplegg på storskjerm (15–45 min)</h3>
+        <h3>Slik kjører du timen (15–45 min)</h3>
         <ol>
-          <li><b>Slå på «Storskjerm»</b> øverst til høyre så alle bakerst i klasserommet ser godt.</li>
-          <li><b>Start med Maktfordelingen (5 min):</b> Klikk sammen gjennom Folket, Stortinget, Regjeringen og Domstolene.</li>
-          <li><b>Stem i Stortingssalen (10 min):</b> Bytt mellom vanlig lov og grunnlovsendring. Klikk «Minst mulig (76 ja)» og spør: <i>Er det rettferdig at 76 av 169 kan endre Grunnloven?</i></li>
-          <li><b>Valg og 4 %-grensen (10 min):</b> Velg 2025 og dra grensen sakte fra 4 % til 3,5 % og 5 %. Avslutt med den røde knappen «Hva om alle er under 4 %?» – elevene elsker å se at datamaskiner faktisk fant et ekte regelkrøll i Grunnloven!</li>
-          <li><b>Avslutt med Klassequizen (10 min):</b> Håndsopprekning på hvert spørsmål, og klikk «Prøv det selv» for å bevise svaret.</li>
+          <li><b>Slå på «Storskjerm»</b> øverst til høyre – toppmeny og bunntekst skjules, og du kan bla gjennom stasjon 1–7 som lysbilder med piltastene (<code>←</code> / <code>→</code>) eller bruke fullskjerm.</li>
+          <li><b>Maktfordelingen (5 min):</b> Klikk på «Fjern domstolene» og «Fjern frie valg» for å vise hvorfor kontrollmekanismene trengs.</li>
+          <li><b>Stortingssalen (10 min):</b> La klassen telle fra 74 til 76 med plussknappen, og løs utfordringen om grunnlovsendring med under 85 ja-stemmer.</li>
+          <li><b>Valg og 4 %-grensen (10 min):</b> Klikk på deres eget fylke i kartet, skru Venstre i 2025 opp til 108 %, og avslutt med «Hva om alle er under 4 %?» (funn #145).</li>
+          <li><b>Seks utfordringer (10 min):</b> Bruk «Én og én (storskjerm)» med håndsopprekning og klikk «Bevis det i modellen» etter hvert svar.</li>
         </ol>
       </div>
       <div>
-        <h3>Passer til samfunnsfag (LK20) og diskusjon</h3>
+        <h3>Samfunnsfag (LK20) og diskusjonsspørsmål</h3>
         <ul>
-          <li><b>Kjerneelementer:</b> Demokrati og medborgerskap, maktfordeling, stortingsvalg, menneskerettigheter og Grunnloven 1814.</li>
-          <li><b>5 gode diskusjonsspørsmål i klassen:</b>
+          <li><b>Temaer:</b> Demokrati og medborgerskap, maktfordeling, stortingsvalg, lovgivning, parlamentarisme, menneskerettigheter og Grunnloven 1814.</li>
+          <li><b>Fem spørsmål som alltid skaper debatt:</b>
             <ul>
-              <li>Hvorfor skal det være mye vanskeligere å endre Grunnloven enn en vanlig lov?</li>
-              <li>Bør 4 %-grensen ved stortingsvalg være høyere, lavere eller borte?</li>
-              <li>Hvorfor må Stortinget vente 3 dager mellom to avstemninger om en ny lov?</li>
-              <li>Hvorfor er det viktig at domstolene ikke bestemmes over av politikerne?</li>
-              <li>Hvilken rettighet i Grunnloven synes du er aller viktigst i hverdagen din?</li>
+              <li>Hvorfor bør det være vanskeligere å endre Grunnloven enn en vanlig lov?</li>
+              <li>Er 4 %-grensen ved stortingsvalg rettferdig, eller bør den endres?</li>
+              <li>Hvorfor krever Grunnloven tre dagers tenkepause mellom to lovavstemninger?</li>
+              <li>Hvorfor må domstolene være uavhengige av Stortinget og regjeringen?</li>
+              <li>Hva skjer hvis en ny lov prøver å straffe noe som var lovlig i går?</li>
             </ul>
           </li>
-          <li><b>Om Grunnleanen:</b> Alt på denne siden regnes ut lokalt i nettleseren uten innlogging eller sporing, og bygger på en matematisk modell i Lean 4. Vil du lese selve lovteksten, ligger den på <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Lovdata</a>.</li>
+          <li><b>Om Grunnleanen:</b> Alt regnes ut lokalt i nettleseren uten sporing eller innlogging, og bygger på formelle bevis i Lean 4. Selve lovteksten ligger på <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Lovdata</a>.</li>
         </ul>
       </div>
     </div>
@@ -436,7 +650,20 @@
 
 </main>
 
-<footer class="fot">Grunnleanen · Enkelt forklart for klasserom og nysgjerrige. Virker helt uten nett. <a href="../README.md">Kilder og lisenser</a></footer>
+<!-- Presentasjonslinje for Storskjerm-modus -->
+<nav class="pres-linje" id="pres-linje" aria-label="Storskjerm-navigasjon">
+  <div class="pres-gruppe">
+    <button type="button" id="pres-forrige">← Forrige</button>
+    <button type="button" id="pres-neste">Neste →</button>
+  </div>
+  <span class="pres-tittel" id="pres-tittel">1 · Maktfordelingen i Norge</span>
+  <div class="pres-gruppe">
+    <button type="button" id="pres-fullskjerm">Fullskjerm</button>
+    <button type="button" class="pres-avslutt" id="pres-avslutt">Avslutt storskjerm</button>
+  </div>
+</nav>
+
+<footer class="fot">Grunnleanen · Interaktiv utgave for klasserom og nysgjerrige. Virker helt uten nett. <a href="../README.md">Kilder og lisenser</a></footer>
 
 <script src="beregning.js"></script>
 <script src="lovregler.js"></script>

@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – How Norway's Constitution Works</title>
+<meta name="description" content="Explore how Norway is governed without legal jargon: interactive separation-of-powers map, clickable 169-seat Storting chamber, lawmaking trail, real 2009–2025 elections across 19 counties, Cabinet table, rights dilemmas and presentation mode.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="enkelt.css">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="explore">
+<header class="hode">
+  <p class="overlinje">Interactive Guide · Constitution of Norway (1814)</p>
+  <h1>How Norway's Constitution Works</h1>
+  <p class="ingress">Click the seats in Parliament, stress-test the separation of powers, shift real 2009–2025 election results across all 19 counties, and explore the constitutional edge cases—with zero legal jargon.</p>
+</header>
+
+<div class="e-verktoy" role="region" aria-label="Jump to station and presentation view">
+  <div class="e-verktoy-rad">
+    <ul class="e-stasjoner" id="e-stasjonsliste">
+      <li><a href="#makt" data-stasjon="0"><span class="nr">1</span>Powers</a></li>
+      <li><a href="#sal-stasjon" data-stasjon="1"><span class="nr">2</span>Parliament</a></li>
+      <li><a href="#lov-stasjon" data-stasjon="2"><span class="nr">3</span>Lawmaking</a></li>
+      <li><a href="#valg-stasjon" data-stasjon="3"><span class="nr">4</span>Elections &amp; 4%</a></li>
+      <li><a href="#konge-regjering" data-stasjon="4"><span class="nr">5</span>King &amp; Cabinet</a></li>
+      <li><a href="#rett-stasjon" data-stasjon="5"><span class="nr">6</span>Rights</a></li>
+      <li><a href="#quiz-stasjon" data-stasjon="6"><span class="nr">7</span>Challenges</a></li>
+    </ul>
+    <div class="e-verktoy-hoyre">
+      <span class="e-fremdrift-tekst" id="e-fremdrift">0 / 7 explored</span>
+      <a class="e-storskjerm-knapp" href="enkelt.html" lang="nb" hreflang="nb" style="text-decoration:none" title="Bytt til norsk utgave">
+        <svg class="flagg-ikon" viewBox="0 0 22 16" width="18" height="13" aria-hidden="true"><rect width="22" height="16" fill="#ba0c2f"/><path d="M8 0V16M0 8H22" stroke="#fff" stroke-width="4"/><path d="M8 0V16M0 8H22" stroke="#00205b" stroke-width="2"/></svg>
+        <span>Norsk</span>
+      </a>
+      <button type="button" class="e-storskjerm-knapp" id="storskjerm-knapp" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span id="storskjerm-etikett">Present</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="e-hoved">
+
+  <!-- STATION 1: SEPARATION OF POWERS -->
+  <section class="e-seksjon pres-aktiv" id="makt" data-stasjon-nr="0" data-stasjon-tittel="1 · Separation of Powers in Norway" aria-labelledby="makt-tittel">
+    <div class="e-seksjon-hode">
+      <div>
+        <span class="e-merke">Station 01 · Checks &amp; Balances</span>
+        <h2 id="makt-tittel">Who checks whom in Norway?</h2>
+        <p class="e-seksjon-ingress">Click any branch of government—or the check-and-balance arrows between them—to see how Norway's constitutional system stays balanced. Then try removing one piece to see what breaks.</p>
+      </div>
+      <span class="e-paragraf-brikke">Arts. 1, 3, 49, 75, 88, 89</span>
+    </div>
+
+    <div class="makt-layout">
+      <div class="makt-scene">
+        <svg class="makt-svg" viewBox="0 0 640 390" role="img" aria-label="Interactive separation of powers diagram for Norway">
+          <defs>
+            <marker id="pil-spiss" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-stroke"/>
+            </marker>
+          </defs>
+
+          <g class="makt-pil-gruppe" data-makt="valg" data-krever="folket stortinget" tabindex="0" role="button" aria-label="Voters elect Parliament every four years">
+            <path class="makt-pil-linje" d="M 320 82 L 155 154" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="166" y="102" width="128" height="22"/>
+            <text class="makt-pil-tekst" x="230" y="113">Elections every 4 yrs</text>
+          </g>
+
+          <g class="makt-pil-gruppe" data-makt="kaste" data-krever="stortinget regjeringen" tabindex="0" role="button" aria-label="Parliament controls the budget and can dismiss the government with no confidence">
+            <path class="makt-pil-linje" d="M 218 184 L 418 184" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="247" y="160" width="146" height="22"/>
+            <text class="makt-pil-tekst" x="320" y="171">No confidence &amp; budget</text>
+          </g>
+
+          <g class="makt-pil-gruppe" data-makt="veto" data-krever="stortinget regjeringen" tabindex="0" role="button" aria-label="The Government proposes bills and the King can delay them">
+            <path class="makt-pil-linje" d="M 418 220 L 218 220" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="250" y="222" width="140" height="22"/>
+            <text class="makt-pil-tekst" x="320" y="233">Bills &amp; royal veto</text>
+          </g>
+
+          <g class="makt-pil-gruppe" data-makt="grunnlov" data-krever="domstolene stortinget" tabindex="0" role="button" aria-label="Courts review whether statutes violate the Constitution">
+            <path class="makt-pil-linje" d="M 244 316 L 145 250" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="108" y="274" width="146" height="22"/>
+            <text class="makt-pil-tekst" x="181" y="285">Judicial review (Art. 89)</text>
+          </g>
+
+          <g class="makt-pil-gruppe" data-makt="utnevning" data-krever="domstolene regjeringen" tabindex="0" role="button" aria-label="Courts review government and police decisions">
+            <path class="makt-pil-linje" d="M 396 316 L 495 250" marker-end="url(#pil-spiss)"/>
+            <rect class="makt-pil-brikke" x="386" y="274" width="148" height="22"/>
+            <text class="makt-pil-tekst" x="460" y="285">Review of executive acts</text>
+          </g>
+
+          <g class="makt-node aktiv" data-makt="folket" data-node="folket" tabindex="0" role="button" aria-label="The People and voters">
+            <rect x="170" y="12" width="300" height="70"/>
+            <text class="node-merke" x="320" y="31" text-anchor="middle">Source of authority</text>
+            <text class="node-tittel" x="320" y="53" text-anchor="middle">The People (Voters)</text>
+            <text class="node-under" x="320" y="70" text-anchor="middle">Elect Parliament every four years</text>
+          </g>
+
+          <g class="makt-node" data-makt="stortinget" data-node="stortinget" tabindex="0" role="button" aria-label="The Storting — legislative power">
+            <rect x="18" y="156" width="198" height="90"/>
+            <text class="node-merke" x="117" y="176" text-anchor="middle">Legislative power</text>
+            <text class="node-tittel" x="117" y="200" text-anchor="middle">The Storting</text>
+            <text class="node-under" x="117" y="218" text-anchor="middle">169 elected MPs</text>
+            <text class="node-under" x="117" y="234" text-anchor="middle">Laws, taxes &amp; budget</text>
+          </g>
+
+          <g class="makt-node" data-makt="regjeringen" data-node="regjeringen" tabindex="0" role="button" aria-label="Government and King — executive power">
+            <rect x="424" y="156" width="198" height="90"/>
+            <text class="node-merke" x="523" y="176" text-anchor="middle">Executive power</text>
+            <text class="node-tittel" x="523" y="200" text-anchor="middle">Cabinet &amp; King</text>
+            <text class="node-under" x="523" y="218" text-anchor="middle">Runs the country daily</text>
+            <text class="node-under" x="523" y="234" text-anchor="middle">Executes Parliament's laws</text>
+          </g>
+
+          <g class="makt-node" data-makt="domstolene" data-node="domstolene" tabindex="0" role="button" aria-label="The Courts — judicial power">
+            <rect x="210" y="302" width="220" height="78"/>
+            <text class="node-merke" x="320" y="322" text-anchor="middle">Judicial power</text>
+            <text class="node-tittel" x="320" y="345" text-anchor="middle">The Courts</text>
+            <text class="node-under" x="320" y="363" text-anchor="middle">Independent judges &amp; Supreme Court</text>
+          </g>
+        </svg>
+
+        <div class="makt-stress">
+          <p class="makt-stress-label">Stress-test democracy: What happens if one pillar is removed?</p>
+          <div class="snarveier" role="group" aria-label="Remove one pillar to see what fails">
+            <button type="button" data-fjern="ingen" aria-pressed="true">Full democracy</button>
+            <button type="button" data-fjern="domstolene" aria-pressed="false">Remove the courts</button>
+            <button type="button" data-fjern="folket" aria-pressed="false">Remove free elections</button>
+            <button type="button" data-fjern="stortinget" aria-pressed="false">Remove Parliament</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="e-fokusboks" id="makt-forklaring" aria-live="polite"></div>
+    </div>
+
+    <p class="e-dybde">
+      <span>Based on Articles 1, 3, 49, 75, 88 and 89 of the Norwegian Constitution.</span>
+      <a href="en.html">Read the formal Lean 4 technical overview →</a>
+    </p>
+  </section>
+
+  <!-- STATION 2: PARLIAMENT CHAMBER -->
+  <section class="e-seksjon" id="sal-stasjon" data-stasjon-nr="1" data-stasjon-tittel="2 · Voting in the Storting Chamber" aria-labelledby="sal-stasjon-tittel">
+    <div class="e-seksjon-hode">
+      <div>
+        <span class="e-merke">Station 02 · Parliament</span>
+        <h2 id="sal-stasjon-tittel">Vote directly in the Storting Chamber</h2>
+        <p class="e-seksjon-ingress">Click or drag directly across the 169 seats, or use the controls. Compare how easily an <b>ordinary statute</b> passes versus amending the <b>Constitution</b>.</p>
+      </div>
+      <span class="e-paragraf-brikke">Arts. 57, 73 &amp; 121</span>
+    </div>
+
+    <div class="e-modusrad">
+      <div class="e-segment" role="group" aria-label="Choose vote type">
+        <button type="button" id="modus-grunnlov" aria-pressed="true">Amend the Constitution (2/3 quorum &amp; 2/3 yes)</button>
+        <button type="button" id="modus-vanlig" aria-pressed="false">Ordinary law (1/2 quorum &amp; simple majority)</button>
+      </div>
+      <div class="e-segment" role="group" aria-label="Seat click mode">
+        <button type="button" data-pensel="ja" aria-pressed="true">Click mode: Set Yes</button>
+        <button type="button" data-pensel="nei" aria-pressed="false">Set No</button>
+        <button type="button" data-pensel="borte" aria-pressed="false">Set Absent</button>
+      </div>
+    </div>
+
+    <div class="e-to-kol">
+      <div class="e-sal-boks">
+        <div class="e-sal-hint">
+          <span>Click or drag across seats to change votes</span>
+          <span id="e-sal-prosent">67.3% yes</span>
+        </div>
+        <svg id="e-sal-svg" viewBox="0 0 400 212" role="img" aria-labelledby="e-sal-beskr">
+          <title id="e-sal-beskr">The Storting chamber with 169 clickable seats</title>
+          <g id="e-sal-seter"></g>
+          <text id="e-sal-tall" x="200" y="180" text-anchor="middle">113 – 56</text>
+          <text id="e-sal-under" x="200" y="198" text-anchor="middle">yes – no</text>
+        </svg>
+        <ul class="tegnforklaring" aria-hidden="true">
+          <li><span class="prikk ja"></span>Yes <b id="e-tf-ja">113</b></li>
+          <li><span class="prikk nei"></span>No <b id="e-tf-nei">56</b></li>
+          <li><span class="prikk borte"></span>Absent <b id="e-tf-borte">0</b></li>
+        </ul>
+
+        <div class="e-malere">
+          <div class="e-maler-rad">
+            <div class="e-maler-topp">
+              <span>Attendance (quorum)</span>
+              <span class="e-maler-status ok" id="e-maler-mott-tekst">169 / 113 required</span>
+            </div>
+            <div class="e-maler-spor">
+              <div class="e-maler-fyll ok" id="e-maler-mott-fyll" style="width:100%"></div>
+              <div class="e-maler-strek" id="e-maler-mott-strek" style="left:66.9%" data-label="113"></div>
+            </div>
+          </div>
+          <div class="e-maler-rad">
+            <div class="e-maler-topp">
+              <span>Yes votes among MPs present</span>
+              <span class="e-maler-status ok" id="e-maler-ja-tekst">113 / 113 required</span>
+            </div>
+            <div class="e-maler-spor">
+              <div class="e-maler-fyll ok" id="e-maler-ja-fyll" style="width:66.9%"></div>
+              <div class="e-maler-strek" id="e-maler-ja-strek" style="left:66.7%" data-label="2/3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="e-spak">
+          <div class="e-spak-topp">
+            <label for="e-tilstede">MPs present in chamber</label>
+            <div class="e-stepper">
+              <button type="button" data-steg="tilstede:-1" aria-label="One fewer MP present">−</button>
+              <span class="e-tallmerke" id="e-tilstede-tall">169 of 169</span>
+              <button type="button" data-steg="tilstede:1" aria-label="One more MP present">+</button>
+            </div>
+          </div>
+          <input id="e-tilstede" type="range" min="0" max="169" step="1" value="169">
+          <p class="e-spak-hjelp" id="e-tilstede-hjelp"></p>
+        </div>
+
+        <div class="e-spak">
+          <div class="e-spak-topp">
+            <label for="e-ja">Yes votes</label>
+            <div class="e-stepper">
+              <button type="button" data-steg="ja:-1" aria-label="One fewer yes vote">−</button>
+              <span class="e-tallmerke" id="e-ja-tall">113 of 169</span>
+              <button type="button" data-steg="ja:1" aria-label="One more yes vote">+</button>
+            </div>
+          </div>
+          <input id="e-ja" type="range" min="0" max="169" step="1" value="113">
+          <p class="e-spak-hjelp" id="e-ja-hjelp"></p>
+        </div>
+
+        <div class="snarveier" role="group" aria-label="Quick chamber presets">
+          <button type="button" data-sal-eks="minst">Minimum possible (76 of 113)</button>
+          <button type="button" data-sal-eks="nesten">One vote short (75)</button>
+          <button type="button" data-sal-eks="full">Full house (169)</button>
+          <button type="button" data-sal-eks="gap">Ordinary yes, Constitution no</button>
+          <button type="button" data-sal-eks="for-faa">Too few present (112)</button>
+        </div>
+
+        <div class="e-sammenlign" id="e-sal-sammenlign" aria-live="polite"></div>
+
+        <div class="e-dom-boks ok" id="e-sal-dom" aria-live="polite">
+          <p class="e-dom-tittel" id="e-sal-dom-tittel"></p>
+          <p class="e-dom-tekst" id="e-sal-dom-tekst"></p>
+          <p class="e-aha" id="e-sal-aha"></p>
+        </div>
+
+        <div class="e-utfordring" id="e-sal-utfordring" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <p class="e-dybde">
+      <span>Computed with the exact integer arithmetic verified against Lean 4 for Articles 73 and 121.</span>
+      <a href="bevis.html?symbol=Grunnloven.minsteAntallJa">Inspect the Lean proof (minsteAntallJa) →</a>
+    </p>
+  </section>
+
+  <!-- STATION 3: LAWMAKING -->
+  <section class="e-seksjon" id="lov-stasjon" data-stasjon-nr="2" data-stasjon-tittel="3 · How a Bill Becomes Law" aria-labelledby="lov-stasjon-tittel">
+    <div class="e-seksjon-hode">
+      <div>
+        <span class="e-merke">Station 03 · Lawmaking</span>
+        <h2 id="lov-stasjon-tittel">Follow a bill from proposal to statute</h2>
+        <p class="e-seksjon-ingress">Choose a sample bill, test the mandatory 3-day cooling-off pause between votes, and see what happens if the King refuses to sign.</p>
+      </div>
+      <span class="e-paragraf-brikke">Arts. 76–79</span>
+    </div>
+
+    <div class="lov-saker" role="group" aria-label="Choose a sample bill">
+      <button type="button" data-lov-sak="mobil" aria-pressed="true">Phone-Free Schools Act</button>
+      <button type="button" data-lov-sak="sparkesykkel" aria-pressed="false">Age-16 E-Scooter Limit Act</button>
+      <button type="button" data-lov-sak="klima" aria-pressed="false">Clean Industry Climate Act</button>
+    </div>
+
+    <div class="lov-sak-banner">
+      <div>
+        <span>Active bill</span><br>
+        <strong id="lov-sak-navn">Phone-Free Schools Act</strong>
+      </div>
+      <div class="snarveier" style="margin-top:0" role="group" aria-label="Quick lawmaking scenarios">
+        <button type="button" data-lov-eks="vanlig">Smooth passage</button>
+        <button type="button" data-lov-eks="fort">Too fast (1 day)</button>
+        <button type="button" data-lov-eks="nei">King says No</button>
+        <button type="button" data-lov-eks="to-valg">Passed after two elections (Art. 79)</button>
+      </div>
+    </div>
+
+    <ol class="lov-loype" id="lov-loype" aria-label="Lawmaking stages"></ol>
+
+    <div class="lov-kontroller">
+      <div class="lov-kort">
+        <h3>Inside Parliament</h3>
+        <label class="e-bryter">
+          <input type="checkbox" id="lov-rett" checked>
+          <span><strong>Valid sponsor</strong><span>Proposed by the Government or a sitting Member of Parliament.</span></span>
+        </label>
+        <label class="e-bryter">
+          <input type="checkbox" id="lov-stemme1" checked>
+          <span><strong>Passes 1st reading</strong><span>A majority in Parliament approves the bill the first time.</span></span>
+        </label>
+        <div class="lov-dager-boks">
+          <div class="lov-dager-topp">
+            <label for="lov-dager">Cooling-off pause between 1st &amp; 2nd vote</label>
+            <span class="lov-dager-merke ok" id="lov-dager-tall">3 days</span>
+          </div>
+          <input id="lov-dager" type="range" min="0" max="7" step="1" value="3">
+          <p class="e-spak-hjelp" id="lov-dager-hjelp">Article 76 requires at least 3 days between the two votes.</p>
+        </div>
+        <label class="e-bryter">
+          <input type="checkbox" id="lov-merknader">
+          <span><strong>Amended at 2nd reading</strong><span>Parliament revises the text and holds a 3rd vote after another 3-day pause.</span></span>
+        </label>
+      </div>
+
+      <div class="lov-kort">
+        <h3>Before the King in Council</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--dempet)">Once Parliament approves a bill twice, it goes to the King for royal assent (signature).</p>
+        <div class="snarveier" style="margin-top:0" role="group" aria-label="King's response">
+          <button type="button" data-lov-svar="ja" aria-pressed="true">Signs into law (Yes)</button>
+          <button type="button" data-lov-svar="nei" aria-pressed="false">Returns bill (No)</button>
+          <button type="button" data-lov-svar="ingen" aria-pressed="false">No answer before session ends</button>
+        </div>
+        <label class="e-bryter">
+          <input type="checkbox" id="lov-to-valg">
+          <span><strong>Re-passed identically after two elections (Art. 79)</strong><span>Two newly elected parliaments approve the exact same text.</span></span>
+        </label>
+        <div class="lov-79-linje" id="lov-79-linje" aria-hidden="true">
+          <div class="lov-79-steg" id="lov-79-1">1st passage &amp; election</div>
+          <div class="lov-79-steg" id="lov-79-2">At least 2 intervening sessions</div>
+          <div class="lov-79-steg" id="lov-79-3">2nd election &amp; re-passage → Law!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="e-dom-boks ok" id="e-lov-dom" aria-live="polite">
+      <p class="e-dom-tittel" id="e-lov-dom-tittel"></p>
+      <p class="e-dom-tekst" id="e-lov-dom-tekst"></p>
+    </div>
+
+    <p class="e-dybde">
+      <span>In modern practice the King always grants assent, but Article 79 guarantees Parliament has the final constitutional word.</span>
+      <a href="bevis.html?symbol=Grunnloven.Lovgang.ingenVarigBlokkering">Inspect the Lean proof (ingenVarigBlokkering) →</a>
+    </p>
+  </section>
+
+  <!-- STATION 4: ELECTIONS & 4% THRESHOLD -->
+  <section class="e-seksjon" id="valg-stasjon" data-stasjon-nr="3" data-stasjon-tittel="4 · Elections, 19 Counties &amp; the 4% Threshold" aria-labelledby="valg-stasjon-tittel">
+    <div class="e-seksjon-hode">
+      <div>
+        <span class="e-merke">Station 04 · Official Election Data 2009–2025</span>
+        <h2 id="valg-stasjon-tittel">Elections, 19 counties &amp; the 4% threshold</h2>
+        <p class="e-seksjon-ingress">150 seats are won directly across Norway's 19 electoral districts; the final 19 are leveling seats reserved for parties above <b>4%</b> nationally. Drag the threshold, boost a party's vote, or click any county.</p>
+      </div>
+      <span class="e-paragraf-brikke">Arts. 57 &amp; 59 · Finding #145</span>
+    </div>
+
+    <div class="valg-topp" id="e-valg-aar" role="group" aria-label="Choose election">
+      <button type="button" data-valg="stortingsvalg-2025" aria-pressed="true">2025 Election</button>
+      <button type="button" data-valg="stortingsvalg-2021" aria-pressed="false">2021 Election</button>
+      <button type="button" data-valg="stortingsvalg-2017" aria-pressed="false">2017 Election</button>
+      <button type="button" data-valg="stortingsvalg-2013" aria-pressed="false">2013 Election</button>
+      <button type="button" data-valg="stortingsvalg-2009" aria-pressed="false">2009 Election</button>
+      <button type="button" class="krasj-knapp" data-valg="motstrid-26" aria-pressed="false">What if everyone is under 4%?</button>
+    </div>
+
+    <div class="valg-styring-grid">
+      <div class="valg-sperre">
+        <div class="valg-sperre-hode">
+          <label for="e-sperre">National threshold (19 leveling seats)</label>
+          <span class="valg-sperre-tall" id="e-sperre-tall">4.0%</span>
+        </div>
+        <input id="e-sperre" type="range" min="20" max="60" step="1" value="40" aria-label="Threshold percentage">
+        <div class="snarveier" style="margin-top:4px" role="group" aria-label="Quick threshold presets">
+          <button type="button" data-sperre="30">3%</button>
+          <button type="button" data-sperre="35">3.5%</button>
+          <button type="button" data-sperre="40" aria-pressed="true">4% (current)</button>
+          <button type="button" data-sperre="50">5%</button>
+        </div>
+      </div>
+
+      <div class="valg-sperre">
+        <div class="valg-sperre-hode">
+          <label for="e-boost-parti">What if one party won more or fewer votes?</label>
+          <span class="valg-sperre-tall" id="e-boost-tall">100%</span>
+        </div>
+        <div class="valg-booster-rad">
+          <select id="e-boost-parti" aria-label="Select party to adjust votes"></select>
+          <button type="button" id="e-boost-reset" style="min-height:36px;padding:6px 12px">Reset</button>
+        </div>
+        <input id="e-boost" type="range" min="50" max="150" step="1" value="100" aria-label="Scale party votes in percent">
+        <p class="e-spak-hjelp" id="e-boost-hjelp"></p>
+      </div>
+    </div>
+
+    <div class="e-dom-boks ok" id="e-valg-dom" aria-live="polite">
+      <p class="e-dom-tittel" id="e-valg-dom-tittel"></p>
+      <p class="e-dom-tekst" id="e-valg-dom-tekst"></p>
+    </div>
+
+    <div class="valg-vis-grid">
+      <div class="valg-panel">
+        <h3>The Storting: all 169 seats</h3>
+        <p class="valg-panel-sub">Colored by party, including the 19 national leveling seats.</p>
+        <svg id="e-valg-sal" viewBox="0 0 400 205" role="img" aria-label="Storting hemicycle colored by party seat share"></svg>
+        <div class="valg-stang" id="e-valg-stang" role="img" aria-label="Seat distribution bar across 169 seats"></div>
+        <p class="valg-stang-tekst" id="e-valg-stang-tekst"></p>
+      </div>
+
+      <div class="valg-panel">
+        <h3>Click any electoral district (19 counties)</h3>
+        <p class="valg-panel-sub">The top bar shows the district's largest party. Click a county to inspect its direct seats and leveling seat.</p>
+        <div class="fylke-kart" id="e-fylke-kart" role="group" aria-label="Norway's 19 electoral districts"></div>
+        <div class="fylke-detalj" id="e-fylke-detalj" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="valg-kortgrid" id="e-valg-kort"></div>
+
+    <p class="e-dybde">
+      <span>Official final vote counts from the Norwegian Directorate of Elections (2009–2025), verified with 0 discrepancies against Lean 4.</span>
+      <a href="bevis.html?symbol=Grunnloven.Valgoppgjor.ingenKvalifisererHeleValget">Inspect the Lean deadlock proof (Finding #145) →</a>
+    </p>
+  </section>
+
+  <!-- STATION 5: KING & CABINET -->
+  <section class="e-seksjon" id="konge-regjering" data-stasjon-nr="4" data-stasjon-tittel="5 · Royal Succession &amp; the Cabinet Table" aria-labelledby="kr-tittel">
+    <div class="e-seksjon-hode">
+      <div>
+        <span class="e-merke">Station 05 · Monarchy &amp; Parliamentarism</span>
+        <h2 id="kr-tittel">Succession, regency &amp; the Cabinet table</h2>
+        <p class="e-seksjon-ingress">See how royal succession became gender-equal in 1990, trace who steps in if the King is incapacitated, and click the chairs around the Cabinet table to test quorum and no-confidence votes.</p>
+      </div>
+      <span class="e-paragraf-brikke">Arts. 6, 15, 27, 36 &amp; 41</span>
+    </div>
+
+    <div class="e-mini-grid">
+      <article class="e-mini-kort" aria-labelledby="arv-mini-tittel">
+        <h3 id="arv-mini-tittel">Who inherits the throne?</h3>
+        <p>Adjust the birth years of an <b>older sister</b> and a <b>younger brother</b>, or click an era to see Norway's 1971 and 1990 constitutional reforms.</p>
+
+        <div class="snarveier" style="margin-top:0" role="group" aria-label="Choose historical era">
+          <button type="button" data-arv-eks="1969" aria-pressed="false">Before 1971</button>
+          <button type="button" data-arv-eks="1988" aria-pressed="false">1971–1989</button>
+          <button type="button" data-arv-eks="1989" aria-pressed="true">1989/1990 transition</button>
+          <button type="button" data-arv-eks="2004" aria-pressed="false">After 1990</button>
+        </div>
+
+        <div class="sosken-rad" id="e-sosken-rad" aria-live="polite"></div>
+        <p id="e-sosken-forklaring" style="margin:0;font-size:14.5px;line-height:1.48"></p>
+
+        <label class="e-bryter">
+          <input type="checkbox" id="arv-gift-uten">
+          <span><strong>Heir marries without the King's consent (Art. 36)</strong><span>Test whether the right of succession is forfeited for the heir and descendants.</span></span>
+        </label>
+
+        <hr class="e-skille">
+
+        <h3 style="font-size:21px">Regency relay: Who governs if the King is ill?</h3>
+        <div class="vikar-kjede" id="e-vikar-kjede" aria-live="polite"></div>
+        <div class="e-brytere" style="grid-template-columns:1fr;margin-top:0">
+          <label class="e-bryter">
+            <input type="checkbox" id="vikar-syk" checked>
+            <span><strong>The King is ill or abroad</strong></span>
+          </label>
+          <label class="e-bryter">
+            <input type="checkbox" id="vikar-kronprins" checked>
+            <span><strong>Crown Prince / Princess is able and 18+</strong></span>
+          </label>
+          <label class="e-bryter">
+            <input type="checkbox" id="vikar-barn">
+            <span><strong>Next heir in line is able and 18+</strong></span>
+          </label>
+        </div>
+        <div class="e-status-pille ok" id="e-vikar-svar" aria-live="polite"></div>
+      </article>
+
+      <article class="e-mini-kort" aria-labelledby="mistillit-mini-tittel">
+        <h3 id="mistillit-mini-tittel">The Cabinet table &amp; no confidence</h3>
+        <p>Click the chairs around the table to change how many of <b>10 Cabinet ministers</b> attend (Art. 27 requires more than half), and test what a <b>vote of no confidence</b> (Art. 15) triggers.</p>
+
+        <div class="bord-scene">
+          <svg class="bord-svg" id="e-bord-svg" viewBox="0 0 340 164" role="img" aria-label="Cabinet table with 10 clickable seats"></svg>
+          <div class="e-spak-topp" style="margin-top:6px">
+            <span style="font-size:14px;font-weight:600">Ministers around the table: <b id="e-bord-tall">6 of 10</b></span>
+            <div class="e-stepper">
+              <button type="button" id="e-bord-minus" aria-label="One fewer minister">−</button>
+              <button type="button" id="e-bord-pluss" aria-label="One more minister">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="e-brytere" style="grid-template-columns:1fr;margin-top:0">
+          <label class="e-bryter">
+            <input type="checkbox" id="mis-vedtatt" checked>
+            <span><strong>Parliament passes a vote of no confidence (Art. 15)</strong><span>A majority in Parliament declares it no longer trusts the Government.</span></span>
+          </label>
+          <label class="e-bryter">
+            <input type="checkbox" id="mis-sokt">
+            <span><strong>The Government submits its resignation</strong><span>The Prime Minister formally asks the King to step down.</span></span>
+          </label>
+          <label class="e-bryter">
+            <input type="checkbox" id="mis-nodvendig">
+            <span><strong>The decision is strictly necessary caretaker business</strong><span>Routine urgent operations—not new major policy initiatives.</span></span>
+          </label>
+        </div>
+
+        <div class="e-statusrad" id="e-mistillit-svar" aria-live="polite"></div>
+      </article>
+    </div>
+
+    <p class="e-dybde">
+      <span>Based on Articles 6, 15, 27, 36 and 41 of the Norwegian Constitution.</span>
+      <a href="en.html#results">See full technical notes on the English overview →</a>
+    </p>
+  </section>
+
+  <!-- STATION 6: HUMAN RIGHTS -->
+  <section class="e-seksjon" id="rett-stasjon" data-stasjon-nr="5" data-stasjon-tittel="6 · Constitutional Rights" aria-labelledby="rett-stasjon-tittel">
+    <div class="e-seksjon-hode">
+      <div>
+        <span class="e-merke">Station 06 · Fundamental Rights</span>
+        <h2 id="rett-stasjon-tittel">You are the judge: 4 constitutional dilemmas</h2>
+        <p class="e-seksjon-ingress">The Constitution sets strict legal boundaries on state power. Answer <b>Yes</b>, <b>No</b> or <b>Unknown</b> on each requirement and watch the ruling change in real time.</p>
+      </div>
+      <span class="e-paragraf-brikke">Arts. 94, 95, 97 &amp; 100</span>
+    </div>
+
+    <div class="rett-topp">
+      <div class="rett-faner" id="e-rett-faner" role="group" aria-label="Choose case">
+        <button type="button" data-rett="tilbakevirkning" aria-pressed="true">Case 1 · Retroactive punishment (Art. 97)</button>
+        <button type="button" data-rett="frihet" aria-pressed="false">Case 2 · Detention (Art. 94)</button>
+        <button type="button" data-rett="lukking" aria-pressed="false">Case 3 · Closed trial (Art. 95)</button>
+        <button type="button" data-rett="ytring" aria-pressed="false">Case 4 · Prior censorship (Art. 100)</button>
+      </div>
+      <div class="snarveier" style="margin-top:0">
+        <button type="button" id="e-rett-alle-ja">Set all to Yes</button>
+        <button type="button" id="e-rett-nullstill">Reset case</button>
+      </div>
+    </div>
+
+    <div class="rett-sak-kort">
+      <p class="rett-sak-meta" id="e-rett-meta"></p>
+      <p class="rett-historie" id="e-rett-historie"></p>
+    </div>
+
+    <div class="rett-krav-linje" id="e-rett-krav" aria-label="Overview of legal conditions"></div>
+    <div class="rett-sporsmal-liste" id="e-rett-liste"></div>
+
+    <div class="e-dom-boks ok" id="e-rett-dom" aria-live="polite">
+      <p class="e-dom-tittel" id="e-rett-dom-tittel"></p>
+      <p class="e-dom-tekst" id="e-rett-dom-tekst"></p>
+    </div>
+
+    <p class="e-dybde">
+      <span>Based on Articles 94, 95, 97 and 100. Real court cases always involve concrete legal judgement.</span>
+      <a href="bevis.html?symbol=Grunnloven.Rettigheter.ytringAleneIkkeNok">Inspect the Lean proof (ytringAleneIkkeNok) →</a>
+    </p>
+  </section>
+
+  <!-- STATION 7: CHALLENGES -->
+  <section class="e-seksjon" id="quiz-stasjon" data-stasjon-nr="6" data-stasjon-tittel="7 · Six Constitutional Challenges" aria-labelledby="quiz-stasjon-tittel">
+    <div class="e-seksjon-hode">
+      <div>
+        <span class="e-merke">Station 07 · Test Your Intuition</span>
+        <h2 id="quiz-stasjon-tittel">Six surprising questions about Norway's Constitution</h2>
+        <p class="e-seksjon-ingress">Make your guess before revealing the answer—then jump straight back to the simulator to verify it live.</p>
+      </div>
+      <span class="e-paragraf-brikke">6 questions</span>
+    </div>
+
+    <div class="quiz-hode">
+      <span class="quiz-poeng" id="e-quiz-poeng">0 of 6 answered</span>
+      <div class="snarveier" style="margin-top:0">
+        <div class="e-segment" role="group" aria-label="Display mode">
+          <button type="button" id="quiz-modus-ett" aria-pressed="true">One at a time (projector)</button>
+          <button type="button" id="quiz-modus-alle" aria-pressed="false">Show all six</button>
+        </div>
+        <button type="button" id="e-quiz-nullstill">Restart</button>
+      </div>
+    </div>
+
+    <div class="quiz-framgang" id="e-quiz-framgang" role="group" aria-label="Jump to question"></div>
+    <div class="quiz-grid enkelt" id="e-quiz-grid"></div>
+    <div class="quiz-nav" id="e-quiz-nav">
+      <button type="button" id="quiz-forrige">← Previous question</button>
+      <span id="quiz-teller" style="font-weight:600;color:var(--dempet)">Question 1 of 6</span>
+      <button type="button" id="quiz-neste">Next question →</button>
+    </div>
+  </section>
+
+  <!-- EDUCATOR / PRESENTER GUIDE -->
+  <details class="laerer-boks" id="laerer">
+    <summary>For educators &amp; presenters: Using this guide live on a big screen</summary>
+    <div class="laerer-innhold">
+      <div>
+        <h3>Suggested live walkthrough (15–45 min)</h3>
+        <ol>
+          <li><b>Click "Present"</b> in the top bar—navigation chrome disappears and you can step through Stations 1–7 like slides with the arrow keys (<code>←</code> / <code>→</code>) or go fullscreen.</li>
+          <li><b>Separation of powers (5 min):</b> Click "Remove the courts" and "Remove free elections" to illustrate why constitutional checks exist.</li>
+          <li><b>Parliament chamber (10 min):</b> Step from 74 to 76 votes using the <code>+</code> button and solve the challenge of amending the Constitution with fewer than 85 votes.</li>
+          <li><b>Elections &amp; 4% threshold (10 min):</b> Boost Venstre in 2025 to 108%, inspect any of the 19 counties, then hit "What if everyone is under 4%?" (Finding #145).</li>
+          <li><b>Six challenges (10 min):</b> Use "One at a time (projector)" and jump straight into the simulator after each reveal.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>About this model</h3>
+        <ul>
+          <li><b>100% offline &amp; verified:</b> Every calculation on this page runs locally in your browser with zero tracking, backed by formal machine-checked proofs in Lean 4 (0 <code>sorry</code>, 0 custom axioms).</li>
+          <li><b>Want the deep technical layer?</b> Visit the <a href="en.html">English formal overview</a> or inspect all 41 Lean source files in the <a href="bevis.html">offline proof viewer</a>.</li>
+          <li><b>Official statutory text:</b> Read the authentic Norwegian Constitution at <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Lovdata</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+</main>
+
+<nav class="pres-linje" id="pres-linje" aria-label="Presentation navigation">
+  <div class="pres-gruppe">
+    <button type="button" id="pres-forrige">← Previous</button>
+    <button type="button" id="pres-neste">Next →</button>
+  </div>
+  <span class="pres-tittel" id="pres-tittel">1 · Separation of Powers in Norway</span>
+  <div class="pres-gruppe">
+    <button type="button" id="pres-fullskjerm">Fullscreen</button>
+    <button type="button" class="pres-avslutt" id="pres-avslutt">Exit presentation</button>
+  </div>
+</nav>
+
+<footer class="fot">Grunnleanen · Interactive constitutional guide. Works completely offline. <a href="../README.md">Sources &amp; licences</a></footer>
+
+<script src="beregning.js"></script>
+<script src="lovregler.js"></script>
+<script src="landsvalgregler.js"></script>
+<script src="landsvalg-data.js"></script>
+<script src="statsregler.js"></script>
+<script src="arvregler.js"></script>
+<script src="rettsregler.js"></script>
+<script src="explore.js"></script>
+</body>
+</html>

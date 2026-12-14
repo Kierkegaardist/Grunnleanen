@@ -35,6 +35,24 @@ main.en { gap:44px; margin-top:34px }
   background:var(--ark); color:var(--blekk); text-decoration:none; font:600 14px/1.4 var(--sans) }
 .en-innhold a:hover { border-color:var(--rod); color:var(--rod) }
 
+/* Interactive Guide CTA Banner */
+.en-guide-boks {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px 28px;
+  padding:clamp(20px,2.8vw,30px); border-radius:9px;
+  background:#0b223f; color:#fffaf0; border:1.5px solid #b69861; box-shadow:0 8px 26px #0b223f1c;
+}
+.en-guide-boks > div { flex:1 1 420px; min-width:0 }
+.en-guide-tag { margin:0 0 6px; font:700 11.5px/1.2 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:#f2d59b }
+.en-guide-boks h2 { margin:0 0 8px; color:#fffaf0; font-size:clamp(26px,2.8vw,34px) }
+.en-guide-boks p { margin:0; color:#dbe4ef; font-size:16px; line-height:1.5 }
+.en-guide-knapp {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:14px 24px; border-radius:6px; background:#f6dfa9; color:#0b223f;
+  text-decoration:none; font:700 16px/1.2 var(--sans); white-space:nowrap;
+  box-shadow:0 2px 10px #00000030; transition:background .15s,transform .15s;
+}
+.en-guide-knapp:hover { background:#fffaf0; color:#0b223f; transform:translateY(-1px) }
+
 /* Language note */
 .en-sprak { margin:0; padding:12px 16px; border:1px solid var(--linje); border-left:3px solid var(--en-gull);
   border-radius:6px; background:var(--ark); font-size:15px; overflow-wrap:anywhere }
