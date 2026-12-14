@@ -142,9 +142,7 @@ def sorteringsnokkel(paragraf_id):
     return (int(m.group(1)), m.group(2) or "")
 
 
-def les_inventar(sti):
-    with open(sti, "rb") as f:
-        raadata = f.read()
+def les_inventar_fra_bytes(raadata, filnavn="grunnloven_lovdata.html", hentet=None):
     kilde = raadata.decode("utf-8")
 
     tittel = re.search(r'<td class="metaTitleText"><h1>(.*?)</h1>', kilde, re.S)
@@ -177,6 +175,8 @@ def les_inventar(sti):
         slutt = hendelser[nr + 1][0] if nr + 1 < len(hendelser) else len(kropp)
         blokk = kropp[m.end():slutt]
         verdi = RE_PARAGRAFVERDI.search(blokk)
+        if not verdi:
+            raise SystemExit("Fant ikke paragrafValue i blokk for %s." % m.group(1))
         pid = ren_tekst(verdi.group(1)).removeprefix("§").strip().rstrip(".")
         innhold = RE_DEL.sub("", RE_FOTNOTE.sub("", blokk[verdi.end():]))
         fotnoter = [ren_tekst(t) for t in RE_FOTNOTE.findall(blokk)]
@@ -216,10 +216,14 @@ def les_inventar(sti):
     indeks = {m.group(1): (m.group(3).strip(), m.group(4).strip()) for m in RE_INDEKS.finditer(kilde)}
     for k in kapitler:
         k["antall"] = len(k["paragrafer"])
-        k["fra"], k["til"] = k["paragrafer"][0], k["paragrafer"][-1]
+        if k["paragrafer"]:
+            k["fra"], k["til"] = k["paragrafer"][0], k["paragrafer"][-1]
+        else:
+            k["fra"], k["til"] = None, None
         k["indeks_fra_til"] = list(indeks.get(k["id"], (None, None)))
 
-    hentet = datetime.fromtimestamp(os.path.getmtime(sti), tz=timezone.utc)
+    if hentet is None:
+        hentet = datetime.now(tz=timezone.utc)
     kildemeta = {
         "utgiver": "Lovdata",
         "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
@@ -232,7 +236,7 @@ def les_inventar(sti):
         "sist_endret": metafelt(kilde, "endret"),
         "rettet": metafelt(kilde, "rettet"),
         "versjonsmerknad": innledning,
-        "filnavn": os.path.basename(sti),
+        "filnavn": filnavn,
         "bytes": len(raadata),
         "sha256": hashlib.sha256(raadata).hexdigest(),
         "hentet_utc": hentet.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -258,6 +262,13 @@ def les_inventar(sti):
         "kapitler": kapitler,
         "paragrafer": paragrafer,
     }
+
+
+def les_inventar(sti):
+    with open(sti, "rb") as f:
+        raadata = f.read()
+    hentet = datetime.fromtimestamp(os.path.getmtime(sti), tz=timezone.utc)
+    return les_inventar_fra_bytes(raadata, filnavn=os.path.basename(sti), hentet=hentet)
 
 
 def punktumnokkel(pid, ledd_nr, punktum_nr):

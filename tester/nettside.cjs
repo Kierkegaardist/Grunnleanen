@@ -14,15 +14,15 @@ async function kontroller() {
     side.on("requestfailed", r => feil.push(r.url()));
     const mappe = process.env.NETTSIDE || "nettside";
     const åpne = fil => side.goto(pathToFileURL(join(mappe, fil)).href);
-    for (const bredde of [360, 1280]) {
+    for (const bredde of [360, 1241, 1280]) {
       await side.setViewportSize({ width: bredde, height: 900 });
       for (const fil of readdirSync(mappe).filter(f => f.endsWith(".html"))) {
         await åpne(fil);
         await side.evaluate(() => document.fonts.ready.then(() => true));
-        strictEqual(await side.locator("#meny a").count(), 13);
+        strictEqual(await side.locator("#meny a").count(), 14);
         strictEqual(await side.locator('.menyrad [aria-current="page"]').getAttribute("href"), fil);
         if (bredde === 360) {
-          const knapp = side.getByRole("button", { name: "Meny", exact: true });
+          const knapp = side.getByRole("button", { name: /^(Meny|Menu)$/ });
           await knapp.click();
           strictEqual(await side.locator("#meny").isVisible(), true);
           await side.keyboard.press("Escape");
@@ -30,6 +30,11 @@ async function kontroller() {
         }
         const over = await side.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         if (over > 0) feil.push(`${fil} går ${over} px utenfor ved ${bredde} px`);
+        const menyOver = await side.evaluate(() => {
+          const r = document.querySelector(".menyrad");
+          return r ? Math.ceil(r.scrollWidth - r.clientWidth) : 0;
+        });
+        if (menyOver > 0) feil.push(`${fil} har menyrad som går ${menyOver} px utenfor ved ${bredde} px`);
         if (process.env.BILDER) await side.screenshot({ path: join(process.env.BILDER, bredde + fil + ".png") });
       }
     }
@@ -495,8 +500,23 @@ async function kontroller() {
     const brytFør = await side.locator("#bevis-kode.bryt").count();
     await side.locator("#bevis-bryt").click();
     strictEqual(await side.locator("#bevis-kode.bryt").count(), brytFør === 0 ? 1 : 0);
+    // Milepæl 10: Engelsk innføringsside (en.html) – språkattributter, nøkkellenker og direkte hopp til bevisviser
+    await åpne("en.html");
+    strictEqual(await side.locator("html").getAttribute("lang"), "en");
+    strictEqual((await side.locator(".fot").textContent()).includes("Source code on GitHub"), true);
+    strictEqual(await side.locator('a[href="valg.html#panel-landsvalg"]').count() >= 1, true);
+    strictEqual(await side.locator('a[href="profiler.html"]').count() >= 1, true);
+    strictEqual(await side.locator('a[href="tilstand.html"]').count() >= 1, true);
+    strictEqual(await side.locator('a[href="lovlag.html"]').count() >= 1, true);
+    strictEqual(await side.locator('a[href="oversikt.html"]').count() >= 1, true);
+    strictEqual(await side.locator('a[href="funn.html"]').count() >= 1, true);
+    const enBevisLenke = side.locator('a[href^="bevis.html?symbol="]').first();
+    strictEqual(await enBevisLenke.isVisible(), true);
+    await enBevisLenke.click();
+    await side.locator('#bevis-kort[data-modus="dekl"]').waitFor();
+    strictEqual(await side.locator('#bevis-kode .bevis-linje.er-maal').count(), 1);
     deepStrictEqual(feil, []);
-    console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter og selvendring er prøvd.");
+    console.log("Nettsidene virker frakoblet ved 360 og 1280 piksler. Søk, filter, bevisviser, selvendring og engelsk side er prøvd.");
   } finally {
     await nettleser.close();
   }

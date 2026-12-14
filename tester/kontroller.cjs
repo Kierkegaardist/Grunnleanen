@@ -17,7 +17,170 @@ execFileSync(python, ["-I", "kilder/lag_kildeviser.py", "--sjekk"], { stdio: "in
 const kilde = "kilder/grunnloven_lovdata.html";
 if (existsSync(kilde)) {
   execFileSync(python, ["-I", "kilder/lag_grunnlovsinventar.py", kilde, "--sjekk"], { stdio: "inherit" });
+  const lokalSjekk = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", kilde, "--inventar", "kilder/grunnloven_inventar.json", "--json"], { encoding: "utf8" });
+  strictEqual(lokalSjekk.status, 0, `sjekk_lovdata.py feilet mot lokal kilde: ${lokalSjekk.stderr}`);
+  const lokalRapport = JSON.parse(lokalSjekk.stdout);
+  strictEqual(lokalRapport.endret, false);
+  strictEqual(lokalRapport.innhold_endret, false);
+  strictEqual(lokalRapport.html_sha256_lik, true);
 } else console.log("Lokal Lovdata-kopi mangler. Hopper over kildekontrollen.");
+
+// Milepæl 10: frakoblet test av kilder/sjekk_lovdata.py (virker også på ren klone uten lokal Lovdata-kopi).
+{
+  const crypto = require("node:crypto");
+  const sha256 = s => crypto.createHash("sha256").update(s, "utf8").digest("hex");
+  const lagSyntetiskHtml = ({ endretDato = "FOR-2026-11-20-2435 fra 03.11.2026", merknad = "senest stortingsvedtak av 3. november 2026", p1Tekst = "Syntetisk testsetning en. Andre testsetning.", medP2 = true, medP3 = false, medFotnote = false, ekstraKommentar = "" } = {}) =>
+    `<!doctype html><html lang="nb"><head><title>Test</title></head><body>${ekstraKommentar}` +
+    `<table><tr><td class="metaTitleText"><h1>Kongeriket Norges Grunnlov</h1></td></tr>` +
+    `<tr><td id="metaField_dato">LOV-1814-05-17</td></tr>` +
+    `<tr><td id="metaField_korttittel">Grunnloven (bokmål) – Grl.</td></tr>` +
+    `<tr><td id="metaField_departement">Justis- og beredskapsdepartementet</td></tr>` +
+    `<tr><td id="metaField_endret">${endretDato}</td></tr>` +
+    `<tr><td id="metaField_rettet">01.07.2021</td></tr>` +
+    `<tr><td id="metaField_europeanLegalIdentifier">https://lovdata.no/eli/lov/1814/05/17/0</td></tr></table>` +
+    `<a data-target="KAPITTEL_1">A. Om test (§§ 1 - ${medP3 ? "3" : medP2 ? "2" : "1"})</a>` +
+    `<div id="documentBody">` +
+    `<p data-uid="1" class="morTag_z center avsnitt">${merknad}</p>` +
+    `<div data-level="1" data-id="KAPITTEL_1" class="morTag_b kapittel"><h2>A. Om test</h2></div>` +
+    `<div data-id="PARAGRAF_1" class="morTag_pz paragraf"><span class=" paragrafValue ">§ 1.</span>` +
+    `<p data-uid="10" class="morTag_a avsnitt">${p1Tekst}</p>` +
+    (medFotnote ? `<table class="textList fotnote avsnitt liste"><tr><td>Endret ved testvedtak.</td></tr></table>` : "") +
+    `</div>` +
+    (medP2 ? `<div data-id="PARAGRAF_2" class="morTag_pz paragraf"><span class=" paragrafValue ">§ 2.</span><p data-uid="20" class="morTag_a avsnitt">Andre paragraf uendret.</p></div>` : "") +
+    (medP3 ? `<div data-id="PARAGRAF_3" class="morTag_pz paragraf"><span class=" paragrafValue ">§ 3.</span><p data-uid="30" class="morTag_a avsnitt">Ny tredje paragraf.</p></div>` : "") +
+    `</div></body></html>`;
+
+  const grunnHtml = lagSyntetiskHtml();
+  const grunnInv = {
+    skjemaversjon: 2,
+    kilde: {
+      utgiver: "Lovdata",
+      url: "https://lovdata.no/dokument/NL/lov/1814-05-17",
+      eli: "https://lovdata.no/eli/lov/1814/05/17/0",
+      tittel: "Kongeriket Norges Grunnlov",
+      korttittel: "Grunnloven (bokmål) – Grl.",
+      maalform: "bokmål",
+      dato: "LOV-1814-05-17",
+      departement: "Justis- og beredskapsdepartementet",
+      sist_endret: "FOR-2026-11-20-2435 fra 03.11.2026",
+      rettet: "01.07.2021",
+      versjonsmerknad: ["senest stortingsvedtak av 3. november 2026"],
+      filnavn: "syntetisk.html",
+      bytes: Buffer.byteLength(grunnHtml, "utf8"),
+      sha256: sha256(grunnHtml),
+      hentet_utc: "2026-12-14T00:00:00Z",
+    },
+    sammendrag: { kapitler: 1, paragrafer: 2, gjeldende_paragrafer: 2, opphevede_paragrafer: 0, tomme_paragrafer: 0, ledd_totalt: 2, listepunkter_totalt: 0 },
+    kapitler: [{ id: "KAPITTEL_1", bokstav: "A", tittel: "Om test", paragrafer: ["1", "2"], antall: 2, fra: "1", til: "2" }],
+    paragrafer: [
+      {
+        id: "1", anker: "PARAGRAF_1", kapittel: "A", status: "gjeldende", ledd: 1, listepunkter: 0, fotnoter: 0,
+        tekst_sha256: sha256("Syntetisk testsetning en. Andre testsetning."),
+        ledd_liste: [{ nr: 1, listepunkter: 0, punktum: [
+          { nr: 1, tekst_sha256: sha256("Syntetisk testsetning en.") },
+          { nr: 2, tekst_sha256: sha256("Andre testsetning.") },
+        ] }],
+      },
+      {
+        id: "2", anker: "PARAGRAF_2", kapittel: "A", status: "gjeldende", ledd: 1, listepunkter: 0, fotnoter: 0,
+        tekst_sha256: sha256("Andre paragraf uendret."),
+        ledd_liste: [{ nr: 1, listepunkter: 0, punktum: [
+          { nr: 1, tekst_sha256: sha256("Andre paragraf uendret.") },
+        ] }],
+      },
+    ],
+  };
+
+  const midlInv = join(tmpdir(), `grunnleanen-lovdata-inv-${process.pid}.json`);
+  const midlHtml = join(tmpdir(), `grunnleanen-lovdata-html-${process.pid}.html`);
+  const midlMd = join(tmpdir(), `grunnleanen-lovdata-md-${process.pid}.md`);
+  writeFileSync(midlInv, JSON.stringify(grunnInv), "utf8");
+  try {
+    // 1. Uendret HTML -> exit 0
+    writeFileSync(midlHtml, grunnHtml, "utf8");
+    let res = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", midlHtml, "--inventar", midlInv, "--json"], { encoding: "utf8" });
+    strictEqual(res.status, 0, `Uendret syntetisk HTML skulle gitt 0: ${res.stderr}`);
+    let rep = JSON.parse(res.stdout);
+    strictEqual(rep.endret, false);
+    strictEqual(rep.html_sha256_lik, true);
+
+    // 2. Kun HTML-omslag endret -> exit 0 til vanlig, exit 1 med --streng-html
+    writeFileSync(midlHtml, lagSyntetiskHtml({ ekstraKommentar: "<!-- ny ressurs-hash -->" }), "utf8");
+    res = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", midlHtml, "--inventar", midlInv, "--json"], { encoding: "utf8" });
+    strictEqual(res.status, 0);
+    rep = JSON.parse(res.stdout);
+    strictEqual(rep.endret, false);
+    strictEqual(rep.innhold_endret, false);
+    strictEqual(rep.html_sha256_lik, false);
+
+    res = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", midlHtml, "--inventar", midlInv, "--streng-html", "--json"], { encoding: "utf8" });
+    strictEqual(res.status, 1);
+    strictEqual(JSON.parse(res.stdout).endret, true);
+
+    // 3. Simulert tekstendring i § 1 første punktum -> exit 1, ingen lovtekst i utdata (verken JSON, tekst eller stderr)
+    const hemmeligTekst = "HEMMELIG_ENDRET_TESTSETNING";
+    writeFileSync(midlHtml, lagSyntetiskHtml({ p1Tekst: `${hemmeligTekst}. Andre testsetning.` }), "utf8");
+    res = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", midlHtml, "--inventar", midlInv, "--json"], { encoding: "utf8" });
+    strictEqual(res.status, 1);
+    strictEqual(res.stdout.includes(hemmeligTekst) || res.stderr.includes(hemmeligTekst), false, "sjekk_lovdata.py må aldri skrive ut lovtekst");
+    rep = JSON.parse(res.stdout);
+    strictEqual(rep.endret, true);
+    strictEqual(rep.innhold_endret, true);
+    strictEqual(rep.endrede_paragrafer.length, 1);
+    strictEqual(rep.endrede_paragrafer[0].id, "1");
+    deepStrictEqual(rep.endrede_paragrafer[0].endrede_punktum, ["1:1:1"]);
+    const tekstRes = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", midlHtml, "--inventar", midlInv], { encoding: "utf8" });
+    strictEqual(tekstRes.status, 1);
+    strictEqual(tekstRes.stdout.includes(hemmeligTekst) || tekstRes.stderr.includes(hemmeligTekst), false, "Tekstmodus må aldri skrive ut lovtekst");
+
+    // 4. Simulert fotnoteendring alene i § 1 -> exit 1 med årsak "antall fotnoter"
+    writeFileSync(midlHtml, lagSyntetiskHtml({ medFotnote: true }), "utf8");
+    res = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", midlHtml, "--inventar", midlInv, "--json"], { encoding: "utf8" });
+    strictEqual(res.status, 1);
+    rep = JSON.parse(res.stdout);
+    strictEqual(rep.endrede_paragrafer.length, 1);
+    strictEqual(rep.endrede_paragrafer[0].grunner.includes("antall fotnoter"), true);
+
+    // 5. Simulert ny paragraf (§ 3), fjernet paragraf (§ 2) og ny Lovdata-versjon + Markdown-oppsummering
+    writeFileSync(midlHtml, lagSyntetiskHtml({
+      endretDato: "FOR-2027-01-15-99 fra 15.01.2027",
+      merknad: "senest stortingsvedtak av 15. januar 2027",
+      medP2: false,
+      medP3: true,
+    }), "utf8");
+    if (existsSync(midlMd)) unlinkSync(midlMd);
+    res = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", midlHtml, "--inventar", midlInv, "--json", "--oppsummering", midlMd], { encoding: "utf8" });
+    strictEqual(res.status, 1);
+    rep = JSON.parse(res.stdout);
+    deepStrictEqual(rep.lagt_til_paragrafer, ["3"]);
+    deepStrictEqual(rep.fjernet_paragrafer, ["2"]);
+    deepStrictEqual(rep.metadata_endringer.map(m => m.felt), ["sist_endret", "versjonsmerknad"]);
+    const md = readFileSync(midlMd, "utf8");
+    strictEqual(md.includes("§ 3") && md.includes("§ 2") && md.includes("FOR-2027-01-15-99"), true);
+    strictEqual(md.includes("Ny tredje paragraf") || md.includes("Andre paragraf uendret"), false, "Oppsummeringen må aldri inneholde lovtekst");
+
+    // 6. Ødelagt HTML uten documentBody -> exit 2 og feilnotat i --oppsummering
+    writeFileSync(midlHtml, "<html><body>Feilside</body></html>", "utf8");
+    if (existsSync(midlMd)) unlinkSync(midlMd);
+    res = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", midlHtml, "--inventar", midlInv, "--oppsummering", midlMd], { encoding: "utf8" });
+    strictEqual(res.status, 2);
+    strictEqual(readFileSync(midlMd, "utf8").includes("teknisk feil"), true);
+
+    // 7. Tom documentBody uten paragrafer -> exit 2
+    writeFileSync(midlHtml, '<html><body><div id="documentBody"></div></body></html>', "utf8");
+    res = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--fil", midlHtml, "--inventar", midlInv], { encoding: "utf8" });
+    strictEqual(res.status, 2);
+
+    // 8. Ikke-HTTPS-adresse i --url avvises -> exit 2 (uten nettverkskall)
+    res = spawnSync(python, ["-I", "kilder/sjekk_lovdata.py", "--url", "http://127.0.0.1:9/", "--inventar", midlInv], { encoding: "utf8" });
+    strictEqual(res.status, 2);
+  } finally {
+    for (const f of [midlInv, midlHtml, midlMd]) {
+      if (existsSync(f)) unlinkSync(f);
+    }
+  }
+  console.log("Lovdata-overvåkning (sjekk_lovdata.py) kontrollert frakoblet i 8 tilfeller (uendret, HTML-omslag, punktumendring, fotnote, struktur/versjon og 3 feilveier).");
+}
 
 const kjør = (...args) => execFileSync("lake", args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 execFileSync("lake", ["build"], { stdio: "inherit" });

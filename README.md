@@ -9,8 +9,9 @@ lokalt i en nettleser. [Paragrafoversikten](nettside/oversikt.html), [lovgangen]
 [rettighetssiden](nettside/rettigheter.html), [selvendring](nettside/selvendring.html),
 [tilstandsmaskinen](nettside/tilstand.html),
 [tolkningsprofilene](nettside/profiler.html),
-[lovlaget, Dokument 12-laboratoriet og historikken](nettside/lovlag.html) og
-[Lean-bevisviseren](nettside/bevis.html)
+[lovlaget, Dokument 12-laboratoriet og historikken](nettside/lovlag.html),
+[Lean-bevisviseren](nettside/bevis.html) og
+[den engelske innføringssiden](nettside/en.html)
 virker uten nettforbindelse.
 
 [Katalogen over funn](FUNN.md) viser hvordan 76, 57 og 43 ja kan være nok
@@ -39,6 +40,28 @@ Prosjektets egne merker ([bevisseglet](nettside/logo.svg),
 [paragrafseglet](nettside/merke-paragraf.svg)) følger [CC BY 4.0](CC-BY-4.0.txt).
 Skriftene [Cormorant Garamond](nettside/Cormorant-LICENSE.txt) og
 [Source Sans 3](nettside/SourceSans-LICENSE.txt) følger med under SIL Open Font License 1.1.
+
+## English overview
+
+**Grunnleanen** is a formal partial model of the Constitution of the Kingdom of
+Norway (*Kongeriket Norges Grunnlov*) written in **Lean 4.36.0** (`Std` only,
+zero Mathlib dependency, **0 `sorry`**, **0 custom axioms**). Across **41 Lean
+files** (**2,135 declarations**, including **942 theorems**), it tracks all
+**110 in-force articles** and **323 clauses** (*punktum*: 250 formally modeled,
+28 delegated to statutory law, and 45 open legal standards represented as typed
+premises). Headline machine-checked results include the §§ 57 & 59 electoral
+threshold conflict proven across all **4,096 interpretation profiles** and
+verified against all five official Storting elections **2009–2025** with zero
+discrepancies, judicial-appointment deadlocks (§§ 90 & 95), § 121
+self-amendment thresholds, a global constitutional state machine with liveness
+and deadlock proofs, real 2025–2029 *Dokument 12* amendment bills, and
+emergency-powers / parliamentarism / multi-right ECHR interplay.
+
+Read the standalone offline English companion page at
+[nettside/en.html](nettside/en.html) (or live at
+[grunnleanen.no/en.html](https://grunnleanen.no/en.html)), inspect every proof
+in the offline Lean viewer ([nettside/bevis.html](nettside/bevis.html)), or
+verify locally with `lake build` and `node tester/kontroller.cjs`.
 
 
 ## Kan § 97 være til hinder for en anvendelse før noen reiser sak?
@@ -394,7 +417,15 @@ samtlige sporbare bevisvisninger i [bevisspor.js](nettside/bevisspor.js) mot
 Lean-miljøet. Testen kontrollerer også inventaret hvis
 den lokale HTML-kopien finnes. Du trenger Node.js og Python 3.9 eller nyere.
 Prosjektet har ingen avhengigheter utenfor Lean. En ren klone uten
-Lovdata-kopien bygger og består kontrollen. Da hoppes bare kildekontrollen over.
+Lovdata-kopien bygger og består kontrollen. Da hoppes bare kildekontrollen over,
+mens den frakoblede kontrollen av overvåkningsskriptet
+[kilder/sjekk_lovdata.py](kilder/sjekk_lovdata.py) alltid kjøres mot syntetiske
+eksempler uten lovtekst. I tillegg kontrollerer GitHub Actions ukentlig
+(`.github/workflows/lovdata-overvaakning.yml`) om Lovdatas tekst avviker fra
+kontrollsummene i `kilder/grunnloven_inventar.json`, uten å lagre lovtekst i
+repositoriet. Merk at GitHub pauser planlagte arbeidsflyter etter 60 dager uten
+aktivitet i repositoriet; kontrollen kan da alltid startes manuelt med
+`workflow_dispatch`.
 
 [Dekningskontrollen](tester/Dekning.lean) leser det kompilerte biblioteket og
 [grunnlovsinventaret](kilder/grunnloven_inventar.json).
@@ -424,7 +455,7 @@ node tester/nettside.cjs
 Remove-Item -Recurse -Force $mappe
 ~~~
 
-Testen åpner alle fjorten sider uten nett ved 360 og 1280 pikslers bredde.
+Testen åpner alle femten sider uten nett ved 360 og 1280 pikslers bredde.
 Den ser etter skriptfeil, mislykkede ressurskall og horisontal rulling.
 Den prøver også søk, filtrering, oppmøte i statsrådet, mistillit, fratreden,
 kontrasignatur med og uten statsministeren,

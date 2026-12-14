@@ -1,0 +1,34 @@
+name: Lovdata-overvåkning (Grunnloven)
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      streng_html:
+        description: "Feil også ved ren HTML-endring uten tekst- eller metadataendring"
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: lovdata-overvaakning
+  cancel-in-progress: true
+jobs:
+  sjekk-lovdata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: kilder
+      - name: Kontroller Grunnloven på Lovdata mot grunnloven_inventar.json
+        env:
+          STRENG_HTML: ${{ inputs.streng_html }}
+        run: |
+          flagg=()
+          if [ "$STRENG_HTML" = "true" ]; then
+            flagg+=(--streng-html)
+          fi
+          python3 -I kilder/sjekk_lovdata.py --oppsummering "$GITHUB_STEP_SUMMARY" "${flagg[@]}"

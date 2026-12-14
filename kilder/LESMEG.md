@@ -7,6 +7,7 @@ bare struktur, antall og kontrollsummer.
 ## Filer
 
 - `lag_grunnlovsinventar.py`: genereringsskript, kun Python-standardbiblioteket (3.9+).
+- `sjekk_lovdata.py`: lite overvåkningsskript (kun Python-standardbiblioteket) som sammenligner Lovdatas versjon av `lov/1814-05-17` (eller en lokal HTML-fil med `--fil`) med kontrollsummene per paragraf og punktum i `grunnloven_inventar.json` uten å lagre eller skrive ut lovtekst. Kjøres ukentlig i `.github/workflows/lovdata-overvaakning.yml`.
 - `punktum_dekning.json`: kuratert dekningsstatus per ledd og punktum (nøkkel `<paragraf>:<ledd>:<punktum>`), uten lovtekst.
 - `grunnloven_inventar.json`: samlet inventar (skjemaversjon 2) med struktur, kontrollsummer og punktumdekning.
 
@@ -15,6 +16,8 @@ bare struktur, antall og kontrollsummer.
 ```
 python -I lag_grunnlovsinventar.py "%TEMP%\grunnloven_lovdata.html"           # skriv inventaret på nytt
 python -I lag_grunnlovsinventar.py "%TEMP%\grunnloven_lovdata.html" --sjekk   # kontroller mot lagret JSON
+python -I sjekk_lovdata.py                                                     # sjekk Lovdata mot lagret inventar
+python -I sjekk_lovdata.py --fil "%TEMP%\grunnloven_lovdata.html"             # frakoblet sjekk mot lokal HTML
 ```
 
 Skriptet nekter å skrive hvis en kontroll feiler: hull i nummereringen, duplikater,
