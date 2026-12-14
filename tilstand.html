@@ -12,13 +12,15 @@
 <script defer src="bevisspor.js"></script>
 <script defer src="kjerneregler.js"></script>
 <script defer src="tilstand.js"></script>
+<script defer src="kriseregler.js"></script>
+<script defer src="krise.js"></script>
 </head>
 <body data-side="tilstand">
 <div class="ark">
   <header class="hode">
     <p class="overlinje">Grunnlovskjernen</p>
     <h1>Tilstandsmaskin</h1>
-    <p class="ingress">Kongen, statsrådet, Stortinget, lovgangen og domstolene i én felles modell. Velg et utgangspunkt, ta lovlige steg og se hvor Grunnloven <a href="#hjemmel">sperrer veien</a>.</p>
+    <p class="ingress">Kongen, statsrådet, Stortinget, lovgangen og domstolene i én felles modell. Velg et utgangspunkt, ta lovlige steg og se hvor Grunnloven <a href="#hjemmel">sperrer veien</a>. Lenger ned: <a href="#panel-parl-krise">parlamentarisme, budsjettlås og krise</a>.</p>
   </header>
 
   <main class="tilstand">
@@ -56,6 +58,59 @@
       <div id="sti"></div>
     </section>
 
+    <section class="parl-krise" id="panel-parl-krise" aria-labelledby="parl-tittel">
+      <div class="pk-hode">
+        <p class="overlinje">Parlamentarisme og krise</p>
+        <h2 id="parl-tittel">Parlamentarisme, budsjettlås og krise</h2>
+        <p class="pk-ingress">To egne modeller ved siden av kjernemaskinen over. Den første følger regjering, budsjett og skatt gjennom negativ parlamentarisme og budsjettlås. Den andre prøver krisetiltak mot Grunnloven, beredskapsloven og nødrettens skranker. Begge regnes med nøyaktige JavaScript-kopier av Lean-definisjonene.</p>
+      </div>
+
+      <div class="pk-blokk pk-parl" role="region" aria-labelledby="parl-del-tittel">
+        <h3 id="parl-del-tittel">Parlamentarisme og budsjettlås <span class="pk-hjemmel">§§ 15, 73, 75 a, 75 d, 82</span></h3>
+        <p class="hjelp">Stortinget har 169 representanter; ved fullt oppmøte er vanlig flertall 85 stemmer (§ 73). Hvert utgangspunkt starter maskinen på nytt; stien nullstilles.</p>
+        <div class="snarveier pk-valg" id="parl-scenarioer" role="group" aria-label="Utgangspunkt for parlamentsmaskinen"></div>
+        <p class="scen-beskrivelse" id="parl-beskrivelse"></p>
+        <div class="pk-losninger" id="parl-losninger"></div>
+        <div class="pk-parl-rutenett">
+          <div class="pk-parl-venstre">
+            <div id="parl-status" aria-live="polite"></div>
+            <h4 class="seksjon pk-seksjon">Tilstanden nå</h4>
+            <p class="hjelp">Felt som endret seg i siste steg, er uthevet.</p>
+            <div id="parl-tilstand"></div>
+          </div>
+          <div class="pk-parl-hoyre">
+            <h4 id="parl-handlinger-tittel" class="seksjon pk-seksjon" tabindex="-1">Handlinger</h4>
+            <div id="parl-handlinger"></div>
+          </div>
+        </div>
+        <div class="pk-sti">
+          <div class="sti-hode">
+            <h4 class="seksjon pk-seksjon">Handlingssti</h4>
+            <div class="sti-knapper">
+              <button type="button" id="parl-angre">Angre</button>
+              <button type="button" id="parl-nullstill">Start utgangspunktet på nytt</button>
+            </div>
+          </div>
+          <div id="parl-sti"></div>
+        </div>
+      </div>
+
+      <div class="pk-blokk pk-krise" role="region" aria-labelledby="krise-del-tittel">
+        <h3 id="krise-del-tittel">Beredskap og krisefullmakter <span class="pk-hjemmel">beredskapsloven · §§ 17, 25–28, 30, 75, 82, 93, 113</span></h3>
+        <p class="hjelp">Velg et eksempel eller bygg en egen sak. Åpne rettslige standarder, som «fare for riket» og nødrettens forholdsmessighet, er avkrysningsbokser: modellen vurderer dem ikke selv.</p>
+        <div class="snarveier pk-valg" id="krise-eksempler" role="group" aria-label="Eksempler på krisesaker"></div>
+        <p class="scen-beskrivelse" id="krise-beskrivelse"></p>
+        <div class="pk-krise-rutenett">
+          <form id="krise-skjema" class="pk-skjema" aria-label="Krisesaken"></form>
+          <div id="krise-utfall" aria-live="polite"></div>
+        </div>
+        <h4 class="seksjon pk-seksjon">Tre beredskapslover prøvd mot Grunnloven</h4>
+        <p class="hjelp">Gjeldende beredskapslov og to tenkte lover. En vanlig lov kan ikke gi regjeringen myndighet Stortinget selv ikke har.</p>
+        <div id="krise-lover"></div>
+      </div>
+      <p class="forbehold"><b>Forbehold:</b> Begge modellene er forenklede lesninger av ordlyden. Parlamentsmaskinen regner med fullt oppmøte og faste stemmetall per knapp. Krisevurderingen tar standardene som gitte premisser og sier ikke noe om hvordan en domstol ville vurdert dem.</p>
+    </section>
+
     <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
       <h2 id="hjemmel-tittel">Slik virker tilstandsmaskinen</h2>
       <p>Hele det konstitusjonelle maskineriet beskrives som én <b>tilstand</b> med fem deler: klokken, Kongen, statsrådet, Stortinget med lovgangen, og domstolene med Riksretten. En <b>handling</b> er noe et statsorgan kan gjøre, for eksempel å vedta mistillit, sanksjonere en lov eller utnevne en dommer. Funksjonen <code>utførSteg</code> avgjør for hvert par av tilstand og handling om handlingen er grunnlovsmessig, og i så fall hvilken tilstand den fører til. Denne siden regner med en nøyaktig JavaScript-kopi av funksjonen, og kontrollen sammenligner den med Lean.</p>
@@ -64,9 +119,10 @@
         <li><b>Løsbar sperre:</b> en viktig handling er sperret akkurat nå, for eksempel sanksjon under mistillit (§§ 15, 78) eller i et statsråd der høyst halvparten er til stede (§§ 27, 29). Men det finnes en lovlig omvei: avskjed og nytt statsråd, konstituering, ed eller innkalling. I Lean heter dette <code>LøsbarSperre</code>.</li>
         <li><b>Vranglås:</b> målet kan aldri nås, uansett hvilke lovlige steg som tas. I Lean heter dette <code>VranglåsFor</code>, og det bevises med en invariant som hvert lovlig steg bevarer (<code>vranglås_av_invariant</code>). Funn <a href="funn.html#145">145</a> (valgoppgjøret) og <a href="funn.html#137">137</a> (dommerutnevnelse mot frist) er slike tilstander.</li>
       </ol>
+      <p>Panelet for <a href="#panel-parl-krise">parlamentarisme, budsjettlås og krise</a> bruker to egne modeller. <code>utførParlSteg</code> og <code>klassifiserParl</code> i Parlamentarisme.lean følger regjering, budsjett og skatt ved fullt oppmøte (169), og viser i <code>budsjettlås_løsbar_generell</code> at budsjettlås ved samlet Storting er en løsbar sperre, ikke en vranglås. <code>vurderKriseSak</code> i Krise.lean prøver krisetiltak trinn for trinn og viser at verken § 17 eller beredskapsloven § 3 kan fravike Grunnloven (utenom ekstraordinær konstitusjonell nødrett når Stortinget er avskåret), og at intet tiltak kan berøre § 93.</p>
       <p>Klassifiseringen på siden er en rask prøve. Den ser først etter de kjente vranglåsene, deretter etter løsbare sperrer, og kaller resten livlig. Selve bevisene for at sperrene kan løses og vranglåsene ikke kan det, står i Lean-filene nedenfor.</p>
       <p class="forbehold"><b>Forbehold:</b> Maskinen er en forenklet modell av ordlyden, ikke en juridisk vurdering. Den følger én lovsak, én rettssak og ett statsråd om gangen, og parametre som antall partier eller dager mellom behandlingene er valgt på forhånd for hver knapp. Valgene står i <a href="grunnlag/TOLKNINGER.md">tolkningene</a>.</p>
-      <p class="kilder"><a href="grunnlag/Grunnloven/Kjerne.lean">Kjerne.lean</a> · <a href="grunnlag/Grunnloven/Livlighet.lean">Livlighet.lean</a> · <a href="grunnlag/Grunnloven/Vranglaas.lean">Vranglaas.lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Grunnloven på Lovdata</a></p>
+      <p class="kilder"><a href="grunnlag/Grunnloven/Kjerne.lean">Kjerne.lean</a> · <a href="grunnlag/Grunnloven/Livlighet.lean">Livlighet.lean</a> · <a href="grunnlag/Grunnloven/Vranglaas.lean">Vranglaas.lean</a> · <a href="grunnlag/Grunnloven/Parlamentarisme.lean">Parlamentarisme.lean</a> · <a href="grunnlag/Grunnloven/Krise.lean">Krise.lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Grunnloven på Lovdata</a></p>
     </section>
   </main>
 

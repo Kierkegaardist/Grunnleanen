@@ -1844,3 +1844,122 @@ behandling i stortingsperioden 2025–2029, hentet fra Stortingets åpne data
   kartvurderinger (alle 4 096 profiler × 2 modi × 10 forslag) i
   [dok12regler.js](nettside/dok12regler.js) direkte mot
   [tester/Dokument12.lean](tester/Dokument12.lean).
+
+## Krise, parlamentarisme og rettighetssamspill
+
+Milepæl 8 utvider kjernen og rettighetsmodellen i tre nye moduler:
+[Krise.lean](Grunnloven/Krise.lean),
+[Parlamentarisme.lean](Grunnloven/Parlamentarisme.lean) og
+[Rettighetssamspill.lean](Grunnloven/Rettighetssamspill.lean).
+
+- **Beredskap og krisefullmakter ([Krise.lean](Grunnloven/Krise.lean)):**
+  - *Beredskapsloven* (lov 15. desember 1950 nr. 7 §§ 1 og 3) er modellert som
+    et eksplisitt lovgrensesnitt (`Beredskapslov` og `BeredskapslovKrav`,
+    ekvivalent med `prøvBeredskapslov`) i samme mønster som i
+    [Lovlag.lean](Grunnloven/Lovlag.lean). Forbudet mot grunnlovsfravik følger
+    direkte av Grunnloven (§§ 113 og 121), mens krig/krigsfare, straks
+    meddelelse til Stortinget, Stortingets opphevelsesrett og tidsbegrensning
+    gjenspeiler lovens egen utforming og den statsrettslige fullmaktslæren.
+    `stortingAvskåret` (§ 1) inngår her som høyeste krisegrad sammen med § 3.
+  - *Provisoriske anordninger (§ 17)* kobles direkte til
+    `Fullmakter.anordning` (`provisorisk_bro_fullmakter`): de gjelder handel,
+    toll, næringsveier og offentlig regulering, kan ikke stride mot Grunnloven
+    eller gjeldende lov, og bortfaller ved oppheving eller nytt storting.
+    Merk to eksplisitte valg: (1) `vurderProvisorisk17` krever `harLovhjemmel113`
+    som en streng, omstridt lesning av § 113 (ettersom § 17 selv gir
+    grunnlovshjemmel innen sitt saklige område), og (2) fast konstitusjonell
+    praksis om at § 17 bare brukes når Stortinget ikke er samlet håndheves i
+    `Parlamentarisme.utstedProvisorisk17` og `samleStortinget`, mens
+    `vurderProvisorisk17` i `Krise.lean` følger selve ordlyden i
+    `Fullmakter.anordning`.
+  - *Form- og ansvarskrav (`statsrådFormOk`)*: Modellen samler både
+    gyldighetsvilkår (§§ 27–28) og konstitusjonelle ansvarsplikter (§ 30
+    protestplikt, § 82 opplysningsplikt og meddelelse til Stortinget) i én
+    kontroll. I gjeldende norsk rett fører brudd på §§ 30 og 82 eller for sen
+    meddelelse primært til politisk eller konstitusjonelt ansvar (mistillit
+    § 15 / riksrett § 86), ikke automatisk ugyldighet for forskriften.
+  - *Forsvars- og traktatfullmakter (§§ 25–26)* kobles til
+    `Fullmakter.kommandounntak`, `Fullmakter.manglerLovgrunnlag25` og
+    `Fullmakter.avtalekrav`: bruk av militær makt mot rikets innbyggere krever
+    lovhjemmel (§ 25 sjette ledd og § 113), forsvarsmakten som sådan kan ikke
+    overlates til fremmed makt (§ 25 andre ledd), og traktater av særlig stor
+    viktighet eller som krever ny lov eller stortingsvedtak binder ikke uten
+    Stortingets samtykke (§ 26 andre ledd; § 75 bokstav g gjelder Stortingets
+    rett til å bli meddelt inngåtte traktater).
+  - *Konstitusjonell nødrett* modelleres som en eksplisitt ekstraordinær kategori
+    (`gyldigKunSomNødrett`) med strenge kumulative skranker: krever at
+    Stortinget er avskåret fra å tre sammen i tide (`nivå = stortingAvskåret` og
+    `stortingSamlet = false` — en ordinær stortingsferie i fredstid holder
+    ikke), kan aldri overstyre det absolutte forbudet i § 93
+    (`nødrett_aldri_over_93`), og krever beslutningsdyktig statsråd,
+    protokoll/protest, oppfylte eksterne nødrettsvilkår og meddelelse til
+    Stortinget.
+  - *Bro til `Kjerne.lean` og `Vranglaas.lean`*: `krisefullmakter_løser_ikke_kjerneVranglås145`
+    og `krisefullmakter_løser_ikke_kjerneVranglås137` bygger på den eksplisitte
+    premissen at omgåelse av funn 145 (§§ 57, 59) eller funn 137 (§ 90) krever
+    grunnlovsfravik (`striderMotGrunnlov = true`), og viser da at verken § 17
+    eller beredskapsloven § 3 kan være gyldig hjemmel. Ulovfestet
+    konstitusjonell nødrett når Stortinget er avskåret holdes utenfor disse to
+    teoremene (og kan i modellen bare brukes under skrankene i `vurderNødrett`).
+- **Parlamentarisme og budsjettlås ([Parlamentarisme.lean](Grunnloven/Parlamentarisme.lean)):**
+  - Modellen forutsetter **fullt oppmøte (169 avgitte stemmer)**, slik at
+    `harFlertall` samsvarer eksakt med `Storting.flertall _ 169`
+    (`harFlertall_bro_storting`, ≥ 85 stemmer). Ved lavere lovlig oppmøte
+    (minst 85 fremmøtte etter § 73) avgjør vanlig flertall av avgitte stemmer,
+    slik at f.eks. 84 mot 76 ved 160 fremmøtte også gir flertall.
+  - Under *negativ parlamentarisme* (§ 15) trenger en regjering ikke eget
+    flertall for å bli utnevnt eller styre (`mindretallsregjering_lovlig_uten_flertall`),
+    men flertall feller den ved mistillit (`mistillit_krever_flertall`), og
+    tapt kabinettspørsmål (fast parlamentarisk praksis knyttet til § 15)
+    modelleres likt med avgangsplikt (`tapt_kabinettspørsmål_utløser_avgang`).
+  - *Budsjett og skatt (§§ 75 d og 75 a)*: Ordinære utbetalinger krever vedtatt
+    budsjett eller midlertidig bevilgningsfullmakt (`utbetaling_sperret_ved_budsjettlås`).
+    Skattevedtak utløper etter neste kalenderår, direkte koblet til
+    `Storting.innenSkattefrist` (`skatt_utløper_etter_neste_år`). Lovbundne
+    utbetalinger og flerårige tilsagnsfullmakter holdes utenfor, og
+    `gåTilNesteÅr` nullstiller budsjettet som en forenkling for å prøve
+    skatteutløp (i norsk praksis vedtas budsjettet før årsskiftet).
+  - *Budsjettlås som løsbar sperre*: `budsjettlås_løsbar_generell` beviser
+    generelt for enhver samlet stortingstilstand uten urettet § 82-mangel at
+    budsjettlås er en løsbar sperre ved budsjettforlik, og for det kuraterte
+    mindretallsscenarioet bevises i tillegg midlertidig bevilgningsfullmakt
+    (`budsjettlås_er_løsbar_ved_midlertidig`) og mistillit/regjeringsskifte
+    (`budsjettlås_er_løsbar_ved_regjeringsskifte`). `samleStortinget` lar et
+    ikke-samlet Storting tre sammen (som bortfaller § 17-anordninger og åpner
+    for å oppheve § 3-forskrifter). Forretningsregjeringens grense i § 15 tredje
+    ledd («nødvendige forretninger») prøves separat i `Statsraad.lean` og
+    `Kjerne.lean`.
+  - *Opplysningsplikt (§ 82)* kobles til `Storting.bruddPåOpplysningsplikt`:
+    tilbakeholdte nødvendige opplysninger sperrer budsjettvedtak inntil de
+    rettes (`opplysningsbrudd82_sperrer_og_kan_rettes`). Både `søkAvskjed` og
+    `innvilgAvskjed` speiles direkte mot `Kjerne.Tilstand` i
+    `bro_til_kjerne_mistillit`.
+- **Samspill mellom menneskerettigheter ([Rettighetssamspill.lean](Grunnloven/Rettighetssamspill.lean)):**
+  - Utvider de isolerte treverdige sjekklistene i `Rettigheter.lean` til fire
+    flerrettighetskonflikter med parallell vurdering av Grunnloven og EMK
+    (`kombinerUtfall`):
+    1. § 100 ytringsfrihet × § 102 privatliv × § 95 offentlig rettergang × § 113 × EMK art. 6/8/10
+       (skiller lukking av rettsmøte, referatforbud og forhåndssensur etter § 100 fjerde ledd).
+       Lukking prøves her mot § 95 første ledd; § 100 femte ledd og domstolloven
+       § 125 stiller i tillegg lovkrav for begrensninger i retten til å følge
+       rettsmøter, og EMK art. 10s klarhetskrav inngår i den eksterne
+       EMK-vurderingen.
+    2. § 112 miljørett × § 89 domstolsprøving × § 92 / EMK art. 8. Høyesterett i
+       plenum (HR-2020-2472-P *Klimasøksmålet*) fastslo en høy terskel («grovt
+       tilsidesatt») for overprøving etter § 112 tredje ledd når Stortinget selv
+       har tatt stilling; `vanligForholdsmessighet` er tatt med som en
+       kontrafaktisk / *de lege ferenda*-akse for å vise standardens utslag.
+       § 112 første og andre ledd (disponering/etterslekt, projisert direkte til
+       `Vern.vurder112` i `miljøEtterslektBro`, og utredning/kunnskap) samt EMK
+       art. 8 (jf. EMD *KlimaSeniorinnen* 2024 og *Greenpeace Nordic mot Norge*
+       2025) prøves selvstendig.
+    3. § 94 frihetsberøvelse × § 104 barns beste × § 102 familieliv × § 93 absolutt vern × EMK art. 3/5/8.
+    4. § 105 eiendomsvern × § 97 tilbakevirkning × § 98 likebehandling × § 113 × § 89 × EMK P1-1
+       (med direkte projeksjonsbroer til `Domstoler.kanAnvendes` og
+       `Vern.oppfylt105` i `reguleringTilbakevirkningOgErstatning`).
+  - For alle fire konfliktene er det bevist treverdig stabilitet
+    (`presisererUtfall` / `sperreBestår`): å fylle ut ukjente svar fjerner
+    aldri et påvist brudd og endrer aldri et fullstendig avklart positivt
+    utfall. Åpne avveiningsstandarder (forholdsmessighet, barnets beste,
+    tilbakevirkningsklassifisering, miljøfaglige vurderinger) forblir typede
+    inndata utenfra.

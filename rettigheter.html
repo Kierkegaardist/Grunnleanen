@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grunnleanen – rettigheter og vilkår</title>
-<meta name="description" content="Øvingsside for utvalgte vilkår i Grunnloven §§ 94, 95, 97, 100 og 113: frihetsberøvelse, lukkede rettsmøter, begrensning av frimodige ytringer og tilbakevirkning.">
+<meta name="description" content="Øvingsside for utvalgte vilkår i Grunnloven §§ 94, 95, 97, 100 og 113: frihetsberøvelse, lukkede rettsmøter, begrensning av frimodige ytringer og tilbakevirkning, og samspillet mellom kapittel E og EMK.">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="rettigheter.css">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <header class="hode">
     <p class="overlinje">Menneskerettigheter · Vilkår</p>
     <h1>Rettigheter</h1>
-    <p class="ingress">Gå gjennom utvalgte vilkår i Grunnloven <a href="#hjemmel">§§ 94, 95, 97, 100 og 113</a>. Svar ja, nei eller ukjent, og se hvilke vilkår som mangler eller står åpne.</p>
+    <p class="ingress">Gå gjennom utvalgte vilkår i Grunnloven <a href="#hjemmel">§§ 94, 95, 97, 100 og 113</a>. Svar ja, nei eller ukjent, og se hvilke vilkår som mangler eller står åpne. Under finner du også <a href="#panel-samspill">samspill mellom rettigheter</a>, der flere bestemmelser og EMK prøves samtidig.</p>
   </header>
 
   <main class="rett">
@@ -47,6 +47,37 @@
       </div>
     </section>
 
+    <section class="panel samspill" id="panel-samspill" aria-labelledby="samspill-tittel">
+      <header class="panel-hode">
+        <p class="paragraf">Kapittel E · §§ 89, 92 og 113 · EMK</p>
+        <h2 id="samspill-tittel">Samspill mellom rettigheter</h2>
+        <p class="hjelp">I virkelige saker kolliderer rettighetene. Her prøves Grunnloven og EMK side om side, og siden viser hvilket normsett som eventuelt sperrer tiltaket. Velg en konflikt.</p>
+      </header>
+      <p id="samspill-mangler-fil" class="forbehold" hidden><b>Mangler regelfil:</b> <code>samspillregler.js</code> er ikke lastet, så samspillet kan ikke vurderes. Legg den i samme mappe som denne siden.</p>
+
+      <div class="temaer samspill-faner" id="samspill-faner" role="tablist" aria-label="Konflikt"></div>
+
+      <div class="samspill-innhold" id="samspill-innhold" role="tabpanel">
+        <div class="samspill-konflikt">
+          <p class="paragraf" id="samspill-paragraf"></p>
+          <h3 id="samspill-konflikt-tittel"></h3>
+          <p class="hjelp" id="samspill-hjelp"></p>
+        </div>
+
+        <div class="eks-hode">
+          <h3 class="seksjon">Eksempler</h3>
+          <p class="hjelp">Tenkte tilfeller, noen løst bygd på kjente saker. Velg ett for å fylle ut skjemaet; du kan endre svarene etterpå.</p>
+        </div>
+        <div class="snarveier" id="samspill-eksempler" role="group" aria-label="Eksempler på samspill"></div>
+        <p class="eks-tekst" id="samspill-eks-tekst" aria-live="polite"></p>
+
+        <div class="panel-kropp">
+          <form id="samspill-skjema" class="skjema samspill-skjema" novalidate></form>
+          <div class="utfall samspill-utfall" id="samspill-utfall" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
       <h2 id="hjemmel-tittel">Slik leses vilkårene</h2>
       <ol>
@@ -54,9 +85,10 @@
         <li><b>§ 95, lukkede rettsmøter:</b> Saken skal avgjøres av en uavhengig og upartisk domstol innen rimelig tid, og rettergangen skal være rettferdig og offentlig. Retten kan likevel lukke rettsmøtet når hensynet til partenes privatliv <em>eller</em> tungtveiende allmenne interesser gjør det nødvendig. Det holder at ett av de to alternativene er oppfylt.</li>
         <li><b>§ 100 tredje ledd og § 113, frimodige ytringer:</b> Frimodige ytringer om statsstyret og andre emner er tillatt for enhver. Det kan bare settes klart definerte grenser der særlig tungtveiende hensyn gjør det forsvarlig holdt opp mot ytringsfrihetens begrunnelser. Siden ser på en offentlig begrensning, som etter § 113 også må ha grunnlag i lov.</li>
         <li><b>§ 97, tilbakevirkning:</b> Ingen lov må gis tilbakevirkende kraft. Om en lov har forbudt tilbakevirkning, er en rettslig vurdering, ikke et spørsmål om datoer. Siden spør derfor bare om denne vurderingen. Svarer du ja, er forbudet brutt; svarer du ukjent, står spørsmålet åpent.</li>
+        <li><b>Samspill mellom rettigheter:</b> Grunnloven og EMK prøves hver for seg. EMK gjelder som norsk lov etter menneskerettsloven § 3, og § 92 pålegger myndighetene å sikre rettighetene. Svikter Grunnloven, er tiltaket sperret av Grunnloven; svikter bare EMK, er det sperret av EMK; svikter begge, sperrer begge. Er ingenting avkreftet, men noe ukjent, står avveiningen åpen. Et påvist brudd forsvinner aldri når ukjente svar fylles ut senere.</li>
       </ol>
-      <p class="forbehold"><b>Forbehold:</b> Siden ser bare på de vilkårene som står i skjemaet, slik de er valgt ut og forenklet her. Andre regler, unntak og menneskerettskonvensjoner kan også gjelde. Resultatet er aldri en juridisk avgjørelse eller et råd i en virkelig sak. Svarene vurderes av <code>rettsregler.js</code>; denne siden viser bare resultatet.</p>
-      <p class="kilder"><a href="grunnlag/Grunnloven/Rettigheter.lean">Regler og bevis i Lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Grunnloven på Lovdata</a></p>
+      <p class="forbehold"><b>Forbehold:</b> Siden ser bare på de vilkårene som står i skjemaet, slik de er valgt ut og forenklet her. Andre regler, unntak og menneskerettskonvensjoner kan også gjelde. Resultatet er aldri en juridisk avgjørelse eller et råd i en virkelig sak. Svarene vurderes av <code>rettsregler.js</code> og <code>samspillregler.js</code>; denne siden viser bare resultatet.</p>
+      <p class="kilder"><a href="grunnlag/Grunnloven/Rettigheter.lean">Regler og bevis i Lean</a> · <a href="grunnlag/Grunnloven/Rettighetssamspill.lean">Samspill i Lean</a> · <a href="grunnlag/Grunnloven/Vern.lean">Vern i Lean</a> · <a href="grunnlag/TOLKNINGER.md">Tolkninger</a> · <a href="https://lovdata.no/dokument/NL/lov/1814-05-17" rel="noopener">Grunnloven på Lovdata</a></p>
     </section>
   </main>
 
@@ -65,5 +97,7 @@
 <script src="bevisspor.js"></script>
 <script src="rettsregler.js"></script>
 <script src="rettigheter.js"></script>
+<script src="samspillregler.js"></script>
+<script src="samspill.js"></script>
 </body>
 </html>

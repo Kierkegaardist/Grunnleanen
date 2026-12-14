@@ -671,6 +671,215 @@
       ],
       tolkning: "grunnlag/TOLKNINGER.md#dokument-12-laboratorium-for-20252029",
       funn: "funn.html#145"
+    },
+
+    /* ---------- Parlamentarisme, budsjettlås og krise (milepæl 8) ---------- */
+    "tilstand.parl.livlig": {
+      tittel: "Livlig parlamentarisk drift med flertallsgrunnlag (§§ 15, 73, 75 a, 75 d)",
+      fil: "grunnlag/Grunnloven/Parlamentarisme.lean",
+      modul: "Grunnloven.Parlamentarisme",
+      definisjon: "Grunnloven.Parlamentarisme.klassifiserParl",
+      teorem: "Grunnloven.Parlamentarisme.klassifiserParl_livlig_eksempel",
+      ekstraTeoremer: [
+        "Grunnloven.Parlamentarisme.harFlertall_bro_storting",
+        "Grunnloven.Parlamentarisme.mistillit_krever_flertall"
+      ],
+      utsagn: "En flertallsregjering (≥ 85 av 169) med vedtatt budsjett, gyldig skattevedtak innen § 75 a-fristen og ingen åpen krise eller opplysningsmangel klassifiseres som livlig; flertallskravet samsvarer med `Storting.flertall` ved fullt oppmøte (169).",
+      forutsetninger: [
+        "Modellen forutsetter fullt oppmøte på Stortinget (169 avgitte stemmer), slik at vanlig flertall etter § 73 er minst 85 stemmer (ved lavere lovlig oppmøte avgjør flertall av avgitte stemmer, jf. Storting.flertall).",
+        "Modellen skiller rettslige vedtaksgrenser fra politiske forhandlinger."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill"
+    },
+    "tilstand.parl.mindretallsstyre": {
+      tittel: "Negativ parlamentarisme: lovlig mindretallsregjering uten eget flertall (§ 15)",
+      fil: "grunnlag/Grunnloven/Parlamentarisme.lean",
+      modul: "Grunnloven.Parlamentarisme",
+      definisjon: "Grunnloven.Parlamentarisme.klassifiserParl",
+      teorem: "Grunnloven.Parlamentarisme.mindretallsregjering_lovlig_uten_flertall",
+      ekstraTeoremer: [
+        "Grunnloven.Parlamentarisme.harFlertall_bro_storting",
+        "Grunnloven.Parlamentarisme.mistillit_krever_flertall",
+        "Grunnloven.Parlamentarisme.tapt_kabinettspørsmål_utløser_avgang"
+      ],
+      utsagn: "Under negativ parlamentarisme kan en mindretallsregjering (under 85 av 169 mandater) styre lovlig så lenge intet flertall vedtar mistillit (§ 15) og intet kabinettspørsmål tapes.",
+      forutsetninger: [
+        "Regjeringen trenger ikke positivt tillitsvotum ved tiltredelsen, men må søke flertall i Stortinget for budsjett- og skattevedtak (§§ 75 d og 75 a).",
+        "Flertallsgrensen på 85 gjelder ved fullt oppmøte (169); ved lavere lovlig oppmøte gjelder vanlig flertall av avgitte stemmer (§ 73).",
+        "Kabinettspørsmål bygger på fast parlamentarisk praksis knyttet til § 15."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill"
+    },
+    "tilstand.parl.budsjettlås": {
+      tittel: "Budsjettlås og skatteutløp er løsbare sperrer, ikke vranglåser (§§ 15, 75 a, 75 d)",
+      fil: "grunnlag/Grunnloven/Parlamentarisme.lean",
+      modul: "Grunnloven.Parlamentarisme",
+      definisjon: "Grunnloven.Parlamentarisme.ParlLøsbarSperre",
+      teorem: "Grunnloven.Parlamentarisme.budsjettlås_løsbar_generell",
+      ekstraTeoremer: [
+        "Grunnloven.Parlamentarisme.utbetaling_sperret_ved_budsjettlås",
+        "Grunnloven.Parlamentarisme.budsjettlås_er_løsbar_ved_forlik",
+        "Grunnloven.Parlamentarisme.budsjettlås_er_løsbar_ved_midlertidig",
+        "Grunnloven.Parlamentarisme.budsjettlås_er_løsbar_ved_regjeringsskifte",
+        "Grunnloven.Parlamentarisme.skatt_utløper_etter_neste_år",
+        "Grunnloven.Parlamentarisme.provisorisk17_kan_ikke_løse_budsjettlås"
+      ],
+      utsagn: "Uten vedtatt budsjett eller midlertidig fullmakt er ordinære utbetalinger sperret (§ 75 d), og skattevedtak utløper etter neste kalenderår (§ 75 a). `budsjettlås_løsbar_generell` viser generelt for enhver samlet stortingstilstand uten urettet § 82-mangel at sperren er løsbar ved budsjettforlik, og de kuraterte stiene viser i tillegg midlertidig fullmakt og regjeringsskifte, mens provisorisk anordning (§ 17) er sperret når Stortinget er samlet.",
+      forutsetninger: [
+        "Lovbundne utbetalinger og tidligere flerårige fullmakter holdes utenfor den forenklede budsjettmodellen.",
+        "I praksis vedtas statsbudsjettet før årsskiftet; årsskiftet i modellen nullstiller budsjettet for å prøve skatteutløpet i § 75 a."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill"
+    },
+    "tilstand.parl.regjeringskrise": {
+      tittel: "Regjeringskrise etter mistillit eller tapt kabinettspørsmål (§ 15)",
+      fil: "grunnlag/Grunnloven/Parlamentarisme.lean",
+      modul: "Grunnloven.Parlamentarisme",
+      definisjon: "Grunnloven.Parlamentarisme.utførParlSteg",
+      teorem: "Grunnloven.Parlamentarisme.bro_til_kjerne_mistillit",
+      ekstraTeoremer: [
+        "Grunnloven.Parlamentarisme.tapt_kabinettspørsmål_utløser_avgang",
+        "Grunnloven.Parlamentarisme.budsjettlås_er_løsbar_ved_regjeringsskifte"
+      ],
+      utsagn: "Vedtatt mistillit (§ 15) eller tapt kabinettspørsmål utløser plikt til å søke avskjed og Kongens plikt til å innvilge søknaden; både `søkAvskjed` og `innvilgAvskjed` speiler direkte `Kjerne.utførSteg`, før ny regjering utnevnes etter § 12.",
+      forutsetninger: [
+        "Oppgaver for en forretningsregjering («nødvendige forretninger» etter § 15 tredje ledd) vurderes som i Statsraad.lean og Kjerne.lean.",
+        "Kabinettspørsmål hviler på fast parlamentarisk praksis og er modellert på linje med § 15."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill"
+    },
+    "tilstand.parl.opplysningsbrudd82": {
+      tittel: "Brudd på regjeringens opplysningsplikt (§ 82) sperrer budsjettvedtak til retting",
+      fil: "grunnlag/Grunnloven/Parlamentarisme.lean",
+      modul: "Grunnloven.Parlamentarisme",
+      definisjon: "Grunnloven.Parlamentarisme.utførParlSteg",
+      teorem: "Grunnloven.Parlamentarisme.opplysningsbrudd82_sperrer_og_kan_rettes",
+      utsagn: "Et budsjettfremlegg som tilbakeholder nødvendige opplysninger bryter § 82 (`Storting.bruddPåOpplysningsplikt`); sperren er løsbar ved å gi fullstendige opplysninger eller ved regjeringsskifte.",
+      forutsetninger: [
+        "Om en opplysning er «nødvendig» etter § 82, gis som premiss utenfra.",
+        "I gjeldende rett utløser brudd på § 82 primært politisk eller konstitusjonelt ansvar (mistillit § 15 / riksrett § 86); i denne modellen sperrer bruddet også vedtak inntil retting."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill"
+    },
+    "tilstand.parl.kriseBeredskap": {
+      tittel: "Krise- og beredskapstilstand: grenser for § 17 og beredskapsloven § 3",
+      fil: "grunnlag/Grunnloven/Parlamentarisme.lean",
+      modul: "Grunnloven.Parlamentarisme",
+      definisjon: "Grunnloven.Parlamentarisme.utførParlSteg",
+      teorem: "Grunnloven.Parlamentarisme.beredskap3_grenser",
+      ekstraTeoremer: [
+        "Grunnloven.Parlamentarisme.provisorisk17_kan_ikke_løse_budsjettlås",
+        "Grunnloven.Krise.beredskap_kan_fravike_lov_ikke_grunnlov"
+      ],
+      utsagn: "Beredskapsloven § 3 kan fravike vanlig lov ved krig eller krigsfare, men aldri Grunnloven; samlet Storting kan oppheve både beredskapsforskrifter og provisoriske anordninger, og når et ikke-samlet Storting trer sammen (`samleStortinget`), bortfaller en § 17-anordning.",
+      forutsetninger: [
+        "Modellen bygger på beredskapsloven (lov 15. desember 1950 nr. 7) §§ 1 og 3 og Grunnloven §§ 17 og 75.",
+        "Vurderingen av om krig eller krigsfare foreligger, er et premiss utenfra."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill"
+    },
+    "tilstand.krise": {
+      tittel: "Beredskapsloven, §§ 17, 25–28, 30, 75, 82, 93, 113 og konstitusjonell nødrett",
+      fil: "grunnlag/Grunnloven/Krise.lean",
+      modul: "Grunnloven.Krise",
+      definisjon: "Grunnloven.Krise.vurderKriseSak",
+      teorem: "Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås145",
+      ekstraTeoremer: [
+        "Grunnloven.Krise.prøvBeredskapslov_iff",
+        "Grunnloven.Krise.provisorisk_bro_fullmakter",
+        "Grunnloven.Krise.beredskap_kan_fravike_lov_ikke_grunnlov",
+        "Grunnloven.Krise.militær_mot_innbyggere_krever_lov",
+        "Grunnloven.Krise.traktat26_krever_samtykke",
+        "Grunnloven.Krise.nødrett_aldri_over_93",
+        "Grunnloven.Krise.nødrett_krever_alle_skranker",
+        "Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås137"
+      ],
+      utsagn: "§ 17 kan aldri fravike lov eller Grunnloven; beredskapsloven § 3 kan bare fravike vanlig lov ved krig/krigsfare, aldri Grunnloven; militær makt mot innbyggere krever lov (§ 25/§ 113); viktige traktater krever stortingssamtykke (§ 26); nødrett krever avskåret Storting og kan aldri overstyre § 93; og under premissen om at omgåelse av funn 145 eller 137 innebærer grunnlovsfravik, kan verken § 17 eller beredskapsloven § 3 være gyldig hjemmel (utenom ekstraordinær nødrett).",
+      forutsetninger: [
+        "Åpne standarder («krigsfare», «særlig stor viktighet», nødrettens nødvendighet og forholdsmessighet) tas inn som eksplisitte boolske premisser.",
+        "Formkontrollen samler gyldighetsvilkår (§§ 27–28) og ansvarsplikter (§§ 30, 82); i gjeldende rett utløser §§ 30 og 82 primært politisk/konstitusjonelt ansvar.",
+        "Kravet om § 113-hjemmel ved § 17-anordninger er en streng, omstridt lesning (ettersom § 17 selv gir grunnlovshjemmel innen sitt saklige område)."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill",
+      funn: "funn.html#145"
+    },
+
+    /* ---------- Samspill mellom menneskerettigheter (milepæl 8) ---------- */
+    "rettigheter.samspill.ytringPrivatliv": {
+      tittel: "Samspill: § 100 ytringsfrihet, § 102 privatliv, § 95 offentlig rettergang og EMK",
+      fil: "grunnlag/Grunnloven/Rettighetssamspill.lean",
+      modul: "Grunnloven.Rettighetssamspill",
+      definisjon: "Grunnloven.Rettighetssamspill.vurderYtringPrivatliv",
+      teorem: "Grunnloven.Rettighetssamspill.forhåndssensurSperrerAlltid",
+      ekstraTeoremer: [
+        "Grunnloven.Rettighetssamspill.ytringKreverHjemmel113",
+        "Grunnloven.Rettighetssamspill.lukkingOgReferatforbudSkiller",
+        "Grunnloven.Rettighetssamspill.samspillStabil_ytring"
+      ],
+      utsagn: "Et rettsmøte kan lovlig lukkes etter § 95 av hensyn til privatliv (§ 102) mens et parallelt referatforbud svikter på § 100/§ 113; forhåndssensur utenfor barnevernunntaket i § 100 fjerde ledd sperres alltid, og et påvist brudd består ved videre presisering av ukjente svar.",
+      forutsetninger: [
+        "Konkret avveining mellom privatliv (§ 102 / EMK art. 8) og ytringsfrihet (§ 100 / EMK art. 10, jf. Axel Springer), samt EMKs klarhetskrav i «foreskrevet ved lov», tas inn gjennom de treverdige premissene.",
+        "Lukking av rettsmøte prøves mot § 95 første ledd; § 100 femte ledd og domstolloven § 125 stiller i tillegg lovkrav for begrensninger i retten til å følge forhandlingene."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill",
+      funn: "funn.html#46"
+    },
+    "rettigheter.samspill.miljøPrøving": {
+      tittel: "Samspill: § 112 miljørett, § 89 domstolsprøving og EMK art. 8 (§ 92)",
+      fil: "grunnlag/Grunnloven/Rettighetssamspill.lean",
+      modul: "Grunnloven.Rettighetssamspill",
+      definisjon: "Grunnloven.Rettighetssamspill.vurderMiljøPrøving",
+      teorem: "Grunnloven.Rettighetssamspill.miljøEMK8KanFelleSelvOm112Passerer",
+      ekstraTeoremer: [
+        "Grunnloven.Rettighetssamspill.miljøPrøvingspliktFra89",
+        "Grunnloven.Rettighetssamspill.miljøPrøvingAvhengerAvStandard",
+        "Grunnloven.Rettighetssamspill.miljøKunnskapSelvstendig",
+        "Grunnloven.Rettighetssamspill.miljøEtterslektBro",
+        "Grunnloven.Rettighetssamspill.samspillStabil_miljø"
+      ],
+      utsagn: "Om sak er reist styrer domstolens prøvingsplikt etter § 89 uten å endre den materielle vurderingen; Høyesterett i plenum (HR-2020-2472-P) fastslo høy terskel («grovt tilsidesatt») ved stortingsbehandling, men kontrafaktisk vanlig prøving viser standardens betydning, og EMK art. 8 (§ 92) samt § 112 første og andre ledd prøves selvstendig.",
+      forutsetninger: [
+        "HR-2020-2472-P (Klimasøksmålet) la til grunn høy prøvingsterskel ved stortingsbehandling; «vanlig forholdsmessighet» er tatt med som kontrafaktisk sammenligningsakse.",
+        "EMK art. 8-konteksten omfatter EMD-praksis som KlimaSeniorinnen (2024) og Greenpeace Nordic mot Norge (2025); de faglige vurderingene gis utenfra som treverdige svar."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill"
+    },
+    "rettigheter.samspill.tvangBarn": {
+      tittel: "Samspill: § 94 frihetsberøvelse, § 104 barn, § 102 familieliv og absolutt § 93",
+      fil: "grunnlag/Grunnloven/Rettighetssamspill.lean",
+      modul: "Grunnloven.Rettighetssamspill",
+      definisjon: "Grunnloven.Rettighetssamspill.vurderTvangBarnFamilie",
+      teorem: "Grunnloven.Rettighetssamspill.absolutt93OverstyrerAlleVilkår",
+      ekstraTeoremer: [
+        "Grunnloven.Rettighetssamspill.barn104SkjerperFrihetsberøvelse",
+        "Grunnloven.Rettighetssamspill.tvang94BroTilRettigheter",
+        "Grunnloven.Rettighetssamspill.samspillStabil_tvang"
+      ],
+      utsagn: "Et brudd på det absolutte forbudet i § 93 / EMK art. 3 sperrer alltid i begge normsett uavhengig av alle øvrige vilkår; og når et inngrep berører et barn, skjerper § 104 kravene ut over det isolerte § 94-skjemaet.",
+      forutsetninger: [
+        "§ 94-delen speiler eksakt `Rettigheter.frihet` (bevist i `tvang94BroTilRettigheter`).",
+        "Vurderinger av barnets beste og forholdsmessighet i familieliv tas inn som premisser utenfra."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill",
+      funn: "funn.html#45"
+    },
+    "rettigheter.samspill.reguleringEiendom": {
+      tittel: "Samspill: § 105 eiendom, § 97 tilbakevirkning, § 98 likhet, § 113 og § 89",
+      fil: "grunnlag/Grunnloven/Rettighetssamspill.lean",
+      modul: "Grunnloven.Rettighetssamspill",
+      definisjon: "Grunnloven.Rettighetssamspill.vurderReguleringEiendom",
+      teorem: "Grunnloven.Rettighetssamspill.reguleringTilbakevirkningOgErstatning",
+      ekstraTeoremer: [
+        "Grunnloven.Rettighetssamspill.samspillStabil_regulering",
+        "Grunnloven.Rettighetssamspill.sperreBestår"
+      ],
+      utsagn: "Selv med lovhjemmel (§ 113) sperrer forbudt tilbakevirkning (§ 97, koblet direkte til `Domstoler.kanAnvendes`), manglende full erstatning ved avståelse (§ 105, koblet direkte til `Vern.oppfylt105`), usaklig/uforholdsmessig forskjellsbehandling (§ 98) eller uforholdsmessig inngrep under EMK P1-1.",
+      forutsetninger: [
+        "Rettslig klassifisering av forbudt tilbakevirkning (§ 97) og ekspropriasjonsgrensen (§ 105) gis utenfra.",
+        "Sak reist utløser prøvingsplikt etter § 89 uten å endre den materielle vurderingen."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#krise-parlamentarisme-og-rettighetssamspill",
+      funn: "funn.html#8"
     }
   };
 

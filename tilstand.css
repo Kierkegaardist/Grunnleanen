@@ -2,17 +2,19 @@
 :root {
   --sperre-bg: #fdf5e4; --sperre-linje: #e8d3a2; --sperre: #8a5a00;
   --endret: #fff3c4;
+  --pk-regjering: #183f6d; --pk-oppA: #b5475b; --pk-oppB: #b69861; --pk-flertall: #102945;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --sperre-bg: #3a2f17; --sperre-linje: #6b5525; --sperre: #f2c66d;
     --endret: #4a3d16;
+    --pk-regjering: #8dbcf2; --pk-oppA: #e3a5b0; --pk-oppB: #c9b98a; --pk-flertall: #f4f0e9;
   }
 }
 
 main.tilstand {
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  grid-template-areas: "scen scen" "status status" "organer handlinger" "sti sti" "hjemmel hjemmel";
+  grid-template-areas: "scen scen" "status status" "organer handlinger" "sti sti" "parl parl" "hjemmel hjemmel";
   align-items: start;
 }
 main.tilstand > .scenarioer { grid-area: scen; }
@@ -20,6 +22,7 @@ main.tilstand > .scenarioer { grid-area: scen; }
 .organer-felt { grid-area: organer; }
 .handlinger-felt { grid-area: handlinger; }
 .sti-felt { grid-area: sti; }
+main.tilstand > .parl-krise { grid-area: parl; }
 main.tilstand > .hjemmel { grid-area: hjemmel; }
 
 .seksjon { margin: 0 0 4px; font: 700 13px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
@@ -105,19 +108,112 @@ button:disabled:hover { background: var(--ark); color: var(--blekk); border-colo
 .merke.sperre { background: var(--sperre-bg); color: var(--sperre); }
 .merke.ikke { background: var(--feil-bg); color: var(--nei); }
 
+
+/* Parlamentarisme, budsjettlås og krise (krise.js) */
+.parl-krise {
+  display: grid; gap: 22px; scroll-margin-top: 16px;
+  border-top: 1px solid var(--linje); padding-top: 26px;
+}
+.parl-krise > * { min-width: 0; }
+.pk-hode h2 { margin: 6px 0 8px; font: 600 clamp(28px, 3.4vw, 38px)/1.1 var(--serif); letter-spacing: -.02em; }
+.pk-ingress { margin: 0; max-width: 82ch; font: 16px/1.55 var(--sans); }
+.pk-blokk {
+  background: var(--ark); border: 1px solid var(--linje); border-radius: 7px;
+  padding: clamp(16px, 2.4vw, 30px); box-shadow: var(--skygge); display: grid; gap: 12px;
+}
+.pk-blokk > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
+.pk-blokk h3 { font: 600 clamp(23px, 2.6vw, 29px)/1.15 var(--serif); }
+.pk-hjemmel { display: inline-block; margin-left: 6px; font: 600 13px var(--sans); letter-spacing: .02em; color: var(--dempet); vertical-align: middle; }
+.pk-seksjon { margin-top: 10px; }
+.pk-valg { margin-top: 0; }
+.pk-valg button { text-align: left; white-space: normal; }
+.parl-krise .scen-beskrivelse { margin: 0; }
+.pk-under { margin: 0 0 6px; font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--dempet); }
+.pk-avspill-rad { display: flex; flex-wrap: wrap; gap: 8px; }
+.pk-avspill { display: grid; gap: 1px; text-align: left; white-space: normal; border-left: 4px solid var(--sperre); padding: 7px 12px; max-width: 100%; }
+.pk-avspill .h-meta { font-size: 12.5px; overflow-wrap: anywhere; }
+.pk-avspill:hover .h-meta { color: inherit; }
+
+.pk-parl-rutenett { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.pk-parl-venstre, .pk-parl-hoyre { min-width: 0; }
+.pk-parl-hoyre > .seksjon { margin-top: 0; margin-bottom: 8px; }
+#parl-handlinger { display: grid; gap: 14px; }
+#parl-handlinger h5 { margin: 0 0 8px; font: 600 19px var(--serif); }
+#parl-tilstand { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.parl-krise .kort.organ h4 { margin: 0; font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--dempet); }
+.parl-krise .kort.organ .dom { font-size: 19px; }
+.pk-sti { border-top: 1px solid var(--linje); padding-top: 12px; }
+.pk-sti .sti-hode { margin-bottom: 6px; }
+
+/* Mandatstripe: regjering, opposisjon A og B, med strek ved 85 */
+.pk-seter-boks { margin: 0 0 8px; }
+.pk-seter { position: relative; display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: var(--linje); }
+.pk-sete { display: block; height: 100%; }
+.pk-sete.regjering, .prikk.regjering { background: var(--pk-regjering); }
+.pk-sete.oppA, .prikk.oppA { background: var(--pk-oppA); }
+.pk-sete.oppB, .prikk.oppB { background: var(--pk-oppB); }
+.pk-flertall { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--pk-flertall); box-shadow: 0 0 0 1px var(--ark); }
+.pk-seter-tekst { margin: 5px 0 0; font: 12.5px/1.4 var(--sans); color: var(--dempet); }
+.pk-seter-tekst .prikk { width: 9px; height: 9px; margin: 0 4px 0 0; }
+
+/* Krisesaker */
+.pk-krise-rutenett { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+.pk-skjema { display: grid; gap: 12px; min-width: 0; }
+.pk-velg-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.pk-velg { display: grid; gap: 4px; min-width: 0; }
+.pk-velg label { font-size: 14px; }
+.pk-velg select { width: 100%; max-width: 100%; min-width: 0; }
+.pk-gruppe { margin: 0; padding: 10px 14px 12px; border: 1px solid var(--linje); border-radius: 6px; min-width: 0; }
+.pk-gruppe legend { padding: 0 6px; font: 600 16px/1.3 var(--serif); max-width: 100%; white-space: normal; }
+.pk-felt { display: flex; align-items: flex-start; gap: 9px; padding: 5px 0; font: 500 14.5px/1.35 var(--sans); cursor: pointer; }
+.pk-felt input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--rod); }
+.pk-felt-tekst { min-width: 0; overflow-wrap: anywhere; }
+.pk-felt-p { color: var(--dempet); font-size: 13px; white-space: nowrap; }
+.pk-felt.uvesentlig, .pk-velg.uvesentlig { opacity: .55; }
+.pk-felt.uvesentlig .pk-felt-tekst::after { content: " (leses ikke)"; font-size: 12.5px; color: var(--dempet); }
+.pk-uvesentlig-hjelp { margin: 0; }
+#krise-utfall { min-width: 0; position: sticky; top: 12px; }
+.pk-trinn { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font: 14px/1.45 var(--sans); }
+.pk-trinn > li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 6px; padding: 6px 8px; border-radius: 5px; background: var(--ark); border: 1px solid var(--linje); }
+.pk-trinn > li > .grunner { grid-column: 2; margin: 4px 0 0; }
+.pk-trinn-merke { font-weight: 700; text-align: center; }
+.pk-trinn > li.ok .pk-trinn-merke, .pk-krav li.ok .pk-trinn-merke { color: var(--ja); }
+.pk-trinn > li.sperret { border-color: var(--nei); }
+.pk-trinn > li.sperret .pk-trinn-merke, .pk-krav li.ikke .pk-trinn-merke { color: var(--nei); }
+.pk-trinn > li.ikkePrøvd { opacity: .6; }
+.pk-merknad { margin: 10px 0 0; font: 13.5px/1.45 var(--sans); color: var(--dempet); }
+
+#krise-lover { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.pk-lov { padding: 14px 16px; }
+.pk-lov h4 { margin: 0; font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--dempet); }
+.pk-lov .dom { font-size: 20px; }
+.pk-lov-tekst { margin: 6px 0; font: 13.5px/1.45 var(--sans); }
+.pk-krav { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 3px; font: 13.5px/1.4 var(--sans); }
+.pk-krav li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 4px; }
+.parl-krise .lean { overflow-wrap: anywhere; }
+.parl-krise > .forbehold { margin: 0; font: 14px/1.5 var(--sans); }
+
 @media (max-width: 900px) {
-  main.tilstand { grid-template-columns: minmax(0, 1fr); grid-template-areas: "scen" "status" "handlinger" "organer" "sti" "hjemmel"; }
+  main.tilstand { grid-template-columns: minmax(0, 1fr); grid-template-areas: "scen" "status" "handlinger" "organer" "sti" "parl" "hjemmel"; }
+  .pk-parl-rutenett, .pk-krise-rutenett { grid-template-columns: minmax(0, 1fr); }
+  #krise-utfall { position: static; }
 
 }
 @media (max-width: 480px) {
   .gruppe { padding: 12px; }
   .kort.organ dl > div { flex-wrap: wrap; }
   .kort.organ dd { text-align: left; }
+  .pk-blokk { padding: 14px 12px; }
+  .pk-gruppe { padding: 8px 10px 10px; }
+  .pk-felt-p { white-space: normal; }
+  .pk-hjemmel { display: block; margin: 4px 0 0; }
 }
 @media (prefers-color-scheme: dark) {
   button:disabled:hover { background: var(--ark); color: var(--blekk); }
 }
 @media print {
   .scenarioer, .handlinger-felt, .sti-knapper { display: none; }
-  main.tilstand { grid-template-columns: 1fr; grid-template-areas: "status" "organer" "sti" "hjemmel"; }
+  main.tilstand { grid-template-columns: 1fr; grid-template-areas: "status" "organer" "sti" "parl" "hjemmel"; }
+  .pk-valg, .pk-losninger, #parl-handlinger, .pk-parl-hoyre > .seksjon, .pk-sti .sti-knapper, .pk-skjema, #krise-eksempler { display: none; }
+  .pk-parl-rutenett, .pk-krise-rutenett { grid-template-columns: 1fr; }
 }
