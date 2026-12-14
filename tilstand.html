@@ -21,7 +21,7 @@
   <header class="hode">
     <p class="overlinje">Grunnlovskjernen</p>
     <h1>Tilstandsmaskin</h1>
-    <p class="ingress">Kongen, statsrådet, Stortinget, lovgangen og domstolene i én felles modell. Velg et utgangspunkt, ta lovlige steg og se hvor Grunnloven <a href="#hjemmel">sperrer veien</a>. Lenger ned: <a href="#panel-parl-krise">parlamentarisme, budsjettlås og krise</a>.</p>
+    <p class="ingress">Kongen, statsrådet, Stortinget, Høyesterett og Riksretten i én felles modell. Velg et utgangspunkt, ta lovlige steg og se hvor Grunnloven <a href="#hjemmel">sperrer veien</a>. Lenger ned: <a href="#panel-parl-krise">parlamentarisme, budsjettlås og krise</a>.</p>
   </header>
 
   <main class="tilstand">
@@ -68,7 +68,7 @@
 
       <div class="pk-blokk pk-parl" role="region" aria-labelledby="parl-del-tittel">
         <h3 id="parl-del-tittel">Parlamentarisme og budsjettlås <span class="pk-hjemmel">§§ 15, 73, 75 a, 75 d, 82</span></h3>
-        <p class="hjelp">Stortinget har 169 representanter; ved fullt oppmøte er vanlig flertall 85 stemmer (§ 73). Hvert utgangspunkt starter maskinen på nytt; stien nullstilles.</p>
+        <p class="hjelp">Stortinget har 169 representanter; ved fullt oppmøte er vanlig flertall 85 stemmer. Hvert utgangspunkt starter maskinen på nytt; stien nullstilles.</p>
         <div class="snarveier pk-valg" id="parl-scenarioer" role="group" aria-label="Utgangspunkt for parlamentsmaskinen"></div>
         <p class="scen-beskrivelse" id="parl-beskrivelse"></p>
         <div class="pk-losninger" id="parl-losninger"></div>
@@ -114,7 +114,7 @@
 
     <section class="hjemmel" id="hjemmel" aria-labelledby="hjemmel-tittel">
       <h2 id="hjemmel-tittel">Slik virker tilstandsmaskinen</h2>
-      <p>Hele det konstitusjonelle maskineriet beskrives som én <b>tilstand</b> med fem deler: klokken, Kongen, statsrådet, Stortinget med lovgangen, og domstolene med Riksretten. En <b>handling</b> er noe et statsorgan kan gjøre, for eksempel å vedta mistillit, sanksjonere en lov eller utnevne en dommer. Funksjonen <code>utførSteg</code> avgjør for hvert par av tilstand og handling om handlingen er grunnlovsmessig, og i så fall hvilken tilstand den fører til. Denne siden regner med en nøyaktig JavaScript-kopi av funksjonen, og kontrollen sammenligner den med Lean.</p>
+      <p>Hele det konstitusjonelle maskineriet beskrives som én <b>tilstand</b> over de fem statsorganene — Kongen, statsrådet, Stortinget (med lovgangen), Høyesterett og Riksretten — pluss klokken. En <b>handling</b> er noe et statsorgan kan gjøre, for eksempel å vedta mistillit, sanksjonere en lov eller utnevne en dommer. Funksjonen <code>utførSteg</code> avgjør for hvert par av tilstand og handling om handlingen er grunnlovsmessig, og i så fall hvilken tilstand den fører til. Denne siden regner med en nøyaktig JavaScript-kopi av funksjonen, og kontrollen sammenligner den med Lean.</p>
       <ol>
         <li><b>Livlig:</b> alle organene fungerer. Maskinen kan gå videre, og ingen paragraf står i veien for de vanlige oppgavene.</li>
         <li><b>Løsbar sperre:</b> en viktig handling er sperret akkurat nå, for eksempel sanksjon under mistillit (§§ 15, 78) eller i et statsråd der høyst halvparten er til stede (§§ 27, 29). Men det finnes en lovlig omvei: avskjed og nytt statsråd, konstituering, ed eller innkalling. I Lean heter dette <code>LøsbarSperre</code>.</li>

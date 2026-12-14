@@ -24,9 +24,12 @@ Modellerer grunnlovsrammene for krise- og beredskapsfullmakter:
    beslutningsdyktighet, foredragsplikt, protokoll- og protestplikt samt
    opplysningsplikt består også i krisesituasjoner.
 5. **Konstitusjonell nødrett og bro til `Kjerne.lean` / `Vranglaas.lean`**:
-   eksplisitte skranker for påberopt konstitusjonell nødrett, ufravikelighet
-   for § 93, og formelt bevis for at verken § 17 eller beredskapsloven § 3
-   løser grunnlovsvranglåsene i funn 145 eller funn 137 i `Kjerne.Tilstand`.
+   eksplisitte skranker for påberopt konstitusjonell nødrett, ufravikelig kjerne
+   for § 93, og et betinget resultat: under premissen om at omgåelse av funn
+   145 eller funn 137 krever grunnlovsfravik (`striderMotGrunnlov = true`), kan
+   verken § 17 eller beredskapsloven § 3 være gyldig hjemmel (koblingen mellom
+   tiltaket og tilstanden i `Kjerne.Tilstand` er ikke modellert, og ulovfestet
+   konstitusjonell nødrett holdes utenfor).
 
 Åpne rettslige standarder (som «fare for riket», «særlig stor viktighet» og
 nødrettens forholdsmessighet) tas inn som eksplisitte, typede premisser utenfra.
@@ -397,7 +400,8 @@ theorem forsvar25_kommandounntak_bro (alliert begrenset felles : Bool) :
   simp [Fullmakter.kommandounntak, and_assoc]
 
 /-- Ufravikelighetsprinsippet (§ 93): intet tiltak — heller ikke konstitusjonell nødrett —
-    kan godkjennes når det berører det absolutte forbudet i § 93. -/
+    kan godkjennes når det berører den ufravikelige kjernen i § 93 (dødsstraff, tortur,
+    umenneskelig behandling og slaveri). -/
 theorem nødrett_aldri_over_93 (s : KriseSak) (h93 : s.berørerUfravikelig93 = true) :
     vurderKriseSak s = .ugyldigGrunnlov := by
   cases ht : s.tiltak <;>

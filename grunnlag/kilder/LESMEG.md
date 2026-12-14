@@ -14,10 +14,10 @@ bare struktur, antall og kontrollsummer.
 ## Bruk
 
 ```
-python -I lag_grunnlovsinventar.py "%TEMP%\grunnloven_lovdata.html"           # skriv inventaret på nytt
-python -I lag_grunnlovsinventar.py "%TEMP%\grunnloven_lovdata.html" --sjekk   # kontroller mot lagret JSON
-python -I sjekk_lovdata.py                                                     # sjekk Lovdata mot lagret inventar
-python -I sjekk_lovdata.py --fil "%TEMP%\grunnloven_lovdata.html"             # frakoblet sjekk mot lokal HTML
+python -I kilder/lag_grunnlovsinventar.py kilder/grunnloven_lovdata.html           # skriv inventaret på nytt
+python -I kilder/lag_grunnlovsinventar.py kilder/grunnloven_lovdata.html --sjekk   # kontroller mot lagret JSON
+python -I kilder/sjekk_lovdata.py                                                  # sjekk Lovdata mot lagret inventar
+python -I kilder/sjekk_lovdata.py --fil kilder/grunnloven_lovdata.html             # frakoblet sjekk mot lokal HTML
 ```
 
 Skriptet nekter å skrive hvis en kontroll feiler: hull i nummereringen, duplikater,

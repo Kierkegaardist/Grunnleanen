@@ -50,7 +50,7 @@
     {
       felt: "offentlighet84", bit: 4, gruppe: "Stortinget", paragrafer: "§§ 84, 100", funn: 155,
       tittel: "Lukkede dører i Stortinget og innsynsretten",
-      valg0: { verdi: "særregel84", tekst: "§ 84 går foran § 100 sjette ledd" },
+      valg0: { verdi: "særregel84", tekst: "§ 84 går foran § 100 femte ledd" },
       valg1: { verdi: "lovkrav100", tekst: "§ 100 krever i tillegg lovhjemmel" },
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       id: "rettighetsforrang", navn: "Rettighetsforrang",
-      beskrivelse: "Som nærliggende, men uten særregel for § 4 foran § 16 og uten særregel for § 84 foran § 100 sjette ledd.",
+      beskrivelse: "Som nærliggende, men uten særregel for § 4 foran § 16 og uten særregel for § 84 foran § 100 femte ledd.",
       profil: RETTIGHETSFORRANG,
     },
     {

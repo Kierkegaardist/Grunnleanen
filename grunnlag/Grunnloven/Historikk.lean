@@ -330,8 +330,9 @@ def vurderHistorisk (s : Snitt) (p : Tolkningsprofil) (t : HistoriskTema) : Hist
 
 /-! ## Diakrone bevis: når oppsto eller forsvant hvert funn? -/
 
-/-- Funn 145 fantes ikke i 1814, 1884 eller 1905, men gir motstrid i 1990, 2014
-    og 2026 under samtlige 4 096 tolkningsprofiler. -/
+/-- Funn 145 (utjevningsmandater og 4 %-sperre vedtatt 10. mai 1988, første snitt
+    1990) fantes ikke i 1814, 1884 eller 1905, men gir motstrid i 1990, 2014 og
+    2026 under samtlige 4 096 tolkningsprofiler. -/
 theorem funn145_oppsto_i_1990 (p : Tolkningsprofil) :
     vurderHistorisk .s1814 p .h145_utjevning = .ikkeRelevant ∧
     vurderHistorisk .s1884 p .h145_utjevning = .ikkeRelevant ∧

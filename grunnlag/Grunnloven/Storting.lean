@@ -685,7 +685,7 @@ theorem minsteHøyesterett :
 
 /-! ## §§ 84 og 100. Lukkede dører uten lov -/
 
-/-- Etter `særregel84` går § 84 foran § 100 sjette ledd for Stortingets egne
+/-- Etter `særregel84` går § 84 foran § 100 femte ledd for Stortingets egne
     forhandlinger. Etter `lovkrav100` gjelder § 100 også der, så lukkede
     dører krever i tillegg en begrensning fastsatt i lov. -/
 inductive Offentlighetsforrang where

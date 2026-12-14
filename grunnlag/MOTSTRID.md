@@ -1,9 +1,10 @@
 # Søket etter motstrid
 
 Samlet oversikt over søket etter motstrid i Grunnloven: spørsmål 137 og
-145–156 i [FUNN.md](FUNN.md), med hullene i spørsmål 140–143 som bakgrunn.
-Oversikten er grunnlaget for artikkelutkastet i fase 14. Den er ikke
-publisert, og publisering krever eget klarsignal.
+145–156 i [FUNN.md](FUNN.md), med Riksretts-hullene i spørsmål 140, 142 og 143
+som bakgrunn. Oversikten danner grunnlaget for oversiktsartikkelen
+(`nettside/artikkel.html`); ekstern innsending av [ARTIKKEL.md](ARTIKKEL.md)
+krever eget klarsignal.
 
 ## Hva vi lette etter
 
@@ -96,8 +97,9 @@ femte ledd overlater den til lov. Motstriden avhenger ikke av den: når
 ingen kvalifiserer, finnes ingen lovlig mottaker uansett hvilket distrikt
 plassen står i.
 Vi finner ingen uttrykkelig reserveregel i §§ 57 og 59, og omvalg etter § 54 forutsetter at
-velgere er hindret. Situasjonen krever et svært oppsplittet valg, for
-eksempel 26 like store partier, men ingen bestemmelse utelukker den.
+velgere er hindret. Situasjonen kan oppstå ved et svært oppsplittet valg (for eksempel 26 like
+store partier), eller dersom ingen registrerte partier stiller liste i alle
+distrikter; ingen bestemmelse utelukker dette.
 
 Funn 145 er det sterkeste i søket. Det avhenger bare av stemmetallene og av
 hvordan landstallet beregnes, og beregningen er nå modellert etter valgloven
@@ -146,7 +148,7 @@ en oppgave kan bli umulig å utføre. Det vanligste lovlige valget er å la
 være å handle. Det er lovlig fordi den andre regelen gir en rett eller en
 adgang, ikke en plikt.
 
-- **Riksretten (140–143, 146, 156).** Under fast sammensetning etter § 86
+- **Riksretten (140, 142, 143, 146, 156).** Under fast sammensetning etter § 86
   tredje ledd kan justitiarius aldri stilles for Riksretten (140), og ett
   inhabilt medlem fra Høyesterett kan stanse enhver sak (143). Bestemmes
   kretsen ved anlegget, stenger fratreden for tiltale uansett foreldelsesfrist
@@ -188,8 +190,8 @@ Hvert spørsmål har en Lean-modell av de relevante leddene, et teorem som
 karakteriserer når et lovlig valg finnes, og en test med konkrete tall eller
 datoer. Teoremene er formulert som «det finnes et lovlig valg nøyaktig når
 …», så de viser både motstriden og hva som løser den. Kjernebevisene bruker
-ingen egne aksiomer og ingen `sorry`. `#print axioms` viser bare `propext`
-og `Quot.sound`, eller ingen aksiomer.
+ingen egne aksiomer og ingen `sorry`. `#print axioms` viser bare
+standardaksiomene `propext`, `Classical.choice` og `Quot.sound` (eller færre).
 
 Modellen avgjør ikke hvilken lesning som er riktig, hva som strider mot
 Grunnloven i et konkret tilfelle, eller om noen kan straffes. Fristen i 137
@@ -224,8 +226,9 @@ Forslag til oppbygging:
 Den rettsvitenskapelige gjennomgangen av rettspraksis og statsrettslig
 litteratur for 137 og 145 står nå i [RETTSKILDER.md](RETTSKILDER.md), og
 modellen for valgoppgjøret er kontrollert mot Valgdirektoratets offisielle
-oppgjør for 2021 og 2025 i [Valgdata.lean](Grunnloven/Valgdata.lean). Det
-gjenstår å avklare publiseringssted og eget klarsignal før
-[artikkelen](ARTIKKEL.md) deles. Har vanlig lov en reserveregel, viser
-[Lovlag.lean](Grunnloven/Lovlag.lean) (`reserveregelBryterGrunnloven`) at den
-selv må prøves mot §§ 57, 59 og 90.
+oppgjør for alle fem stortingsvalgene 2009–2025 i
+[Valgdata.lean](Grunnloven/Valgdata.lean). Oversiktsartikkelen er publisert på
+nettsiden (`nettside/artikkel.html`); eventuell ekstern innsending av
+[ARTIKKEL.md](ARTIKKEL.md) krever eget klarsignal. I
+[Lovlag.lean](Grunnloven/Lovlag.lean) modelleres det som premiss at en vanlig
+valglov ikke kan omgå § 59 tredje ledd (`reserveregelBryterGrunnloven`).

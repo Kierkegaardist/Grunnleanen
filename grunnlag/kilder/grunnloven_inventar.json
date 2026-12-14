@@ -818,7 +818,7 @@
        "nr": 1,
        "tekst_sha256": "2a8cc4a88e9170c100c53b62f81d2d0e0abf5fa9d756bac679d416f1e357c264",
        "status": "modellert",
-       "beskrivelse": "Saker avgjøres ved avstemning med dobbeltstemme for statsministeren eller første møtende ved likhet.",
+       "beskrivelse": "Saker avgjøres ved avstemning med dobbeltstemme for statsministeren eller det første tilstedeværende medlemmet ved likhet.",
        "modul": "Fullmakter",
        "definisjon": "Grunnloven.Fullmakter.vedtatt",
        "teorem": "Grunnloven.Fullmakter.dobbeltstemme"
@@ -1412,7 +1412,7 @@
        "nr": 2,
        "tekst_sha256": "e2acbb2f7582d784f80c26c26336ad233c8076500ca16bfa059a2d6583f94686",
        "status": "standard",
-       "beskrivelse": "Vurderingen av om maktbruk og mobilisering skjer til forsvar av landet, tas inn som ekstern premiss.",
+       "beskrivelse": "Vurderingen av om en krig er til forsvar av landet tas inn som ekstern premiss; mobilisering er ikke tilsvarende avgrenset.",
        "modul": "PunktumAB",
        "premiss": "Grunnloven.PunktumAB.ForsvarskrigVurdering",
        "henvisning": "TOLKNINGER.md#øvrige-delmodeller"
@@ -4216,7 +4216,7 @@
        "nr": 1,
        "tekst_sha256": "fa37a56d8fcb0f60c06538970254a63c777037d57521304c284f5946beb081d2",
        "status": "modellert",
-       "beskrivelse": "Riksretten har seks stortingsvalgte dommere og de fem eldste faste høyesterettsdommerne, med justitiarius alltid blant dem.",
+       "beskrivelse": "Riksretten har seks stortingsvalgte dommere og de fem etter embetsalder eldste faste høyesterettsdommerne, med justitiarius alltid blant dem.",
        "modul": "Domstoler",
        "definisjon": "Grunnloven.Domstoler.høyesterettsmedlemmer",
        "teorem": "Grunnloven.PunktumDEF.justitiariusErMed"
@@ -4317,7 +4317,7 @@
        "nr": 2,
        "tekst_sha256": "7358ef5b9cf1ebcba6242e1282ce5ac5518a3be59ddf6d5c7415640d82bd81e6",
        "status": "modellert",
-       "beskrivelse": "Hver alminnelig domstol behandler både sivile saker og straffesaker uten skille.",
+       "beskrivelse": "Hver alminnelig domstol behandler både sivile saker og straffesaker.",
        "modul": "Domstoler",
        "definisjon": "Grunnloven.Domstoler.behandler",
        "teorem": "Grunnloven.PunktumDEF.beggeSakstyper"
@@ -4344,7 +4344,7 @@
        "nr": 1,
        "tekst_sha256": "ac2b46b94c97052dd820e6c244d10cdda17dab9ea20a941fe222f6e226699695",
        "status": "modellert",
-       "beskrivelse": "Høyesterett er den eneste domstolen som er siste instans etter Grunnloven.",
+       "beskrivelse": "Blant de alminnelige domstolene er det bare Høyesterett som dømmer i siste instans (Riksretten etter § 86 holdes utenfor).",
        "modul": "PunktumDEF",
        "definisjon": "Grunnloven.PunktumDEF.sisteInstans",
        "teorem": "Grunnloven.PunktumDEF.bareHøyesterettErSisteInstans"
@@ -5370,7 +5370,7 @@
        "nr": 1,
        "tekst_sha256": "ee1812fea8511127f1a86bbe460bbb87db783a5ac4afed720bab30dd2022581f",
        "status": "modellert",
-       "beskrivelse": "Like kvalifiserte søkere skal ha samme sjanse til opptak i høyere utdanning.",
+       "beskrivelse": "Myndighetene skal sørge for både videregående opplæring og like muligheter ved opptak til høyere studier basert på kvalifikasjoner (modellert: opptaksvilkåret).",
        "modul": "Vern",
        "definisjon": "Grunnloven.Vern.likeKvalifisert",
        "teorem": "Grunnloven.Vern.likeKvalifiserteLikePoeng"
@@ -5636,7 +5636,7 @@
        "nr": 2,
        "tekst_sha256": "d36865af990101cca54e7793f99091f7e19272a865d8d489e9e17eb7a7e98304",
        "status": "modellert",
-       "beskrivelse": "Ved samtykke etter § 115 må minst to tredjedeler av Stortinget være til stede.",
+       "beskrivelse": "Ved samtykke etter § 115 bør (ordlyd) minst to tredjedeler av Stortinget være til stede; modellen leser dette strengt som et vilkår.",
        "modul": "Riket",
        "definisjon": "Grunnloven.Riket.tallkrav115",
        "teorem": "Grunnloven.PunktumDEF.oppmøte115"
