@@ -61,7 +61,10 @@ emergency-powers / parliamentarism / multi-right ECHR interplay.
 
 Read the standalone offline English companion page at
 [nettside/en.html](nettside/en.html) (or live at
-[grunnleanen.no/en.html](https://grunnleanen.no/en.html)), inspect every proof
+[grunnleanen.no/en.html](https://grunnleanen.no/en.html)), try the interactive
+visual guide in English at [nettside/explore.html](nettside/explore.html)
+([grunnleanen.no/explore.html](https://grunnleanen.no/explore.html)), inspect
+every proof
 in the offline Lean viewer ([nettside/bevis.html](nettside/bevis.html)), or
 verify locally with `lake build` and `node tester/kontroller.cjs`.
 
@@ -457,7 +460,7 @@ node tester/nettside.cjs
 Remove-Item -Recurse -Force $mappe
 ~~~
 
-Testen åpner alle sytten sider uten nett ved 360, 1251 og 1280 pikslers bredde.
+Testen åpner alle atten sider uten nett ved 360, 1251 og 1280 pikslers bredde.
 Den ser etter skriptfeil, mislykkede ressurskall og horisontal rulling.
 Den prøver også søk, filtrering, oppmøte i statsrådet, mistillit, fratreden,
 kontrasignatur med og uten statsministeren,

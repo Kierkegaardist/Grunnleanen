@@ -1,33 +1,51 @@
 // Felles navigasjon for de lokale sidene.
 (() => {
   const side = document.body.dataset.side;
-  const erEn = side === "en";
-  const sider = {
-    enkelt: "Enkelt", oversikt: "Grunnloven", funn: "Funn", artikkel: "Artikkel", votering: "Votering", selvendring: "Selvendring",
-    lovgang: "Lovgang", statsrad: "Statsråd", arv: "Arvefølge",
-    valg: "Valg", rettigheter: "Rettigheter", tilstand: "Tilstandsmaskin", profiler: "Profiler", lovlag: "Lovlag", bevis: "Bevisviser", en: "EN"
-  };
+  const erEn = side === "en" || side === "explore";
+  const ukFlagg = '<svg class="flagg-ikon" viewBox="0 0 60 36" width="21" height="14" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7.2"/><path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" stroke-width="3.2"/><path d="M30 0V36M0 18H60" stroke="#fff" stroke-width="11"/><path d="M30 0V36M0 18H60" stroke="#c8102e" stroke-width="6.4"/></svg>';
+  const noFlagg = '<svg class="flagg-ikon" viewBox="0 0 22 16" width="19" height="14" aria-hidden="true"><rect width="22" height="16" fill="#ba0c2f"/><path d="M8 0V16M0 8H22" stroke="#fff" stroke-width="4"/><path d="M8 0V16M0 8H22" stroke="#00205b" stroke-width="2"/></svg>';
+  const sider = erEn
+    ? {
+      explore: "Guide", oversikt: "Grunnloven", funn: "Funn", artikkel: "Artikkel", votering: "Votering", selvendring: "Selvendring",
+      lovgang: "Lovgang", statsrad: "Statsråd", arv: "Arvefølge",
+      valg: "Valg", rettigheter: "Rettigheter", tilstand: "Tilstandsmaskin", profiler: "Profiler", lovlag: "Lovlag", bevis: "Bevisviser", en: "EN"
+    }
+    : {
+      enkelt: "Enkelt", oversikt: "Grunnloven", funn: "Funn", artikkel: "Artikkel", votering: "Votering", selvendring: "Selvendring",
+      lovgang: "Lovgang", statsrad: "Statsråd", arv: "Arvefølge",
+      valg: "Valg", rettigheter: "Rettigheter", tilstand: "Tilstandsmaskin", profiler: "Profiler", lovlag: "Lovlag", bevis: "Bevisviser", en: "EN"
+    };
   const topp = document.createElement("div");
   topp.className = "topp";
+  const mobilSprak = erEn
+    ? `<a class="mobil-flagg" lang="nb" hreflang="nb" title="Norsk utgave" aria-label="Norsk utgave">${noFlagg}<span>NO</span></a>`
+    : `<a class="mobil-flagg" lang="en" hreflang="en" title="English version" aria-label="English version">${ukFlagg}<span>EN</span></a>`;
   topp.innerHTML = `<div class="menyrad">
     <a class="merkevare" href="index.html"><img src="logo.svg" width="36" height="36" alt="">Grunnleanen</a>
-    <button aria-controls="meny" aria-expanded="false">${erEn ? "Menu" : "Meny"} <svg width="20" height="16" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 2H19 M1 8H19 M1 14H19"/></svg></button>
+    <div class="mobil-handlinger">${mobilSprak}<button aria-controls="meny" aria-expanded="false">${erEn ? "Menu" : "Meny"} <svg width="20" height="16" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 2H19 M1 8H19 M1 14H19"/></svg></button></div>
     <nav id="meny" aria-label="${erEn ? "Main navigation" : "Hovedmeny"}"></nav></div>`;
-  if (side === "index") topp.querySelector(".merkevare").setAttribute("aria-current", "page");
+  const merkeLenke = topp.querySelector(".merkevare");
+  merkeLenke.href = erEn ? "en.html" : "index.html";
+  const mobilLenke = topp.querySelector(".mobil-flagg");
+  mobilLenke.href = erEn ? (side === "explore" ? "enkelt.html" : "index.html") : (side === "enkelt" ? "explore.html" : "en.html");
+  if (side === "index") merkeLenke.setAttribute("aria-current", "page");
   const meny = topp.querySelector("nav");
   for (const [id, tekst] of Object.entries(sider)) {
     const a = document.createElement("a");
     a.href = id + ".html";
-    a.textContent = tekst;
     if (id === "en") {
       a.className = "sprak-lenke";
+      a.innerHTML = `${ukFlagg}<span>EN</span>`;
       a.lang = "en";
       a.hreflang = "en";
-      a.title = "English overview";
-      a.setAttribute("aria-label", "English overview");
-    } else if (erEn) {
-      a.lang = "nb";
-      a.hreflang = "nb";
+      a.title = "English version";
+      a.setAttribute("aria-label", "English version");
+    } else {
+      a.textContent = tekst;
+      if (erEn && id !== "explore") {
+        a.lang = "nb";
+        a.hreflang = "nb";
+      }
     }
     if (side === id) a.setAttribute("aria-current", "page");
     meny.append(a);

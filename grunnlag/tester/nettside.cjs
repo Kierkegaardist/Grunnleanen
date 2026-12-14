@@ -503,10 +503,12 @@ async function kontroller() {
     const brytFør = await side.locator("#bevis-kode.bryt").count();
     await side.locator("#bevis-bryt").click();
     strictEqual(await side.locator("#bevis-kode.bryt").count(), brytFør === 0 ? 1 : 0);
-    // Milepæl 10: Engelsk innføringsside (en.html) – språkattributter, nøkkellenker og direkte hopp til bevisviser
+    // Milepæl 10: Engelsk innføringsside (en.html) – språkattributter, nøkkellenker, guide-knapp og direkte hopp til bevisviser
     await åpne("en.html");
     strictEqual(await side.locator("html").getAttribute("lang"), "en");
     strictEqual((await side.locator(".fot").textContent()).includes("Source code on GitHub"), true);
+    strictEqual(await side.locator('a.sprak-lenke svg.flagg-ikon').count(), 1);
+    strictEqual(await side.locator('.en-guide-knapp[href="explore.html"]').isVisible(), true);
     strictEqual(await side.locator('a[href="valg.html#panel-landsvalg"]').count() >= 1, true);
     strictEqual(await side.locator('a[href="profiler.html"]').count() >= 1, true);
     strictEqual(await side.locator('a[href="tilstand.html"]').count() >= 1, true);
@@ -534,40 +536,94 @@ async function kontroller() {
     // Tilgjengelighet og klasseromsside (enkelt.html)
     await åpne("enkelt.html");
     strictEqual(await side.locator("#e-sal-seter circle").count(), 169);
+    strictEqual(await side.locator("#e-valg-sal circle").count(), 169);
+    strictEqual(await side.locator("#e-fylke-kart button").count(), 19);
+    strictEqual(await side.locator("#e-bord-svg circle").count(), 10);
+    // Storskjerm / presentasjonsmodus
     await side.locator("#storskjerm-knapp").click();
     strictEqual(await side.locator("body.storskjerm").count(), 1);
+    strictEqual(await side.locator("#pres-linje").isVisible(), true);
     strictEqual(await side.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
-    await side.locator("#storskjerm-knapp").click();
+    await side.locator("#pres-neste").click();
+    strictEqual(await side.locator("#sal-stasjon.pres-aktiv").count(), 1);
+    await side.locator("#pres-avslutt").click();
     strictEqual(await side.locator("body.storskjerm").count(), 0);
+    // Stasjon 1: Maktfordeling + stresstest
     await side.locator('[data-makt="veto"]').click();
     strictEqual((await side.locator("#makt-forklaring").textContent()).includes("utsette"), true);
+    await side.locator('[data-fjern="domstolene"]').click();
+    strictEqual((await side.locator("#makt-forklaring").textContent()).includes("domstolene"), true);
+    await side.locator('[data-fjern="ingen"]').click();
+    // Stasjon 2: Stortingssalen – klikkbare seter, modus og utfordring
     await side.locator("#modus-vanlig").click();
     strictEqual((await side.locator("#e-sal-dom").textContent()).includes("vanlige loven"), true);
     await side.locator('[data-sal-eks="nesten"]').click();
     strictEqual((await side.locator("#e-sal-dom").textContent()).includes("én eneste stemme"), true);
+    await side.locator('[data-sal-eks="minst"]').click();
+    strictEqual((await side.locator("#e-sal-utfordring").textContent()).includes("Utfordring løst"), true);
+    await side.locator('[data-pensel="borte"]').click();
+    await side.locator("#e-sal-seter circle").first().click();
+    strictEqual(await side.locator("#e-tilstede-tall").textContent(), "112 av 169");
+    // Stasjon 3: Lovgang – dagteller og § 79
+    await side.locator('[data-lov-sak="sparkesykkel"]').click();
+    strictEqual((await side.locator("#lov-sak-navn").textContent()).includes("elsparkesykkel"), true);
     await side.locator('[data-lov-eks="fort"]').click();
     strictEqual((await side.locator("#e-lov-dom").textContent()).includes("3 dager"), true);
     await side.locator('[data-lov-eks="to-valg"]').click();
     strictEqual((await side.locator("#e-lov-dom").textContent()).includes("SELV OM Kongen sier nei"), true);
+    // Stasjon 4: Valg, 19 fylker, partiboost og funn #145
     await side.locator('[data-sperre="30"]').click();
     strictEqual((await side.locator("#e-valg-dom").textContent()).includes("Venstre"), true);
+    await side.locator('[data-fylke="18"]').click();
+    strictEqual((await side.locator("#e-fylke-detalj").textContent()).includes("Finnmark"), true);
     await side.locator('[data-valg="motstrid-26"]').click();
     strictEqual((await side.locator("#e-valg-dom").textContent()).includes("19 plasser blir stående tomme"), true);
     await side.locator('[data-sperre="30"]').click();
-    strictEqual((await side.locator("#e-valg-dom").textContent()).includes("Alle 169 plassene er fordelt"), true);
+    strictEqual((await side.locator("#e-valg-dom").textContent()).includes("alle 169 plassene er fordelt"), true);
+    // Stasjon 5: Arvefølge, § 36, statsrådsbord og mistillit
     await side.locator('[data-arv-eks="1969"]').click();
     strictEqual((await side.locator("#e-sosken-forklaring").textContent()).includes("Før 1971"), true);
+    await side.locator("#arv-gift-uten").check();
+    strictEqual((await side.locator("#e-sosken-forklaring").textContent()).includes("§ 36"), true);
+    await side.locator("#arv-gift-uten").uncheck();
+    await side.locator("#e-bord-minus").click();
+    strictEqual(await side.locator("#e-bord-tall").textContent(), "5 av 10");
+    strictEqual((await side.locator("#e-mistillit-svar").textContent()).includes("mangler 1"), true);
     await side.locator("#mis-nodvendig").check();
     strictEqual((await side.locator("#e-mistillit-svar").textContent()).includes("helt nødvendig"), true);
+    // Stasjon 6: Rettigheter
     await side.locator('[data-rett="ytring"]').click();
     strictEqual((await side.locator("#e-rett-dom").textContent()).includes("FORBUDT"), true);
+    // Stasjon 7: Seks utfordringer
     await side.locator(".quiz-valg button").first().click();
     strictEqual((await side.locator("#e-quiz-poeng").textContent()).includes("1 riktige av 1"), true);
+    await side.locator("#quiz-modus-alle").click();
+    strictEqual(await side.locator("#e-quiz-grid .quiz-kort").count(), 6);
     await side.locator("#e-quiz-nullstill").click();
     strictEqual(await side.locator("#e-quiz-poeng").textContent(), "0 av 6 besvart");
 
+    // Engelsk interaktiv guide (explore.html) og britisk flagg-knapp på norsk side
+    await åpne("index.html");
+    strictEqual(await side.locator('#meny a.sprak-lenke[href="en.html"] svg.flagg-ikon').count(), 1);
+    await åpne("explore.html");
+    strictEqual(await side.locator("html").getAttribute("lang"), "en");
+    strictEqual(await side.locator("#e-sal-seter circle").count(), 169);
+    strictEqual(await side.locator("#e-valg-sal circle").count(), 169);
+    strictEqual(await side.locator("#e-fylke-kart button").count(), 19);
+    strictEqual(await side.locator("#e-bord-svg circle").count(), 10);
+    await side.locator("#storskjerm-knapp").click();
+    strictEqual(await side.locator("body.storskjerm").count(), 1);
+    strictEqual(await side.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    await side.locator("#pres-avslutt").click();
+    await side.locator('[data-sal-eks="minst"]').click();
+    strictEqual((await side.locator("#e-sal-utfordring").textContent()).includes("Challenge solved"), true);
+    await side.locator('[data-valg="motstrid-26"]').click();
+    strictEqual((await side.locator("#e-valg-dom").textContent()).includes("Constitutional deadlock"), true);
+    await side.locator(".quiz-valg button").first().click();
+    strictEqual((await side.locator("#e-quiz-poeng").textContent()).includes("1 correct of 1"), true);
+
     deepStrictEqual(feil, []);
-    console.log("Nettsidene virker frakoblet ved 360, 1251 og 1280 piksler. Søk, filter, bevisviser, selvendring, engelsk side, artikkel og enkelt.html er prøvd.");
+    console.log("Nettsidene virker frakoblet ved 360, 1251 og 1280 piksler. Søk, filter, bevisviser, selvendring, engelsk side, artikkel, enkelt.html og explore.html er prøvd.");
   } finally {
     await nettleser.close();
   }
