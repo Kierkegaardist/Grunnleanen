@@ -2,7 +2,8 @@
 
 [Åpne Grunnleanen på nett](https://kierkegaardist.github.io/Grunnleanen/)
 
-En norsk modell av Grunnloven i Lean 4. Åpne [forsiden](nettside/index.html) eller [funnene](nettside/funn.html)
+En norsk modell av Grunnloven i Lean 4. Åpne [forsiden](nettside/index.html),
+[Enkelt forklart for klasserom og nysgjerrige](nettside/enkelt.html) eller [funnene](nettside/funn.html)
 lokalt i en nettleser. [Paragrafoversikten](nettside/oversikt.html), [lovgangen](nettside/lovgang.html),
 [stemmesimulatoren](nettside/votering.html), [statsrådet](nettside/statsrad.html),
 [arvefølgen](nettside/arv.html), [stortingsvalget](nettside/valg.html),
@@ -456,7 +457,7 @@ node tester/nettside.cjs
 Remove-Item -Recurse -Force $mappe
 ~~~
 
-Testen åpner alle seksten sider uten nett ved 360, 1251 og 1280 pikslers bredde.
+Testen åpner alle sytten sider uten nett ved 360, 1251 og 1280 pikslers bredde.
 Den ser etter skriptfeil, mislykkede ressurskall og horisontal rulling.
 Den prøver også søk, filtrering, oppmøte i statsrådet, mistillit, fratreden,
 kontrasignatur med og uten statsministeren,
