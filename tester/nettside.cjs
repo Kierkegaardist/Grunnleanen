@@ -549,7 +549,7 @@ async function kontroller() {
     await side.locator("#pres-avslutt").click();
     strictEqual(await side.locator("body.storskjerm").count(), 0);
     // Stasjon 1: Maktfordeling + stresstest
-    await side.locator('[data-makt="veto"]').click();
+    await side.locator('.makt-svg [data-makt="veto"]').click();
     strictEqual((await side.locator("#makt-forklaring").textContent()).includes("utsette"), true);
     await side.locator('[data-fjern="domstolene"]').click();
     strictEqual((await side.locator("#makt-forklaring").textContent()).includes("domstolene"), true);

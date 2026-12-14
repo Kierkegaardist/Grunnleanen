@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grunnleanen – How Norway's Constitution Works</title>
 <meta name="description" content="Explore how Norway is governed without legal jargon: interactive separation-of-powers map, clickable 169-seat Storting chamber, lawmaking trail, real 2009–2025 elections across 19 counties, Cabinet table, rights dilemmas and presentation mode.">
+<link rel="canonical" href="https://grunnleanen.no/explore.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grunnleanen">
+<meta property="og:title" content="Grunnleanen – How Norway's Constitution Works">
+<meta property="og:description" content="Interactive educational guide to the Constitution of Norway, backed by Lean 4 proofs.">
+<meta property="og:url" content="https://grunnleanen.no/explore.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"How Norway's Constitution Works – Grunnleanen","url":"https://grunnleanen.no/explore.html","inLanguage":"en","educationalUse":"Civics and constitutional education","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="enkelt.css">
@@ -30,7 +39,7 @@
     </ul>
     <div class="e-verktoy-hoyre">
       <span class="e-fremdrift-tekst" id="e-fremdrift">0 / 7 explored</span>
-      <a class="e-storskjerm-knapp" href="enkelt.html" lang="nb" hreflang="nb" style="text-decoration:none" title="Bytt til norsk utgave">
+      <a class="e-storskjerm-knapp e-sprak-knapp" href="enkelt.html" lang="nb" hreflang="nb" style="text-decoration:none" title="Bytt til norsk utgave">
         <svg class="flagg-ikon" viewBox="0 0 22 16" width="18" height="13" aria-hidden="true"><rect width="22" height="16" fill="#ba0c2f"/><path d="M8 0V16M0 8H22" stroke="#fff" stroke-width="4"/><path d="M8 0V16M0 8H22" stroke="#00205b" stroke-width="2"/></svg>
         <span>Norsk</span>
       </a>
@@ -124,6 +133,39 @@
             <text class="node-under" x="320" y="363" text-anchor="middle">Independent judges &amp; Supreme Court</text>
           </g>
         </svg>
+
+        <!-- Mobile-friendly separation of powers layout -->
+        <div class="makt-mobil" aria-label="Separation of powers in Norway (mobile view)">
+          <button type="button" class="makt-mob-kort aktiv" data-makt="folket" data-node="folket">
+            <span class="m-merke">Source of authority</span>
+            <strong>The People (Voters)</strong>
+            <span class="m-under">Elect Parliament every 4 years</span>
+          </button>
+          <div class="makt-mob-grid">
+            <button type="button" class="makt-mob-kort" data-makt="stortinget" data-node="stortinget">
+              <span class="m-merke">Legislative</span>
+              <strong>The Storting</strong>
+              <span class="m-under">169 MPs · laws &amp; budget</span>
+            </button>
+            <button type="button" class="makt-mob-kort" data-makt="regjeringen" data-node="regjeringen">
+              <span class="m-merke">Executive</span>
+              <strong>Cabinet &amp; King</strong>
+              <span class="m-under">Runs the country daily</span>
+            </button>
+            <button type="button" class="makt-mob-kort" data-makt="domstolene" data-node="domstolene">
+              <span class="m-merke">Judicial</span>
+              <strong>The Courts</strong>
+              <span class="m-under">Independent judges &amp; Supreme Court</span>
+            </button>
+          </div>
+          <div class="makt-mob-piler" role="group" aria-label="Checks between branches">
+            <button type="button" class="makt-mob-pil" data-makt="valg" data-krever="folket stortinget">Elections every 4 yrs</button>
+            <button type="button" class="makt-mob-pil" data-makt="kaste" data-krever="stortinget regjeringen">No confidence &amp; budget</button>
+            <button type="button" class="makt-mob-pil" data-makt="veto" data-krever="stortinget regjeringen">Bills &amp; royal veto</button>
+            <button type="button" class="makt-mob-pil" data-makt="grunnlov" data-krever="domstolene stortinget">Judicial review (Art. 89)</button>
+            <button type="button" class="makt-mob-pil" data-makt="utnevning" data-krever="domstolene regjeringen">Review of executive acts</button>
+          </div>
+        </div>
 
         <div class="makt-stress">
           <p class="makt-stress-label">Stress-test democracy: What happens if one pillar is removed?</p>
