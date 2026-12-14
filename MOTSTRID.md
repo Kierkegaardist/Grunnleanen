@@ -2,6 +2,9 @@
 
 Samlet oversikt over søket etter motstrid i Grunnloven: spørsmål 137 og
 145–156 i [FUNN.md](FUNN.md), med hullene i spørsmål 140–143 som bakgrunn.
+Oversikten er grunnlaget for artikkelutkastet i fase 14. Den er ikke
+publisert, og publisering krever eget klarsignal.
+
 ## Hva vi lette etter
 
 Vi kaller en situasjon motstrid når hvert handlingsvalg bryter en regel,
@@ -20,9 +23,8 @@ lovlig handling i modellen. Det sier ikke at gjeldende rett er
 selvmotsigende. Funnene bygger på ordlyden og forutsetningene i
 [TOLKNINGER.md](TOLKNINGER.md). For 137 og 145 er lover, forarbeider,
 rettspraksis (Høyesterett og EMD) og statsrettslig litteratur systematisk
-gjennomgått i [RETTSKILDER.md](RETTSKILDER.md), og valgoppgjøret er
-kontrollert mot Valgdirektoratets offisielle oppgjør for 2021 og 2025 i
-[Valgdata.lean](Grunnloven/Valgdata.lean).
+gjennomgått i [RETTSKILDER.md](RETTSKILDER.md) og innarbeidet i
+[artikkelutkastet](ARTIKKEL.md).
 
 ## Resultat
 
@@ -204,3 +206,26 @@ ordning, ikke Grunnlovens tekst alene, som er lagt til grunn.
 
 Kjør `node tester/kontroller.cjs` fra prosjektroten for full kontroll, eller
 `lake env lean tester/Arv.lean` for de fleste testene over.
+
+## Til artikkelutkastet
+
+Forslag til oppbygging:
+
+1. Spørsmålet: Kan Grunnloven sette noen i en situasjon der hvert valg er
+   ulovlig? Hvorfor en maskinkontrollert modell egner seg til å lete.
+2. Metoden: hva som regnes som motstrid, faste fakta og lesninger, å la være
+   å handle, og skillet mellom modell og gjeldende rett.
+3. Hovedfunnet: utjevningsmandatene (145), med eksempelet med 26 partier.
+4. Det andre funnet under faste fakta: frist og innstilling (137).
+5. Fire lesninger som ville gi motstrid, og hvorfor vi avviser dem.
+6. Hullene i Riksretten.
+7. Mønstrene og begrensningene.
+
+Den rettsvitenskapelige gjennomgangen av rettspraksis og statsrettslig
+litteratur for 137 og 145 står nå i [RETTSKILDER.md](RETTSKILDER.md), og
+modellen for valgoppgjøret er kontrollert mot Valgdirektoratets offisielle
+oppgjør for 2021 og 2025 i [Valgdata.lean](Grunnloven/Valgdata.lean). Det
+gjenstår å avklare publiseringssted og eget klarsignal før
+[artikkelen](ARTIKKEL.md) deles. Har vanlig lov en reserveregel, viser
+[Lovlag.lean](Grunnloven/Lovlag.lean) (`reserveregelBryterGrunnloven`) at den
+selv må prøves mot §§ 57, 59 og 90.

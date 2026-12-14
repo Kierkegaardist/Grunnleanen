@@ -33,6 +33,8 @@ execFileSync("lake", ["env", "lean", "tester/Kjerne.lean"], { stdio: "inherit" }
 execFileSync("lake", ["env", "lean", "tester/Konsistenskart.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Lovlag.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Dokument12.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Krise.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Rettighetssamspill.lean"], { stdio: "inherit" });
 const data = {};
 require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
 const deklarasjoner = new Map();
@@ -700,3 +702,267 @@ for (const modus of ["normal", "derogasjon"]) {
 }
 strictEqual(dIdx, dok12Fasit.length);
 console.log(`Dokument 12-laboratorium: ${antDokL} lovlagstester, ${antDokK} situasjonsceller og ${antDokP} profil-forslag-vurderinger stemmer med Lean.`);
+
+// Milepæl 8 (del 3): Samspill mellom menneskerettigheter og EMK mot tester/Rettighetssamspill.lean
+const Samspill = require("../nettside/samspillregler.js");
+const samspillLinjer = [];
+const samspillForventet = [];
+const svarTre = ["ja", "nei", "ukjent"];
+// 1. Alle kuraterte eksempler på tvers av de fire konfliktene
+for (const k of Samspill.KONFLIKTER) {
+  for (const eks of k.eksempler) {
+    const linje = Samspill[k.kodeSak](eks.sak);
+    const res = Samspill[k.vurder](eks.sak);
+    strictEqual(res.samlet, eks.forventet, `Samspill-eksempel ${k.id}/${eks.navn}`);
+    samspillLinjer.push(linje);
+    samspillForventet.push(Samspill[k.kodeUtfall](res));
+  }
+}
+// 2. Systematiske kombinasjoner for Y (3 tiltak × 2 barnevern × 3^6 utvalgte akser = 4 374)
+for (const tiltak of Samspill.MEDIETILTAK)
+  for (const bv of valg)
+    for (const hjemmel113 of svarTre)
+      for (const klar100 of svarTre)
+        for (const domstolKrav95 of svarTre)
+          for (const privatlivNødvendig of svarTre)
+            for (const allmentNødvendig of svarTre)
+              for (const emkForholdsmessig of svarTre) {
+                const s = {
+                  tiltak, barnevernUnntak100: bv, hjemmel113, klar100,
+                  tungtveiende100: "ja", forsvarlig100: "ja",
+                  domstolKrav95, privatlivNødvendig, allmentNødvendig,
+                  emkForholdsmessig
+                };
+                const linje = Samspill.kodeYtring(s);
+                samspillLinjer.push(linje);
+                samspillForventet.push(Samspill.kjørLinje(linje));
+              }
+// 3. Systematiske kombinasjoner for M (2 sakReist × 2 storting × 2 standard × 3^5 = 1 944)
+for (const sakReist89 of valg)
+  for (const stortingsbehandlet of valg)
+    for (const standard of Samspill.PRØVINGSSTANDARDER)
+      for (const etterslekt112 of svarTre)
+        for (const kunnskapUtredet112 of svarTre)
+          for (const ikkeGrovtTilsidesatt112 of svarTre)
+            for (const tiltakTilstrekkelig112 of svarTre)
+              for (const emkArt8Sikret of svarTre) {
+                const s = {
+                  sakReist89, stortingsbehandlet, standard,
+                  langsiktig112: "ja", allsidig112: "ja", etterslekt112,
+                  kunnskapUtredet112, ikkeGrovtTilsidesatt112, tiltakTilstrekkelig112,
+                  emkArt8Sikret
+                };
+                const linje = Samspill.kodeMiljø(s);
+                samspillLinjer.push(linje);
+                samspillForventet.push(Samspill.kjørLinje(linje));
+              }
+// 4. Systematiske kombinasjoner for T (2 berørerBarn × 3^6 = 1 458)
+for (const berørerBarn of valg)
+  for (const brudd93Absolutt of svarTre)
+    for (const hjemmel113 of svarTre)
+      for (const prøving94 of svarTre)
+        for (const barnHørt104 of svarTre)
+          for (const familieliv102 of svarTre)
+            for (const emkSikret of svarTre) {
+              const s = {
+                berørerBarn, brudd93Absolutt, hjemmel113,
+                fremgang94: "ja", nødvendig94: "ja", forholdsmessig94: "ja",
+                prøving94, barnHørt104, barnetsBeste104: "ja", familieliv102, emkSikret
+              };
+              const linje = Samspill.kodeTvang(s);
+              samspillLinjer.push(linje);
+              samspillForventet.push(Samspill.kjørLinje(linje));
+            }
+// 5. Fullstendig kombinasjonssveip for R (2^3 × 3^5 = 1 944 — alle 1 944 mulige tilfeller!)
+for (const sakReist89 of valg)
+  for (const avståelse105 of valg)
+    for (const forskjellsbehandling98 of valg)
+      for (const hjemmel113 of svarTre)
+        for (const forbudtTilbakevirkning97 of svarTre)
+          for (const fullErstatning105 of svarTre)
+            for (const sakligForholdsmessig98 of svarTre)
+              for (const emkP1_1Forholdsmessig of svarTre) {
+                const s = {
+                  sakReist89, avståelse105, forskjellsbehandling98,
+                  hjemmel113, forbudtTilbakevirkning97, fullErstatning105,
+                  sakligForholdsmessig98, emkP1_1Forholdsmessig
+                };
+                const linje = Samspill.kodeRegulering(s);
+                samspillLinjer.push(linje);
+                samspillForventet.push(Samspill.kjørLinje(linje));
+              }
+
+const samspillFasit = execFileSync("lake", ["env", "lean", "--run", "tester/Rettighetssamspill.lean"], {
+  input: samspillLinjer.join("\n") + "\n",
+  stdio: ["pipe", "pipe", "inherit"],
+  encoding: "utf8",
+  maxBuffer: 16 * 1024 * 1024,
+}).trim().split(/\r?\n/);
+
+strictEqual(samspillFasit.length, samspillForventet.length);
+for (let idx = 0; idx < samspillForventet.length; idx++) {
+  strictEqual(samspillFasit[idx], samspillForventet[idx], samspillLinjer[idx]);
+}
+console.log(`Rettighetssamspill: alle ${samspillForventet.length} flerrettighetsprøver (inkludert alle 1 944 reguleringstilfeller) stemmer med Lean.`);
+
+// Milepæl 8 (del 1 og 2): Beredskap, krisefullmakter og parlamentarisme/budsjettlås mot tester/Krise.lean
+const Krise = require("../nettside/kriseregler.js");
+const kriseSpørringer = [];
+const kriseForventet = [];
+
+// 1. Alle 32 kombinasjoner for Beredskapslov + de 3 navngitte lovene
+let antBeredskap = 0;
+for (const lov of Krise.BEREDSKAPSLOVER) {
+  kriseSpørringer.push(`B|${Krise.kodeBeredskapslov(lov)}`);
+  kriseForventet.push(`B|${Krise.prøvBeredskapslov(lov) ? "1" : "0"}`);
+  antBeredskap++;
+}
+for (const kravOmKrigEllerFare of valg)
+  for (const kanFravikeGrunnlov of valg)
+    for (const straksMeddelelseTilStortinget of valg)
+      for (const stortingetsOpphevelsesrett of valg)
+        for (const tidsbegrenset of valg) {
+          const lov = {
+            kravOmKrigEllerFare, kanFravikeVanligLov: true, kanFravikeGrunnlov,
+            straksMeddelelseTilStortinget, stortingetsOpphevelsesrett, tidsbegrenset
+          };
+          kriseSpørringer.push(`B|${Krise.kodeBeredskapslov(lov)}`);
+          kriseForventet.push(`B|${Krise.prøvBeredskapslov(lov) ? "1" : "0"}`);
+          antBeredskap++;
+        }
+
+// 2. Kuraterte krisesaker + systematisk sveip over alle 5 tiltakstyper × 4 krisenivåer
+let antKrise = 0;
+const grunnSak = Krise.KRISE_EKSEMPLER[0].sak;
+for (const eks of Krise.KRISE_EKSEMPLER) {
+  const utfall = Krise.vurderKriseSak(eks.sak);
+  strictEqual(utfall, eks.forventet, `Krise-eksempel ${eks.id}`);
+  kriseSpørringer.push(`K|${Krise.kodeKriseSak(eks.sak)}`);
+  kriseForventet.push(`K|${utfall}`);
+  antKrise++;
+}
+for (const tiltak of Krise.TILTAKSTYPER) {
+  for (const nivå of Krise.KRISE_NIVÅER) {
+    for (const stortingSamlet of valg)
+      for (const statsrådBeslutningsdyktig of valg)
+        for (const striderMotLov of valg)
+          for (const striderMotGrunnlov of valg)
+            for (const harLovhjemmel113 of valg)
+              for (const meddeltStortinget of valg) {
+                const s = {
+                  ...grunnSak,
+                  tiltak, nivå, stortingSamlet, statsrådBeslutningsdyktig,
+                  striderMotLov, striderMotGrunnlov, harLovhjemmel113, meddeltStortinget,
+                  nødrettVilkårOppfylt: !stortingSamlet,
+                  militærMotInnbyggere: tiltak === "forsvarskommando" && striderMotLov,
+                  kreverStortingssamtykke: tiltak === "traktat" && striderMotLov,
+                  stortingSamtykke: meddeltStortinget
+                };
+                kriseSpørringer.push(`K|${Krise.kodeKriseSak(s)}`);
+                kriseForventet.push(`K|${Krise.vurderKriseSak(s)}`);
+                antKrise++;
+              }
+    // Spesialtilfeller: ufravikelig § 93, opphevet/utløpt, ulovlig kommandooverføring, formfeil,
+    // samt uavhengige prøver for § 25-samtykke og nødrettsvilkår
+    for (const ekstra of [
+      { berørerUfravikelig93: true, nødrettVilkårOppfylt: true },
+      { opphevetEllerUtløpt: true },
+      { ulovligKommandooverføring: true },
+      { kreverStortingssamtykke: true, stortingSamtykke: false },
+      { kreverStortingssamtykke: true, stortingSamtykke: true },
+      { stortingSamlet: false, nødrettVilkårOppfylt: false },
+      { stortingSamlet: false, nødrettVilkårOppfylt: true },
+      { foredrattIStatsråd: false },
+      { protokollOgProtestOk: false },
+      { opplystStortinget82: false },
+      { innenfor17Område: false },
+    ]) {
+      const s = { ...grunnSak, tiltak, nivå, ...ekstra };
+      kriseSpørringer.push(`K|${Krise.kodeKriseSak(s)}`);
+      kriseForventet.push(`K|${Krise.vurderKriseSak(s)}`);
+      antKrise++;
+    }
+  }
+}
+
+// 3. Parlamentarisme, budsjettlås og krise-overganger (alle 18 ParlHandling-typer over alle scenarier og stier)
+const parlHandlinger = [
+  Krise.parlHandling("fremBudsjett", false),
+  Krise.parlHandling("fremBudsjett", true),
+  Krise.parlHandling("rettOpplysninger82"),
+  Krise.parlHandling("vedtaBudsjett", 84),
+  Krise.parlHandling("vedtaBudsjett", 85),
+  Krise.parlHandling("vedtaBudsjett", 115),
+  Krise.parlHandling("vedtaBudsjett", 170),
+  Krise.parlHandling("forkastBudsjett"),
+  Krise.parlHandling("vedtaMidlertidigBevilgning", 84),
+  Krise.parlHandling("vedtaMidlertidigBevilgning", 115),
+  Krise.parlHandling("vedtaSkatter", 84),
+  Krise.parlHandling("vedtaSkatter", 85),
+  Krise.parlHandling("stillKabinettspørsmål"),
+  Krise.parlHandling("vedtaMistillit", 84),
+  Krise.parlHandling("vedtaMistillit", 85),
+  Krise.parlHandling("søkAvskjed"),
+  Krise.parlHandling("innvilgAvskjed"),
+  Krise.parlHandling("utnevnNyRegjering", 60),
+  Krise.parlHandling("utnevnNyRegjering", 92),
+  Krise.parlHandling("utnevnNyRegjering", 170),
+  Krise.parlHandling("utbetalOrdinæreUtgifter"),
+  Krise.parlHandling("innkrevSkatter"),
+  Krise.parlHandling("utstedProvisorisk17", false),
+  Krise.parlHandling("utstedProvisorisk17", true),
+  Krise.parlHandling("utstedBeredskapsforskrift", false),
+  Krise.parlHandling("utstedBeredskapsforskrift", true),
+  Krise.parlHandling("opphevKriseTiltak"),
+  Krise.parlHandling("samleStortinget"),
+  Krise.parlHandling("gåTilNesteÅr"),
+];
+
+const parlTilstander = [];
+const settParl = new Set();
+function leggTilParl(s) {
+  const k = Krise.kodeParlTilstand(s);
+  if (!settParl.has(k)) { settParl.add(k); parlTilstander.push(s); }
+}
+for (const sc of Krise.PARL_SCENARIOER) {
+  leggTilParl(sc.tilstand);
+  for (const løs of sc.løsninger || []) {
+    let cur = sc.tilstand;
+    for (const h of løs.sti) {
+      cur = Krise.utførParlSteg(cur, h);
+      strictEqual(cur !== null, true, `Løsningssti feilet i ${sc.id}`);
+      leggTilParl(cur);
+    }
+  }
+}
+// Ekstra grensetilstander (aktiv beredskapsforskrift med samlet Storting, aktiv § 17 med samlet Storting)
+const kriseStart = Krise.PARL_SCENARIOER.find(s => s.id === "kriseBeredskap").tilstand;
+leggTilParl({ ...kriseStart, stortingSamlet: true, kriseTiltak: "beredskap3Aktiv" });
+leggTilParl({ ...kriseStart, stortingSamlet: true, kriseTiltak: "provisorisk17Aktiv" });
+
+let antParl = 0;
+for (const s of parlTilstander) {
+  const sKode = Krise.kodeParlTilstand(s);
+  kriseSpørringer.push(`PC|${sKode}`);
+  kriseForventet.push(`PC|${Krise.klassifiserParl(s)}`);
+  antParl++;
+  for (const h of parlHandlinger) {
+    kriseSpørringer.push(`PS|${sKode}|${Krise.kodeParlHandling(h)}`);
+    const neste = Krise.utførParlSteg(s, h);
+    kriseForventet.push(neste === null ? "NONE" : `OK|${Krise.kodeParlTilstand(neste)}`);
+    antParl++;
+  }
+}
+
+const kriseFasit = execFileSync("lake", ["env", "lean", "--run", "tester/Krise.lean"], {
+  input: kriseSpørringer.join("\n") + "\n",
+  stdio: ["pipe", "pipe", "inherit"],
+  encoding: "utf8",
+  maxBuffer: 16 * 1024 * 1024,
+}).trim().split(/\r?\n/);
+
+strictEqual(kriseFasit.length, kriseForventet.length);
+for (let idx = 0; idx < kriseForventet.length; idx++) {
+  strictEqual(kriseFasit[idx], kriseForventet[idx], kriseSpørringer[idx]);
+}
+console.log(`Krise og parlamentarisme: ${antBeredskap} beredskapslovprøver, ${antKrise} krisevurderinger og ${antParl} parlamentarisme-overganger/klassifiseringer stemmer med Lean.`);

@@ -87,6 +87,79 @@ main.rett > * + * { margin-top: 22px; }
 
 code { font-size: .9em; }
 
+/* ---------- Samspill mellom rettigheter (samspill.js) ---------- */
+.samspill { scroll-margin-top: 12px; }
+.samspill-faner { margin-top: 14px; }
+.samspill-innhold { margin-top: 16px; }
+.samspill-konflikt h3 { margin: 2px 0 6px; font: 600 22px/1.25 var(--serif); }
+
+/* Grupper og felt i skjemaet */
+.sp-gruppe {
+  margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--linje);
+  font: 700 12px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--dempet);
+}
+.sp-gruppe:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.ark .skjema .sp-felt { margin-bottom: 0; }
+.sp-felt.ikke-aktuell { opacity: .62; border-style: dotted; }
+.sp-felt.ikke-aktuell:focus-within { opacity: 1; }
+.sp-ikke-aktuell { margin: 6px 0 0; font: italic 13px/1.4 var(--sans); color: var(--dempet); }
+.merke-brudd { border-color: var(--nei); color: var(--nei); }
+
+/* Avkrysning (sant/usant) */
+.sp-avkrysning {
+  display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; min-height: 38px;
+  border: 1px solid var(--blekk); font: 600 14px/1.4 var(--sans); cursor: pointer;
+}
+.sp-avkrysning input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; }
+.sp-avkrysning:has(input:focus-visible) { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.sp-avkrysning:has(input:checked) { background: var(--papir); border-width: 2px; padding: 7px 9px; }
+
+/* Valg mellom konstruktører (stablet, bryter aldri ut av bredden) */
+.sp-valg { display: grid; border: 1px solid var(--blekk); }
+.sp-valg label {
+  position: relative; display: block; padding: 8px 12px 8px 36px; min-height: 38px;
+  font: 600 14px/1.35 var(--sans); cursor: pointer; border-top: 1px solid var(--blekk); overflow-wrap: anywhere;
+}
+.sp-valg label:first-child { border-top: 0; }
+.sp-valg input { position: absolute; left: 12px; top: 11px; width: 16px; height: 16px; margin: 0; }
+.sp-valg label:has(input:focus-visible) { outline: 3px solid var(--fokus); outline-offset: -3px; }
+.sp-valg label:has(input:checked), .sp-valg label.valgt { background: var(--blekk); color: var(--ark); }
+.sp-valg-hjelp { display: block; font: 400 12.5px/1.35 var(--sans); opacity: .85; }
+
+/* Omvendte spørsmål: ja betyr at forbudet er brutt */
+.tre.omvendt label.s-ja:has(input:checked), .tre.omvendt label.s-ja.valgt { background: var(--nei); }
+.tre.omvendt label.s-nei:has(input:checked), .tre.omvendt label.s-nei.valgt { background: var(--ja); }
+
+/* Samlet dom (egen klasse, så «.dom» forblir unik på siden) */
+.samspill-dom { margin: 2px 0 4px; font: bold 22px/1.2 var(--serif); }
+.kort.ok .samspill-dom::before { content: "✓ "; color: var(--ja); }
+.kort.ikke .samspill-dom::before { content: "✗ "; color: var(--nei); }
+.kort.uavklart .samspill-dom::before { content: "? "; color: var(--dempet); }
+
+/* Delvurderinger per bestemmelse */
+.samspill-deler { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.samspill-del {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px;
+  padding: 7px 10px; border: 1px solid var(--linje); border-radius: 5px; background: var(--ark);
+}
+.del-tekst { display: flex; flex-direction: column; min-width: 0; flex: 1 1 140px; }
+.del-par { font: 700 11px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--rod); }
+.del-navn { font: 600 14px/1.35 var(--sans); overflow-wrap: anywhere; }
+.del-status {
+  flex: none; padding: 2px 9px; border: 1px solid currentColor; border-radius: 999px;
+  font: 700 12px/1.5 var(--sans); white-space: nowrap;
+}
+.del-status.status-ja { color: var(--ja); }
+.del-status.status-nei { color: var(--nei); }
+.del-status.status-ukjent, .del-status.status-na, .del-status.status-plikt { color: var(--dempet); }
+.del-status.status-na { border-style: dashed; }
+.del-note { flex: 1 1 100%; margin: 0; font: 12.5px/1.4 var(--sans); color: var(--dempet); }
+
+@media (max-width: 480px) {
+  .samspill-konflikt h3 { font-size: 20px; }
+  .sp-valg label { padding-right: 8px; }
+}
+
 @media print {
   .snarveier, .temaer, .skjema-knapper { display: none; }
   .utfall { position: static; }

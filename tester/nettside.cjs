@@ -305,6 +305,27 @@ async function kontroller() {
         strictEqual(await resultat.textContent(), "Ett vilkår er ikke oppfylt");
       }
     }
+    // Milepæl 8: Samspill mellom menneskerettigheter og EMK (#panel-samspill)
+    await åpne("rettigheter.html");
+    strictEqual(await side.locator("#samspill-faner button").count(), 4);
+    strictEqual(await side.locator("#samspill-utfall .samspill-kort").getAttribute("data-utfall"), "avveiningÅpen");
+    await side.locator("#samspill-eksempler").getByRole("button", { name: "Lukket rettsmøte i foreldretvist" }).click();
+    strictEqual(await side.locator("#samspill-utfall .samspill-kort").getAttribute("data-utfall"), "tillattInnenVilkår");
+    await side.locator("#samspill-eksempler").getByRole("button", { name: "Forhåndskontroll før trykking" }).click();
+    strictEqual(await side.locator("#samspill-utfall .samspill-kort").getAttribute("data-utfall"), "sperretGrunnlov");
+    await side.locator('#samspill-faner button[data-konflikt="miljøPrøving"]').click();
+    await side.locator("#samspill-eksempler").getByRole("button", { name: "Klimasøksmål, høy terskel" }).click();
+    strictEqual(await side.locator("#samspill-utfall .samspill-kort").getAttribute("data-utfall"), "tillattInnenVilkår");
+    await side.locator("#samspill-eksempler").getByRole("button", { name: "Samme sak, vanlig prøving" }).click();
+    strictEqual(await side.locator("#samspill-utfall .samspill-kort").getAttribute("data-utfall"), "sperretGrunnlov");
+    await side.locator("#samspill-eksempler").getByRole("button", { name: "Helsefare uten vern (EMK art. 8)" }).click();
+    strictEqual(await side.locator("#samspill-utfall .samspill-kort").getAttribute("data-utfall"), "sperretEMK");
+    await side.locator('#samspill-faner button[data-konflikt="tvangBarn"]').click();
+    await side.locator("#samspill-eksempler").getByRole("button", { name: "Langvarig isolasjon i fengsel" }).click();
+    strictEqual(await side.locator("#samspill-utfall .samspill-kort").getAttribute("data-utfall"), "sperretBegge");
+    await side.locator('#samspill-faner button[data-konflikt="reguleringEiendom"]').click();
+    await side.locator("#panel-samspill details.bevisspor > summary").click();
+    strictEqual((await side.locator("#panel-samspill details.bevisspor").textContent()).includes("reguleringTilbakevirkningOgErstatning"), true);
     await åpne("tilstand.html");
     strictEqual(await side.locator("#scenarioer button").count(), 8);
     await side.getByRole("button", { name: "Mistillit sperrer lovsanksjon (§§ 15, 78)" }).click();
@@ -332,6 +353,22 @@ async function kontroller() {
     await side.getByRole("button", { name: /Utnevn dommer etter innstilling/ }).click();
     await side.getByRole("button", { name: /Avgjør saken/ }).click();
     strictEqual((await side.locator("#organer").textContent()).includes("Avgjort i tide"), true);
+    // Milepæl 8: Parlamentarisme, budsjettlås og krisefullmakter (#panel-parl-krise)
+    strictEqual(await side.locator("#parl-scenarioer button").count(), 5);
+    strictEqual(await side.locator("#parl-status [data-klasse]").getAttribute("data-klasse"), "budsjettlås");
+    await side.locator("#parl-handlinger button[data-n='forlik']").click();
+    strictEqual(await side.locator("#parl-status [data-klasse]").getAttribute("data-klasse"), "mindretallsstyre");
+    await side.locator("#parl-angre").click();
+    strictEqual(await side.locator("#parl-status [data-klasse]").getAttribute("data-klasse"), "budsjettlås");
+    await side.locator("#parl-status details.bevisspor > summary").click();
+    strictEqual((await side.locator("#parl-status details.bevisspor").textContent()).includes("budsjettlås_løsbar_generell"), true);
+    strictEqual(await side.locator("#krise-eksempler button").count(), 7);
+    strictEqual(await side.locator("#krise-utfall [data-utfall]").getAttribute("data-utfall"), "gyldig");
+    await side.locator("#krise-eksempler button[data-id='nødrettOver93']").click();
+    strictEqual(await side.locator("#krise-utfall [data-utfall]").getAttribute("data-utfall"), "ugyldigGrunnlov");
+    await side.locator("#krise-utfall details.bevisspor > summary").click();
+    strictEqual((await side.locator("#krise-utfall details.bevisspor").textContent()).includes("krisefullmakter_løser_ikke_kjerneVranglås145"), true);
+    strictEqual(await side.locator("#krise-lover [data-lov]").count(), 3);
     await åpne("profiler.html");
     strictEqual(await side.locator("#forhandsvalg button").count(), 5);
     strictEqual(await side.locator("#akser .akse").count(), 12);
