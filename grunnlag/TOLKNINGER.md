@@ -1647,12 +1647,18 @@ av paragrafene uten å endre definisjonene i de eksisterende enkeltmodulene.
   saken er avgjort.
 - **Vranglås vs. oppnåelige mål.** `VranglåsFor Mål s` betyr at ingen lovlig
   handlingsrekke fra `s` kan nå `Mål`. `vranglåsValg145` og `vranglåsDommer137`
-  viser at funn 145 og funn 137 er globale tilstandsinvarianter over alle 25
-  handlinger. `totalVranglås_eksempel` viser en konkret tilstand der ingen av de
-  25 handlingene har noen lovlig etterfølger (`TotalVranglås`). Streng
-  riksrettssammensetning når tiltalte sitter blant de fem (§§ 86, 95) sperrer
-  tiltale, men gir ikke vranglås fordi Stortinget ikke har plikt til å anlegge
-  sak (`riksrettStrengSperreIkkeVranglås`).
+  viser at funn 145 og funn 137 er globale tilstandsinvarianter over alle 28
+  handlinger (inkludert `utstedProvisorisk17`, `utstedBeredskapsforskrift3` og
+  `opphevKrisetiltak`, der overgangsreglene bare endrer `krise`; ulovfestet
+  konstitusjonell nødrett holdes uttrykkelig utenfor `Kjerne.Handling`).
+  `totalVranglås_eksempel` viser en konkret tilstand der ingen av de 28
+  handlingene har noen lovlig etterfølger (`TotalVranglås`); her er to
+  modellavgrensninger eksplisitte: én enkelt boolsk plass (`provisorisk17Aktiv`)
+  for § 17-anordninger, og at Kongens egen opphevelsesadgang (§ 17 /
+  beredskapsloven § 3 andre ledd, modellert i `Fullmakter.kanOppheve`) ikke er
+  egen overgang i `Kjerne.Handling`. Streng riksrettssammensetning når tiltalte
+  sitter blant de fem (§§ 86, 95) sperrer tiltale, men gir ikke vranglås fordi
+  Stortinget ikke har plikt til å anlegge sak (`riksrettStrengSperreIkkeVranglås`).
 - **Bevarte korollarer.** [KjerneBro.lean](Grunnloven/KjerneBro.lean) knytter
   kjernen til `Grunnlovsendring`, `Statsraad`, `Lovgang`, `Domstoler`,
   `Dommervalg`, `Arv` og `Valgoppgjor` og viser at eksisterende hovedteoremer
@@ -1663,7 +1669,7 @@ av paragrafene uten å endre definisjonene i de eksisterende enkeltmodulene.
   [Vranglaas.lean](Grunnloven/Vranglaas.lean) og
   [kjerneregler.js](nettside/kjerneregler.js) bruker samme femdelte prioritering:
   `vranglåsValg145`, `vranglåsFristBrutt`, `vranglåsDommer137`, `løsbarSperre`
-  og `livlig`. [tester/kontroller.cjs](tester/kontroller.cjs) sammenligner 903
+  og `livlig`. [tester/kontroller.cjs](tester/kontroller.cjs) sammenligner 1 500
   overganger og klassifiseringer direkte mot [tester/Kjerne.lean](tester/Kjerne.lean).
 
 ## Normativt rammeverk og tolkningsprofiler
@@ -1682,8 +1688,10 @@ fem førsteordens normtyper (`plikt`, `forbud`, `tillatelse`, `kompetanse` og
   `pliktSkillerMotstridFraTomRegel` i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean)
   viser dette konkret for §§ 84 og 100 (funn 155).
 - **Broteoremer mot enkeltmodulene.** Alle 14 situasjonene i konsistenskartet
-  kobles med eksakte ekvivalensbevis (`bro_s145_utjevning` … `bro_s1_selvendring`)
-  til de opprinnelige bevisene i `Valgoppgjor`, `Dommervalg`, `Dommerkrav`,
+  kobles med eksakte bro- og ekvivalensbevis (`bro_s145_utjevning`,
+  `bro_s145_komplettValgoppgjør_iff`, `bro_s145_valgoppgjør` … `bro_s1_selvendring`)
+  til de opprinnelige bevisene i `Valgoppgjor` (`komplettValgoppgjørMulig` og
+  `ingenKvalifisererHeleValget`), `Dommervalg`, `Dommerkrav`,
   `Riket`, `Riksrettsvern`, `Fullmakter`, `Storting` og `Selvendring`.
 - **Global nedre grense.** `ingenProfilUtenMotstrid` og `nærliggendeErMinimal`
   viser at funn 145 (§§ 57 og 59) forblir `motstrid` under alle 4 096 profiler,
@@ -1705,15 +1713,27 @@ og konsistenskartet i [Konsistenskart.lean](Grunnloven/Konsistenskart.lean).
   `Riksrettslov` (§ 86) og `Menneskerettslov` (§ 92) samler utvalgte, presise skranker
   Grunnloven stiller til det underliggende lovverket. Hvert grensesnitt har både et
   `Prop`-predikat og en beregnbar `Bool`-kontroll med ekvivalensbevis (`prøv*_iff`).
-- **Avgrensning av lovinstansene.** De 15 navngitte instansene (gjeldende hovedlover og
-  hypotetiske varianter) representerer ikke hele lovteksten i hver enkelt lov, bare de
-  grunnlovsrelevante vilkårene som er trukket inn i grensesnittet. `Lovlag.lean`
-  modellerer som et uttrykkelig premiss (`ingenGrunnlovsstridigReserve59`) at en
-  vanlig valglov ikke kan omgå 4 %-kravet i § 59 tredje ledd uten
-  grunnlovsendring; `gyldigValglovLøserIkke145` og `reserveregelBryterGrunnloven`
-  viser følgene av dette premisset. `domstolloven_gyldig_faste` og
-  `domstolloven_strider_alle` (samt tilsvarende for `riksrettergangslovenGjeldende`) viser
-  at gjeldende lovs grunnlovsmessighet i modellen avhenger av tolkningslesningen i §§ 90 og 86.
+- **Avgrensning av lovinstansene og strukturell utledning for valgloven.** De 15
+  navngitte instansene (gjeldende hovedlover og hypotetiske varianter)
+  representerer ikke hele lovteksten i hver enkelt lov, bare de
+  grunnlovsrelevante vilkårene som er trukket inn i grensesnittet. For valgloven
+  utleder [Lovlag.lean](Grunnloven/Lovlag.lean) direkte fra
+  `Valgoppgjor.GyldigValgoppgjør` og § 59 — uten å forutsette et boolsk flagg —
+  både at tildeling av utjevningsmandat uten oppfylte § 59 tredje ledd-vilkår
+  (`reserveregelUtenSperre_bryter_59`, med egne korollarer for uregistrert parti,
+  manglende lister i alle distrikter og under 4 %) og omgjøring av de 19
+  utjevningsmandatene til direktemandater mot § 59 første ledd eller tomme
+  plasser (`omgjørUtjevningTilDirekte_bryter_59`,
+  `omgjørUtjevningTilDirekte169_bryter_59`) bryter `GyldigValgoppgjør`, og
+  generelt i `ingenGrunnlovsmessigOppgjørsregelLøser145` (et rent sunnhetskrav
+  der `fun _ => none` er lovlig, men ingen regel kan gi et gyldig 169-mandaters
+  oppgjør når intet parti kvalifiserer). `oppgjørsregelFor_oppfyller_59_iff`
+  knytter de to konkrete lovreglene (`valgloven2023Oppgjørsregel` og
+  `reserveOppgjørUtenSperre`) til flagget i `Valglov`, mens
+  `gyldigValglovLøserIkke145` samler `ValglovKrav` med det generelle resultatet.
+  `domstolloven_gyldig_faste` og `domstolloven_strider_alle` (samt tilsvarende
+  for `riksrettergangslovenGjeldende`) viser at gjeldende lovs grunnlovsmessighet
+  i modellen avhenger av tolkningslesningen i §§ 90 og 86.
 - **Konsekvenskontroll av grunnlovsforslag.** `vurderForslagEffekt` prøver åtte scenarier
   (`ingenEndring` og sju konkrete grunnlovsforslag) mot alle 15 lovinstanser under alle
   fire kombinasjoner av `Dommerbegrep` og `Sammensetning` (480 tilfeller) og viser hvilke
@@ -1899,9 +1919,9 @@ Milepæl 8 utvider kjernen og rettighetsmodellen i tre nye moduler:
     som en streng, omstridt lesning av § 113 (ettersom § 17 selv gir
     grunnlovshjemmel innen sitt saklige område), og (2) fast konstitusjonell
     praksis om at § 17 bare brukes når Stortinget ikke er samlet håndheves i
-    `Parlamentarisme.utstedProvisorisk17` og `samleStortinget`, mens
-    `vurderProvisorisk17` i `Krise.lean` følger selve ordlyden i
-    `Fullmakter.anordning`.
+    `Kjerne.utstedProvisorisk17`, `Parlamentarisme.utstedProvisorisk17` og
+    `samleStortinget`, mens `vurderProvisorisk17` i `Krise.lean` følger selve
+    ordlyden i `Fullmakter.anordning`.
   - *Form- og ansvarskrav (`statsrådFormOk`)*: Modellen samler både
     gyldighetsvilkår (§§ 27–28) og konstitusjonelle ansvarsplikter (§ 30
     protestplikt, § 82 opplysningsplikt og meddelelse til Stortinget) i én
@@ -1924,13 +1944,32 @@ Milepæl 8 utvider kjernen og rettighetsmodellen i tre nye moduler:
     (`nødrett_aldri_over_93`), og krever beslutningsdyktig statsråd,
     protokoll/protest, oppfylte eksterne nødrettsvilkår og meddelelse til
     Stortinget.
-  - *Bro til `Kjerne.lean` og `Vranglaas.lean`*: `krisefullmakter_løser_ikke_kjerneVranglås145`
-    og `krisefullmakter_løser_ikke_kjerneVranglås137` bygger på den eksplisitte
-    premissen at omgåelse av funn 145 (§§ 57, 59) eller funn 137 (§ 90) krever
-    grunnlovsfravik (`striderMotGrunnlov = true`), og viser da at verken § 17
-    eller beredskapsloven § 3 kan være gyldig hjemmel. Ulovfestet
-    konstitusjonell nødrett når Stortinget er avskåret holdes utenfor disse to
-    teoremene (og kan i modellen bare brukes under skrankene i `vurderNødrett`).
+  - *Bro til `Kjerne.lean` og `Vranglaas.lean`*: Provisoriske anordninger (§ 17,
+    `utstedProvisorisk17`), forskrifter etter beredskapsloven § 3
+    (`utstedBeredskapsforskrift3`) og Stortingets oppheving (`opphevKrisetiltak`,
+    jf. beredskapsloven § 3 andre ledd) er bygget direkte inn i `Kjerne.Handling`
+    (28 handlinger) med tilstandsdel `KriseTilstand`. I `Kjerne.utførSteg` endrer
+    disse krisehandlingene bare `krise`-feltet (`kjerneProvisorisk17_vilkår`,
+    `kjerneBeredskap3_vilkår`): for funn 145 speiler dette den generelle
+    umuligheten i `Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145`, og for funn
+    137 gjelder det under den vide lesningen av § 90 og fast dommertall i kjernen
+    (under den snevre lesningen kan beredskapsloven § 3 fravike vanlig lov som
+    domstolloven §§ 55 e–f). `krisefullmakter_løser_ikke_kjerneVranglås145` og
+    `krisefullmakter_løser_ikke_kjerneVranglås137` viser da ved global invariant
+    over alle 28 handlinger at ingen lovlig handlingsrekke i `Kjerne` opphever
+    vranglåsene, og ikke-vakuum-vitnene
+    `krisefullmakter_kan_utstedes_i_vranglås145` og `…137` viser at begge
+    krisefullmaktene lovlig kan utstedes i krigstid mens vranglåsene består.
+    Forenklinger i kjernemodellen: vilkåret «fare ved opphold» og plikten til
+    straks å innkalle Stortinget i beredskapsloven § 3 er ikke modellert,
+    `opphevKrisetiltak` opphever begge tiltak samlet, Kongens egen
+    opphevelsesadgang (§ 17 / § 3 andre ledd) er modellert separat i
+    `Fullmakter.kanOppheve`, og `krigEllerKrigsfare` er en ytre tilstandsparameter
+    som ingen handling endrer. `kjerneProvisorisk17_bro_krise` og
+    `kjerneBeredskap3_bro_krise` knytter kjerneovergangene til `vurderKriseSak`
+    og `Fullmakter.anordning`. Ulovfestet konstitusjonell nødrett når Stortinget
+    er avskåret holdes uttrykkelig utenfor `Kjerne.Handling` (og prøves separat
+    under skrankene i `vurderNødrett`).
 - **Parlamentarisme og budsjettlås ([Parlamentarisme.lean](Grunnloven/Parlamentarisme.lean)):**
   - Modellen forutsetter **fullt oppmøte (169 avgitte stemmer)**, slik at
     `harFlertall` samsvarer eksakt med `Storting.flertall _ 169`

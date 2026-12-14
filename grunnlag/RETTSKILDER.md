@@ -41,14 +41,21 @@ for [artikkelen](ARTIKKEL.md).
   fragmentering, men forutsatte stilltiende at minst ett parti alltid vil
   oppfylle vilkårene.
 - **Forholdet mellom vanlig lov og Grunnloven (lex superior):** I
-  [Grunnloven/Lovlag.lean](Grunnloven/Lovlag.lean) er det lagt inn som et
-  uttrykkelig premiss (`ingenGrunnlovsstridigReserve59`) at en lovfestet
-  reserveregel som gir utjevningsmandater til partier under 4 %, strider mot
-  Grunnloven § 59 tredje ledd. Teoremene `gyldigValglovLøserIkke145` og
-  `reserveregelBryterGrunnloven` viser følgene av dette premisset (en variant
-  som gir plassen som direktemandat mot § 59 første ledd, er ikke modellert i
-  `Lovlag.lean`). En sikker reserveregel må derfor stå i Grunnloven selv (jf.
-  `reserveregelForslagÅpner59` i [Lovlag.lean](Grunnloven/Lovlag.lean)).
+  [Grunnloven/Lovlag.lean](Grunnloven/Lovlag.lean) er det utledet direkte fra
+  `Valgoppgjor.GyldigValgoppgjør` og § 59 at både en lovfestet reserveregel som
+  tildeler utjevningsmandat uten oppfylte § 59 tredje ledd-vilkår
+  (`reserveregelUtenSperre_bryter_59`: uregistrert parti, manglende lister i
+  alle 19 distrikter eller under 4 %) og en regel som gjør de 19
+  utjevningsmandatene om til direktemandater mot § 59 første ledd eller lar
+  plasser stå tomme (`omgjørUtjevningTilDirekte_bryter_59`,
+  `omgjørUtjevningTilDirekte169_bryter_59`) bryter `GyldigValgoppgjør`.
+  Hovedteoremet `ingenGrunnlovsmessigOppgjørsregelLøser145` beviser generelt og
+  uten noe boolsk flaggpremiss at ingen lovfestet oppgjørsregel som overholder
+  `GyldigValgoppgjør`, kan gi et gyldig 169-mandaters oppgjør når intet parti
+  kvalifiserer (se også `oppgjørsregelFor_oppfyller_59_iff` for de to konkrete
+  oppgjørsreglene og `gyldigValglovLøserIkke145`). En sikker reserveregel må
+  derfor stå i Grunnloven selv (jf. `reserveregelForslagÅpner59` i
+  [Lovlag.lean](Grunnloven/Lovlag.lean)).
 
 ### 1.2 Prøving etter § 64, Riksvalgstyret (§ 72) og omvalg (§ 54)
 

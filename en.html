@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grunnleanen – a Lean 4 model of the Constitution of Norway</title>
-<meta name="description" content="English overview of Grunnleanen: a machine-checked partial model of the Constitution of the Kingdom of Norway in Lean 4, with 0 sorry, 0 custom axioms, 942 theorems and an offline proof viewer.">
+<meta name="description" content="English overview of Grunnleanen: a machine-checked partial model of the Constitution of the Kingdom of Norway in Lean 4, with 0 sorry, 0 custom axioms, 981 theorems and an offline proof viewer.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="en.css">
@@ -42,11 +42,11 @@
       <div class="en-ok"><dt><code>sorry</code> in the codebase</dt><dd>0</dd></div>
       <div class="en-ok"><dt>Custom axioms</dt><dd>0</dd></div>
       <div><dt>Lean files</dt><dd>41</dd></div>
-      <div><dt>Declarations</dt><dd>2,135</dd></div>
-      <div><dt>Theorems</dt><dd>942</dd></div>
-      <div><dt>Definitions</dt><dd>914</dd></div>
+      <div><dt>Declarations</dt><dd>2,186</dd></div>
+      <div><dt>Theorems</dt><dd>981</dd></div>
+      <div><dt>Definitions</dt><dd>925</dd></div>
       <div><dt>Documented questions &amp; findings</dt><dd>156</dd></div>
-      <div><dt>Browser–Lean parity checks</dt><dd>352k+</dd></div>
+      <div><dt>Browser–Lean parity checks</dt><dd>353k+</dd></div>
     </dl>
     <p class="en-tillit">Lean 4.36.0 (<code>leanprover/lean4:v4.36.0</code>), <code>Std</code> only, no Mathlib dependency. Every declaration uses at most Lean's three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). This is audited mechanically by <a href="grunnlag/tester/Dekning.lean"><code>tester/Dekning.lean</code></a>, which fails the check run on any custom axiom or <code>sorry</code>. The remaining declarations are structures, inductive types, instances and classes.</p>
   </section>
@@ -121,7 +121,8 @@
           <li><a href="bevis.html?symbol=Grunnloven.Valgoppgjor.komplettValgoppgjørMulig"><code>Valgoppgjor.komplettValgoppgjørMulig</code></a><span>A full 169-seat allocation exists iff some party qualifies under Art. 59.</span></li>
           <li><a href="bevis.html?symbol=Grunnloven.Valgoppgjor.ingenKvalifisererHeleValget"><code>Valgoppgjor.ingenKvalifisererHeleValget</code></a><span>If no party qualifies, no valid allocation exists.</span></li>
           <li><a href="bevis.html?symbol=Grunnloven.Konsistenskart.ingenProfilUtenMotstrid"><code>Konsistenskart.ingenProfilUtenMotstrid</code></a><span>The conflict persists in all 4,096 interpretation profiles (12 binary axes).</span></li>
-          <li><a href="bevis.html?symbol=Grunnloven.Lovlag.gyldigValglovLøserIkke145"><code>Lovlag.gyldigValglovLøserIkke145</code></a><span>No valid ordinary election statute can cure it.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Konsistenskart.bro_s145_komplettValgoppgj%C3%B8r_iff"><code>Konsistenskart.bro_s145_komplettValgoppgjør_iff</code></a><span>Connects the concrete <code>Landsvalg</code> norm evaluation to <code>Valgoppgjor.komplettValgoppgjørMulig</code> and matches <code>s145_utjevning</code> across all 4,096 profiles when no party qualifies.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Lovlag.ingenGrunnlovsmessigOppgj%C3%B8rsregelL%C3%B8ser145"><code>Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145</code></a><span>Boolean-free theorem derived directly from <code>GyldigValgoppgjør</code> &amp; Art. 59: no statutory allocation rule complying with Art. 59 can solve it.</span></li>
           <li><a href="bevis.html?symbol=Grunnloven.Valgdata.stortingsvalg2025_oppgjørMulig"><code>Valgdata.stortingsvalg2025_oppgjørMulig</code></a><span>The official 2025 result admits a complete allocation.</span></li>
           <li><a href="bevis.html?symbol=Grunnloven.Valgdata.stortingsvalg2009_oppgjørMulig"><code>Valgdata.stortingsvalg2009_oppgjørMulig</code></a><span>Likewise for 2009. The model reproduces all 169 seats in 2009, 2013, 2017, 2021 and 2025 with 0 discrepancies.</span></li>
           <li><a href="bevis.html?symbol=Grunnloven.Valgoppgjor.komplettValgoppgjørMuligMedSperre"><code>Valgoppgjor.komplettValgoppgjørMuligMedSperre</code></a><span>Parameterized version for counterfactual thresholds (2–6%).</span></li>
@@ -155,7 +156,7 @@
       <article class="en-resultat" aria-labelledby="rstate">
         <header><p class="overlinje">Kjerne.lean · global model</p></header>
         <h3 id="rstate">A constitutional state machine: liveness and deadlocks</h3>
-        <p>A unified state covers 5 state organs and 25 constitutional actions. On it the model proves constructive liveness, and it separates <em>resolvable</em> cross-article blocks (some lawful action sequence escapes) from <em>true</em> deadlocks (an invariant rules out every escape).</p>
+        <p>A unified state covers 5 state organs and 28 constitutional actions, including Art. 17 provisional decrees, Emergency Act § 3 regulations and Storting repeal. On it the model proves constructive liveness, and it separates <em>resolvable</em> cross-article blocks (some lawful action sequence escapes) from <em>true</em> deadlocks (an invariant rules out every escape across all 28 actions).</p>
         <ul class="en-bevis">
           <li><a href="bevis.html?symbol=Grunnloven.Livlighet.samletLivlighet"><code>Livlighet.samletLivlighet</code></a><span>Combined constructive liveness of the state machine.</span></li>
           <li><a href="bevis.html?symbol=Grunnloven.Vranglås.vranglåsValg145"><code>Vranglås.vranglåsValg145</code></a><span>Finding 145 as a deadlock in the global state.</span></li>
@@ -178,10 +179,11 @@
       <article class="en-resultat" aria-labelledby="rkrise">
         <header><p class="overlinje">Krise.lean · Parlamentarisme.lean · Rettighetssamspill.lean</p></header>
         <h3 id="rkrise">Emergency powers, negative parliamentarism and ECHR interplay</h3>
-        <p>The model covers the Emergency Act 1950 (<i lang="nb">beredskapsloven</i>), provisional decrees under Art. 17 and constitutional necessity. All three are bounded in the model by the non-derogable core of Art. 93 (bans on the death penalty, torture and inhuman treatment). Neither Art. 17 decrees nor the Emergency Act can cure the Finding 145 deadlock (assuming circumvention requires departing from the Constitution); unwritten constitutional necessity lies outside this proof. Budget deadlock under negative parliamentarism is a resolvable block in general. Four multi-right conflicts combine Chapter E of the Constitution with the European Convention on Human Rights.</p>
+        <p>The model covers the Emergency Act 1950 (<i lang="nb">beredskapsloven</i>), provisional decrees under Art. 17 and constitutional necessity. All three are bounded in the model by the non-derogable core of Art. 93 (bans on the death penalty, torture and inhuman treatment). Art. 17 decrees and Emergency Act § 3 regulations are embedded directly in <code>Kjerne.Handling</code>, where their transitions cannot alter constitutional election or judicial state (justified for Art. 59 by <code>Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145</code>, and for Finding 137 conditioned on the wide reading of Art. 90 and the fixed judge pool in the core model): invariant proofs paired with wartime non-vacuity witnesses show both powers genuinely execute while the deadlocks persist; unwritten constitutional necessity remains explicitly outside <code>Kjerne.Handling</code>. Budget deadlock under negative parliamentarism is a resolvable block in general. Four multi-right conflicts combine Chapter E of the Constitution with the European Convention on Human Rights.</p>
         <ul class="en-bevis">
           <li><a href="bevis.html?symbol=Grunnloven.Krise.nødrett_aldri_over_93"><code>Krise.nødrett_aldri_over_93</code></a><span>Constitutional necessity never overrides Art. 93.</span></li>
-          <li><a href="bevis.html?symbol=Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås145"><code>Krise.krisefullmakter_løser_ikke_kjerneVranglås145</code></a><span>Emergency powers do not resolve the Finding 145 deadlock.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Krise.krisefullmakter_løser_ikke_kjerneVranglås145"><code>Krise.krisefullmakter_løser_ikke_kjerneVranglås145</code></a><span>Global invariant over all 28 core actions (incl. Art. 17 and Emergency Act § 3) showing emergency transitions cannot escape Finding 145.</span></li>
+          <li><a href="bevis.html?symbol=Grunnloven.Krise.krisefullmakter_kan_utstedes_i_vrangl%C3%A5s145"><code>Krise.krisefullmakter_kan_utstedes_i_vranglås145</code></a><span>Non-vacuity witness: both emergency powers execute lawfully in wartime while the deadlock persists.</span></li>
           <li><a href="bevis.html?symbol=Grunnloven.Parlamentarisme.budsjettlås_løsbar_generell"><code>Parlamentarisme.budsjettlås_løsbar_generell</code></a><span>Budget deadlock is resolvable in general.</span></li>
           <li><a href="bevis.html?symbol=Grunnloven.Rettighetssamspill.miljøPrøvingAvhengerAvStandard"><code>Rettighetssamspill.miljøPrøvingAvhengerAvStandard</code></a><span>Environmental review (Art. 112) turns on an open standard.</span></li>
           <li><a href="bevis.html?symbol=Grunnloven.Rettighetssamspill.miljøEMK8KanFelleSelvOm112Passerer"><code>Rettighetssamspill.miljøEMK8KanFelleSelvOm112Passerer</code></a><span>ECHR Art. 8 can be decisive even when Art. 112 is satisfied.</span></li>
@@ -197,7 +199,7 @@
     <p class="en-under">Four independent checks connect the formal model, the public web interface and the source text.</p>
     <ol class="en-kjede">
       <li class="en-boks"><h3>Kernel-checked proofs</h3><p><code>lake build</code> type-checks all 41 files. <a href="grunnlag/tester/Dekning.lean"><code>tester/Dekning.lean</code></a> prints the axioms behind every declaration and fails on any custom axiom or <code>sorry</code>.</p></li>
-      <li class="en-boks"><h3>Browser–Lean parity</h3><p><code>tester/kontroller.cjs</code> runs over 352,000 automated comparisons between the JavaScript simulators and executable Lean oracles, so the outcomes shown in the browser match the definitions the theorems are about.</p></li>
+      <li class="en-boks"><h3>Browser–Lean parity</h3><p><code>tester/kontroller.cjs</code> runs over 353,000 automated comparisons between the JavaScript simulators and executable Lean oracles, so the outcomes shown in the browser match the definitions the theorems are about.</p></li>
       <li class="en-boks"><h3>Traceable proof cards</h3><p>54 proof cards in the simulators link each live outcome to the declaration and exact source lines that justify it, opened in the offline <a href="bevis.html">proof viewer</a>.</p></li>
       <li class="en-boks"><h3>Lovdata drift monitoring</h3><p><code>kilder/sjekk_lovdata.py</code> (Python standard library only), run weekly by GitHub Actions, compares SHA-256 hashes per article and per clause against Lovdata. It stores no copy of Lovdata's consolidated text.</p></li>
     </ol>
@@ -207,7 +209,7 @@
     <h2 id="explorers-title">Interactive explorers</h2>
     <p class="en-under">All explorers run offline in the browser. <span class="en-merke">UI in Norwegian Bokmål</span></p>
     <div class="en-katalog">
-      <a href="bevis.html"><strong>Lean proof viewer</strong><small>bevis.html</small><span>All 41 files and 2,135 declarations, with syntax highlighting, line links and axiom status.</span></a>
+      <a href="bevis.html"><strong>Lean proof viewer</strong><small>bevis.html</small><span>All 41 files and 2,186 declarations, with syntax highlighting, line links and axiom status.</span></a>
       <a href="valg.html#panel-landsvalg"><strong>Electoral lab</strong><small>valg.html</small><span>Official results 2009–2025, the full 169-seat allocation and a 2–6% threshold slider.</span></a>
       <a href="tilstand.html"><strong>Constitutional state machine</strong><small>tilstand.html</small><span>State organs, deadlocks, parliamentarism, budget lock and emergency powers.</span></a>
       <a href="profiler.html"><strong>Interpretation profiles</strong><small>profiler.html</small><span>All 4,096 profiles over 12 interpretive axes, with the consistency map.</span></a>

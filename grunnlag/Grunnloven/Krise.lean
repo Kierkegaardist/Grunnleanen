@@ -24,12 +24,23 @@ Modellerer grunnlovsrammene for krise- og beredskapsfullmakter:
    beslutningsdyktighet, foredragsplikt, protokoll- og protestplikt samt
    opplysningsplikt består også i krisesituasjoner.
 5. **Konstitusjonell nødrett og bro til `Kjerne.lean` / `Vranglaas.lean`**:
-   eksplisitte skranker for påberopt konstitusjonell nødrett, ufravikelig kjerne
-   for § 93, og et betinget resultat: under premissen om at omgåelse av funn
-   145 eller funn 137 krever grunnlovsfravik (`striderMotGrunnlov = true`), kan
-   verken § 17 eller beredskapsloven § 3 være gyldig hjemmel (koblingen mellom
-   tiltaket og tilstanden i `Kjerne.Tilstand` er ikke modellert, og ulovfestet
-   konstitusjonell nødrett holdes utenfor).
+   eksplisitte skranker for påberopt konstitusjonell nødrett og ufravikelig kjerne
+   for § 93. Provisoriske anordninger (§ 17) og forskrifter etter beredskapsloven
+   § 3 er nå bygd direkte inn i den globale tilstandsmaskinen som
+   `Kjerne.Handling.utstedProvisorisk17`, `Kjerne.Handling.utstedBeredskapsforskrift3`
+   og `Kjerne.Handling.opphevKrisetiltak` (med `Kjerne.KriseTilstand` i tilstanden).
+   Derfor kvantifiserer resultatene om funn 145 og funn 137 direkte over
+   overgangsrelasjonen i `Kjerne.Tilstand` over alle 28 handlinger — uten et
+   frikoblet `striderMotGrunnlov = true`-premiss på en separat `KriseSak`.
+   At de innebygde krisehandlingene ikke kan endre valg- eller domstolstilstanden,
+   ligger i selve overgangsreglene i `Kjerne.utførSteg` (for funn 145 rettslig
+   begrunnet i `Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145`; for funn 137
+   forutsetter det den vide lesningen av § 90 og fast dommertall i kjernen, siden
+   beredskapsloven § 3 kan fravike vanlig lov som domstolloven §§ 55 e–f).
+   Konkrete vitner viser at fullmaktene lovlig kan tas i bruk i krigstid midt i
+   vranglåsen, og broteoremer knytter kjernesteget til `vurderKriseSak` og
+   `Fullmakter.anordning`. Ulovfestet konstitusjonell nødrett er bevisst holdt
+   utenfor `Kjerne.Handling` og vurderes bare i `vurderNødrett`.
 
 Åpne rettslige standarder (som «fare for riket», «særlig stor viktighet» og
 nødrettens forholdsmessighet) tas inn som eksplisitte, typede premisser utenfra.
@@ -74,7 +85,7 @@ class Beredskapslov where
   kanFravikeGrunnlov : Bool
   /-- Krever loven at bestemmelser straks meddeles Stortinget (§ 3 andre ledd)? -/
   straksMeddelelseTilStortinget : Bool
-  /-- Bevarer loven Stortingets rett til når som helst å oppheve bestemmelsene (§ 3 tredje ledd)? -/
+  /-- Bevarer loven Stortingets rett til når som helst å oppheve bestemmelsene (§ 3 andre ledd)? -/
   stortingetsOpphevelsesrett : Bool
   /-- Er fullmaktene tidsbegrenset (opphører når Stortinget opphever eller ved ny sesjon)? -/
   tidsbegrenset : Bool
@@ -472,36 +483,245 @@ theorem protest_og_opplysning_bro :
     Storting.bruddPåOpplysningsplikt (.opplysning true .stortinget true false) = true :=
   ⟨Fullmakter.muntligAleneUtilstrekkelig, rfl⟩
 
-/-! ## 4. Bro til `Kjerne.lean` og `Vranglaas.lean` -/
+/-! ## 4. Krisefullmaktene i den globale tilstandsmaskinen (`Kjerne.lean` / `Vranglaas.lean`)
 
-/-- Under forutsetning om at omgåelse av funn 145 (§§ 57, 59) krever grunnlovsfravik
-    (`striderMotGrunnlov = true`), kan verken § 17 eller beredskapsloven § 3 være gyldig
-    hjemmel. Ulovfestet konstitusjonell nødrett når Stortinget er avskåret holdes utenfor. -/
+§ 17 og beredskapsloven § 3 er egne handlinger i `Kjerne.Handling`. Teoremene her
+kvantifiserer direkte over overgangsfunksjonen `Kjerne.utførSteg` (alle 28 handlinger)
+fremfor over en frikoblet `KriseSak`. Merk at kriseovergangene i `Kjerne.utførSteg`
+bare endrer `krise`-feltet (`kjerneProvisorisk17_vilkår`, `kjerneBeredskap3_vilkår`):
+for funn 145 speiler dette den strukturelle umuligheten i
+`Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145`, og for funn 137 gjelder det under
+den vide lesningen av § 90 og fast dommertall i kjernen (siden beredskapsloven § 3
+kan fravike vanlig lov som domstolloven §§ 55 e–f). Ulovfestet konstitusjonell
+nødrett er bevisst holdt utenfor `Kjerne.Handling` og omfattes ikke. -/
+
+/-- Krisefullmaktene rører bare krisetilstanden: en provisorisk anordning (§ 17)
+    endrer verken klokke, konge, regjering, Storting, lovsak eller domstoler. -/
+theorem kjerneProvisorisk17_vilkår {k s' : Kjerne.Tilstand} {i l g : Bool}
+    (hs : Kjerne.lovligSteg k (.utstedProvisorisk17 i l g) s') :
+    k.storting.samlet = false ∧ k.regjering.fungerende = true ∧
+      k.krise.provisorisk17Aktiv = false ∧ i = true ∧ l = false ∧ g = false ∧
+      s' = { k with krise := { k.krise with provisorisk17Aktiv := true } } := by
+  simp only [Kjerne.lovligSteg, Kjerne.utførSteg] at hs
+  split at hs
+  · rename_i hVilkår
+    simp only [Bool.and_eq_true, Bool.not_eq_true'] at hVilkår
+    obtain ⟨⟨⟨⟨⟨hS, hF⟩, hA⟩, hI⟩, hL⟩, hG⟩ := hVilkår
+    cases hs
+    exact ⟨hS, hF, hA, hI, hL, hG, rfl⟩
+  · cases hs
+
+/-- Beredskapsloven § 3 i kjernen: forskriften krever krig eller krigsfare, et
+    fungerende statsråd og at den ikke strider mot Grunnloven — og rører bare
+    krisetilstanden. -/
+theorem kjerneBeredskap3_vilkår {k s' : Kjerne.Tilstand} {g : Bool}
+    (hs : Kjerne.lovligSteg k (.utstedBeredskapsforskrift3 g) s') :
+    k.krise.krigEllerKrigsfare = true ∧ k.regjering.fungerende = true ∧
+      k.krise.beredskap3Aktiv = false ∧ g = false ∧
+      s' = { k with krise := { k.krise with beredskap3Aktiv := true } } := by
+  simp only [Kjerne.lovligSteg, Kjerne.utførSteg] at hs
+  split at hs
+  · rename_i hVilkår
+    simp only [Bool.and_eq_true, Bool.not_eq_true'] at hVilkår
+    obtain ⟨⟨⟨hK, hF⟩, hA⟩, hG⟩ := hVilkår
+    cases hs
+    exact ⟨hK, hF, hA, hG, rfl⟩
+  · cases hs
+
+/-- **Funn 145 og krisefullmaktene (§§ 17, 57, 59 og beredskapsloven § 3).**
+    Når intet parti kvalifiserer til utjevning, kan Stortinget aldri konstitueres og
+    valget aldri gjøres opp med 169 mandater over alle 28 handlinger i kjernen,
+    inkludert de innebygde krisefullmaktene (som i overgangsmodellen bare endrer
+    `krise`, i tråd med `Lovlag.ingenGrunnlovsmessigOppgjørsregelLøser145`).
+    Selv etter at en provisorisk anordning eller en beredskapsforskrift faktisk er
+    utstedt, står valget fast og vranglåsen består. -/
 theorem krisefullmakter_løser_ikke_kjerneVranglås145
-    (k : Kjerne.Tilstand) (hValg : k.storting.valg = .stemmerAvgitt 0)
-    (s : KriseSak) (ht : s.tiltak = .provisoriskAnordning ∨ s.tiltak = .beredskapsforskrift)
-    (hFravik : s.striderMotGrunnlov = true) :
+    (k : Kjerne.Tilstand) (hValg : k.storting.valg = .stemmerAvgitt 0) :
     Kjerne.VranglåsFor (fun s' => s'.storting.erKonstituert = true) k ∧
-    vurderKriseSak s = .ugyldigGrunnlov := by
-  refine ⟨(Vranglås.vranglåsValg145 hValg).1, ?_⟩
-  rcases ht with h | h <;>
-    simp [vurderKriseSak, h, vurderProvisorisk17, vurderBeredskap3, hFravik]
+    Kjerne.VranglåsFor (fun s' => s'.storting.valg = .oppgjort 169) k ∧
+    (∀ i l g s', Kjerne.lovligSteg k (.utstedProvisorisk17 i l g) s' →
+      s'.storting.valg = .stemmerAvgitt 0 ∧
+      Kjerne.VranglåsFor (fun t => t.storting.erKonstituert = true) s') ∧
+    (∀ g s', Kjerne.lovligSteg k (.utstedBeredskapsforskrift3 g) s' →
+      s'.storting.valg = .stemmerAvgitt 0 ∧
+      Kjerne.VranglåsFor (fun t => t.storting.erKonstituert = true) s') := by
+  have etter : ∀ h s', Kjerne.lovligSteg k h s' →
+      s'.storting.valg = .stemmerAvgitt 0 ∧
+      Kjerne.VranglåsFor (fun t => t.storting.erKonstituert = true) s' := by
+    intro h s' hs
+    have hv := Vranglås.invariant_valg145 k h s' hValg hs
+    exact ⟨hv, (Vranglås.vranglåsValg145 hv).1⟩
+  exact ⟨(Vranglås.vranglåsValg145 hValg).1, (Vranglås.vranglåsValg145 hValg).2,
+    fun _ _ _ s' hs => etter _ s' hs, fun _ s' hs => etter _ s' hs⟩
 
-/-- Tilsvarende for funn 137 (§§ 90, 95): verken § 17 eller beredskapsloven § 3
-    kan sette til side § 90 første ledd i strid med Grunnloven. -/
+/-- **Funn 137 og krisefullmaktene (§§ 17, 90, 95 og beredskapsloven § 3).**
+    Under den vide lesningen av § 90 og med fast dommertall i kjernen kan saken
+    aldri avgjøres i tide over alle 28 handlinger uten ledig dommer og uten
+    innstilling innen fristen. Etter en provisorisk anordning eller en
+    beredskapsforskrift er saken fortsatt pågående med samme frist, og vranglåsen
+    består. (Under den snevre lesningen av § 90 der konstituering reguleres ved
+    vanlig lov, kan beredskapsloven § 3 fravike domstolloven §§ 55 e–f.) -/
 theorem krisefullmakter_løser_ikke_kjerneVranglås137
     (k : Kjerne.Tilstand) {frist : Nat}
     (hSak : k.domstol.aktivSak = .pågående frist)
     (hLedig : k.domstol.ledigeDommere = 0)
     (hDag : k.tid.dag ≤ frist)
-    (hInn : ∀ r, k.domstol.innstillingKlar = some r → frist < r)
-    (s : KriseSak) (ht : s.tiltak = .provisoriskAnordning ∨ s.tiltak = .beredskapsforskrift)
-    (hFravik : s.striderMotGrunnlov = true) :
+    (hInn : ∀ r, k.domstol.innstillingKlar = some r → frist < r) :
     Kjerne.VranglåsFor (fun s' => s'.domstol.aktivSak = .avgjortITide) k ∧
-    vurderKriseSak s = .ugyldigGrunnlov := by
-  refine ⟨Vranglås.vranglåsDommer137 hSak hLedig hDag hInn, ?_⟩
-  rcases ht with h | h <;>
-    simp [vurderKriseSak, h, vurderProvisorisk17, vurderBeredskap3, hFravik]
+    (∀ i l g s', Kjerne.lovligSteg k (.utstedProvisorisk17 i l g) s' →
+      s'.domstol.aktivSak = .pågående frist ∧
+      Kjerne.VranglåsFor (fun t => t.domstol.aktivSak = .avgjortITide) s') ∧
+    (∀ g s', Kjerne.lovligSteg k (.utstedBeredskapsforskrift3 g) s' →
+      s'.domstol.aktivSak = .pågående frist ∧
+      Kjerne.VranglåsFor (fun t => t.domstol.aktivSak = .avgjortITide) s') := by
+  have etter : ∀ h s', Kjerne.lovligSteg k h s' →
+      s'.domstol.aktivSak = .pågående frist ∧
+      Kjerne.VranglåsFor (fun t => t.domstol.aktivSak = .avgjortITide) s' := by
+    intro h s' hs
+    obtain ⟨hSak', hLedig', hDag', hInn'⟩ :=
+      Vranglås.invariant_dommer137 frist k h s' ⟨hSak, hLedig, hDag, hInn⟩ hs
+    exact ⟨hSak', Vranglås.vranglåsDommer137 hSak' hLedig' hDag' hInn'⟩
+  exact ⟨Vranglås.vranglåsDommer137 hSak hLedig hDag hInn,
+    fun _ _ _ s' hs => etter _ s' hs, fun _ s' hs => etter _ s' hs⟩
+
+/-! ### Ikke-tomhet: krisefullmaktene kan faktisk brukes midt i vranglåsene -/
+
+/-- Funn 145 i krigstid: intet parti kvalifiserer til utjevning, Stortinget er ikke
+    samlet, og det foreligger krig eller krigsfare (beredskapsloven § 3). -/
+def krigsVranglås145 : Kjerne.Tilstand :=
+  { Kjerne.standardTilstand with
+    storting := { Kjerne.standardTilstand.storting with valg := .stemmerAvgitt 0, samlet := false }
+    krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := false, beredskap3Aktiv := false } }
+
+/-- Funn 137 i krigstid: dag 30 er fristdagen, ingen dommer er ledig og ingen
+    innstilling foreligger; Stortinget er ute av sesjon og ikke samlet, og det
+    foreligger krig eller krigsfare. -/
+def krigsVranglås137 : Kjerne.Tilstand :=
+  { Kjerne.standardTilstand with
+    tid := { Kjerne.standardTilstand.tid with dag := 30 }
+    storting := { Kjerne.standardTilstand.storting with samlet := false, sesjonAvsluttet := true }
+    domstol := { Kjerne.standardTilstand.domstol with
+      ledigeDommere := 0, innstillingKlar := none, aktivSak := .pågående 30 }
+    krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := false, beredskap3Aktiv := false } }
+
+/-- Ikke-tomhetsvitne for funn 145: både en provisorisk anordning (§ 17) og en
+    beredskapsforskrift (beredskapsloven § 3) utstedes lovlig etter hverandre i
+    krigstid, begge er i kraft — og Stortinget kan likevel aldri konstitueres. -/
+theorem krisefullmakter_kan_utstedes_i_vranglås145 :
+    ∃ s', Kjerne.utførSti krigsVranglås145
+        [.utstedProvisorisk17 true false false, .utstedBeredskapsforskrift3 false] = some s' ∧
+      s'.krise.provisorisk17Aktiv = true ∧ s'.krise.beredskap3Aktiv = true ∧
+      s'.storting.valg = .stemmerAvgitt 0 ∧
+      Kjerne.VranglåsFor (fun t => t.storting.erKonstituert = true) s' :=
+  ⟨{ krigsVranglås145 with
+      krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := true, beredskap3Aktiv := true } },
+    by decide, rfl, rfl, rfl, (Vranglås.vranglåsValg145 rfl).1⟩
+
+/-- Ikke-tomhetsvitne for funn 137: begge krisefullmaktene utstedes lovlig på
+    fristdagen i krigstid — og saken kan likevel aldri avgjøres i tide. -/
+theorem krisefullmakter_kan_utstedes_i_vranglås137 :
+    ∃ s', Kjerne.utførSti krigsVranglås137
+        [.utstedProvisorisk17 true false false, .utstedBeredskapsforskrift3 false] = some s' ∧
+      s'.krise.provisorisk17Aktiv = true ∧ s'.krise.beredskap3Aktiv = true ∧
+      s'.domstol.aktivSak = .pågående 30 ∧
+      Kjerne.VranglåsFor (fun t => t.domstol.aktivSak = .avgjortITide) s' :=
+  ⟨{ krigsVranglås137 with
+      krise := { krigEllerKrigsfare := true, provisorisk17Aktiv := true, beredskap3Aktiv := true } },
+    by decide, rfl, rfl, rfl,
+    Vranglås.vranglåsDommer137 rfl rfl (Nat.le_refl 30) (fun _ h => by cases h)⟩
+
+/-! ### Bro mellom kjernesteget, `vurderKriseSak` og `Fullmakter.anordning` -/
+
+/-- Bro fra kjernen (§ 17): et lovlig `utstedProvisorisk17`-steg oppfyller den eksakte
+    anordningsprøven i `Fullmakter.lean` ved utstedelsen, og en `KriseSak` med samme
+    materielle parametre og oppfylte formkrav (§§ 27, 28, 30, 82, 93 og 113) vurderes
+    som gyldig i `vurderKriseSak`. -/
+theorem kjerneProvisorisk17_bro_krise {k s' : Kjerne.Tilstand} {i l g : Bool}
+    (hs : Kjerne.lovligSteg k (.utstedProvisorisk17 i l g) s') (t : Nat)
+    (sak : KriseSak) (ht : sak.tiltak = .provisoriskAnordning)
+    (hi : sak.innenfor17Område = i) (hl : sak.striderMotLov = l)
+    (hg : sak.striderMotGrunnlov = g)
+    (h93 : sak.berørerUfravikelig93 = false) (ho : sak.opphevetEllerUtløpt = false)
+    (hf : statsrådFormOk sak = true) (h113 : sak.harLovhjemmel113 = true) :
+    Fullmakter.anordning i g l false t t = true ∧ vurderKriseSak sak = .gyldig := by
+  obtain ⟨-, -, -, rfl, rfl, rfl, -⟩ := kjerneProvisorisk17_vilkår hs
+  refine ⟨by simp [Fullmakter.anordning, Fullmakter.kanGi], ?_⟩
+  simp [vurderKriseSak, ht, vurderProvisorisk17, hi, hl, hg, h93, ho, hf, h113]
+
+/-- Bro til kjernen (§ 17): en gyldig provisorisk anordning etter `vurderKriseSak`
+    kan utstedes lovlig i kjernen når Stortinget ikke er samlet, statsrådet fungerer
+    og ingen anordning allerede er i kraft. -/
+theorem kriseProvisorisk17_bro_kjerne (k : Kjerne.Tilstand) (sak : KriseSak)
+    (ht : sak.tiltak = .provisoriskAnordning) (hOk : vurderKriseSak sak = .gyldig)
+    (hS : k.storting.samlet = false) (hF : k.regjering.fungerende = true)
+    (hA : k.krise.provisorisk17Aktiv = false) :
+    Kjerne.lovligSteg k
+      (.utstedProvisorisk17 sak.innenfor17Område sak.striderMotLov sak.striderMotGrunnlov)
+      { k with krise := { k.krise with provisorisk17Aktiv := true } } := by
+  simp only [vurderKriseSak, ht, vurderProvisorisk17] at hOk
+  cases h93 : sak.berørerUfravikelig93 <;>
+  cases hg : sak.striderMotGrunnlov <;>
+  cases ho : sak.opphevetEllerUtløpt <;>
+  cases hf : statsrådFormOk sak <;>
+  cases hi : sak.innenfor17Område <;>
+  cases hl : sak.striderMotLov <;>
+  cases h113 : sak.harLovhjemmel113 <;>
+    simp_all [Kjerne.lovligSteg, Kjerne.utførSteg]
+
+/-- Bro fra kjernen (beredskapsloven § 3): et lovlig `utstedBeredskapsforskrift3`-steg
+    svarer til en gyldig beredskapsforskrift i `vurderKriseSak` for en sak på nivå
+    krig eller krigsfare, med samme grunnlovsparameter, oppfylte formkrav og
+    meddelelse til Stortinget — også når forskriften fraviker vanlig lov. -/
+theorem kjerneBeredskap3_bro_krise {k s' : Kjerne.Tilstand} {g : Bool}
+    (hs : Kjerne.lovligSteg k (.utstedBeredskapsforskrift3 g) s')
+    (sak : KriseSak) (ht : sak.tiltak = .beredskapsforskrift)
+    (hn : sak.nivå = .krigEllerKrigsfare) (hg : sak.striderMotGrunnlov = g)
+    (h93 : sak.berørerUfravikelig93 = false) (ho : sak.opphevetEllerUtløpt = false)
+    (hf : statsrådFormOk sak = true) (hm : sak.meddeltStortinget = true) :
+    k.krise.krigEllerKrigsfare = true ∧ vurderKriseSak sak = .gyldig := by
+  obtain ⟨hK, -, -, rfl, -⟩ := kjerneBeredskap3_vilkår hs
+  refine ⟨hK, ?_⟩
+  simp [vurderKriseSak, ht, vurderBeredskap3, hn, hg, h93, ho, hf, hm,
+    KriseNivå.erKrigEllerAvskåret]
+
+/-- Bro til kjernen (beredskapsloven § 3): en gyldig beredskapsforskrift etter
+    `vurderKriseSak` kan utstedes lovlig i kjernen når det foreligger krig eller
+    krigsfare, statsrådet fungerer og ingen forskrift allerede er i kraft. -/
+theorem kriseBeredskap3_bro_kjerne (k : Kjerne.Tilstand) (sak : KriseSak)
+    (ht : sak.tiltak = .beredskapsforskrift) (hOk : vurderKriseSak sak = .gyldig)
+    (hK : k.krise.krigEllerKrigsfare = true) (hF : k.regjering.fungerende = true)
+    (hA : k.krise.beredskap3Aktiv = false) :
+    Kjerne.lovligSteg k (.utstedBeredskapsforskrift3 sak.striderMotGrunnlov)
+      { k with krise := { k.krise with beredskap3Aktiv := true } } := by
+  have hg : sak.striderMotGrunnlov = false := by
+    cases h : sak.striderMotGrunnlov
+    · rfl
+    · simp [vurderKriseSak, ht, vurderBeredskap3, h] at hOk
+  simp [Kjerne.lovligSteg, Kjerne.utførSteg, hK, hF, hA, hg]
+
+/-- Stortingets opphevelsesadgang i kjernen (beredskapsloven § 3 andre ledd samt
+    lovgivningsoppheving av § 17-anordninger): et konstituert Storting i åpen sesjon
+    kan oppheve aktive krisetiltak i kjernen, og etter opphevelsen er ingen av dem i kraft.
+    (Kongens egen opphevelsesadgang er modellert i `Fullmakter.kanOppheve`.) -/
+theorem kjerne_stortinget_kan_oppheve (k : Kjerne.Tilstand)
+    (hK : k.storting.erKonstituert = true) (hÅ : k.storting.sesjonAvsluttet = false)
+    (hAktiv : k.krise.provisorisk17Aktiv = true ∨ k.krise.beredskap3Aktiv = true) :
+    ∃ s', Kjerne.lovligSteg k .opphevKrisetiltak s' ∧
+      s'.krise.provisorisk17Aktiv = false ∧ s'.krise.beredskap3Aktiv = false := by
+  have hEn : (k.krise.provisorisk17Aktiv || k.krise.beredskap3Aktiv) = true := by
+    rcases hAktiv with h | h <;> simp [h]
+  exact ⟨_, by simp [Kjerne.lovligSteg, Kjerne.utførSteg, hK, hÅ, hEn]; rfl, rfl, rfl⟩
+
+/-- § 17: en provisorisk anordning faller bort når et nytt storting konstitueres,
+    mens en beredskapsforskrift står til Stortinget selv opphever den. -/
+theorem kjerneProvisorisk17_utløper_ved_konstituering {k s' : Kjerne.Tilstand}
+    (hs : Kjerne.lovligSteg k .konstituerStortinget s') :
+    s'.krise.provisorisk17Aktiv = false ∧ s'.krise.beredskap3Aktiv = k.krise.beredskap3Aktiv := by
+  simp only [Kjerne.lovligSteg, Kjerne.utførSteg] at hs
+  split at hs
+  · cases hs
+    exact ⟨rfl, rfl⟩
+  · cases hs
 
 /-! ## 5. Kuraterte krisesaker for utprøving og grensesnitt -/
 

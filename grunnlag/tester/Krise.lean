@@ -251,6 +251,35 @@ def rens (s : String) : String :=
 #guard vurderKriseSak sakNødrettAvskåret == .gyldigKunSomNødrett
 #guard vurderKriseSak { sakNødrettAvskåret with berørerUfravikelig93 := true } == .ugyldigGrunnlov
 
+-- Krisefullmaktene i den globale kjernen (§ 17 og beredskapsloven § 3).
+#guard Grunnloven.Kjerne.kanUtføre krigsVranglås145
+  (.utstedProvisorisk17 true false false)
+#guard Grunnloven.Kjerne.kanUtføre krigsVranglås145 (.utstedBeredskapsforskrift3 false)
+#guard Grunnloven.Kjerne.kanUtføre krigsVranglås137 (.utstedProvisorisk17 true false false)
+#guard Grunnloven.Kjerne.kanUtføre krigsVranglås137 (.utstedBeredskapsforskrift3 false)
+#guard !Grunnloven.Kjerne.kanUtføre krigsVranglås145 .opphevKrisetiltak
+
+example : Grunnloven.Kjerne.VranglåsFor (fun s' => s'.storting.erKonstituert = true)
+    krigsVranglås145 :=
+  (krisefullmakter_løser_ikke_kjerneVranglås145 krigsVranglås145 rfl).1
+
+example : Grunnloven.Kjerne.VranglåsFor (fun s' => s'.domstol.aktivSak = .avgjortITide)
+    krigsVranglås137 :=
+  (krisefullmakter_løser_ikke_kjerneVranglås137 krigsVranglås137 rfl rfl (Nat.le_refl 30)
+    (fun _ h => by cases h)).1
+
+-- Broen: en gyldig § 17-sak og en gyldig § 3-forskrift kan utføres i kjernen.
+example : Grunnloven.Kjerne.lovligSteg krigsVranglås145
+    (.utstedProvisorisk17 sakProvisoriskGyldig.innenfor17Område
+      sakProvisoriskGyldig.striderMotLov sakProvisoriskGyldig.striderMotGrunnlov)
+    { krigsVranglås145 with krise := { krigsVranglås145.krise with provisorisk17Aktiv := true } } :=
+  kriseProvisorisk17_bro_kjerne _ _ rfl (by decide) rfl (by decide) rfl
+
+example : Grunnloven.Kjerne.lovligSteg krigsVranglås145
+    (.utstedBeredskapsforskrift3 sakBeredskapLovfravik.striderMotGrunnlov)
+    { krigsVranglås145 with krise := { krigsVranglås145.krise with beredskap3Aktiv := true } } :=
+  kriseBeredskap3_bro_kjerne _ _ rfl (by decide) rfl (by decide) rfl
+
 end KriseOrakel
 
 def main : IO Unit := do

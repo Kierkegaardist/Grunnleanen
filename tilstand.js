@@ -47,6 +47,7 @@
      Hver handling har faste parametre. «relevant» sier om en sperret handling er verdt å vise frem. */
 
   function pågår(s) { return s.domstol.aktivSak.type === "pågående"; }
+  function kriseAktiv(s) { return s.krise.provisorisk17Aktiv || s.krise.beredskap3Aktiv; }
   function forelagt(s) { return s.lov.type === "forelagt"; }
 
   var KATALOG = [
@@ -109,6 +110,21 @@
       relevant: function () { return false; } },
     { n: "grunnlovsvedtak", lag: function () { return H("vedtaGrunnlovsendring", 169, 113, true); }, t: "Vedta grunnlovsendringen, 113 av 169 for", p: "§§ 73, 121",
       relevant: function (s) { return s.storting.grunnlovsforslagPeriode !== null; } },
+    { n: "provisorisk17", lag: function () { return H("utstedProvisorisk17", true, false, false); },
+      t: "Kongen gir en provisorisk anordning om handel, toll, næring eller offentlig regulering", p: "§ 17",
+      relevant: function (s) { return !s.storting.samlet; } },
+    { n: "provisorisk17Lovstrid", lag: function () { return H("utstedProvisorisk17", true, true, false); },
+      t: "Gi en provisorisk anordning som fraviker gjeldende lov", p: "§ 17",
+      relevant: function () { return false; } },
+    { n: "beredskap3", lag: function () { return H("utstedBeredskapsforskrift3", false); },
+      t: "Kongen i statsråd gir en beredskapsforskrift som kan fravike vanlig lov", p: "beredskapsloven § 3",
+      relevant: function (s) { return s.krise.krigEllerKrigsfare; } },
+    { n: "beredskap3Grunnlov", lag: function () { return H("utstedBeredskapsforskrift3", true); },
+      t: "Gi en beredskapsforskrift som fraviker Grunnloven", p: "beredskapsloven § 3",
+      relevant: function () { return false; } },
+    { n: "opphevKrise", lag: function () { return H("opphevKrisetiltak"); },
+      t: "Stortinget opphever anordningen og beredskapsforskriften", p: "§ 17, beredskapsloven § 3",
+      relevant: kriseAktiv },
     { n: "dag", lag: function () { return H("gåTilNesteDag"); }, t: "Gå til neste dag", p: "§ 95",
       relevant: function () { return true; } },
     { n: "uke", gjenta: 7, lag: function () { return H("gåTilNesteDag"); }, t: "Gå én uke frem (7 dager)", p: "§ 95",
@@ -210,10 +226,10 @@
       tekst: "En eller flere viktige handlinger er sperret akkurat nå, men en lovlig omvei finnes. Listen over lovlige handlinger viser veien videre.",
       lean: ["LøsbarSperre", "KanNå"] },
     vranglåsValg145: { tittel: "Vranglås (funn 145)", klasse: "ikke", funn: "145",
-      tekst: "Stemmene er avgitt, men intet parti kvalifiserer til utjevningsmandat. Valgoppgjøret kan ikke fordele 169 mandater (§§ 57, 59), og Stortinget kan aldri konstitueres. Ingen lovlig sti fører ut.",
+      tekst: "Stemmene er avgitt, men intet parti kvalifiserer til utjevningsmandat. Valgoppgjøret kan ikke fordele 169 mandater (§§ 57, 59), og Stortinget kan aldri konstitueres. Ingen lovlig sti fører ut, heller ikke via provisoriske anordninger (§ 17) eller beredskapsforskrifter (beredskapsloven § 3).",
       lean: ["VranglåsFor", "vranglås_av_invariant", "ingenKvalifiserer"] },
     vranglåsDommer137: { tittel: "Vranglås (funn 137)", klasse: "ikke", funn: "137",
-      tekst: "Saken verserer, men ingen dommer er ledig, og innstillingen kommer ikke før fristen. Å utnevne uten innstilling bryter § 90, å vente bryter § 95. Saken kan ikke avgjøres i tide.",
+      tekst: "Saken verserer, men ingen dommer er ledig, og innstillingen kommer ikke før fristen. Under den vide lesningen av § 90 og med fast dommertall i modellen bryter utnevnelse uten innstilling § 90 og venting § 95 — heller ikke de innebygde krisefullmaktene (§ 17, beredskapsloven § 3) løser vranglåsen i kjernen.",
       lean: ["VranglåsFor", "vranglås_av_invariant", "rimeligTidMulig"] },
     vranglåsFristBrutt: { tittel: "Vranglås (frist brutt)", klasse: "ikke",
       tekst: "Fristen for rimelig tid er allerede passert (§ 95). Saken kan ikke lenger avgjøres i tide.",
@@ -266,7 +282,7 @@
   }
 
   function organRader(s) {
-    var t = s.tid, k = s.konge, r = s.regjering, st = s.storting, d = s.domstol;
+    var t = s.tid, k = s.konge, r = s.regjering, st = s.storting, d = s.domstol, kr = s.krise;
     return {
       tid: [["Dag", String(t.dag)], ["Valgperiode", String(t.valgperiode.periode)], ["Storting i perioden", t.valgperiode.storting + ". storting"],
         ["Startdato", t.dato.dag + ". " + MÅNEDER[t.dato.måned - 1] + " " + t.dato.år]],
@@ -275,7 +291,9 @@
         ["Dager siden tronskiftet", String(k.dagerSidenDød)]],
       regjering: [["Medlemmer", String(r.ordinære)], ["Til stede", String(r.møtt)], ["Statsministre", String(r.statsministre)],
         ["Lovlig forfall", jaNei(r.lovligForfall)], ["Mistillit", tekstMistillit(r.mistillit)], ["Avskjed søkt", jaNei(r.avskjedSøkt)],
-        ["Fratrådt", jaNei(r.fratrådt)]],
+        ["Fratrådt", jaNei(r.fratrådt)], ["Krig eller krigsfare", jaNei(kr.krigEllerKrigsfare)],
+        ["Provisorisk anordning (§ 17)", kr.provisorisk17Aktiv ? "I kraft" : "Ingen"],
+        ["Beredskapsforskrift (§ 3)", kr.beredskap3Aktiv ? "I kraft" : "Ingen"]],
       storting: [["Valg", tekstValg(st.valg)], ["Samlet", jaNei(st.samlet)], ["Sesjon avsluttet", jaNei(st.sesjonAvsluttet)],
         ["Til stede", String(st.tilStede)],
         ["Grunnlovsforslag", st.grunnlovsforslagPeriode === null ? "Ingen" : "Fremsatt i periode " + st.grunnlovsforslagPeriode]],
@@ -313,7 +331,7 @@
         dom: K.kreverEd(s.konge) ? "Må avlegge ed" : !s.konge.myndig && !s.konge.innkaltStorting ? "Umyndig, Stortinget ikke innkalt"
           : !s.konge.myndig ? "Umyndig, Stortinget innkalt" : "Utøver kongemakten" }, r.konge, f && f.konge),
       organKort("Statsrådet", { klasse: K.fungerende(reg) ? "ok" : "ikke",
-        dom: K.fungerende(reg) ? "Fungerer" : reg.fratrådt ? "Har fratrådt" : K.rammetAvMistillit(reg) ? "Rammet av mistillit"
+        dom: K.fungerende(reg) ? (kriseAktiv(s) ? "Fungerer, krisetiltak i kraft" : "Fungerer") : reg.fratrådt ? "Har fratrådt" : K.rammetAvMistillit(reg) ? "Rammet av mistillit"
           : !K.gyldigStørrelse(reg) ? "For få medlemmer" : "Ikke beslutningsdyktig" }, r.regjering, f && f.regjering),
       organKort("Stortinget", { klasse: K.erKonstituert(st) ? "ok" : "ikke", dom: stortingDom }, r.storting, f && f.storting),
       organKort("Lovgangen", { klasse: lovKlasse, dom: tekstLov(s.lov) }, r.lov, f && f.lov, lovStige(s.lov)),

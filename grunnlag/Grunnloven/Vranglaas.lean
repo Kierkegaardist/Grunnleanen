@@ -6,7 +6,8 @@ import Grunnloven.Kjerne
 Milepæl 2, del 2. Modulen bruker `Grunnloven.Kjerne` til å:
 
 1. løfte funn 145 (§§ 57, 59) og funn 137 (§§ 90, 95) fra enkeltstående
-   motstridsbevis til globale tilstandsvranglåser bevart av alle 25 handlinger,
+   motstridsbevis til globale tilstandsvranglåser bevart av alle 28 handlinger —
+   også de innebygde krisefullmaktene (§ 17 og beredskapsloven § 3),
 2. gi eksakte karakteriseringer av når valget og en rettssak kan fullføres,
 3. skille løsbare kryssparagraf-sperrer (§§ 15, 27, 29, 31, 78, 86, 95) fra
    ekte vranglåser, og vise en konkret total vranglås,
@@ -78,7 +79,8 @@ theorem dagerFrem {frist : Nat} :
 /-! ## 1. Funn 145 som global tilstandsvranglås (§§ 57, 59) -/
 
 /-- §§ 57 og 59: et valg der intet parti kvalifiserer til utjevning, forblir fast
-    uansett hvilken av de 25 handlingene som utføres. -/
+    uansett hvilken av de 28 handlingene som utføres — også provisoriske anordninger
+    (§ 17), beredskapsforskrifter (beredskapsloven § 3) og opphevelse av dem. -/
 theorem invariant_valg145 :
     BevarerInvariant (fun s => s.storting.valg = .stemmerAvgitt 0) := by
   intro s h s' hI hs
@@ -114,7 +116,9 @@ theorem valgKanFullføres_iff {s : Tilstand} {k : Nat} (hk : s.storting.valg = .
 /-! ## 2. Funn 137 som global tilstandsvranglås (§§ 90, 95) -/
 
 /-- §§ 90 og 95: uten ledig dommer og uten innstilling innen fristen forblir saken
-    uavgjort, klokken står innenfor fristen, og ingen dommer kan utnevnes i tide. -/
+    uavgjort, klokken står innenfor fristen, og ingen dommer kan utnevnes i tide.
+    Invarianten holder over alle 28 handlinger, også krisefullmaktene i § 17 og
+    beredskapsloven § 3, som verken rører domstolene eller klokken. -/
 theorem invariant_dommer137 (frist : Nat) :
     BevarerInvariant (fun s => s.domstol.aktivSak = .pågående frist ∧
       s.domstol.ledigeDommere = 0 ∧ s.tid.dag ≤ frist ∧
@@ -135,7 +139,8 @@ theorem vranglåsDommer137 {s : Tilstand} {frist : Nat}
   rw [hI.1] at hMål
   cases hMål
 
-/-- § 95: en frist som allerede er passert, forblir passert, og saken forblir uavgjort. -/
+/-- § 95: en frist som allerede er passert, forblir passert, og saken forblir uavgjort
+    (over alle 28 handlinger, krisefullmaktene medregnet). -/
 theorem invariant_fristBrutt (frist : Nat) :
     BevarerInvariant (fun s => s.domstol.aktivSak = .pågående frist ∧ frist < s.tid.dag) := by
   intro s h s' hI hs
@@ -285,9 +290,19 @@ theorem riksrettStrengSperreIkkeVranglås {s : Tilstand}
     simpa using hFrist frist hSak
   · rfl
 
-/-- Konkret total vranglås: funn 145 (intet parti kvalifiserer, Stortinget ikke samlet)
-    kombinert med funn 137 på fristdagen (dag 30, ingen ledig dommer, ingen innstilling),
-    et fungerende statsråd uten mistillit og en myndig konge som har avlagt ed. -/
+/-- Konkret total vranglås i kjernemodellen: funn 145 (intet parti kvalifiserer,
+    Stortinget ikke samlet) kombinert med funn 137 på fristdagen (dag 30, ingen ledig
+    dommer, ingen innstilling), et fungerende statsråd uten mistillit og en myndig
+    konge som har avlagt ed.
+
+    Merk to uttrykkelige modellavgrensninger for at *alle* 28 overganger i `Kjerne`
+    skal være sperret her: (1) `Kjerne` bruker én boolsk plass (`provisorisk17Aktiv`)
+    for aktive § 17-anordninger (i virkeligheten kan Kongen utstede flere på ulike
+    saksområder), og (2) Kongens egen opphevelsesadgang etter § 17 («gi og oppheve»)
+    og beredskapsloven § 3 andre ledd er modellert i `Fullmakter.kanOppheve`, ikke
+    som egen `Kjerne.Handling`. At `totalVranglås_sperrer_mål` sperrer både valg- og
+    domstolsmålet, avhenger derimot ikke av disse to avgrensningene (se `vranglåsValg145`
+    og `vranglåsDommer137`). -/
 def totalVranglåsTilstand : Tilstand :=
   { standardTilstand with
     tid := { standardTilstand.tid with dag := 30 }
@@ -295,9 +310,11 @@ def totalVranglåsTilstand : Tilstand :=
     domstol := { standardTilstand.domstol with
       ledigeDommere := 0
       innstillingKlar := none
-      aktivSak := .pågående 30 } }
+      aktivSak := .pågående 30 }
+    krise := { krigEllerKrigsfare := false, provisorisk17Aktiv := true, beredskap3Aktiv := false } }
 
-/-- Ikke én av de 25 handlingene er lovlig i `totalVranglåsTilstand`. -/
+/-- Ikke én av de 28 handlingene er lovlig i `totalVranglåsTilstand` — heller ikke
+    § 17-anordninger, beredskapsforskrifter eller opphevelse av krisetiltak. -/
 theorem totalVranglås_eksempel : TotalVranglås totalVranglåsTilstand := by
   rintro ⟨h, s', hs⟩
   simp only [lovligSteg] at hs
@@ -305,7 +322,8 @@ theorem totalVranglås_eksempel : TotalVranglås totalVranglåsTilstand := by
     simp [utførSteg, totalVranglåsTilstand, standardTilstand, kanGåTilNesteDag,
       StortingTilstand.erKonstituert, RegjeringsTilstand.gyldigStørrelse,
       RegjeringsTilstand.rammetAvMistillit, KongeTilstand.kreverEd,
-      KongeTilstand.aktivUtøver] at hs <;> (obtain ⟨⟨hNull, hTall⟩, -⟩ := hs; have hLe := of_decide_eq_true hTall; omega)
+      KongeTilstand.aktivUtøver] at hs <;>
+    (obtain ⟨⟨hNull, hTall⟩, -⟩ := hs; have hLe := of_decide_eq_true hTall; omega)
 
 /-- Den totale vranglåsen sperrer både valgmålet og domstolsmålet. -/
 theorem totalVranglås_sperrer_mål :
