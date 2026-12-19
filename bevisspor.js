@@ -468,6 +468,22 @@
       tolkning: "grunnlag/TOLKNINGER.md#menneskerettigheter",
       funn: "funn.html#8"
     },
+    "sak.tilbakevirkning": {
+      tittel: "Saksnotatet om § 97: vurdering, prøvingsplikt og ubrukte opplysninger",
+      fil: "grunnlag/Grunnloven/Saksnotat.lean",
+      modul: "Grunnloven.Saksnotat",
+      definisjon: "Grunnloven.Saksnotat.vurderSak",
+      teorem: "Grunnloven.Saksnotat.faktaBrukesIkke",
+      ekstraTeoremer: ["Grunnloven.Saksnotat.seksUtfall", "Grunnloven.Saksnotat.søksmålEndrerIkkeVurderingen", "Grunnloven.Saksnotat.presiseringBevares", "Grunnloven.Saksnotat.ettEndretPremiss"],
+      utsagn: "Utfallet følger bare av brukerens vurdering av om anvendelsen er forbudt tilbakevirkning. Tidslinje, belegg, momenter og normvalg endrer det ikke, og et søksmål endrer bare prøvingsplikten.",
+      forutsetninger: [
+        "Om anvendelsen er forbudt tilbakevirkning, er brukerens rettslige vurdering og inndata til modellen.",
+        "Bare §§ 89 og 97 prøves. EMK P1-1, andre grunnlag for motstrid og overgangsregler holdes utenfor.",
+        "Momentene og domsavsnittene fra HR-2016-389-A styrer argumentene i notatet, ikke utfallet."
+      ],
+      tolkning: "grunnlag/TOLKNINGER.md#menneskerettigheter",
+      rettskilder: "grunnlag/saker/pensjonsregulering.md"
+    },
 
     /* ---------- Tilstandsmaskinen (Kjerne, Livlighet, Vranglaas) ---------- */
     "tilstand.livlig": {

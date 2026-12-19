@@ -37,3 +37,4 @@ import Grunnloven.Dokument12
 import Grunnloven.Krise
 import Grunnloven.Parlamentarisme
 import Grunnloven.Rettighetssamspill
+import Grunnloven.Saksnotat

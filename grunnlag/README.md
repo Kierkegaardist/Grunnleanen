@@ -146,6 +146,27 @@ samt det [normative rammeverket og konsistenskartet](Grunnloven/Normer.lean)
 [samspill mellom menneskerettigheter og EMK](Grunnloven/Rettighetssamspill.lean)
 ([rettighetssiden](nettside/rettigheter.html#panel-samspill)).
 
+## Saksnotat om § 97
+
+Åpne [saksnotatet](nettside/sak.html). Eksempelsaken gjelder en fiktiv
+pensjonist som får en mindre gunstig regulering av en løpende pensjon. Sju
+momenter fra Høyesteretts dom [HR-2016-389-A](kilder/rettspraksis/sak2015-1740.pdf)
+står side om side med sakens fakta, hvert med ett argument for og ett mot
+brudd og lenker til domsavsnittene. Velg «Ukjent variant». Bare momentet
+«Plutselig eller varslet» skiller seg nå fra dommen, og vurderingen står som
+ukjent. Tabellen viser alle seks kombinasjoner av vurdering og sak for
+domstolen. Et søksmål endrer bare prøvingsplikten etter § 89.
+
+«Ny sak» starter med alle momenter ukjent. Du velger selv om saken lagres i
+nettleseren, og du kan laste ned og åpne saksfilen. «Eksporter saksnotat» gir
+én HTML-fil uten skript som kan leses uten nett, med kilder, premisser, åpne
+spørsmål og lenker til beleggene. Modellen bruker bare din vurdering av om
+anvendelsen er forbudt tilbakevirkning
+([`faktaBrukesIkke`](Grunnloven/Saksnotat.lean)). Saken og forventede utfall
+er dokumentert i [saker/pensjonsregulering.md](saker/pensjonsregulering.md).
+Kontrollen krever at hvert sitat står ordrett i riktig avsnitt i dommen, og
+prøver lagrede og gjenåpnede saksfiler mot Lean.
+
 ## Hvem mister arveretten?
 
 Velg «Akkurat to tredjedeler» i [arvefølgen](nettside/arv.html#panel-taper).
@@ -460,7 +481,7 @@ node tester/nettside.cjs
 Remove-Item -Recurse -Force $mappe
 ~~~
 
-Testen åpner alle atten sider uten nett ved 360, 1251 og 1280 pikslers bredde.
+Testen åpner alle nitten sider uten nett ved 360, 1251 og 1280 pikslers bredde.
 Den ser etter skriptfeil, mislykkede ressurskall og horisontal rulling.
 Den prøver også søk, filtrering, oppmøte i statsrådet, mistillit, fratreden,
 kontrasignatur med og uten statsministeren,
@@ -470,5 +491,7 @@ begge loddrekkefølgene ved lik kvotient, tre til fem mandater ved likt stemmeta
 alle fire temalenkene til rettighetssiden,
 [domstolskontroll med og uten lovhjemmel](FUNN.md#45-er-lovhjemmel-nok-ved-frihetsberøvelse),
 de alternative grunnene til lukking med en upartisk og en partisk domstol,
-aviseksempelet med endrede svar og en vedtaksrekke i selvendring.
+aviseksempelet med endrede svar, en vedtaksrekke i selvendring og saksnotatet:
+varianten, lagring i nettleseren, nedlasting og gjenåpning av saksfilen og
+åpning av det eksporterte notatet uten nett.
 Den prøver ikke alle skjemafelt.

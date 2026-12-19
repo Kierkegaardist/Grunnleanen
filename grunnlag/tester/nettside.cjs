@@ -8,7 +8,7 @@ const { join } = require("node:path");
 async function kontroller() {
   const nettleser = await chromium.launch({ channel: "msedge" });
   try {
-    const side = await nettleser.newPage({ offline: true });
+    const side = await nettleser.newPage({ offline: true, acceptDownloads: true });
     const feil = [];
     side.on("pageerror", e => feil.push(e.message));
     side.on("requestfailed", r => {
@@ -22,7 +22,7 @@ async function kontroller() {
       for (const fil of readdirSync(mappe).filter(f => f.endsWith(".html"))) {
         await åpne(fil);
         await side.evaluate(() => document.fonts.ready.then(() => true));
-        strictEqual(await side.locator("#meny a").count(), 16);
+        strictEqual(await side.locator("#meny a").count(), 17);
         strictEqual(await side.locator('.menyrad [aria-current="page"]').getAttribute("href"), fil);
         if (bredde === 360) {
           const knapp = side.getByRole("button", { name: /^(Meny|Menu)$/ });
@@ -622,8 +622,73 @@ async function kontroller() {
     await side.locator(".quiz-valg button").first().click();
     strictEqual((await side.locator("#e-quiz-poeng").textContent()).includes("1 correct of 1"), true);
 
+    // Milepæl 11: saksnotat om § 97. Ny sak, variant, lagring, gjenåpning og frakoblet notat.
+    {
+      const { mkdtempSync, rmSync, readFileSync } = require("node:fs");
+      const { tmpdir } = require("node:os");
+      const nedlast = mkdtempSync(join(tmpdir(), "grunnleanen-sak-"));
+      try {
+        await åpne("sak.html");
+        const nå = () => side.locator("#seks-utfall tr.naa td").allTextContents();
+        strictEqual(await side.locator("#tittel").inputValue(), "Pensjonist A: endret regulering av løpende pensjon");
+        deepStrictEqual(await nå(), ["Nei", "Nei", "Nei", "Ja"]);
+        strictEqual(await side.locator("#seks-utfall tr").count(), 7);
+        strictEqual((await side.locator("#avvik").textContent()).startsWith("Alle momentene er like"), true);
+        strictEqual(await side.locator("#moment-element .argument").count(), 2);
+        strictEqual(await side.locator('#moment-element a[href="#avsnitt-76"]').count() >= 1, true);
+        strictEqual(await side.locator("#avsnitt-66").count(), 1);
+        await side.locator("#utfall details.bevisspor > summary").click();
+        strictEqual((await side.locator("#utfall details.bevisspor").textContent()).includes("faktaBrukesIkke"), true);
+
+        await side.getByRole("button", { name: "Ukjent variant" }).click();
+        strictEqual((await side.locator("#avvik").textContent()).startsWith("1 av 7"), true);
+        strictEqual(await side.locator("#moment-varsel.avvik").count(), 1);
+        strictEqual(await side.locator("#moment-avvik, .moment.avvik").count(), 1);
+        strictEqual((await side.locator("#merker-varsel").textContent()).includes("Endret fra eksempelsaken"), true);
+        strictEqual(await side.locator("#arg-for-varsel").getAttribute("data-stotte"), "støttet");
+        deepStrictEqual(await nå(), ["Ukjent", "Nei", "Nei", "Ukjent"]);
+
+        await side.locator('input[name="lagring"][value="nettleser"]').check();
+        await side.reload({ waitUntil: "networkidle" });
+        strictEqual(await side.locator("#tittel").inputValue(), "Pensjonist A, variant: endringen kom uten forvarsel");
+        strictEqual((await side.locator("#melding").textContent()).includes("hentet fra denne nettleseren"), true);
+        await side.locator("label.s-ja").click();
+        await side.locator("#sak-reist").check();
+        deepStrictEqual(await nå(), ["Ja", "Ja", "Ja", "Nei"]);
+
+        const [fil] = await Promise.all([side.waitForEvent("download"), side.locator("#last-ned").click()]);
+        const saksfil = join(nedlast, "sak.json");
+        await fil.saveAs(saksfil);
+        await side.getByRole("button", { name: "Ny sak" }).click();
+        strictEqual(await side.locator("#tittel").inputValue(), "Ny sak");
+        strictEqual((await side.locator("#avvik").textContent()).startsWith("7 av 7"), true);
+        deepStrictEqual(await nå(), ["Ukjent", "Nei", "Nei", "Ukjent"]);
+        await side.locator("#aapne-fil").setInputFiles(saksfil);
+        await side.locator("#melding", { hasText: "er åpnet" }).waitFor();
+        strictEqual(await side.locator("#tittel").inputValue(), "Pensjonist A, variant: endringen kom uten forvarsel");
+        deepStrictEqual(await nå(), ["Ja", "Ja", "Ja", "Nei"]);
+        strictEqual(JSON.parse(readFileSync(saksfil, "utf8")).vurdering, "ja");
+
+        const [notat] = await Promise.all([side.waitForEvent("download"), side.locator("#eksporter").click()]);
+        const notatfil = join(nedlast, "saksnotat.html");
+        await notat.saveAs(notatfil);
+        await side.locator('input[name="lagring"][value="ingen"]').check();
+        strictEqual(await side.evaluate(() => localStorage.getItem("grunnleanen.sak.v1")), null);
+        await side.goto(pathToFileURL(notatfil).href, { waitUntil: "networkidle" });
+        strictEqual(await side.locator("h1").textContent(), "Pensjonist A, variant: endringen kom uten forvarsel");
+        strictEqual(await side.locator("script, link").count(), 0);
+        strictEqual(await side.locator("#belegg-b2").count(), 1);
+        strictEqual(await side.locator("#avsnitt-98").count(), 1);
+        strictEqual((await side.textContent("body")).includes("Grunnloven.Saksnotat.faktaBrukesIkke"), true);
+        await side.locator('a[href="#belegg-b2"]').first().click();
+        strictEqual(await side.evaluate(() => location.hash), "#belegg-b2");
+      } finally {
+        rmSync(nedlast, { recursive: true, force: true });
+      }
+    }
+
     deepStrictEqual(feil, []);
-    console.log("Nettsidene virker frakoblet ved 360, 1251 og 1280 piksler. Søk, filter, bevisviser, selvendring, engelsk side, artikkel, enkelt.html og explore.html er prøvd.");
+    console.log("Nettsidene virker frakoblet ved 360, 1251 og 1280 piksler. Søk, filter, bevisviser, selvendring, engelsk side, artikkel, enkelt.html, explore.html og saksnotatet er prøvd.");
   } finally {
     await nettleser.close();
   }

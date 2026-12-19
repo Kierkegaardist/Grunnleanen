@@ -6,8 +6,8 @@
     {
       "sti": "Grunnloven.lean",
       "modul": "Grunnloven",
-      "sha256": "a982acdaf39356011f099843a909d1e352b161448b044ff362cab4ed855f531c",
-      "linjer": 40,
+      "sha256": "867bd832a7bb15dab704e11ee631fa7f300e5a2d5cca437d43bcf87ba60bb558",
+      "linjer": 41,
       "dekl": []
     },
     {
@@ -13672,6 +13672,159 @@
           "slutt": 331,
           "aksiomer": [
             "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "sti": "Grunnloven/Saksnotat.lean",
+      "modul": "Grunnloven.Saksnotat",
+      "sha256": "2650496d5a2ed331b5fb6c661363c5cf4b74a1b3151687b786df71c3b88f0f6e",
+      "linjer": 121,
+      "dekl": [
+        {
+          "navn": "Grunnloven.Saksnotat.Status",
+          "slag": "i",
+          "start": 21,
+          "linje": 22,
+          "slutt": 24,
+          "aksiomer": []
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.Status.ctorElim",
+          "slag": "d",
+          "start": 21,
+          "linje": 22,
+          "slutt": 24,
+          "aksiomer": []
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.Sak",
+          "slag": "s",
+          "start": 26,
+          "linje": 29,
+          "slutt": 31,
+          "aksiomer": []
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.opplysninger",
+          "slag": "d",
+          "start": 33,
+          "linje": 34,
+          "slutt": 35,
+          "aksiomer": []
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.vurderSak",
+          "slag": "d",
+          "start": 37,
+          "linje": 39,
+          "slutt": 40,
+          "aksiomer": [
+            "propext"
+          ]
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.vurderSakForklart",
+          "slag": "t",
+          "start": 42,
+          "linje": 42,
+          "slutt": 46,
+          "aksiomer": [
+            "propext"
+          ]
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.seksUtfall",
+          "slag": "t",
+          "start": 48,
+          "linje": 49,
+          "slutt": 54,
+          "aksiomer": [
+            "propext"
+          ]
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.faktaBrukesIkke",
+          "slag": "t",
+          "start": 56,
+          "linje": 57,
+          "slutt": 60,
+          "aksiomer": [
+            "propext"
+          ]
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.søksmålEndrerIkkeVurderingen",
+          "slag": "t",
+          "start": 62,
+          "linje": 63,
+          "slutt": 66,
+          "aksiomer": [
+            "propext"
+          ]
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.utenVurderingIntetSvar",
+          "slag": "t",
+          "start": 68,
+          "linje": 69,
+          "slutt": 71,
+          "aksiomer": [
+            "propext"
+          ]
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.presiseringBevares",
+          "slag": "t",
+          "start": 73,
+          "linje": 75,
+          "slutt": 78,
+          "aksiomer": [
+            "propext"
+          ]
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.forskjeller",
+          "slag": "d",
+          "start": 82,
+          "linje": 84,
+          "slutt": 86,
+          "aksiomer": []
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.iForskjeller",
+          "slag": "t",
+          "start": 88,
+          "linje": 88,
+          "slutt": 92,
+          "aksiomer": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.likSakIngenForskjell",
+          "slag": "t",
+          "start": 94,
+          "linje": 95,
+          "slutt": 101,
+          "aksiomer": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "navn": "Grunnloven.Saksnotat.ettEndretPremiss",
+          "slag": "t",
+          "start": 103,
+          "linje": 105,
+          "slutt": 118,
+          "aksiomer": [
+            "propext",
+            "Classical.choice",
             "Quot.sound"
           ]
         }

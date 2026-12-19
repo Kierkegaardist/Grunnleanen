@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnleanen – saksnotat om § 97</title>
+<meta name="description" content="Før inn en sak om endret pensjonsregulering, knytt argumenter til domsavsnitt i HR-2016-389-A, prøv vurderingen etter §§ 89 og 97 og eksporter et frakoblet saksnotat.">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="rettigheter.css">
+<link rel="stylesheet" href="sak.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script defer src="meny.js"></script>
+</head>
+<body data-side="sak">
+<div class="ark">
+  <header class="hode">
+    <p class="overlinje">Saksarbeid · § 97</p>
+    <h1>Saksnotat</h1>
+    <p class="ingress">Før inn en sak om endret regulering av en løpende pensjon. Knytt argumentene til domsavsnitt, se hvor saken skiller seg fra Høyesteretts dom, og eksporter et notat som kan leses uten nett.</p>
+  </header>
+
+  <main class="rett sak">
+    <p id="mangler-fil" class="forbehold" hidden><b>Mangler fil:</b> <code>sakdata.js</code> eller <code>saksregler.js</code> er ikke lastet. Legg dem i samme mappe som denne siden.</p>
+
+    <section class="panel verktoy" aria-labelledby="verktoy-tittel">
+      <h2 id="verktoy-tittel" class="seksjon">Sak</h2>
+      <div class="snarveier" role="group" aria-label="Velg sak">
+        <button type="button" id="ny-sak">Ny sak</button>
+        <button type="button" id="last-eksempel">Eksempelsak</button>
+        <button type="button" id="last-variant">Ukjent variant</button>
+      </div>
+      <div class="snarveier" role="group" aria-label="Fil og notat">
+        <button type="button" id="last-ned">Last ned saksfil</button>
+        <label class="filknapp"><input type="file" id="aapne-fil" accept=".json,application/json"><span>Åpne saksfil</span></label>
+        <button type="button" id="eksporter">Eksporter saksnotat</button>
+      </div>
+      <fieldset class="lagring">
+        <legend>Lagring</legend>
+        <label><input type="radio" name="lagring" value="ingen" checked> Ikke lagre i nettleseren</label>
+        <label><input type="radio" name="lagring" value="nettleser"> Lagre i denne nettleseren</label>
+        <p class="hjelp">Siden sender ingenting over nett. Velger du nettleseren, lagres saken bare på denne maskinen. Saksfilen kan du lagre der du vil.</p>
+      </fieldset>
+      <p class="melding" id="melding" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="saken-tittel">
+      <p class="paragraf">Problemstilling</p>
+      <h2 id="saken-tittel">Saken</h2>
+      <p class="fiktiv" id="fiktiv" hidden>Fiktiv sak. Personen, ordningen og beleggene er oppdiktet.</p>
+      <div class="felt2">
+        <label for="tittel">Tittel</label>
+        <input type="text" id="tittel" data-felt="tittel">
+        <label for="problemstilling">Problemstilling</label>
+        <textarea id="problemstilling" rows="2" data-felt="problemstilling"></textarea>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="tidslinje-tittel">
+      <p class="paragraf">Faktum</p>
+      <h2 id="tidslinje-tittel">Tidslinje</h2>
+      <p class="hjelp">Hver hendelse er dokumentert, omstridt eller ukjent. Skriv id-ene til beleggene, for eksempel «b1, b2».</p>
+      <div class="tabell-ramme"><table class="redigering" id="hendelser"></table></div>
+      <button type="button" id="ny-hendelse">Legg til hendelse</button>
+    </section>
+
+    <section class="panel" aria-labelledby="belegg-tittel">
+      <p class="paragraf">Bevis</p>
+      <h2 id="belegg-tittel">Belegg</h2>
+      <p class="hjelp">En lenke kan være en nettadresse eller en filsti. Notatet viser hvert belegg med lenke.</p>
+      <div class="tabell-ramme"><table class="redigering" id="belegg"></table></div>
+      <button type="button" id="nytt-belegg">Legg til belegg</button>
+    </section>
+
+    <section class="panel" aria-labelledby="momenter-tittel">
+      <p class="paragraf">HR-2016-389-A avsnitt 66 og 77</p>
+      <h2 id="momenter-tittel">Momenter, argumenter og forskjeller</h2>
+      <p class="hjelp">Høyesterett veide disse momentene i saken om stortingspensjonen. For hvert moment ser du hva retten la til grunn, ett argument for og ett mot brudd, og om saken din skiller seg fra dommen og fra eksempelsaken.</p>
+      <p class="oppsummering" id="avvik"></p>
+      <div id="momenter"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="vurdering-tittel">
+      <p class="paragraf">§§ 89 og 97</p>
+      <h2 id="vurdering-tittel">Vurdering</h2>
+      <div class="panel-kropp">
+        <form id="vurdering-skjema" class="skjema" novalidate>
+          <fieldset class="vilkar">
+            <legend>Norm</legend>
+            <p class="hjelp">Normvalget er tolkningsavhengig og går ikke inn i modellen.</p>
+            <select id="norm" data-felt="norm" aria-label="Norm"></select>
+          </fieldset>
+          <fieldset class="vilkar">
+            <legend>Er anvendelsen forbudt tilbakevirkning?</legend>
+            <p class="hjelp" id="vurdering-hjelp">Dette er din rettslige vurdering. Modellen avgjør den ikke. Ja betyr at § 97 er brutt.</p>
+            <div class="tre" role="radiogroup" aria-label="Forbudt tilbakevirkning" aria-describedby="vurdering-hjelp">
+              <label class="s-ja"><input type="radio" name="vurdering" value="ja">Ja</label>
+              <label class="s-nei"><input type="radio" name="vurdering" value="nei">Nei</label>
+              <label class="s-ukjent"><input type="radio" name="vurdering" value="ukjent">Ukjent</label>
+            </div>
+          </fieldset>
+          <fieldset class="vilkar">
+            <legend>Saksanlegg</legend>
+            <label><input type="checkbox" id="sak-reist"> Saken er brakt inn for domstolene</label>
+            <p class="hjelp">Endrer bare prøvingsplikten etter § 89. Tabellen viser begge tilfeller.</p>
+          </fieldset>
+          <fieldset class="vilkar">
+            <legend>Begrunnelse og åpne spørsmål</legend>
+            <label for="begrunnelse">Begrunnelse</label>
+            <textarea id="begrunnelse" rows="3" data-felt="begrunnelse"></textarea>
+            <label for="aapne">Åpne spørsmål, ett per linje</label>
+            <textarea id="aapne" rows="3"></textarea>
+          </fieldset>
+        </form>
+        <div class="utfall" id="utfall" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="hjemmel" id="avsnitt" aria-labelledby="avsnitt-tittel">
+      <h2 id="avsnitt-tittel">Domsavsnitt</h2>
+      <p class="kilder" id="kildeinfo"></p>
+      <div id="avsnittliste"></div>
+      <p class="forbehold"><b>Forbehold:</b> Modellen avgjør ikke om en lov har forbudt tilbakevirkning. Den viser hva som følger av din vurdering etter §§ 89 og 97, og hvilke opplysninger den ikke bruker. Notatet er ingen juridisk avgjørelse eller rådgivning.</p>
+      <p class="kilder"><a href="grunnlag/Grunnloven/Saksnotat.lean">Saksnotat i Lean</a> · <a href="grunnlag/Grunnloven/Rettigheter.lean">Rettigheter i Lean</a> · <a href="grunnlag/saker/pensjonsregulering.md">Eksempelsaken</a> · <a href="rettigheter.html#tilbakevirkning">Rettighetssimulatoren</a></p>
+    </section>
+  </main>
+
+  <footer class="fot">Grunnleanen · Statisk side som virker uten nett. Forenklet modell, ikke juridisk rådgivning.</footer>
+</div>
+<script src="bevis-indeks.js"></script>
+<script src="bevisspor.js"></script>
+<script src="sakdata.js"></script>
+<script src="saksregler.js"></script>
+<script src="sak.js"></script>
+</body>
+</html>
