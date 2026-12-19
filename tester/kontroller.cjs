@@ -199,6 +199,7 @@ execFileSync("lake", ["env", "lean", "tester/Lovlag.lean"], { stdio: "inherit" }
 execFileSync("lake", ["env", "lean", "tester/Dokument12.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Krise.lean"], { stdio: "inherit" });
 execFileSync("lake", ["env", "lean", "tester/Rettighetssamspill.lean"], { stdio: "inherit" });
+execFileSync("lake", ["env", "lean", "tester/Saksnotat.lean"], { stdio: "inherit" });
 const data = {};
 require("node:vm").runInNewContext(readFileSync("nettside/data.js", "utf8"), data);
 const deklarasjoner = new Map();
@@ -462,6 +463,118 @@ strictEqual(prøve, 1056);
 deepStrictEqual(vurderRett("lukking", {privatliv: "ja"}).uavklart, temaer.lukking.slice(0,4));
 deepStrictEqual(vurderRett("lukking", {privatliv: "nei", allment: "nei"}).mangler, ["privatliv", "allment"]);
 console.log(`Alle ${prøve} svarmønstre for menneskerettigheter stemmer med Lean.`);
+
+// Milepæl 11: saksnotat om § 97. Kildesitater, lagring og gjenåpning, Lean-orakel og frakoblet notat.
+{
+  const crypto = require("node:crypto");
+  const Sakdata = require("../nettside/sakdata.js");
+  const Saksregler = require("../nettside/saksregler.js");
+  const { KILDE, AVSNITT, MOMENTER, NORMER, EKSEMPEL, VARIANT } = Sakdata;
+  const pdf = readFileSync("kilder/rettspraksis/sak2015-1740.pdf");
+  strictEqual(crypto.createHash("sha256").update(pdf).digest("hex"), KILDE.sha256, "Lokal kopi av HR-2016-389-A er endret");
+  const norm = s => s.replace(/\s+/g, " ");
+  const kildetekst = norm(readFileSync("kilder/rettspraksis/sak2015-1740.txt", "utf8"));
+  strictEqual(kildetekst.includes("HR-2016-00389-A, (sak nr. 2015/1740)"), true);
+  const avsnittStart = n => kildetekst.indexOf(` (${n}) `) >= 0 ? kildetekst.indexOf(` (${n}) `) : kildetekst.indexOf(`(${n}) `);
+  for (const [nøkkel, a] of Object.entries(AVSNITT)) {
+    const nr = a.avsnitt || Number(nøkkel);
+    strictEqual(Number.isInteger(nr), true, `Avsnitt ${nøkkel} mangler heltallsnummer`);
+    const start = avsnittStart(nr), slutt = avsnittStart(nr + 1);
+    strictEqual(start >= 0 && slutt > start, true, `Fant ikke avsnitt ${nr} i kilden`);
+    const pos = kildetekst.indexOf(norm(a.sitat), start);
+    strictEqual(pos >= start && pos < slutt, true, `Sitatet tilskrevet avsnitt ${nr} står ikke der: ${a.sitat}`);
+  }
+  for (const m of MOMENTER) {
+    strictEqual(m.alternativer.some(a => a.id === m.referanse), true, `Moment ${m.id}: ukjent referanse`);
+    for (const a of m.alternativer) strictEqual(["for", "mot", "nøytral"].includes(a.retning), true);
+    for (const k of [...m.referanseAvsnitt, ...m.for.avsnitt, ...m.mot.avsnitt])
+      strictEqual(Boolean(AVSNITT[k]), true, `Moment ${m.id} viser til avsnitt ${k} uten utdrag`);
+  }
+  for (const n of NORMER) for (const k of n.avsnitt) strictEqual(Boolean(AVSNITT[k]), true);
+  for (const nr of [64, 65, 66, 67]) strictEqual(Boolean(AVSNITT[nr]), true, `Avsnitt ${nr} mangler`);
+  for (const b of EKSEMPEL.belegg) if (!/^https?:/.test(b.lenke))
+    strictEqual(existsSync(b.lenke.replace(/^\.\.\//, "")), true, `Belegg ${b.id} mangler fil`);
+
+  // Speiler Lean: seks kombinasjoner.
+  deepStrictEqual(Saksregler.alleKombinasjoner().map(k => [k.vurdering, k.sakReist, k.plikt, k.utfall].join(",")), [
+    "ja,true,true,nei", "ja,false,false,nei", "nei,true,true,ja", "nei,false,false,ja", "ukjent,true,true,ukjent", "ukjent,false,false,ukjent"]);
+
+  // Saker til prøving: eksempel, variant, ny sak, alle vurderinger og hvert endret premiss.
+  const kopi = x => JSON.parse(JSON.stringify(x));
+  const saker = [["eksempel", EKSEMPEL], ["variant", VARIANT], ["ny", Saksregler.nySak()]];
+  for (const v of ["ja", "nei", "ukjent"]) saker.push([`vurdering-${v}`, { ...kopi(EKSEMPEL), vurdering: v, sakReist: v === "ja" }]);
+  for (const m of MOMENTER) for (const verdi of [...m.alternativer.map(a => a.id), "ukjent"]) {
+    if (verdi === m.referanse) continue;
+    const s = kopi(EKSEMPEL);
+    s.momenter[m.id] = { verdi, status: verdi === "ukjent" ? "ukjent" : "dokumentert", merknad: "", belegg: [] };
+    saker.push([`premiss-${m.id}-${verdi}`, s, [m.id]]);
+  }
+  const mappe = join(tmpdir(), `grunnleanen-sak-${process.pid}`);
+  require("node:fs").mkdirSync(mappe, { recursive: true });
+  try {
+    const refFil = join(mappe, "referanse.json");
+    writeFileSync(refFil, JSON.stringify({ momenter: MOMENTER.map(m => ({ id: m.id, referanse: m.referanse })) }));
+    const gjenåpnet = [], filer = [];
+    saker.forEach(([navn, s], i) => {
+      const første = join(mappe, `${i}-lagret.json`);
+      writeFileSync(første, Saksregler.tilJson(s), "utf8");
+      const r = Saksregler.fraJson(readFileSync(første, "utf8"), Sakdata);
+      deepStrictEqual(r.feil, [], navn);
+      deepStrictEqual(r.sak, Saksregler.rens(kopi(s), Sakdata).sak, `${navn} endret seg ved lagring`);
+      const andre = join(mappe, `${i}-gjenåpnet.json`);
+      writeFileSync(andre, Saksregler.tilJson(r.sak), "utf8");
+      strictEqual(readFileSync(andre, "utf8"), readFileSync(første, "utf8"), `${navn}: ny lagring gir annen fil`);
+      gjenåpnet.push(r.sak);
+      filer.push(andre);
+    });
+    const fasit = execFileSync("lake", ["env", "lean", "--run", "tester/Saksnotat.lean", refFil, ...filer], {
+      encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim().split(/\r?\n/);
+    strictEqual(fasit.length, saker.length);
+    saker.forEach(([navn, , ventet], i) => {
+      const s = gjenåpnet[i];
+      const [medSak, utenSak] = Saksregler.utfallForSak(s);
+      const linje = [s.vurdering, `${medSak.plikt ? "ja" : "nei"},${medSak.utfall}`, `${utenSak.plikt ? "ja" : "nei"},${utenSak.utfall}`,
+        Saksregler.forskjeller(s, Sakdata).join(",")].join("|");
+      strictEqual(linje, fasit[i], `${navn}: JavaScript og Lean er uenige`);
+      if (ventet) deepStrictEqual(Saksregler.forskjeller(s, Sakdata), ventet, `${navn}: endret premiss ikke funnet`);
+    });
+    strictEqual(fasit[0], "nei|ja,ja|nei,ja|");
+    strictEqual(fasit[1], "ukjent|ja,ukjent|nei,ukjent|varsel");
+    console.log(`Saksnotat: ${saker.length} saker lagret, gjenåpnet og prøvd mot Lean. Eksempelsaken og den ukjente varianten gir forventet utfall.`);
+  } finally {
+    require("node:fs").rmSync(mappe, { recursive: true, force: true });
+  }
+
+  // Feil i saksfiler avvises eller renses.
+  strictEqual(Saksregler.fraJson("{", Sakdata).sak, null);
+  strictEqual(Saksregler.fraJson(JSON.stringify({ skjema: "annet", versjon: 1 }), Sakdata).sak, null);
+  strictEqual(Saksregler.fraJson(JSON.stringify({ ...EKSEMPEL, versjon: 2 }), Sakdata).sak, null);
+  const skitten = Saksregler.fraJson(JSON.stringify({ ...kopi(EKSEMPEL), vurdering: "kanskje", norm: "x",
+    momenter: { element: { verdi: "tull", status: "dokumentert" } }, hendelser: [{ dato: "i går", tekst: 3, status: "?", belegg: ["b1", "b99"] }] }), Sakdata).sak;
+  strictEqual(skitten.vurdering, "ukjent");
+  strictEqual(skitten.norm, "ukjent");
+  deepStrictEqual(skitten.momenter.element, { verdi: "ukjent", status: "ukjent", merknad: "", belegg: [] });
+  deepStrictEqual(skitten.hendelser[0], { id: "h1", dato: "", tekst: "", status: "ukjent", belegg: ["b1"] });
+
+  // Frakoblet saksnotat: ingen skript eller eksterne stiler, alle deler og interne lenker på plass.
+  for (const [s, annen] of [[EKSEMPEL, null], [VARIANT, EKSEMPEL], [Saksregler.nySak(), EKSEMPEL]]) {
+    const html = Saksregler.lagNotat(s, Sakdata, { dato: "2026-12-19", sammenlign: annen });
+    strictEqual(/<script|<link|<iframe|<img|@import|src=/i.test(html), false, "Notatet laster eksterne ressurser");
+    for (const del of ["Problemstilling", "Tidslinje", "Rettskilde", "Normvalg", "Momenter og forskjeller", "Argumenter",
+      "Vurdering og betinget konklusjon", "Modell, teoremer og premisser", "Åpne spørsmål", "Belegg", "Domsavsnitt som er brukt",
+      "Formelt bevist", "Rettskildestøttet", "Tolkningsavhengig", "Uavklart", KILDE.sha256, "Grunnloven/Saksnotat.lean", "Lean 4.36.0"])
+      strictEqual(html.includes(del), true, `Notatet mangler «${del}»`);
+    for (const t of Saksregler.MODELL.teoremer) strictEqual(html.includes(t.navn), true);
+    const ider = new Set([...html.matchAll(/ id="([^"]+)"/g)].map(x => x[1]));
+    for (const [, mål] of html.matchAll(/href=['"]#([^'"]+)['"]/g)) strictEqual(ider.has(mål), true, `Notatet lenker til #${mål}, som mangler`);
+    for (const b of s.belegg) strictEqual(ider.has(`belegg-${b.id}`), true);
+  }
+  const variantNotat = Saksregler.lagNotat(VARIANT, Sakdata, { dato: "2026-12-19", sammenlign: EKSEMPEL });
+  strictEqual(variantNotat.includes("<b>Endret</b>"), true);
+  strictEqual(/href="/.test(Saksregler.lagNotat.toString()), false, "lag_nettpakke.py tolker href=\" i JavaScript som filsti");
+  strictEqual((variantNotat.match(/<b>Endret<\/b>/g) || []).length, 1, "Varianten skal ha nøyaktig ett endret moment");
+  console.log("Saksnotatet eksporteres frakoblet med kilder, forutsetninger, åpne spørsmål og lenker til bevis.");
+}
 
 const { vurderEndring } = require("../nettside/selvregler.js");
 const endringer = kjør("env", "lean", "--run", "tester/Selvendring.lean").trim().split(/\r?\n/);

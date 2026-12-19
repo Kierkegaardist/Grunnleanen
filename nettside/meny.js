@@ -8,12 +8,12 @@
     ? {
       explore: "Guide", oversikt: "Grunnloven", funn: "Funn", artikkel: "Artikkel", votering: "Votering", selvendring: "Selvendring",
       lovgang: "Lovgang", statsrad: "Statsråd", arv: "Arvefølge",
-      valg: "Valg", rettigheter: "Rettigheter", tilstand: "Tilstandsmaskin", profiler: "Profiler", lovlag: "Lovlag", bevis: "Bevisviser", en: "EN"
+      valg: "Valg", rettigheter: "Rettigheter", sak: "Saksnotat", tilstand: "Tilstandsmaskin", profiler: "Profiler", lovlag: "Lovlag", bevis: "Bevisviser", en: "EN"
     }
     : {
       enkelt: "Enkelt", oversikt: "Grunnloven", funn: "Funn", artikkel: "Artikkel", votering: "Votering", selvendring: "Selvendring",
       lovgang: "Lovgang", statsrad: "Statsråd", arv: "Arvefølge",
-      valg: "Valg", rettigheter: "Rettigheter", tilstand: "Tilstandsmaskin", profiler: "Profiler", lovlag: "Lovlag", bevis: "Bevisviser", en: "EN"
+      valg: "Valg", rettigheter: "Rettigheter", sak: "Saksnotat", tilstand: "Tilstandsmaskin", profiler: "Profiler", lovlag: "Lovlag", bevis: "Bevisviser", en: "EN"
     };
   const topp = document.createElement("div");
   topp.className = "topp";
